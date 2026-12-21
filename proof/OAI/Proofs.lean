@@ -797,21 +797,92 @@ def pack (e : Expr) : Expr := Id.run do
         #[b[0]!, a[1]!, a[5]!, b[1]!, b[2]!, b[3]!, b[4]!, b[5]!, b[6]!, b[7]!, a[4]!, a[7]!]
   return e
 
+/-- A recursor with a proposition-valued motive is substitution. In particular,
+a reversed equality can be used directly by Eq.substr. Ordinary data casts
+keep the recursor, which has the same definitional equation in either form. -/
+def shortenStep (e : Expr) : Expr := Id.run do
+  let .const n us := e.getAppFn | return e
+  if (n == `Eq.ndrec || n == `Eq.ndrec_symm) && e.getAppNumArgs == 6 then
+    let #[a, x, f, h, y, p] := e.getAppArgs | unreachable!
+    let rev := n == `Eq.ndrec_symm
+    let sym := p.isAppOfArity `Eq.symm 4
+    let p := if sym then p.appArg! else p
+    if us[0]! == .zero then
+      if f.isLambda && !f.bindingBody!.hasLooseBVar 0 then return h
+      let k := if rev != sym then `Eq.substr else `Eq.subst
+      return peel (mkApp6 (mkConst k [us[1]!]) a f x y p h)
+    if sym then
+      let k := if rev then `Eq.ndrec else `Eq.ndrec_symm
+      return mkApp6 (mkConst k us) a x f h y p
+  -- A single reversed congruence already has a packed form. This also
+  -- handles the two orientations not contracted by peel.
+  if n == ``leftRev && e.getAppNumArgs == 8 && e.appArg!.isAppOfArity `Eq.refl 2 then
+    let #[a, b, x, y, _, f, p, _] := e.getAppArgs | unreachable!
+    return mkApp6 (mkConst ``congrArg6Eqsymm us) a b f x y p
+  if n == ``rightRev && e.getAppNumArgs == 8 && e.appArg!.isAppOfArity `Eq.refl 2 then
+    let #[a, b, x, y, _, f, p, _] := e.getAppArgs | unreachable!
+    return mkApp6 (mkConst ``congrArg6Eqsymm us) a b f y x p
+  if n == `Eq.symm && e.getAppNumArgs == 4 then
+    let h := e.appArg!
+    if h.isAppOfArity ``commonLeft 6 || h.isAppOfArity ``commonRight 6 then
+      let #[ty, x, y, z, p, q] := h.getAppArgs | unreachable!
+      return mkApp6 h.getAppFn ty z y x q p
+    if h.isAppOfArity `congrArg 6 then
+      let #[a, b, x, y, f, p] := h.getAppArgs | unreachable!
+      return mkApp6 (mkConst ``congrArg6Eqsymm h.getAppFn.constLevels!) a b f x y p
+    if h.isAppOfArity ``mapLeft 8 then
+      let #[a, b, c, x, y, f, p, z] := h.getAppArgs | unreachable!
+      return mkAppN (mkConst ``mapLeft7Eqsymm h.getAppFn.constLevels!) #[a, b, c, f, x, y, p, z]
+  -- Casting an equation by congruence of Eq itself is transitivity.
+  if (n == `Eq.mpr || n == `Eq.mp) && us == [.zero] && e.getAppNumArgs == 4 then
+    let #[_, _, h, v] := e.getAppArgs | unreachable!
+    let back := n == `Eq.mpr
+    let refl := v.isAppOfArity `Eq.refl 2
+    if h.isAppOfArity ``mapLeft 8 then
+      let #[ty, _, _, x, y, f, p, z] := h.getAppArgs | unreachable!
+      unless f.isAppOfArity `Eq 1 do return e
+      let ls := f.getAppFn.constLevels!
+      if back then
+        if refl then return p
+        return tidy (mkApp6 (mkConst `Eq.trans ls) ty x y z p v)
+      if refl then return mkApp4 (mkConst `Eq.symm ls) ty x y p
+      return mkApp6 (mkConst ``commonLeft ls) ty y x z p v
+    if refl && h.isAppOfArity ``mapBoth 10 then
+      let #[ty, _, _, x, y, f, z, t, p, q] := h.getAppArgs | unreachable!
+      unless f.isAppOfArity `Eq 1 do return e
+      let ls := f.getAppFn.constLevels!
+      if back then return mkApp6 (mkConst ``commonRight ls) ty x y z p q
+      return mkApp6 (mkConst ``commonLeft ls) ty y x t p q
+  return e
+
 def clean (e : Expr) : CoreM Expr :=
-  Core.transform e (pre := splitCast) (post := fun t => return .done (peel (fuse (tidy t))))
+  Core.transform e (pre := splitCast) (post := fun t =>
+    return .done (shortenStep (peel (fuse (tidy t)))))
+
+/-- When inlining exposes a concrete constructor, retain only the selected
+field. A function-valued field can have further arguments of its own. -/
+def reduceField (env : Environment) (t : Expr) : Expr := Id.run do
+  let .proj ind i x := t.getAppFn | return t
+  let .const n _ := x.getAppFn | return t
+  let some (.ctorInfo a) := env.find? n | return t
+  if a.induct != ind || i ≥ a.numFields then return t
+  if x.getAppNumArgs != a.numParams + a.numFields then return t
+  return mkAppN x.getAppArgs[a.numParams + i]! t.getAppArgs
 
 /-- Contract applications of explicit lambdas and remove redundant abstractions.
 On the first pass we can also expand local lets. The depth bounds limit the
 growth of intermediate terms when the same variable occurs many times. -/
 def reduce (e : Expr) (expandLets : Bool) : CoreM Expr := do
+  let env ← getEnv
   Core.transform e (post := fun t => do
     let t := t.consumeMData
     let t := if expandLets && t.isLet && t.approxDepth ≤ 280 &&
         t.letValue!.approxDepth ≤ 80 then t.letBody!.instantiate1 t.letValue! else t
     let t := if t.approxDepth ≤ 128 && t.isHeadBetaTarget then t.headBeta else t
+    let t := reduceField env t
     -- Reduction can expose adjacent equality steps that were separated
     -- by a local definition or by the application of a lemma.
-    return .done (peel (fuse (tidy (Meta.Sym.etaReduce t)))))
+    return .done (shortenStep (peel (fuse (tidy (Meta.Sym.etaReduce t))))))
 
 /-- Count distinct subexpressions as a local heuristic. Each pass keeps the
 old term in case of a tie. -/
@@ -867,13 +938,13 @@ partial def factors (v : Expr) : MetaM (Array Expr) := do
 The variable numbers in a term normally shift every time we introduce a
 hypothesis. Naming the term once lets all those uses share the calculation.
 Keep small applications inline to pay for the type of each new let. -/
-def shareBody (v : Expr) (minSize : Nat) : MetaM Expr := do
+def shareBody (v : Expr) (minSize := 3) (maxLets := 64) : MetaM Expr := do
   let mut tab : Std.HashMap Expr Expr := {}
   let mut lets := #[]
   let replace (m : Std.HashMap Expr Expr) (e : Expr) :=
     e.replace fun x => if x.hasFVar then m[x]? else some x
   for t in (← factors v).qsort (·.approxDepth < ·.approxDepth) do
-    if lets.size ≥ 96 then break
+    if lets.size ≥ maxLets then break
     let x := replace tab t
     let n ← IO.mkRef 0
     x.forEach' fun y => do
@@ -895,14 +966,33 @@ def shareBody (v : Expr) (minSize : Nat) : MetaM Expr := do
     out := mkLet `s (ty.abstract as) (x.abstract as) out
   return out
 
-def shareTheorem (v : Expr) : MetaM Expr :=
-  lambdaTelescope v fun xs b => do
-    -- The type of a new binding can be more expensive than its value.
-    -- Compare the actual bodies at different cutoffs for each theorem.
-    let a ← shareBody b 3
-    let c ← shareBody b 7
-    let d ← shareBody b 2
-    mkLambdaFVars xs (← smaller (← smaller a c) d)
+/-- A term involving an inner hypothesis only becomes a candidate when we
+open that binder. Work outwards from nested functions and keep a local
+binding only when it reduces the number of distinct subexpressions. -/
+def shareNested (v : Expr) : MetaM Expr :=
+  Meta.transform v
+    (pre := fun t => return if t.approxDepth < 16 then .done t else .continue)
+    (post := fun t => do
+      if !t.isLambda && !t.isLet then return .done t
+      lambdaLetTelescope t fun xs b => do
+        let x ← shareBody b 5 8
+        if x == b then return .done t
+        let r ← mkLambdaFVars xs x (generalizeNondepLet := false)
+        return .done (← smaller t r))
+
+/-- More selective factoring can avoid paying for the types of small lets. -/
+def shareTheorem (v : Expr) : MetaM Expr := do
+  let top ← lambdaTelescope v fun xs b => do
+    let a ← mkLambdaFVars xs (← shareBody b)
+    let c ← mkLambdaFVars xs (← shareBody b 7)
+    let d ← mkLambdaFVars xs (← shareBody b 2)
+    smaller (← smaller a c) d
+  -- Keep the nested pass out of large expressions and bound the extra
+  -- binder depth even if several nested scopes each benefit from sharing.
+  if v.approxDepth > 320 || (← weight v) > 10000 then return top
+  let nested ← shareNested v
+  if nested.approxDepth > v.approxDepth + 16 then return top
+  smaller top nested
 
 end
 
@@ -963,12 +1053,40 @@ def specialize (p : Store) (order : Order) : CoreM Store := do
     | _ => pure ()
   return out
 
-/-- Substituting a closed body keeps its expression nodes shared in the score,
-but each caller can force the kernel to check the full body again. Count the
-transitive body after substitution, including previously inlined lemmas. -/
-def withinBudget (v : Expr) (uses budget : Nat) : CoreM Bool := do
-  if v.approxDepth > 480 then return false
-  return uses * (← weight v) ≤ budget
+/-- Count the whole expression after substituting earlier bodies. A single-use
+lemma may itself contain a large family of proofs. Keep those behind a
+declaration boundary instead of passing them along to every later caller. -/
+def fits (v : Expr) (uses budget : Nat) : CoreM Bool := do
+  if v.approxDepth > 800 then return false
+  return (← weight v) * uses ≤ budget
+
+/-- Fully applied projections carry explicit structure parameters.
+The primitive projection needs just the receiver. Leave class projections
+and the p-adic constructions alone to preserve their reduction behavior. -/
+abbrev Fields := Std.HashMap Name (Nat × Name × Nat)
+
+def fieldsOf (p : Store) (order : Order) (env : Environment) : Fields := Id.run do
+  let mut fields : Fields := {}
+  -- Include the library projections actually mentioned in the proof.
+  let mut names : NameSet := {}
+  for n in order.sorted do
+    names := names ++ p[n]!.getUsedConstantsAsSet
+  for n in names do
+    let some f := env.getProjectionFnInfo? n | continue
+    if f.fromClass || f.numParams == 0 then continue
+    if (`OAI.NumberTheory.Beal.Jets).isPrefixOf (privateToUserName n) then continue
+    let some (.ctorInfo c) := env.find? f.ctorName | continue
+    fields := fields.insert n (f.numParams, c.induct, f.i)
+  return fields
+
+def project (fields : Fields) (e : Expr) : CoreM Expr :=
+  Core.transform e (post := fun t => do
+    let .app f _ := t | return .done t
+    let .const n _ := f.getAppFn | return .done t
+    let some (k, ind, i) := fields[n]? | return .done t
+    if f.getAppNumArgs < k then return .done t
+    let args := t.getAppArgs
+    return .done (mkAppRange (.proj ind i args[k]!) (k+1) args.size args))
 
 /-- Check each changed declaration under a fresh name or inline its value.
 For several callers, permit only small proofs with no universe parameters.
@@ -978,6 +1096,7 @@ def build (src dest : Name) : CoreM Unit := do
   let some (.thmInfo _) := p[src]? | throwError "expected a theorem of this project"
   let order := arrange p src
   let specialized ← specialize p order
+  let fields := fieldsOf p order (← getEnv)
   let mut tab : Repl := {}
   -- A lemma used by several callers can still have one shared body.
   -- Postpone these replacements until after reducing applications of
@@ -990,7 +1109,7 @@ def build (src dest : Name) : CoreM Unit := do
     let c := specialized[n]!
     -- Earlier constants can also occur in a declaration's type, for
     -- example as arguments recording positivity or nonvanishing.
-    let ty := sub (sub c.type tab) shared
+    let ty := sub (sub (← project fields c.type) tab) shared
     let closed := c.levelParams != p[n]!.levelParams
     let uses := order.uses.getD n 0
     let single := uses == 1
@@ -1006,14 +1125,14 @@ def build (src dest : Name) : CoreM Unit := do
       v ← Core.transform v (pre := fun t => return .continue (some (pack t)))
       if !jets && v.approxDepth ≤ 700 then
         v ← smaller v (← (shareTheorem v).run')
-      v := sub v tab
+      v := sub (← project fields v) tab
       v ← smaller v (← reduce v false)
       if n != src && single && (← weight v) ≤ 12000 then
         tab := tab.insert n (c.levelParams, v)
       else
         v := sub v shared
         if n != src && c.levelParams.isEmpty && uses ≤ 96 &&
-            (← withinBudget v uses 24000) then
+            (← fits v uses 48000) then
           shared := shared.insert n ([], v)
         else if v != a.value || ty != a.type || n == src || closed then
           let name := if n == src then dest else dest ++ `lemmas ++ n
@@ -1024,12 +1143,11 @@ def build (src dest : Name) : CoreM Unit := do
       -- A definition can contain proofs, for instance the laws of a
       -- ring homomorphism. Simplify those proofs before substitution.
       let body ← smaller a.value (← reduce a.value true)
-      let v := sub (sub body tab) shared
+      let v := sub (sub (← project fields body) tab) shared
       let cheap := single && (← weight v) ≤ 800
       if cheap && !jets then
         tab := tab.insert n (c.levelParams, v)
-      else if c.levelParams.isEmpty && uses ≤ 24 && !jets &&
-          (← withinBudget v uses 6000) then
+      else if c.levelParams.isEmpty && uses ≤ 24 && !jets && (← fits v uses 9000) then
         shared := shared.insert n ([], v)
       else if v != a.value || ty != a.type || closed then
         let name := dest ++ `defs ++ n
@@ -1038,7 +1156,8 @@ def build (src dest : Name) : CoreM Unit := do
         defs := defs + 1
     | .inductInfo a =>
       unless a.all == [n] && a.numNested == 0 do throwError "unsupported inductive block {n}"
-      let ctors := a.ctors.map fun k => (k, sub (sub p[k]!.type tab) shared)
+      let ctors ← a.ctors.mapM fun k => do
+        return (k, sub (sub (← project fields p[k]!.type) tab) shared)
       if ty == a.type && ctors.all (fun (k, t) => t == p[k]!.type) then continue
       let name := dest ++ n
       let mut rename : Repl := {}
