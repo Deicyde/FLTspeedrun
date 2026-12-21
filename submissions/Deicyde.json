@@ -1,0 +1,5 @@
+{
+  "submitter": "Deicyde",
+  "models": ["GPT-6 (Codex)"],
+  "summary": "Build on dwrensha's #19 by simplifying casts and equality paths, selecting shared expressions per theorem and bounding the cost of checking inlined proofs."
+}
