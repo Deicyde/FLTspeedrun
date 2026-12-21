@@ -1,0 +1,5 @@
+{
+  "submitter": "Deicyde",
+  "models": ["GPT-6 (Codex)"],
+  "summary": "Extend dwrensha's #19 with direct field projections, sharing under local binders, simpler equality transports and a limit on the work of rechecking shared terms."
+}
