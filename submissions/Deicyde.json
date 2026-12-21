@@ -1,0 +1,5 @@
+{
+  "submitter": "Deicyde",
+  "models": ["GPT-6 (Codex)"],
+  "summary": "Extend dwrensha's #19 with direct projections, shorter case splits and equality proofs, and per-declaration sharing that removes local bindings when inlining makes them redundant."
+}
