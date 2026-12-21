@@ -1,0 +1,7 @@
+{
+  "submitter": "Deicyde",
+  "models": [
+    "GPT-6 (Codex)"
+  ],
+  "summary": "Extend dwrensha's #19 and ldct's #20 with shorter equality proofs and per-theorem choices of shared calculations throughout the project and its Mathlib dependencies."
+}
