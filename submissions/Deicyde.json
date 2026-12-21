@@ -1,0 +1,5 @@
+{
+  "submitter": "Deicyde",
+  "models": ["GPT-6 (Codex)"],
+  "summary": "Combine the arithmetic in #19 and the library pass in #20 with bounded inlining, shorter equality paths and per-theorem sharing in both the project and Mathlib."
+}
