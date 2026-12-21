@@ -111,6 +111,23 @@ theorem thenMap {x y : α} {z : β} (f : α → β) (p : z = f x) (q : x = y) :
 theorem chain {a b c d : α} (p : a = b) (q : b = c) (r : c = d) : a = d :=
   p.trans (q.trans r)
 
+/-- Transport a binary relation across one or both of its arguments. -/
+theorem leftBack {x y : α} (R : α → β → Prop) (p : x = y) (z : β) (h : R y z) :
+    R x z :=
+  p.symm ▸ h
+
+theorem leftFwd {x y : α} (R : α → β → Prop) (p : x = y) (z : β) (h : R x z) :
+    R y z :=
+  p ▸ h
+
+theorem bothBack {x y : α} (R : α → β → Prop) {z w : β} (p : x = y) (q : z = w)
+    (h : R y w) : R x z :=
+  p.symm ▸ q.symm ▸ h
+
+theorem bothFwd {x y : α} (R : α → β → Prop) {z w : β} (p : x = y) (q : z = w)
+    (h : R x z) : R y w :=
+  p ▸ q ▸ h
+
 end
 
 /-- Compose adjacent congruences, or absorb a reversal into transitivity. -/
@@ -165,9 +182,38 @@ def transport (back : Bool) (a b h v : Expr) : Expr := Id.run do
   if h.isAppOfArity `Eq.refl 2 || a == b then return v
   if h.isAppOfArity `propext 3 then
     return mkApp4 (mkConst (if back then `Iff.mpr else `Iff.mp)) a b h.appArg! v
+  -- The simplifier often changes one or both arguments of a relation.
+  -- When the relation is equality itself, a reflexive endpoint disappears.
+  if h.isAppOfArity ``mapLeft 8 then
+    let .const _ [u, w, _] := h.getAppFn | unreachable!
+    let #[ty, b, _, x, y, f, p, z] := h.getAppArgs | unreachable!
+    if f.isAppOfArity `Eq 1 then
+      let refl := v.isAppOfArity `Eq.refl 2
+      if back then
+        if refl then return p
+        return mkApp6 (mkConst `Eq.trans [u]) ty x y z p v
+      if refl then return mkApp4 (mkConst `Eq.symm [u]) ty x y p
+      return mkApp6 (mkConst ``commonLeft [u]) ty y x z p v
+    let c := if back then ``leftBack else ``leftFwd
+    return mkAppN (mkConst c [u, w]) #[ty, b, x, y, f, p, z, v]
+  if h.isAppOfArity ``mapBoth 10 then
+    let .const _ [u, w, _] := h.getAppFn | unreachable!
+    let #[ty, b, _, x, y, f, z, t, p, q] := h.getAppArgs | unreachable!
+    if f.isAppOfArity `Eq 1 && v.isAppOfArity `Eq.refl 2 then
+      if back then return mkApp6 (mkConst ``commonRight [u]) ty x y z p q
+      return mkApp6 (mkConst ``commonLeft [u]) ty y x t p q
+    let c := if back then ``bothBack else ``bothFwd
+    return mkAppN (mkConst c [u, w]) #[ty, b, x, y, f, z, t, p, q, v]
   if h.isAppOfArity `congrArg 6 then
     let .const _ [u, _] := h.getAppFn | unreachable!
     let #[ty, _, x, y, f, p] := h.getAppArgs | unreachable!
+    if f.isAppOfArity `Eq 2 then
+      let refl := v.isAppOfArity `Eq.refl 2
+      if back then
+        if refl then return mkApp4 (mkConst `Eq.symm [u]) ty x y p
+        return mkApp6 (mkConst ``commonRight [u]) ty f.appArg! y x v p
+      if refl then return p
+      return mkApp6 (mkConst `Eq.trans [u]) ty f.appArg! x y v p
     -- If f is (fun t => t = c) or (fun t => c = t), use transitivity.
     -- The constant side c must be independent of t. Leaving the lambda
     -- lowers the indices of its outer variables by one.
@@ -187,10 +233,34 @@ def transport (back : Bool) (a b h v : Expr) : Expr := Id.run do
     return mkApp6 (mkConst `Eq.subst [u]) ty f x y p v
   return mkApp4 (mkConst (if back then `Eq.mpr else `Eq.mp) [.zero]) a b h v
 
+/-- Strip the final conversion of a proposition to an equality with True. -/
+def finishTrue (a h : Expr) : Expr := Id.run do
+  if h.isAppOfArity `eq_true 2 then return h.appArg!
+  if h.isAppOfArity `eq_self 2 then
+    return mkApp2 (mkConst `Eq.refl h.getAppFn.constLevels!) h.appFn!.appArg! h.appArg!
+  return mkApp2 (mkConst `of_eq_true) a h
+
+/-- A simplifier proof of P usually ends with P = Q and Q = True.
+Transport the proof of Q directly, including for a fused congruence. -/
+def proveTrue (a h : Expr) : Expr := Id.run do
+  if h.isAppOfArity `Eq.trans 6 then
+    let #[_, _, b, _, p, q] := h.getAppArgs | unreachable!
+    return transport true a b p (finishTrue b q)
+  if h.isAppOfArity ``chain 8 then
+    let #[_, _, b, c, _, p, q, r] := h.getAppArgs | unreachable!
+    return transport true a b p (transport true b c q (finishTrue c r))
+  if h.isAppOfArity ``mapThen 8 then
+    let #[ty, b, x, y, _, f, p, q] := h.getAppArgs | unreachable!
+    let eq := mkApp6 (mkConst `congrArg h.getAppFn.constLevels!) ty b x y f p
+    return transport true a (mkApp f y) eq (finishTrue (mkApp f y) q)
+  return finishTrue a h
+
 /-- Drop elaborator wrappers and contract common proof steps. -/
 def tidy (e : Expr) : Expr := Id.run do
   let t := e.consumeMData
   let .const n us := t.getAppFn | return t
+  if n == `of_eq_true && t.getAppNumArgs == 2 then
+    return proveTrue t.appFn!.appArg! t.appArg!
   if n == `id && t.getAppNumArgs ≥ 2 then
     let args := t.getAppArgs
     return mkAppRange args[1]! 2 args.size args
@@ -220,11 +290,12 @@ def clean (e : Expr) : CoreM Expr :=
 /-- Contract applications of explicit lambdas and remove redundant abstractions.
 On the first pass we can also expand local lets. The depth bounds limit the
 growth of intermediate terms when the same variable occurs many times. -/
-def reduce (e : Expr) (expandLets : Bool) : CoreM Expr := do
+def reduce (e : Expr) (expandLets : Bool) (depth : UInt32 := 100)
+    (valueDepth : UInt32 := 32) : CoreM Expr := do
   Core.transform e (post := fun t => do
     let t := t.consumeMData
-    let t := if expandLets && t.isLet && t.approxDepth ≤ 100 &&
-        t.letValue!.approxDepth ≤ 32 then t.letBody!.instantiate1 t.letValue! else t
+    let t := if expandLets && t.isLet && t.approxDepth ≤ depth &&
+        t.letValue!.approxDepth ≤ valueDepth then t.letBody!.instantiate1 t.letValue! else t
     let t := if t.approxDepth ≤ 128 && t.isHeadBetaTarget then t.headBeta else t
     -- Reduction can expose adjacent equality steps that were separated
     -- by a local definition or by the application of a lemma.
@@ -273,6 +344,10 @@ def build (src dest : Name) : CoreM Unit := do
   -- Postpone these replacements until after reducing applications of
   -- lambdas. Otherwise each caller may specialize the entire proof.
   let mut shared : Repl := {}
+  -- Apply these additional substitutions only at declaration boundaries.
+  -- Their bodies thus do not change the earlier decisions about inlining
+  -- and beta reduction. Each closed proof is still shared across its uses.
+  let mut late : Repl := {}
   let mut lemmas : Nat := 0
   let mut defs : Nat := 0
   for n in order.sorted do
@@ -287,6 +362,9 @@ def build (src dest : Name) : CoreM Unit := do
     | .thmInfo a =>
       let mut v ← clean a.value
       v ← smaller v (← reduce v true)
+      -- Try a second pass through deeper lets before inserting any other lemmas.
+      -- Keep the result only when the number of distinct subterms decreases.
+      v ← smaller v (← reduce v true 240 72)
       v := sub v tab
       v ← smaller v (← reduce v false)
       if n != src && single && (← weight v) ≤ 12000 then
@@ -295,11 +373,17 @@ def build (src dest : Name) : CoreM Unit := do
         v := sub v shared
         if n != src && !single && uses ≤ 12 && c.levelParams.isEmpty && (← weight v) ≤ 5000 then
           shared := shared.insert n ([], v)
-        else if v != a.value || ty != a.type || n == src then
-          let name := if n == src then dest else dest ++ `lemmas ++ n
-          addDecl <| .thmDecl { a with name, all := [name], type := ty, value := v }
-          tab := tab.insert n (c.levelParams, mkConst name (c.levelParams.map Level.param))
-          lemmas := lemmas + 1
+        else
+          v := sub v late
+          let ty := sub ty late
+          -- Limit the total amount of proof to recheck in the callers.
+          if n != src && c.levelParams.isEmpty && uses * (← weight v) ≤ 50000 then
+            late := late.insert n ([], v)
+          else if v != a.value || ty != a.type || n == src then
+            let name := if n == src then dest else dest ++ `lemmas ++ n
+            addDecl <| .thmDecl { a with name, all := [name], type := ty, value := v }
+            tab := tab.insert n (c.levelParams, mkConst name (c.levelParams.map Level.param))
+            lemmas := lemmas + 1
     | .defnInfo a =>
       -- A definition can contain proofs, for instance the laws of a
       -- ring homomorphism. Simplify those proofs before substitution.
@@ -308,11 +392,14 @@ def build (src dest : Name) : CoreM Unit := do
       let cheap := single && (← weight v) ≤ 800
       if cheap && !(`OAI.NumberTheory.Beal.Jets).isPrefixOf (privateToUserName n) then
         tab := tab.insert n (c.levelParams, v)
-      else if v != a.value || ty != a.type then
-        let name := dest ++ `defs ++ n
-        addDecl <| .defnDecl { a with name, all := [name], type := ty, value := v }
-        tab := tab.insert n (c.levelParams, mkConst name (c.levelParams.map Level.param))
-        defs := defs + 1
+      else
+        let v := sub v late
+        let ty := sub ty late
+        if v != a.value || ty != a.type then
+          let name := dest ++ `defs ++ n
+          addDecl <| .defnDecl { a with name, all := [name], type := ty, value := v }
+          tab := tab.insert n (c.levelParams, mkConst name (c.levelParams.map Level.param))
+          defs := defs + 1
     | _ => throwError "unexpected declaration {n}"
   unless (← getEnv).contains dest do throwError "result not generated"
   logInfo m!"Checked {lemmas} theorems and {defs} definitions."
