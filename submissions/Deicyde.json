@@ -1,5 +1,5 @@
 {
   "submitter": "Deicyde",
   "models": ["GPT-6 (Codex)"],
-  "summary": "Extend the projection and sharing passes from #22 to the axioms proof of #25, simplifying nested eliminations and removing redundant local bindings in the Mathlib closure."
+  "summary": "Shorten case splits and field access throughout the dependency closure and inline small library definitions with one caller."
 }

@@ -168,9 +168,13 @@ def buildAll (src dest : Name) : CoreM Unit := do
     if order.fixed.contains n then continue
     let ty := sub (sub p[n]!.type tab) shared
     if let .defnInfo d := p[n]! then
-      -- A definition keeps its body up to the names of the lemmas inside it.
       let v := sub (sub d.value tab) shared
-      if v != d.value || ty != d.type then
+      -- Inline small definitions after reductions, so an application of a
+      -- shared function cannot specialize its body at each occurrence.
+      if !byProject.contains n && order.uses.getD n 0 == 1 && (← weight v) ≤ 300 then
+        shared := shared.insert n (d.levelParams, v)
+        inlined := inlined + 1
+      else if v != d.value || ty != d.type then
         let name := dest ++ `base ++ n
         addDecl <| .defnDecl { d with name, all := [name], type := ty, value := v }
         tab := tab.insert n (d.levelParams, mkConst name (d.levelParams.map Level.param))
