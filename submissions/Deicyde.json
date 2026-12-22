@@ -1,5 +1,5 @@
 {
   "submitter": "Deicyde",
   "models": ["GPT-6 (Codex)"],
-  "summary": "Replace nested case splits by projections even when the result is applied to more arguments, revisiting each exposed elimination before packing the proof."
+  "summary": "Simplify proof-valued case splits, share existential witnesses and hypotheses, and use primitive projections for class fields."
 }
