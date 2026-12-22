@@ -480,6 +480,81 @@ theorem congrArg6mapBoth.{u,v,w,i} (a : Sort u) (b : Sort v) (c : Sort w) (B : S
     a→b→c) (F : c→B) (x : a) (y : a) (l : b) (r : b) (p : x=y) (q : l=r) : F (f x l) = F (f y r)
     := congrArg F (mapBoth f p q)
 
+/- A nested introduction already specifies the predicates at the outer
+binder. Avoid spelling them again after substituting the witness. -/
+section
+universe u v
+variable {α : Sort u}
+
+theorem existsAnd {p q : α → Prop} (x : α) (h : p x) (k : q x) :
+    ∃ a, p a ∧ q a :=
+  ⟨x, h, k⟩
+
+theorem existsPair {β : α → Sort v} {p : (a : α) → β a → Prop}
+    (x : α) (y : β x) (h : p x y) : ∃ a b, p a b :=
+  ⟨x, y, h⟩
+
+theorem andThree {p q r : Prop} (a : p) (b : q) (c : r) : p ∧ q ∧ r :=
+  ⟨a, b, c⟩
+
+end
+
+/-- Combine two introductions before packing their subproofs. The predicates
+under the witness binder already have the right de Bruijn indices. -/
+def packIntro (e : Expr) : Expr := Id.run do
+  if e.isAppOfArity `Exists.intro 4 then
+    let #[ty, p, x, h] := e.getAppArgs | unreachable!
+    unless p.isLambda do return e
+    let f (b : Expr) := Meta.Sym.etaReduce (mkLambda `a .default ty b)
+    let body := p.bindingBody!
+    let us := e.getAppFn.constLevels!
+    if body.isAppOfArity `And 2 && h.isAppOfArity `And.intro 4 then
+      let #[_, _, a, b] := h.getAppArgs | unreachable!
+      return mkApp6 (mkConst ``existsAnd us) ty (f body.appFn!.appArg!) (f body.appArg!) x a b
+    if body.isAppOfArity `Exists 2 && h.isAppOfArity `Exists.intro 4 then
+      let #[_, _, y, a] := h.getAppArgs | unreachable!
+      let ls := us ++ body.getAppFn.constLevels!
+      return mkApp6 (mkConst ``existsPair ls) ty (f body.appFn!.appArg!) (f body.appArg!) x y a
+  if e.isAppOfArity `And.intro 4 && e.appArg!.isAppOfArity `And.intro 4 then
+    let #[p, _, a, h] := e.getAppArgs | unreachable!
+    let #[q, r, b, c] := h.getAppArgs | unreachable!
+    return mkApp6 (mkConst ``andThree) p q r a b c
+  return e
+
+/-- Omit a constant motive binder. For proof-valued case splits on pairs,
+the two projections also suffice in the dependent case. The rebuilt pair is
+definitionally equal to the scrutinee by structure eta or proof irrelevance. -/
+def useFields (e : Expr) : Expr := Id.run do
+  let .const (.str ind k) us := e.getAppFn | return e
+  if k != "casesOn" && k != "rec" && k != "recOn" then return e
+  let constant (m : Expr) : Option Expr := do
+    guard (m.isLambda && !m.bindingBody!.hasLooseBVar 0)
+    return m.bindingBody!.lowerLooseBVars 1 1
+  if ind == `Or && e.getAppNumArgs == 6 then
+    let #[a, b, m, x, y, z] := e.getAppArgs | unreachable!
+    let some c := constant m | return e
+    let (h, l, r) := if k == "rec" then (z, x, y) else (x, y, z)
+    return mkApp6 (mkConst `Or.elim) a b c h l r
+  if ind == `Nonempty && e.getAppNumArgs == 4 then
+    let #[a, m, x, y] := e.getAppArgs | unreachable!
+    let some c := constant m | return e
+    let (h, f) := if k == "rec" then (y, x) else (x, y)
+    return mkApp4 (mkConst `Nonempty.elim us) a c h f
+  -- A case split may return a function. Preserve any arguments supplied
+  -- after the minor premise, including equations introduced by cases.
+  if e.getAppNumArgs < 5 then return e
+  let args := e.getAppArgs
+  let #[a, b, m, x, y] := args.extract 0 5 | unreachable!
+  let (v, f) := if k == "rec" then (y, x) else (x, y)
+  if ind == `Exists then
+    let some c := constant m | return e
+    return mkAppRange (mkApp5 (mkConst `Exists.elim us) a b c v f) 5 args.size args
+  unless us.head? == some .zero do return e
+  unless [`And, `Iff, `Prod, `Subtype, `Sigma, `PProd, `PSigma].contains ind do return e
+  let body := mkApp2 f (.proj ind 0 v) (.proj ind 1 v)
+  let body := mkAppRange body 5 args.size args
+  return if body.approxDepth ≤ 320 then body.headBeta else body
+
 def pack (e : Expr) : Expr := Id.run do
   let .const n ls := e.getAppFn | return e
   if n == `Eq.trans && e.getAppNumArgs == 6 then
@@ -797,6 +872,14 @@ def pack (e : Expr) : Expr := Id.run do
         #[b[0]!, a[1]!, a[5]!, b[1]!, b[2]!, b[3]!, b[4]!, b[5]!, b[6]!, b[7]!, a[4]!, a[7]!]
   return e
 
+/-- Substitution can expose another case split at the root. Visit it
+before packing introductions and equalities in the remaining proof. -/
+def packProof (v : Expr) : CoreM Expr :=
+  Core.transform v (pre := fun t => do
+    let r := useFields t
+    if r != t then return .visit r
+    return .continue (some (pack (packIntro t))))
+
 /-- A recursor with a proposition-valued motive is substitution. In particular,
 a reversed equality can be used directly by Eq.substr. Ordinary data casts
 keep the recursor, which has the same definitional equation in either form. -/
@@ -859,15 +942,27 @@ def clean (e : Expr) : CoreM Expr :=
   Core.transform e (pre := splitCast) (post := fun t =>
     return .done (shortenStep (peel (fuse (tidy t)))))
 
+/-- When inlining exposes a concrete constructor, retain only the selected
+field. A function-valued field can have further arguments of its own. -/
+def reduceField (env : Environment) (t : Expr) : Expr := Id.run do
+  let .proj ind i x := t.getAppFn | return t
+  let .const n _ := x.getAppFn | return t
+  let some (.ctorInfo a) := env.find? n | return t
+  if a.induct != ind || i ≥ a.numFields then return t
+  if x.getAppNumArgs != a.numParams + a.numFields then return t
+  return mkAppN x.getAppArgs[a.numParams + i]! t.getAppArgs
+
 /-- Contract applications of explicit lambdas and remove redundant abstractions.
 On the first pass we can also expand local lets. The depth bounds limit the
 growth of intermediate terms when the same variable occurs many times. -/
 def reduce (e : Expr) (expandLets : Bool) : CoreM Expr := do
+  let env ← getEnv
   Core.transform e (post := fun t => do
     let t := t.consumeMData
     let t := if expandLets && t.isLet && t.approxDepth ≤ 280 &&
         t.letValue!.approxDepth ≤ 80 then t.letBody!.instantiate1 t.letValue! else t
     let t := if t.approxDepth ≤ 128 && t.isHeadBetaTarget then t.headBeta else t
+    let t := reduceField env t
     -- Reduction can expose adjacent equality steps that were separated
     -- by a local definition or by the application of a lemma.
     return .done (shortenStep (peel (fuse (tidy (Meta.Sym.etaReduce t))))))
@@ -882,6 +977,34 @@ def weight (e : Expr) : CoreM Nat := do
 def smaller (a b : Expr) : CoreM Expr := do
   if a == b then return a
   return if (← weight b) < (← weight a) then b else a
+
+/-- Estimate the byte cost of the expression nodes changed by zeta reduction.
+Bound variable indices, constants and levels are typically shared across the
+project. Each let and projection costs more than one application. -/
+def localCost (v : Expr) : CoreM Nat := do
+  let n ← IO.mkRef 0
+  v.forEach fun t => do
+    match t with
+    | .app .. | .lam .. | .forallE .. => n.modify (· + 9)
+    | .letE .. | .proj .. => n.modify (· + 13)
+    | _ => pure ()
+  n.get
+
+/-- Projection and inlining can remove uses of a shared term. Try eliminating
+individual bindings from the inside out, limiting the work on large proofs. -/
+def pruneLets (v : Expr) : CoreM Expr := do
+  if v.approxDepth > 480 || (v.find? Expr.isLet).isNone then return v
+  let left ← IO.mkRef 16
+  let r ← Core.transform v (post := fun t => do
+    let .letE _ _ x b _ := t | return .done t
+    if !b.hasLooseBVar 0 then return .done (b.lowerLooseBVars 1 1)
+    if t.approxDepth > 240 || x.approxDepth > 80 || (← left.get) == 0 then
+      return .done t
+    left.modify (· - 1)
+    let u := b.instantiate1 x
+    return .done (if (← localCost u) < (← localCost t) then u else t))
+  if r == v then return v
+  return if (← localCost r) < (← localCost v) then r else v
 
 /-- Open a block of local bindings in one substitution into its continuation.
 The values are indexed in source order. Avoid specializing applications here. -/
@@ -926,12 +1049,13 @@ partial def factors (v : Expr) : MetaM (Array Expr) := do
 The variable numbers in a term normally shift every time we introduce a
 hypothesis. Naming the term once lets all those uses share the calculation.
 Keep small applications inline to pay for the type of each new let. -/
-def shareBody (v : Expr) (minSize : Nat) : MetaM Expr := do
+def shareBody (v : Expr) (minSize := 3) (maxLets := 0) : MetaM Expr := do
   let mut tab : Std.HashMap Expr Expr := {}
   let mut lets := #[]
   let replace (m : Std.HashMap Expr Expr) (e : Expr) :=
     e.replace fun x => if x.hasFVar then m[x]? else some x
   for t in (← factors v).qsort (·.approxDepth < ·.approxDepth) do
+    if maxLets != 0 && lets.size ≥ maxLets then break
     let x := replace tab t
     let n ← IO.mkRef 0
     x.forEach' fun y => do
@@ -953,15 +1077,37 @@ def shareBody (v : Expr) (minSize : Nat) : MetaM Expr := do
     out := mkLet `s (ty.abstract as) (x.abstract as) out
   return out
 
-def shareTheorem (v : Expr) : MetaM Expr :=
+/-- A term involving an inner hypothesis only becomes a candidate when we
+open that binder. Work outwards from nested functions and keep a local
+binding only when it reduces the number of distinct subexpressions. -/
+def shareNested (v : Expr) : MetaM Expr :=
+  Meta.transform v
+    (pre := fun t => return if t.approxDepth < 16 then .done t else .continue)
+    (post := fun t => do
+      if !t.isLambda && !t.isLet then return .done t
+      lambdaLetTelescope t fun xs b => do
+        let x ← shareBody b 5 8
+        if x == b then return .done t
+        let r ← mkLambdaFVars xs x (generalizeNondepLet := false)
+        return .done (← smaller t r))
+
+/-- More selective factoring can avoid paying for the types of small lets. -/
+def shareTop (v : Expr) : MetaM Expr :=
   lambdaTelescope v fun xs b => do
-    -- The type of a new binding can be more expensive than its value.
-    -- Compare the actual bodies at different cutoffs for each theorem.
-    let a ← mkLambdaFVars xs (← shareBody b 3)
+    let a ← mkLambdaFVars xs (← shareBody b)
     let c ← mkLambdaFVars xs (← shareBody b 7)
     let d ← mkLambdaFVars xs (← shareBody b 2)
     let e ← mkLambdaFVars xs (← shareBody b 5)
     smaller (← smaller a c) (← smaller d e)
+
+def shareTheorem (v : Expr) : MetaM Expr := do
+  let top ← shareTop v
+  -- Keep the nested pass out of large expressions and bound the extra
+  -- binder depth even if several nested scopes each benefit from sharing.
+  if v.approxDepth > 220 || (← weight v) > 3600 then return top
+  let nested ← shareNested v
+  if nested.approxDepth > v.approxDepth + 16 then return top
+  smaller top nested
 
 end
 
@@ -1022,6 +1168,34 @@ def specialize (p : Store) (order : Order) : CoreM Store := do
     | _ => pure ()
   return out
 
+/-- Fully applied projections carry explicit structure parameters.
+The primitive projection needs just the receiver. Leave class projections
+and the p-adic constructions alone to preserve their reduction behavior. -/
+abbrev Fields := Std.HashMap Name (Nat × Name × Nat)
+
+def fieldsOf (p : Store) (order : Order) (env : Environment) : Fields := Id.run do
+  let mut fields : Fields := {}
+  -- Include the library projections actually mentioned in the proof.
+  let mut names : NameSet := {}
+  for n in order.sorted do
+    names := names ++ p[n]!.getUsedConstantsAsSet
+  for n in names do
+    let some f := env.getProjectionFnInfo? n | continue
+    if f.fromClass || f.numParams == 0 then continue
+    if (`OAI.NumberTheory.Beal.Jets).isPrefixOf (privateToUserName n) then continue
+    let some (.ctorInfo c) := env.find? f.ctorName | continue
+    fields := fields.insert n (f.numParams, c.induct, f.i)
+  return fields
+
+def project (fields : Fields) (e : Expr) : CoreM Expr :=
+  Core.transform e (post := fun t => do
+    let .app f _ := t | return .done t
+    let .const n _ := f.getAppFn | return .done t
+    let some (k, ind, i) := fields[n]? | return .done t
+    if f.getAppNumArgs < k then return .done t
+    let args := t.getAppArgs
+    return .done (mkAppRange (.proj ind i args[k]!) (k+1) args.size args))
+
 /-- Check each changed declaration under a fresh name or inline its value.
 For several callers, share closed bodies after the main reduction pass.
 Limit the number of callers more strictly for definitions. -/
@@ -1030,6 +1204,7 @@ def build (src dest : Name) : CoreM Unit := do
   let some (.thmInfo _) := p[src]? | throwError "expected a theorem of this project"
   let order := arrange p src
   let specialized ← specialize p order
+  let fields := fieldsOf p order (← getEnv)
   let mut tab : Repl := {}
   -- A lemma used by several callers can still have one shared body.
   -- Postpone these replacements until after reducing applications of
@@ -1042,7 +1217,7 @@ def build (src dest : Name) : CoreM Unit := do
     let c := specialized[n]!
     -- Earlier constants can also occur in a declaration's type, for
     -- example as arguments recording positivity or nonvanishing.
-    let ty := sub (sub c.type tab) shared
+    let ty := sub (sub (← project fields c.type) tab) shared
     let closed := c.levelParams != p[n]!.levelParams
     let uses := order.uses.getD n 0
     let single := uses == 1
@@ -1055,11 +1230,12 @@ def build (src dest : Name) : CoreM Unit := do
       v ← smaller v (← reduce v true)
       if v.approxDepth ≤ 700 then
         v ← smaller v (← openBlocks v)
-      v ← Core.transform v (pre := fun t => return .continue (some (pack t)))
+      v ← packProof v
       if !jets && v.approxDepth ≤ 700 then
         v ← smaller v (← (shareTheorem v).run')
-      v := sub v tab
+      v := sub (← project fields v) tab
       v ← smaller v (← reduce v false)
+      if !jets then v ← pruneLets v
       if n != src && single && (← weight v) ≤ 12000 then
         tab := tab.insert n (c.levelParams, v)
       else
@@ -1074,8 +1250,14 @@ def build (src dest : Name) : CoreM Unit := do
     | .defnInfo a =>
       -- A definition can contain proofs, for instance the laws of a
       -- ring homomorphism. Simplify those proofs before substitution.
-      let body ← smaller a.value (← reduce a.value true)
-      let v := sub (sub body tab) shared
+      let mut body ← smaller a.value (← reduce a.value true)
+      if !jets && body.approxDepth ≤ 320 then
+        body ← smaller body (← (shareTheorem body).run')
+      let mut body' := sub (← project fields body) tab
+      if !jets && body'.approxDepth ≤ 320 then
+        body' ← smaller body' (← reduce body' false)
+        body' ← pruneLets body'
+      let v := sub body' shared
       let cheap := single && (← weight v) ≤ 800
       if cheap && !jets then
         tab := tab.insert n (c.levelParams, v)
@@ -1088,7 +1270,8 @@ def build (src dest : Name) : CoreM Unit := do
         defs := defs + 1
     | .inductInfo a =>
       unless a.all == [n] && a.numNested == 0 do throwError "unsupported inductive block {n}"
-      let ctors := a.ctors.map fun k => (k, sub (sub p[k]!.type tab) shared)
+      let ctors ← a.ctors.mapM fun k => do
+        return (k, sub (sub (← project fields p[k]!.type) tab) shared)
       if ty == a.type && ctors.all (fun (k, t) => t == p[k]!.type) then continue
       let name := dest ++ n
       let mut rename : Repl := {}

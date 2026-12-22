@@ -151,6 +151,7 @@ def buildAll (src dest : Name) : CoreM Unit := do
   let p := reach (← getEnv) src
   let some (.thmInfo _) := p[src]? | throwError "expected a theorem"
   let order := arrangeAll p src
+  let fields := fieldsOf p order (← getEnv)
   -- Lemmas that the output of `compact_proof` uses stay separate, so that the kernel
   -- does not check their proofs again inside the large terms of the project.
   let mut byProject : NameSet := {}
@@ -186,15 +187,19 @@ def buildAll (src dest : Name) : CoreM Unit := do
       v ← smaller v (← reduce v true)
       if v.approxDepth ≤ 700 then
         v ← smaller v (← openBlocks v)
-      v ← Core.transform v (pre := fun t => return .continue (some (pack t)))
+      v ← packProof v
       -- Compare complete lambda terms, so that shifting de Bruijn
       -- indices under a new let is reflected in the cost comparison.
       if v.isLambda && v.approxDepth ≥ 20 && v.approxDepth ≤ 350 then
-        let candidate ← (shareTheorem v).run'
+        let candidate ← (shareTop v).run'
         v ← smaller v candidate
+      -- Remove the explicit parameters of fully applied field accessors.
+      -- Project before inlining so each library lemma is traversed only once.
+      v ← project fields v
     v := sub v tab
     unless src.isPrefixOf n do
       v ← smaller v (← reduce v false)
+      if v.approxDepth ≤ 240 then v ← pruneLets v
     let inl := n != src && !byProject.contains n
     if inl && single && (← weight v) ≤ 12000 then
       tab := tab.insert n (a.levelParams, v)
