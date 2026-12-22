@@ -1,5 +1,5 @@
 {
   "submitter": "Deicyde",
   "models": ["GPT-6 (Codex)"],
-  "summary": "Replace nested case splits by projections even when the result is applied to more arguments, revisiting each exposed elimination before packing the proof."
+  "summary": "Share repeated terms in hypotheses and simplify nested eliminations and proof-valued case splits, keeping expensive p-adic witnesses intact."
 }
