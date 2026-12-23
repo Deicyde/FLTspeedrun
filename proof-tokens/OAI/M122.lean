@@ -531,7 +531,7 @@ theorem det_bound [Q j Nonempty <| D j]
   rw [← div_le_iff₀' <| by norm_num, ← hm ..]
   exact le_abs_self _ |>.trans <| X Finset.single_le_sum (by simp) F Finset.mem_univ i trans
       <| Finset.single_le_sum
-      k k by positivity F Finset.mem_univ j |>.trans <| le_of_add_le_add_left <| (by
+      μ _ _ by positivity F Finset.mem_univ j |>.trans <| le_of_add_le_add_left <| (by
     rw [total, ← Finset.sum_add_distrib]
     apply Finset.sum_le_sum
     intro j _
