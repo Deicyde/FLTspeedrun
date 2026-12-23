@@ -1,4 +1,5 @@
 import OAI.M67
+open scoped PointwiseFamily
 -- Revised for ShortFLT9, adapted from OpenAI.
 noncomputable section
 namespace OAI.NumberTheory.Beal.ProbeCalculus
@@ -7,8 +8,8 @@ variable {ι «u» } {L : Series «u»} {«W» : World L}
   {«X» Y «Z» : ι → Type}
   {A : Q i Env F «X» i} {«B» : Q i Env F Y i} {«C» : Q i Env F «Z» i}
   {I : Sector} 
-  {D } [Q i Finite F D i] [Q i Nonempty F D i]
-  {H : ι → Type} [Q i Finite F H i] [Q i Nonempty F H i]
+  {D } [ΣK i Finite D] [ΣK i Nonempty D]
+  {H : ι → Type} [ΣK i Finite H] [ΣK i Nonempty H]
   {Γ : Ctx L D} {Δ : Ctx L H}
 section
 /-- A raw demand. -/
@@ -24,14 +25,14 @@ def semantics A (p : ProbeRequest L «X») («W» : World L) x   :=
 abbrev join (p q : ProbeRequest L «X») : ProbeRequest L «X» :=
   receipt _ F p.P.prod q.P μ i x (p.f i x, q.f i x)
 abbrev empty (L : Series «u») «X» : ProbeRequest L «X» :=
-  receipt _ F Raw.tap 0 μ _ _ ()
+  receipt _ F Raw.tap 0 k k ()
 end ProbeRequest
 
 def Read (L : Series «u») {«X» : ι → Type} (A : Q i Env <| «X» i)
     [Q i Finite <| «X» i] [Q i Nonempty <| «X» i]  :=
   ↥(Set.range <| ProbeRequest.semantics (L := L) A)
 
-variable [Q i Finite F «X» i] [Q i Nonempty F «X» i]
+variable [ΣK i Finite «X»] [ΣK i Nonempty «X»]
   {«R» «S» : Read L A} {p q : ProbeRequest L «X»} {x}
 def World.Sees «W»  («R» : Read L A) x   := «R».1 «W» x
 
@@ -106,7 +107,7 @@ end World
 
 theorem Read.mk_empty : «mk» A G ProbeRequest.empty L «X» = ⊥ := rfl
 theorem Read.mk_join : «mk» A F p.join q = «mk» A p ⊔ «mk» A q :=
-  ext names _ _ _ World.sees_join.trans World.sees_sup.symm
+  ext k k k World.sees_join.trans World.sees_sup.symm
 end
 
 /-! ### Evaluation in a context -/
@@ -126,7 +127,7 @@ variable {p q : ProbeRequest L «X»}
 theorem Ctx.request_ext (Γ : Ctx ..) (p : ProbeRequest L «X») (x : Q i D i → «X» i) :
     Γ.Ext G Γ.request p x k Prod.fst := att_ext ..
 
-variable [Q i Finite F «X» i] [Q i Nonempty F «X» i]
+variable [ΣK i Finite «X»] [ΣK i Nonempty «X»]
   {«R» «S» «T» R' S' : Read L A} {d e : Asymptotic «u»}
   {x : Q i D i → «X» i}
 /-- Evaluation. Canonical only on assignments. -/
@@ -138,7 +139,7 @@ theorem Read.mk_le_iff :
         Γ.Fills q x → Γ.Fills p x := by
   constructor
   intro h D _ _ Γ x hx hq
-  exact World.generic_supplies.mp (h _ _ mk F World.generic_assigns hx World.generic_supplies
+  exact World.generic_supplies.mp (P h mk F World.generic_assigns hx World.generic_supplies
   |>.mpr hq).2
   exact fun h «W» x mk hx hq => receipt hx F hx.1.map p.f hx.2.and hq.2 |>.mono μ _ hc h _ _ _
       hc.1 hc.2
@@ -148,9 +149,9 @@ theorem Ctx.charge_le_add : Γ.Assigns A x → (∀ D [Q i Finite <| D i] [Q i N
       (Γ : Ctx L D) x, Γ.Assigns A x →
       Γ.Fills q x → Γ.charge p x ≤ d) → Γ.charge p x ≤ Γ.charge q x + d := by
   intro hx h
-  apply le_trans _ <| add_le_add le_rfl <| h _ _ _ F hx.ext Res Γ.request_ext <| Γ.supplies_att ..
-  rw [inc_swap _ _ _ _ μ i z p.f ..]
-  exact le_add_of_nonneg_right <| inc_nonneg _ _ _
+  apply le_trans _ <| add_le_add le_rfl <| P h _ F hx.ext Res Γ.request_ext <| Γ.supplies_att ..
+  rw [P P inc_swap μ i z p.f ..]
+  exact le_add_of_nonneg_right <| P inc_nonneg _
 
 namespace Ctx
 variable (hx : Γ.Assigns A x)
@@ -198,7 +199,7 @@ theorem Read.le_of_eval (h : ∀ D
     «R» ≤ «S» := by
   rw [← mk_rep «R», ← mk_rep «S», mk_le_iff]
   intro D _ _ Γ x hx «k» D' _ _ Δ f e
-  exact le_antisymm (h _ _ _ F hx.ext e V k.ext e inc) <| inc_nonneg _ _ _
+  exact le_antisymm (P h _ F hx.ext e V k.ext e inc) <| P inc_nonneg _
 
 theorem Ctx.Iso.eval {f } (h : Γ.Iso Δ f) («R» : Read L A) x :
     Δ.eval «R» (μ i z x i <| f i z) = Γ.eval «R» x := h.inc R.rep.P μ i z R.rep.f ..
@@ -235,7 +236,7 @@ end
 @[simp] theorem cost_bot : (⊥ : Read L A).cost = 0 := Ctx.eval_bot <| Ctx.assigns_base ..
 theorem cost_mono : «R» ≤ «S» → R.cost ≤ S.cost := Ctx.eval_mono <| Ctx.assigns_base ..
 open OAI.NumberTheory.Beal.ProbeCalculus.Ctx in
-theorem cost_nonneg («R» : Read L A) : Z R.cost := inc_nonneg _ _ _
+theorem cost_nonneg («R» : Read L A) : Z R.cost := P inc_nonneg _
 theorem le_iff_ub_zero : «R» ≤ «S» ↔ R.UB «S» 0 :=
   by
   constructor
@@ -346,7 +347,7 @@ theorem Ctx.Assigns.typed {x } (hx : Γ.Assigns A x)
 abbrev ProbeRequest.comap (p : ProbeRequest L «X») (f : Q i Y i → «X» i) : ProbeRequest L Y :=
   .«mk» _ p.P μ i y p.f i <| f i y
 
-variable [Q i Finite F Y i] [Q i Nonempty F Y i]
+variable [ΣK i Finite Y] [ΣK i Nonempty Y]
 def Read.comap («R» : Read L A) f   := «mk» «B» <| R.rep.comap f
 
 namespace World
@@ -414,4 +415,4 @@ theorem cost_comap {f: Q i Y i ≃ «X» i} (hf: tail i «u» V «B» i IsIso F 
     simp
     apply le_antisymm <;> apply Body.tap_mono
     exact names _ _ h f i |>.injective h
-    exact μ _ _ congrArg _ : Ctx.base .. |>.Iso ..).eval «R» k id
+    exact k k congrArg _ : Ctx.base .. |>.Iso ..).eval «R» k id

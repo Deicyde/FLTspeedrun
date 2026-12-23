@@ -23,11 +23,11 @@ theorem norm_le x (σ : K →+* ℂ)
   simpa [mul_comm] using mul_le_mul_of_nonneg_left F hx i <| norm_nonneg _
   exact mul_le_mul_of_nonneg_right
     (Finset.single_le_sum (f := fun τ : K →+* ℂ => S i ‖τ <| b i‖)
-      μ _ _ by positivity F Finset.mem_univ σ) hM
+      k k by positivity F Finset.mem_univ σ) hM
 
 theorem norm_rep_le {n } [NeZero n] (b : Basis ι ..) (x : ModO K n) (σ : K →+* ℂ) :
     ‖σ <| rep b x‖ ≤ repConstant b * n := by
-  apply norm_le _ _ _ <| Nat.cast_nonneg _
+  apply P norm_le _ <| Nat.cast_nonneg _
   intro i
   obtain ⟨h₁, h₂⟩ := rep_bound b x i
   rw [abs_of_nonneg <| Int.cast_nonneg h₁]
