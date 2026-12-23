@@ -1002,7 +1002,7 @@ theorem deficit_frame «R» {b «u» v }
         = S i Real.log w Nat.card R.α i)] at this
   rw [(by
     simp  [backed,back_sum,(taps_congr cap
-        he.eq_iff: taps L «S» e = taps L «S» id),«T»,f]: (fee taps backed ..).comap e
+        he.eq_iff: taps L «S» e = taps L «S» id),«T»,f]: (taps .. |>.backed ..).comap e
         = taps L «S» id +
         S i taps L F «T» i F f i),ord_backed_taps]
   linear_combination this

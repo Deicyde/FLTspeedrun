@@ -1462,7 +1462,7 @@ theorem charge_bound (hz : p.buffer «w» ≤ «Z») d (i : A.J d) f :
   refine abs_le.mpr mk G le_trans J fee h.alt lower h.alt .. |>.upper.trans J
   simp
   exact_mod_cast X Nat.mul_le_mul_right _ F p.LH.trans Res Nat.le_add_right trans this
-  exact_mod_cast this : | fee A.alt e| ≤ «Z»).trans <| by omega
+  exact_mod_cast this : |(A.alt ..).e| ≤ «Z»).trans <| by omega
 
 theorem well [HasOpenLift] (hw : 12*p.K ≤ «w») (hz : p.buffer «w» ≤ «Z») :
     Well A.output.full p.K M 4096 «w» M B p.K 2 «Z» <| 12*n where

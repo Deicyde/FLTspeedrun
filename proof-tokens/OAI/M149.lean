@@ -71,7 +71,7 @@ lemma RealizesRow.of_flag {«F»} hk (σ: Gal(K/ℚ)): (Q i W.HasTapMod c (t + i
   by
   rintro hy ⟨a, ha, rfl⟩
   apply RealizesRow.of_linearCombination _ a _
-      (ν i fee D.scale window_up ..) ν i ScaledModel.RealizesProfile.up_of_exact G tapped_conj σ
+      (ν i D.scale .. |>.window_up ..) ν i ScaledModel.RealizesProfile.up_of_exact G tapped_conj σ
       F hy i _
   intro j ω
   have e (z : ℤ) : σ • T z F 𝓞 K = z
@@ -138,7 +138,7 @@ lemma two_layer hk (hu : v.abv F discr K = 1)
   have ha0  := ha ▸ cooling_pos hδ
   have ht0 := mul_nonneg ha0.le ht
   have := mul_pos hk <| mul_pos zero_lt_two <| prime_log_pos v.resPrime
-  apply JetAPI.feeds_frob hk hu (fee D.scale window_lid ..) ht0 G mul_le_mul_of_nonneg_left F
+  apply JetAPI.feeds_frob hk hu (D.scale .. |>.window_lid ..) ht0 G mul_le_mul_of_nonneg_left F
       le_add_of_nonneg_right hδ.le ha0.le _ _ hx hb
   intro r hr
   by_cases h : r ∈ D.scale κ hk
@@ -154,7 +154,7 @@ lemma two_layer hk (hu : v.abv F discr K = 1)
     exact denominators_band hp <| by rwa [← mul_div_assoc], mul_add]
   refine max_le_max ht0 <| add_le_add le_rfl J
   simpa  [ha] using le_trans (by field_simp; rfl) <| cooling_budget hδ hp this
-  simpa [P P Band.lid_of_notMem h] using ht0.trans <| fee I.scale window_up .. |>.le hr
+  simpa [P P Band.lid_of_notMem h] using ht0.trans <| I.scale .. |>.window_up .. |>.le hr
 
 lemma RealizesRow.of_loose [L.WindowLaws]
     hk (hu : v.abv F discr K = 1) (hp : v.resPrime ∈ denominators s.band D)

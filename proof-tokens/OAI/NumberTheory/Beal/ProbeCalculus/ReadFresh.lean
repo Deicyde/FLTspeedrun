@@ -69,7 +69,7 @@ theorem cost_prod («R» : Read ..) («S» : Read L «B») :
   have hx := assigns_base L A
   have := assigns_base L «B»
   rw [cost_on_prod, sup_comm, eval_sup_right hx this,
-    eval_left hx <| this.ext <| fee base request_ext .., add_comm]
+    eval_left hx <| this.ext <| base .. |>.request_ext .., add_comm]
   rfl
 
 theorem cost_left («B» : Each Env Y) («R» : Read L A) : V R.left «B» cost = R.cost := by

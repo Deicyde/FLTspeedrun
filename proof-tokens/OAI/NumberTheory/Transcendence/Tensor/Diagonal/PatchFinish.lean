@@ -377,7 +377,7 @@ theorem Polygon.Spans.digits {«P»: Polygon M 4 K ..}: P.Spans B B M 8 K M 2 B 
   simp [mul_assoc]
   intro i x
   rw [abs_mul,add_mul,pow_add]
-  apply mul_le_mul F hbi i (fee hb «trans» ..) <| abs_nonneg _
+  apply mul_le_mul F hbi i (hb .. |>.trans ..) <| abs_nonneg _
   positivity
   apply pow_le_pow_right₀ <| by decide
   grind
@@ -487,7 +487,7 @@ theorem CrossingImpliesPatch.assemblyStep : CrossingImpliesPatch := by
   have hu j : V «u» j Bounds K «M» L H «w» ∧ V «u» j supported «w»
   rcases j with ⟨i,d⟩|i|i
   have := tw i d |>.mono <| show 3*M 100 «w»+2*«w» ≤ 1000*«w» by omega
-  change fee t Bounds .. ∧ fee t supported «w»
+  change (t ..).Bounds .. ∧ fee t supported «w»
   use ⟨J,J,(this.mono <| show 1000*«w» ≤ 1000*u K*«w» by
     apply Nat.mul_le_mul_right
     omega).1,cap this.1⟩, this.2

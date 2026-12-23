@@ -335,7 +335,7 @@ theorem auto_cap i a :
   subst b
   exact has_sum μ j _ has_mul_auto Res R.radial_cap eK R.level_nonneg Res R.val_noiseCoeff
       F (R.nIn_tap hx _).1.mono fee focus le
-      (R.nIn_tap hx _).2 μ r _ fee S.curve listen_cap ..
+      (R.nIn_tap hx _).2 μ r _ S.curve .. |>.listen_cap ..
   exact R.apart_block hx _ _ _ h _
 
 def ear_iff i a j

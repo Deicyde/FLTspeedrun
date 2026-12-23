@@ -418,4 +418,4 @@ theorem cost_comap {f: Q i Y i ≃ «X» i} (hf: tail i «u» V «B» i IsIso F 
     simp
     apply le_antisymm <;> apply Body.tap_mono
     exact J P h f i |>.injective h
-    exact cap congrArg _ : fee Ctx.base Iso ..).eval «R» k id
+    exact cap congrArg _ : Ctx.base .. |>.Iso ..).eval «R» k id

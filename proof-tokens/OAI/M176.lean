@@ -485,7 +485,7 @@ theorem bracket_of_cost [Costs] : R.Bracket := by
     simp  [auxLemma', protocol]
     split <;> simp [P.cost_eq] : S s X R.pageRead S.target s cost = const L.U R.protocol),
       abs_sub_le_iff]
-  have ht i j : Window 0 <| S.target i j := fee P.band window_lid ..
+  have ht i j : Window 0 <| S.target i j := P.band .. |>.window_lid ..
   constructor
   exact sub_le_iff_le_add'.mpr <| auxLemma lower μ i j slot_defect L _ Res R.ok.window Res ht
   refine sub_le_iff_le_add'.mpr <| auxLemma lower μ i j J
