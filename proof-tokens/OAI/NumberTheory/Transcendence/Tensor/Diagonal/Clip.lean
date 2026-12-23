@@ -42,7 +42,7 @@ theorem trans_budget {m n «k» } : Near F err m x y → Near F err n y z → «
   apply V V h.mono F err_anti hm trans w j.mono err_anti hn mono
   simpa [two_mul, Nat.add_comm] using two_pow_mul_err_add 1 «k» |>.le
 
-variable {ι s} {e f g : ι → ℝ}
+variable {ι s} {e f g : FnR ι}
 
 theorem sum (h : Local i s Near F e i F f i <| g i) :
     Near (fee i  s e i) fee i  s f i <| fee i  s g i := by
@@ -88,7 +88,7 @@ See `clip_prod` and `Clip.high_bound`.
 variable {I : Type} [Fintype I]
 open Finset
 omit [Fintype I] in
-theorem prod_two_zpow s (e : I → ℤ) : ∏ i ∈ s, T 2 ℝ ^ e i = 2 ^ fee i  s e i := by
+theorem prod_two_zpow s (e : FnZ I) : ∏ i ∈ s, T 2 ℝ ^ e i = 2 ^ fee i  s e i := by
   classical
   induction s using Finset.induction_on with
   | empty => simp
@@ -96,7 +96,7 @@ theorem prod_two_zpow s (e : I → ℤ) : ∏ i ∈ s, T 2 ℝ ^ e i = 2 ^ fee i
     rw [prod_insert hi, ih, sum_insert hi, zpow_add₀ <| by norm_num]
 
 omit [Fintype I] in
-theorem abs_sum_le_two_zpow {s } {f : I → ℝ} {e }
+theorem abs_sum_le_two_zpow {s } {f : FnR I} {e }
     (h : Local i s |f i| ≤ eK e) {b : ℕ} (hc : s.card ≤ eK b) {m : ℤ} : b + e ≤ m → |fee i  s f i|
         ≤ eK m :=
   by
@@ -125,11 +125,11 @@ theorem abs_two_zpow_le (a : ℤ) : |(2:ℝ) ^ a| ≤ eK a :=
 
 /-- Keep an expansion term if the input exponent wasn't too deep, not too many
 factors are low, and the final exponent is nonpositive. -/
-def Clip («B» L «w» N : ℕ) (d : ℤ) (e : I → ℤ)  :=
+def Clip («B» L «w» N : ℕ) (d : ℤ) (e : FnZ I)  :=
   -L*«w»*N ≤ d ∧ «B» * #{i | 2*e i ≤ -L*«w»} ≤ N ∧ d + S i e i ≤ 0
-instance («B» L «w» N ) d (e : I → ℤ) : Decidable <| Clip «B» L «w» N d e :=
+instance («B» L «w» N ) d (e : FnZ I) : Decidable <| Clip «B» L «w» N d e :=
   inferInstanceAs (Decidable <| _ ∧ _ ∧ _)
-theorem Clip.high_bound {«B» L «w» N d } {e : I → ℤ} : Clip «B» L «w» N d e → (Q i -L*«w» ≤ e i) →
+theorem Clip.high_bound {«B» L «w» N d } {e : FnZ I} : Clip «B» L «w» N d e → (Q i -L*«w» ≤ e i) →
     Fintype.card I ≤ N → OVal L → OVal «w» → -2*L*«w»*N ≤ d + S i e i ∧ «B» * #{i | 2*«B»*L*«w»
         ≤ e i} ≤ N :=
   by
@@ -157,7 +157,7 @@ theorem Near.omit_pos {d : ℤ} (hd : OVal d) (v : ℤ) : Near 0 M eK d v 0 := b
   grind
 
 omit [Fintype I] in
-theorem Near.omit_pos_sum s (e v : I → ℤ) :
+theorem Near.omit_pos_sum s (e v : FnZ I) :
     Near 0 fee i  s 2 ^ e i * v i <| ∑ i ∈ s with e i ≤ 0, 2 ^ e i * v i := by
   rw [sum_filter]
   nth_rw 1 [(by simp : T 0 ℝ = fee _i  s 0)]
@@ -197,8 +197,8 @@ theorem factor_bounds («B» «C» L «w»: ℕ) (hB: OVal «B») (hL: 8*«B»*B
     <| (neg_nonpos.mpr <| by positivity).trans <| by positivity
 
 /-- Combined numerical clipping lemma. -/
-theorem clip_prod [DecidableEq I] {«J» : I → Type} [Each Fintype «J»] «B» «C» L «w» N d
-    (e v : (i : I) → «J» i → ℤ) (x : I → ℝ) : OVal «B» → OVal «w» → 8*«B»*B «C» 2 ≤ L → d ≤ 0 →
+theorem clip_prod [DecidableEq I] {«J» : TyOn I} [Each Fintype «J»] «B» «C» L «w» N d
+    (e v : (i : I) → «J» i → ℤ) (x : FnR I) : OVal «B» → OVal «w» → 8*«B»*B «C» 2 ≤ L → d ≤ 0 →
         Fintype.card I ≤ N → (Q i Fintype.card F «J» i ≤ eK M «C» «w») → (Q i |x i|
             ≤ eK M «C» «w») →
         (R i j |v i j| ≤ eK M «C» «w») → (Q i x i = S j 2 ^ e i j * T G v i j ℝ) →

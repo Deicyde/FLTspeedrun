@@ -194,7 +194,7 @@ theorem taps_taps a : S.taps a |>.Taps := P S.P.taps_taps _
 theorem reserve_taps a m H : S.reserve a m H |>.Taps := P S.P.taps_taps _
 
 /-- Change normalization. -/
-theorem sum_eq_denom (f : A → ℝ) : S x S.P.angle.ω * q * f x = S.denom * 𝔼 x, f x := by
+theorem sum_eq_denom (f : FnR A) : S x S.P.angle.ω * q * f x = S.denom * 𝔼 x, f x := by
   rw [← Finset.mul_sum, ← Fintype.card_mul_expect, ← mul_assoc]
   rfl
 theorem h_nonneg : Z S.h := Finset.expect_nonneg k k Nat.cast_nonneg _

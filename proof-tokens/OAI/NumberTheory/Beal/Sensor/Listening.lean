@@ -15,7 +15,7 @@ listening through a different profile on the input (and conversely).
 namespace OAI.NumberTheory.Beal.ProbeCalculus
 open Cone 
 variable {ι «u»} {L : Series «u»}
-  {«X» Y : ι → Type} {I} {A : Each Env «X»}
+  {«X» Y : TyOn ι} {I} {A : Each Env «X»}
 
 section
 variable [Each Finite Y] [Each AddCommGroup Y]

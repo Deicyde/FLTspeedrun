@@ -17,12 +17,12 @@ open OAI.NumberTheory.Beal.Cone Classical
 section
 
 variable {ι «u»} {L : Series «u»} {«W» : World L}
-  {«X» Y : ι → Type}
+  {«X» Y : TyOn ι}
   {I «J» a b s}
   {x x' : W.Val «X»} {y : W.Val Y} [Each Finite «X»] [Each AddCommGroup «X»]
   [Each Finite Y] [Each AddCommGroup Y]
 
-structure Probe (L : Series «u») I («X» : ι → Type)
+structure Probe (L : Series «u») I («X» : TyOn ι)
     [Each Finite «X»] [Each AddCommGroup «X»] where
   ofPred ::
   pred : ∀ «W» : World L, W.Val «X» → Prop
@@ -111,7 +111,7 @@ def tap (a : Plane) : Probe L I «X» := tapSeq k a
 variable («P» )
 def res «J»  := «mk» «J» P.rep
 
-def pi {κ } [Finite κ] {Y : κ → ι → Type}
+def pi {κ } [Finite κ] {Y : κ → TyOn ι}
     [R j i Finite <| Y j i] [R j i AddCommGroup <| Y j i]
     («Q» : Q j Probe L I <| Y j) : Probe L I ν i Q j Y j i :=
   letI := Fintype.ofFinite κ
@@ -156,14 +156,14 @@ theorem has_shiftSeq : V W.shiftSeq s Has F P.shiftSeq s x ↔ W.Has «P» x := 
 theorem has_shift : V W.shift a Has F P.shift a x ↔ W.Has «P» x := has_shiftSeq
 variable {κ }
 
-theorem has_mk_pi [Fintype κ] {«X» : κ → ι → Type}
+theorem has_mk_pi [Fintype κ] {«X» : κ → TyOn ι}
     [R j i Finite <| «X» j i] [R j i AddCommGroup <| «X» j i]
     {«P» } {x : W.Val ν i Q j «X» j i} :
     W.Has G Probe.mk I F Raw.pi «P» x ↔
       Q j W.Has G Probe.mk I F «P» j μ i «w» x i «w» j := by
   simp_all [has_mk, known_pi, supplies_pi, forall_and]
 
-theorem has_pi [Finite κ] {«X» : κ → ι → Type}
+theorem has_pi [Finite κ] {«X» : κ → TyOn ι}
     [R j i Finite <| «X» j i] [R j i AddCommGroup <| «X» j i]
     {«P» : Q j Probe L I _} {x : W.Val ν i Q j «X» j i} :
     W.Has F Probe.pi «P» x ↔ Q j W.Has F «P» j μ i «w» x i «w» j := by
@@ -178,7 +178,7 @@ theorem mk_shift («P» : Raw L «X») s : «mk» I F P.shift s = X «mk» I «P
   obtain ⟨«W»,rfl⟩ := shiftSeq_surjective s «W»
   rw [has_shiftSeq, has_mk, has_mk, shiftSeq_typed, supplies_shift]
 
-theorem mk_pi {κ } [Fintype κ] {«X» : κ → ι → Type}
+theorem mk_pi {κ } [Fintype κ] {«X» : κ → TyOn ι}
     [R j i Finite <| «X» j i] [R j i AddCommGroup <| «X» j i] («P» : Q j Raw L <| «X» j) :
     «mk» I F Raw.pi «P» = pi («mk» I <| «P» ·) := ext k k has_mk_pi.trans has_pi.symm
 end Probe
@@ -354,7 +354,7 @@ section
 
  
 variable {ι «u»} {L : Series «u»} {«W» : World L}
-  {«X» Y «C» : ι → Type} [Each Finite «C»] [Each Nonempty «C»]
+  {«X» Y «C» : TyOn ι} [Each Finite «C»] [Each Nonempty «C»]
   {I «J» a b c x} [Each Finite «X»] [Each AddCommGroup «X»]
   [Each Finite Y] [Each AddCommGroup Y]
 namespace Raw
@@ -607,7 +607,7 @@ theorem World.has_of_approx : W.Typed I x → (Q ε OVal ε → E «Q» W.Has «
 
 /-! ### Lengths of products -/
 
-theorem Raw.port_pi {κ } [Fintype κ] {«X» : κ → ι → Type}
+theorem Raw.port_pi {κ } [Fintype κ] {«X» : κ → TyOn ι}
     [R j i Finite <| «X» j i] [R j i AddCommGroup <| «X» j i] I («P» : Q j Raw L <| «X» j) :
     (Ctx.pi ν j «P» j |>.port I).Iso (pi «P» |>.port I)
       k Equiv.arrowProdEquivProdArrow .. |>.symm := ⟨.of_forall ν i k k k
@@ -621,7 +621,7 @@ theorem Raw.port_pi {κ } [Fintype κ] {«X» : κ → ι → Type}
         simp
         rfl⟩
 
-theorem Probe.len_pi {κ } [Fintype κ] {«X» : κ → ι → Type}
+theorem Probe.len_pi {κ } [Fintype κ] {«X» : κ → TyOn ι}
     [R j i Finite <| «X» j i] [R j i AddCommGroup <| «X» j i] («P» : Q j Probe L I <| «X» j) :
     V pi «P» len = S j V «P» j len := by
   have := mk_pi (I := I) («P» · |>.rep)
@@ -634,10 +634,10 @@ end
 section
 section
 variable {ι «u» } {L : Series «u»} {«W» : World L}
-  {«X» Y «Z» : ι → Type}
+  {«X» Y «Z» : TyOn ι}
   {A : Each Env «X»} {«B» : Each Env Y}
   {I} {a b c } 
-  {D : ι → Type} [Each Finite D] [Each Nonempty D]
+  {D : TyOn ι} [Each Finite D] [Each Nonempty D]
   {H }  
   {Γ : Ctx L D}
 namespace Ctx
@@ -903,7 +903,7 @@ end Read
 section
 variable {«X» Y : Type}
 
-theorem mean_prod [Finite «X»] [Finite Y] [Nonempty Y] (f : «X» → ℝ) :
+theorem mean_prod [Finite «X»] [Finite Y] [Nonempty Y] (f : FnR «X») :
     (∑' z : «X» × Y, f z.1) / Nat.card («X» × Y) = (∑' x , f x) / Nat.card «X» := by
   let := Fintype.ofFinite «X»
   let := Fintype.ofFinite Y
@@ -972,7 +972,7 @@ theorem Read.tap_bound a b {f } (hf : tail i «u» V A i Typed I <| f i)
 end
 
 variable {ι} {«u» : Ultrafilter ι} {L : Series «u»}
-  {«X» Y : ι → Type} {A : Each Env «X»} {a b c D} [Each Finite D] [Each Nonempty D] {Γ :
+  {«X» Y : TyOn ι} {A : Each Env «X»} {a b c D} [Each Finite D] [Each Nonempty D] {Γ :
       Ctx L D}
 
 /-- Keep the port, seed and wiring of a request, and install another valid body. -/
@@ -1140,7 +1140,7 @@ open Filter
 section
 
 variable {ι } {«u»} {L : Series «u»} {«W» : World L}
-  {«X»  : ι → Type}
+  {«X»  : TyOn ι}
   {A : Each Env «X»} 
   {«C» I «J»} {a b  : Plane} {s t }
   {x  : W.Val «X»}  [Each Finite «X»] [Each AddCommGroup «X»]
@@ -1239,12 +1239,12 @@ theorem tap_mono (h : Local r I temp r a ≤ temp r b) : (tap a : Probe L I «X�
 variable («P» : Probe L I «X»)
 @[simp] theorem cap_zero : P.cap 0 = P.len := by simp [«cap»]
 
-theorem exists_tapSeq_le : ∃ t : ι → ℝ, tapSeq (up <| t ·) ≤ «P» := by
+theorem exists_tapSeq_le : ∃ t : FnR ι, tapSeq (up <| t ·) ≤ «P» := by
   obtain ⟨«P»,rfl⟩ := mk_surjective «P»
   obtain ⟨t,ht⟩ := P.port I |>.exists_at
   use t, port_inc_eq_zero («P» := Raw.tap _).mp V Ctx.supplies_tap.mpr F ht.map _ inc
 
-theorem exists_le_tapSeq : ∃ t : ι → ℝ, «P» ≤ tapSeq (up <| t ·) := by
+theorem exists_le_tapSeq : ∃ t : FnR ι, «P» ≤ tapSeq (up <| t ·) := by
   obtain ⟨«P»,rfl⟩ := mk_surjective «P»
   obtain ⟨t,ht⟩ := P.exists_high_var _
   use t, mk_le_mk («Q» := Raw.tap _).mpr fun _ _ _ _ _ hx hs => ht hx <| Ctx.supplies_tap.mp hs
@@ -1348,7 +1348,7 @@ theorem defect_eq_mk I («P» «Q» : Raw L «X») :
 
 theorem displacement_le («P» «Q» : Probe L I «X») s :
     V P.shiftSeq s defect «P» ≤ V Q.shiftSeq s defect «Q» := by
-  let v (t : ι → ℝ) := ν i t i • s i
+  let v (t : FnR ι) := ν i t i • s i
   let «F» t := V P.shiftSeq F v t defect «P» - V Q.shiftSeq F v t defect «Q»
   have : «F» 0 = 0
   simp [«F», v, ← Pi.zero_def]
@@ -1395,9 +1395,9 @@ end Probe
 /-! ### Completeness -/
 
 /-- Make a diagonal choice respecting countably many eventual truths. -/
-theorem diagonal (hu : ∃ n : ι → ℕ, Tendsto n «u» atTop)
+theorem diagonal (hu : ∃ n : FnN ι, Tendsto n «u» atTop)
     {D : Type} [Countable D] [Nonempty D] (p : D → ℕ → ι → Prop)
-    (h : Q d tail «k» atTop tail i «u» p d «k» i) : ∃ «k» : ι → ℕ,Q d tail i «u» p d F «k» i i := by
+    (h : Q d tail «k» atTop tail i «u» p d «k» i) : ∃ «k» : FnN ι,Q d tail i «u» p d F «k» i i := by
   obtain ⟨n,hn⟩ := hu
   obtain ⟨d,hd⟩ := exists_surjective_nat D
   choose «k» hk using ν m (show tail «k» atTop tail i «u» ∀ j : Fin m, p F d j «k» i from
@@ -1410,7 +1410,7 @@ theorem diagonal (hu : ∃ n : ι → ℕ, Tendsto n «u» atTop)
   filter_upwards [hk _, hn.eventually <| eventually_ge_atTop _] with i hi hni
   exact (show q .. from Nat.findGreatest_spec hni hi) mk j Nat.le_findGreatest hni hi
 
-theorem Probe.exists_limit (hu : ∃ n : ι → ℕ, Tendsto n «u» atTop) («F» : ℕ → Probe L I «X»)
+theorem Probe.exists_limit (hu : ∃ n : FnN ι, Tendsto n «u» atTop) («F» : ℕ → Probe L I «X»)
     (h : Q ε OVal ε → E N ∀ m ≥ N, ∀ n ≥ N, V «F» m defect F «F» n ≤ Asymptotic.const «u» ε) :
     E «P» Q ε OVal ε → tail n atTop V «F» n Close «P» <| Asymptotic.const «u» ε := by
   let «G» n := «F» n |>.rep
@@ -1455,7 +1455,7 @@ end
 section
 
 variable {ι «u»} {L : Series «u»} {«W» : World L}
-  {«X» Y : ι → Type}
+  {«X» Y : TyOn ι}
   {I «J» K a b c s t x y} [Each Finite «X»] [Each AddCommGroup «X»]
   [Each Finite Y] [Each AddCommGroup Y]
 namespace Probe
@@ -2042,7 +2042,7 @@ theorem has_mask_of_injective (h : «J» ≤ I) (f : Q i «X» i →+ Y i)
     simpa [P res_ask _ «k»,P res_mask_apart h «k» ha] using key _ _ : mask .. ≤ P.ask ..) <|
       has_ask le_rfl |>.mpr mk hp hx
 
-theorem has_mask_pi {κ } [Finite κ] {«X» : κ → ι → Type}
+theorem has_mask_pi {κ } [Finite κ] {«X» : κ → TyOn ι}
     [R j i Finite <| «X» j i] [R j i AddCommGroup <| «X» j i]
     (h : «J» ≤ I) (x : W.Val ν i Q j «X» ..) :
     W.Has (Probe.mask «J» a b : Probe L I _) x ↔
@@ -2060,7 +2060,7 @@ end World
 end
 section
 variable {ι κ } («u» : Ultrafilter ι) {v } {L : ι → Series v}
-  {«X» Y : ι → κ → Type} {A : R i j Env G «X» i j}
+  {«X» Y : ι → TyOn κ} {A : R i j Env G «X» i j}
 
  
 abbrev ProbeRequest.pack (p : Q i ProbeRequest F L i <| «X» i) :
@@ -2303,7 +2303,7 @@ end Probe
 end
 
 variable {ι } {«u» : Ultrafilter ι} {L : Series «u»} {«W» : World L}
-  {«X» Y «Z» : ι → Type}
+  {«X» Y «Z» : TyOn ι}
   {A : Each Env «X»} {«B» : Each Env Y} 
   {I «J» K a b c }
 section
@@ -2414,7 +2414,7 @@ theorem realizes_read_ofBody [Each Finite Y] [Each Nonempty Y] (h : Valid L b)
 end Probe
 namespace Read
 variable {κ v }
-  {L : ι → Series v} {«X» Y : ι → κ → Type} {A : R i j Env G «X» i j}
+  {L : ι → Series v} {«X» Y : ι → TyOn κ} {A : R i j Env G «X» i j}
   [R i j Finite G «X» i j] [R i j Nonempty G «X» i j]
 
 theorem pack_read [R i j Finite <| Y i j] [R i j AddCommGroup <| Y i j]

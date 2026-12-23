@@ -14,7 +14,7 @@ namespace OAI.NumberTheory.Beal.SpectralBound
 section
 open ProbeCalculus WindowPrice Cone  Profile
 variable {ι «u»} {L : Series «u»}
-  {«X» : ι → Type} [Each Finite «X»] [Each Nonempty «X»] {A : Each Env «X»}
+  {«X» : TyOn ι} [Each Finite «X»] [Each Nonempty «X»] {A : Each Env «X»}
 def Afford («R» «B» : Read L A) d   := R.UB «B» <| Asymptotic.const «u» d
 
 namespace Afford
@@ -35,7 +35,7 @@ theorem attach : Afford («R» ⊔ «B») «B» d :=
 end
 
 variable {«J»} [Fintype «J»] {f : «J» → Read L A}
-theorem sum {c : «J» → ℝ} (h : Q j Afford F f j «B» <| c j) :
+theorem sum {c : FnR «J»} (h : Q j Afford F f j «B» <| c j) :
     Afford F Finset.univ.sup f «B» <| S j c j := by
   rw [Afford, map_sum]
   apply (Read.ub_finset_sup μ j _ h j).mono le_rfl
@@ -57,7 +57,7 @@ theorem one {a } (h : Q j Afford F f j «B» d) (h' : E j Afford F f j «B» <| 
     simpa using h i
   simp_all
 
-variable {Y : ι → Type} [Each Finite Y] [Each AddCommGroup Y]
+variable {Y : TyOn ι} [Each Finite Y] [Each AddCommGroup Y]
     {I g}
 
 theorem base (hg : tail i «u» V A i Typed I <| g i)

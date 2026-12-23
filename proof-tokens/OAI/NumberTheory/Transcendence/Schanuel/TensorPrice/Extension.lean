@@ -85,7 +85,7 @@ lemma balance {«k» m} (hk: OVal «k») («w»: Fin M «k» m → ℝ) b «M»:
 section
 variable [Fintype I] [Nonempty I] (p : Price K «S»)
   (i) (f : I → S' → «S») (hf : Q j Function.LeftInverse F f j i)
-  (t : I → ℝ) (ht : Q j Z t j) (hone : S j t j = 1)
+  (t : FnR I) (ht : Q j Z t j) (hone : S j t j = 1)
 
 include hf ht hone
 
@@ -120,7 +120,7 @@ lemma stretch_finite [Finite S'] :
         exact le_max_of_le_right <| hb x h⟩ G Tropical.Constraints L U <| by
     rintro _ Y _ b ⟨A,rfl,rfl⟩
     exact (by
-      have auxLemma (c : I → ℝ) : E j c j ≤ S l t l * c l
+      have auxLemma (c : FnR I) : E j c j ≤ S l t l * c l
       obtain ⟨j,hj⟩ := Finite.exists_min c
       use j, calc
         c j = S l t l * c j := by rw [← Finset.sum_mul,hone,one_mul]

@@ -231,7 +231,7 @@ variable {K} [Field K] [NumberField K] {«X»} {A : Env «X»}
 section
 variable {ι} {«u» : Ultrafilter ι} {«C» : Series «u»}
 
-theorem realize_pi {α } [Fintype α] {«X» : α → ι → Type}
+theorem realize_pi {α } [Fintype α] {«X» : α → TyOn ι}
     [R j «k» Finite <| «X» j «k»] [R j «k» Nonempty <| «X» j «k»] {A : R j «k» Env _}
     {p : Q j Read «C» <| A j} {b : R j «k» Body _ <| «X» j «k»} (h : Q j p j |>.Realizes <| b j) :
     Read.pi p |>.Realizes ν «k» S j (b ..).comap (· j) := Read.realizes_finset_sup
@@ -279,7 +279,7 @@ theorem lift i :
   have auxLemma' «k» (x : 𝓞 K) : Codes L «k» w R.σ R.e x <| L.glob «k» x
   rw [← RingHom.comp_apply, R.emb]
   use L.emb_mem .., L.red_emb ..
-  have auxLemma {α : L.I → Type} [Each Finite α]
+  have auxLemma {α : TyOn L.I} [Each Finite α]
     {g : Q m α m → L.B} (hg : R m t g m t ∈ V L.lab m O) :
     tail «k» L.U Q t Codes L «k» G g «k».1 t <| L.red «k» <| g «k».1 t
   rw [eventually_tensor]
@@ -382,7 +382,7 @@ section
 variable [Fintype D]
 
 /-- Noise capacities (relative to seed floors). -/
-def space (f : P.Noise → ℝ → ℝ) := S «u» toll L «u».2.2.val G R.ear «u» F f «u»
+def space (f : P.Noise → EndR) := S «u» toll L «u».2.2.val G R.ear «u» F f «u»
 
 /-- Residual space, total. -/
 def excess (_R : S.Run «T» L) := S i S a toll L a.val (S.curve «T» i a).resid
@@ -526,7 +526,7 @@ theorem _root_.OAI.NumberTheory.Beal.WindowPrice.Mux.near_bid
   let «S» : Schedule «P» v κ := .«mk» h hh δ β
   have  :=
     eventually_all.mpr ν l (by
-      have zero {ι } [Fintype ι] (f : ℝ → ι → ℝ)
+      have zero {ι } [Fintype ι] (f : ℝ → FnR ι)
           (h : Q j Tendsto (f · j) atTop <| 𝓝 0)  := by
         simpa using tendsto_finsetSum Finset.univ μ j _ h j
       refine zero _ k zero _ ν i zero _ ν j J

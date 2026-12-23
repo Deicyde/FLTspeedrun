@@ -105,7 +105,7 @@ def Size  b   := R i j v G A i j ≤ b
 
 /-- Column Hadamard bound. -/
 theorem av_det_le (hv : IsNonarchimedean v) (A : Matrix ..)
-    (b : n → ℝ) (h : R i j v G A i j ≤ b j) : v A.det ≤ ∏ j, b j := by
+    (b : FnR n) (h : R i j v G A i j ≤ b j) : v A.det ≤ ∏ j, b j := by
   rw [det_apply']
   apply av_sum_le hv <| Finset.prod_nonneg μ i _ v.nonneg _ |>.trans <| h i i
   intro 
@@ -426,7 +426,7 @@ theorem mid_energy r m : Sing v M F dia r A d → (Q i sp v F m i = sp v F r i /
       exact Finset.sum_le_sum μ j _ le_trans (Finset.sum_le_sum μ i _ by grind) <| high _
 
 variable {«J» K : Type} [Fintype «J»] [Field K]
-  {D : «J» → Type} [Each Fintype D] [Each DecidableEq D]
+  {D : TyOn «J»} [Each Fintype D] [Each DecidableEq D]
 
 /--
 Sublevel sets of a matrix price. Left multiplication adds the sum
@@ -434,7 +434,7 @@ of entry bounds to the threshold. Row scalings preserve the sublevel
 at the midpoint whenever both endpoints belong.
 -/
 structure MatrixPrice v (f : (Q j GL F D j K) → ℝ → Prop)  where
-  left A «B» {t } (b: «J» → ℝ): (Q j Size v F A j <| exp <| b j) → f «B» t → f M A «B» (t + S j b j)
+  left A «B» {t } (b: FnR «J»): (Q j Size v F A j <| exp <| b j) → f «B» t → f M A «B» (t + S j b j)
   mid A {t } (r m : Q j D j → Kˣ)
       : (R j i sp v G m j i = sp v G r j i / 2) → f A t → f (ν j dia F r j * A j) t → f
           (ν j dia F m j * A j) t
@@ -479,7 +479,7 @@ theorem det_bound [Q j Nonempty <| D j]
     (hv : IsNonarchimedean v) (ho : Function.Surjective <| sp v) (hf : MatrixPrice v f)
     {Γ } (U : Γ → Q j GL _ K)
     (hu : R g j Iso v <| U g j) (hi : R «B» g f «B» t → f M «B» F U g t)
-    (loss : «J» → ℝ) (hs : Q j SpanTest v (U · j) <| loss j)
+    (loss : FnR «J») (hs : Q j SpanTest v (U · j) <| loss j)
     A (hA : f A t) {r } (hr : Q x f 1 x → r ≤ x) :
     r + S j (lcd v F A j / Fintype.card F D j - loss j) ≤ t := by
   have auxLemma (hv ) (ho : Function.Surjective <| sp v)
@@ -560,8 +560,8 @@ open Cone Real Matrix OAI.NumberTheory.ExtendedRiemannHypothesis
 structure Stage (L : PriceModel) («X» «J» : Type) where
   c : Fam L.K «X»
   h : «J» → Plane
-variable {L «X» «J»} {D «E» : «J» → Type}
-abbrev Lines (L : PriceModel) («X» : Type) {«J» : Type} (D : «J» → Type) := Q j «X» → D j → L.K
+variable {L «X» «J»} {D «E» : TyOn «J»}
+abbrev Lines (L : PriceModel) («X» : Type) {«J» : Type} (D : TyOn «J») := Q j «X» → D j → L.K
 
 def Lines.act [Each Fintype D] [Each DecidableEq D] : Lines L «X» D → (Q j GL F D j L.K) →
     Lines L «X» D :=
@@ -740,7 +740,7 @@ theorem det [Each Nonempty D] {Γ } (U : Γ → Q j GL _ L.K)
     (hu : R g j Iso L.av <| U g j)
     (hsymm : R «w» g E w' ∃ e : Equiv.Perm «X»,
       V S.c.comap e Sim L.int S.c ∧ R j x V f «w» act F U g j x = f w' j F e x)
-    (loss : «J» → ℝ) (hs : Q j SpanTest L.av (U · j) <| loss j)
+    (loss : FnR «J») (hs : Q j SpanTest L.av (U · j) <| loss j)
     A w₀ {r t : ℝ} : ↑r ≤ S.val F f w₀ → (Q «w» S.val (f «w» |>.act A) ≤ ↑t) → r + S j (lcd L.av
         F A j / Fintype.card F D j - loss j) ≤ t :=
   by
@@ -863,9 +863,9 @@ theorem mat_diagonal (x : Fin n → «R») : mat d F diagonal x = diagonal G mon
 end Homog
 
 /-- Matrix indices in a block. -/
-abbrev Keys {I : Type} n (d : I → ℕ) := Q i WeakComposition n <| d i
+abbrev Keys {I : Type} n (d : FnN I) := Q i WeakComposition n <| d i
 
-variable {I} [Fintype I] (d : I → ℕ)
+variable {I} [Fintype I] (d : FnN I)
   («G» : I → GL F Fin n «R»)
 def blockMon (x : I → Fin n → «R») (m : Keys n d)  := ∏ i, ∏ j, x i j ^ V m i val j
 variable [DecidableEq I]
@@ -1031,7 +1031,7 @@ theorem defect_le_nat (hp : p.Prime) (m s : ℕ) : defect p m ≤ s + m/u s := b
     linarith
 
 theorem av_multinomial [CharZero K] (hv : IsNonarchimedean v) (hp : p.Prime) (hl : v p < 1)
-    {ι : Type} s (f : ι → ℕ) {t } : OVal t → exp M (#s * t + (∑ i ∈ s, T F f i ℝ)/t) w log v p ≤ v
+    {ι : Type} s (f : FnN ι) {t } : OVal t → exp M (#s * t + (∑ i ∈ s, T F f i ℝ)/t) w log v p ≤ v
         G Nat.multinomial s f :=
   by
   have auxLemma' (hv : IsNonarchimedean v) (hp : p.Prime) (hl : v p < 1)
@@ -1052,7 +1052,7 @@ theorem av_multinomial [CharZero K] (hv : IsNonarchimedean v) (hp : p.Prime) (hl
           map_one v v.map_neg trans_lt hb
       have := hv .. |>.trans_lt <| max_lt G small x hl <| small y hm
       simp [by simpa using congrArg (Int.cast («R» := K)) e] at this : v «k» = 1), mul_one]
-  have auxLemma _  s (f : ι → ℕ)
+  have auxLemma _  s (f : FnN ι)
   : OVal t → padicValNat p G Nat.multinomial s f ≤ #s * t + (∑ i ∈ s, T F f i ℝ)/t
   intro ht
   have := congrArg (·.factorization p) <| Nat.multinomial_spec s f
@@ -1286,7 +1286,7 @@ def stage n : Stage L (Fin n → «X») «J» :=
 theorem stage_gen n : copies C.base n |>.Gen V C.stage n c :=
   gen_sum k C.base.out_gen.comap _
 def data n : Data L «X» I n := names x i r C.z i <| x r
-def input (s : I → «J» → ℝ) j i   := L.scl G s i j • C.z i
+def input (s : I → FnR «J») j i   := L.scl G s i j • C.z i
 
 omit [Finite «X»] in
 theorem input_int {s } (hs : Z s) j i x : L.av (C.input s j i x) ≤ 1 :=
@@ -1306,13 +1306,13 @@ def raw s j   := S i Leg.power L W C.input s j i
 end Scene
 section
 variable [Fintype I]
-variable (s : I → «J» → ℝ)
+variable (s : I → FnR «J»)
 
-def entry j  («w» : Data L «X» ..) («k» : Fin n → I → ℕ) x   :=
+def entry j  («w» : Data L «X» ..) («k» : Fin n → FnN I) x   :=
   ∏ r, ∏ i, (L.scl G s i j * «w» x i r) ^ «k» r i
-def parts {d : I → ℕ} (m : Keys n d) r i   := m i |>.val r
+def parts {d : FnN I} (m : Keys n d) r i   := m i |>.val r
 
-def block (d : «J» → I → ℕ) : Data L «X» I n → Lines L (Fin n → «X») ν j Keys n
+def block (d : «J» → FnN I) : Data L «X» I n → Lines L (Fin n → «X») ν j Keys n
     <| d j :=
   fun «w» j x m => entry s j «w» F parts m x
 
@@ -1327,7 +1327,7 @@ namespace Scene
 variable [Finite «X»] [Fintype I] («C» : Scene L «X» I «J»)
   {s}
 
-theorem gen_raw {D } n j (e : D → ℕ)
+theorem gen_raw {D } n j (e : FnN D)
     (h : Q i X Leg.power L W C.input s j i Gen (C.input s j i ^ e ·)) :
     copiesLeg G C.raw s j n |>.Gen
       fun «k» : Fin n → I → D => entry s j F C.data n μ r i e <| «k» r i := by
@@ -1425,7 +1425,7 @@ end
 variable {L : PriceModel} {«X» I «J» : Type} {n}
 
 /-- Available scaled monomials. `pen` is the total penalty. -/
-def Load [Fintype I] («M» : Leg ..) (z : I → «X» → L.K) (pen : (I → ℕ) → ℝ)  :=
+def Load [Fintype I] («M» : Leg ..) (z : I → «X» → L.K) (pen : FnN I → ℝ)  :=
   Q «k» L.scl F pen «k» • ∏ i, z i ^ «k» i ∈ M.space
 namespace Load
 variable [Fintype I] {«M» } {z : I → «X» → L.K} {pen}
@@ -1457,7 +1457,7 @@ end Load
 section
 variable [Fintype I]
 
-def net (s : I → «J» → ℝ) (g : «J» → (I → ℕ) → ℝ) j «k»   :=
+def net (s : I → FnR «J») (g : «J» → FnN I → ℝ) j «k»   :=
   S i «k» i * s i j - g j «k»
 
 theorem load_net «M» (z : I → «X» → L.K)
@@ -1474,7 +1474,7 @@ theorem load_net «M» (z : I → «X» → L.K)
   use L.shrink this.ge, L.shrink this.le
 end
 
-theorem tap_pi L {Y : I → Type} [Fintype I] [Each Finite Y] d :
+theorem tap_pi L {Y : TyOn I} [Fintype I] [Each Finite Y] d :
     S i tap L d (fun x : Q i Y i => x i) = tap L d id := by
   unfold tap
   rw [← view_join]
@@ -1496,7 +1496,7 @@ def plus «M» «w»   :=
   copiesLeg «M» n + S r S i Leg.power L W C.err «w» r i
 variable {«C» s g q «w»}
 
-def factor (L : PriceModel) (g : «J» → (I → ℕ) → ℝ) (j : «J») («k» : Fin n → I → ℕ) : L.Kˣ :=
+def factor (L : PriceModel) (g : «J» → FnN I → ℝ) (j : «J») («k» : Fin n → FnN I) : L.Kˣ :=
   ∏ r, Units.mk0 (L.scl <| -g j F «k» r) F L.scl_ne_zero _
 variable [Fintype «J»]
 
@@ -1507,7 +1507,7 @@ def budget (I : Type) [Fintype I] d  (h : «J» → Plane) q   :=
 variable [Costs] [Nonempty «X»]
   [DecidableEq I]
 
-def mat (L : PriceModel) (g : «J» → (I → ℕ) → ℝ) n (d : «J» → I → ℕ) j :
+def mat (L : PriceModel) (g : «J» → FnN I → ℝ) n (d : «J» → FnN I) j :
     GL G Keys n F d j L.K := dia (factor L g j <| parts ·)
 
 theorem Near.val_bound (hw : C.Near q «w») (hq : OVal q) «M»
@@ -1584,7 +1584,7 @@ def Symmetry q «S»   :=
 variable {«C» q «S» «w»} [Fintype I] [DecidableEq I]
 
 theorem Symmetry.act (h : C.Symmetry q «S») (hw : C.Near q «w»)
-    s (d : «J» → I → ℕ) («G» : Mixers L.av «S» ..) :
+    s (d : «J» → FnN I) («G» : Mixers L.av «S» ..) :
     ∃ w' : {«w»  // C.Near q «w»}, ∃ e : Equiv.Perm _,
       (C.stage n |>.c.comap e).Sim L.int V C.stage n c ∧
       R j x (block s d «w»).act (ν j rep _ G.val) j x =
@@ -1606,11 +1606,11 @@ end Scene
 variable [Fintype I] [DecidableEq I] [NeZero n]
 
 /-- Uniform-composition expected gain. -/
-def mean d  (n : ℕ) [NeZero n] (g : (I → ℕ) → ℝ)  := 𝔼 m : Keys n d, g G parts m 0
+def mean d  (n : ℕ) [NeZero n] (g : FnN I → ℝ)  := 𝔼 m : Keys n d, g G parts m 0
 namespace Scene
 variable [Finite «X»] [Nonempty «X»] [Fintype «J»] [Costs] [CharZero L.K]
   {«C» : Scene L «X» I «J»} {s d }
-def loss (n : ℕ) (d : I → ℕ) (a t «w» : ℝ)  := (S i C M M 3 a   F d i M B M n t cap F d i t «w») / n
+def loss (n : ℕ) (d : FnN I) (a t «w» : ℝ)  := (S i C M M 3 a   F d i M B M n t cap F d i t «w») / n
 
 theorem Good.gain {q ε a t } (h : C.Good s ε n d) (hq : OVal q) {«S» } (hs : «S» ≤ L.int)
     (sym : C.Symmetry q «S») (ha : OVal a) (hu : ∃ x ∈ «S», L.av x = exp (-a))
@@ -1621,7 +1621,7 @@ theorem Good.gain {q ε a t } (h : C.Good s ε n d) (hq : OVal q) {«S» } (hs :
     V C.body «M» ord + budget I C.d C.h q := by
   have auxLemma d  j :
     lcd L.av (mat L g n d j) / Fintype.card G Keys n F d j = n * mean F d j n F g j
-  have auxLemma d (g : (I → ℕ) → ℝ) r :
+  have auxLemma d (g : FnN I → ℝ) r :
     𝔼 m : Keys n d, g G parts m r = mean d n g
   let := Equiv.swap 0 r
   let f (m : Keys ..) : Keys n d := ν i mk _ Equiv.sum_comp this _ |>.trans V m i property
@@ -1788,16 +1788,16 @@ abbrev flat «B» {Ω : Type} («u» : Ultrafilter Ω)  :=
   u.bind ν ω LocalModel.U «B» |>.map <| Prod.mk ω
 section
 variable {«J» I : Type} [Fintype «J»]
-  {Ω : Type} («u» : Ultrafilter Ω) (L : Ω → LocalModel «B» p) (b : Ω → ℝ)
+  {Ω : Type} («u» : Ultrafilter Ω) (L : Ω → LocalModel «B» p) (b : FnR Ω)
 
 /-- Price of fresh single input with powers at the lines j, scores s j before
 division by zoom. Includes the floor tap. -/
-def oneCost : Sector → Plane → («J» → Plane) → («J» → ℝ) → Asymptotic G flat «B» «u» :=
+def oneCost : Sector → Plane → («J» → Plane) → FnR «J» → Asymptotic G flat «B» «u» :=
   fun «S» d h s => Asymptotic.mk _ ν z let := L z.1
     let line j := Leg.power this.lab <| this.lab.scl (s j / b z.1) • this.lift z.2
     Body.tap this.lab d id + S j V line j atSite F h j |>.cost <| Env.atom «S» _
 
-def Exposed [DecidableEq «J»] «S» d h  (s a : «J» → ℝ)  :=
+def Exposed [DecidableEq «J»] «S» d h  (s a : FnR «J»)  :=
   Q j E f HasDerivAt f (-a j) 0 ∧ tail t F 𝓝 0 oneCost «u» L b «S» d h B s G Pi.single j t -
       oneCost «u» L b «S» d h s =
       Asymptotic.const _ F f t
@@ -1810,7 +1810,7 @@ variable [Fintype I]
 def multiCost : (I → Sector) → Plane → («J» → Plane) → Legs «J» I L → Asymptotic G flat «B» «u» :=
   fun «S» d h «M» => Asymptotic.mk _ ν z Body.tap _ d id + S j X «M» z j atSite F h j |>.cost
     <| Env.pi ν i Env.atom F «S» i _
-variable (s : I → «J» → ℝ)
+variable (s : I → FnR «J»)
 
 /-- Scaled lifts on the multi-input environment. -/
 def valAt (z : Ω × LocalModel.ι «B») : «J» → I → (I → V L z.1 «R» z.2) → «B» :=
@@ -1821,7 +1821,7 @@ def plain : Legs «J» I L := μ z j S i Leg.power _ (valAt L b s z j i)
 `Bonus` is monomial membership: prices gain `g` (so valuations lose `g`)
 on top of the ordinary input scores.
 -/
-def Bonus («M» : Legs «J» I L) (g : Ω → «J» → (I → ℕ) → ℝ)  :=
+def Bonus («M» : Legs «J» I L) (g : Ω → «J» → FnN I → ℝ)  :=
   tail z G flat «B» «u» R j «k» (L z.1).lab.scl
       (-g z.1 j «k») • ∏ i,valAt L b s z j i ^ «k» i ∈ X «M» z j space
 end
@@ -1845,7 +1845,7 @@ class SegreTheory  where
   bound {«B»: Type} [Field «B»] [CharZero «B»] {p Ω} «u» (L: Ω → LocalModel «B» p) b
       (rate: Rate «u» L b)
       {«J» } [Fintype «J»] [DecidableEq «J»]
-      {K } «S» d h (s a e : «J» → ℝ)
+      {K } «S» d h (s a e : FnR «J»)
       («M» : Legs «J» (Bool × Fin K) L) : (Q j OVal s j) → (Q j e j ≤ s j) → (Q j Z e j) →
           (Q j Z a j) → (Q i Exposed «u» L b F «S» i d h s a) → (Bonus «u» L b
           (k s) «M» names ω j «k» e j / b ω * segreCount «k») → Asymptotic.const _
@@ -1861,10 +1861,10 @@ point only) and charges for the floor tap by including that tap on the right.
 class PenaltyTheory  where
   bound {«B»: Type} [Field «B»] [CharZero «B»] {p Ω} «u» (L: Ω → LocalModel «B» p) b
       (rate: Rate «u» L b)
-      {«X» : Ω → Type} [Each Finite «X»] [Each Nonempty «X»]
+      {«X» : TyOn Ω} [Each Finite «X»] [Each Nonempty «X»]
       (A : Q ω Env _) (c : Q ω Body V L ω lab _) «S» («Z» : Q ω «X» ω → «B»)
       d h s (hd : d < h) (hs : OVal s)
-      (pen : Ω → ℕ → ℝ) «G» (ct : ContinuousAt «G» (0, C h d*S.mass/s))
+      (pen : Ω → FnR ℕ) «G» (ct : ContinuousAt «G» (0, C h d*S.mass/s))
       (ok : tail ω «u» V c ω Sep ∧ V A ω Typed «S» F «Z» ω ∧
         (Q x V L ω av G «Z» ω x < exp (-cap s F b ω)) ∧
         pen ω 0 = 0 ∧ Monotone F pen ω ∧
@@ -1907,7 +1907,7 @@ theorem exposed [Bose] (hb : Tendsto b «u» atTop) s : d < h → OVal s () → 
     Probe.len_ofBody _ <| LocalModel.BoseImpl.valid_query <| by positivity]
   rintro hd hs ⟨⟩
   have hh := sub_pos.mpr hd
-  let H : Unit → ℝ := k h-d
+  let H : FnR Unit := k h-d
   have := (Segre.exposure H s (k k k rfl) _ hh hs).2.const_mul S.mass
   rw [(by
     rw [show C h d / s _ = (s () / C h d)⁻¹ from by simp,
@@ -2004,7 +2004,7 @@ theorem tendsto «M» :
   simp  [Scene.body, Scene.base, scene, backed]
   grind
 
-def oneBody (s : «J» → ℝ)  :=
+def oneBody (s : FnR «J»)  :=
   tap L.lab d id + S j (Leg.power L.lab <| L.lab.scl F s j • L.lift «k»).atSite F h j
 
 theorem cost_raw s : Z s → cost L «k» «S» d h (scene L «k» «S» d h r |>.raw s) =

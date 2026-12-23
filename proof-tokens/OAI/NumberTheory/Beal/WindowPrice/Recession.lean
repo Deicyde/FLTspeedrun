@@ -174,7 +174,7 @@ theorem cost_interp {t₀ t₁ t : Test K A} {s } : s ∈ Set.Icc 0 1 → (∀ L
     L.const_testPrice, L.const_testPrice, L.const_testPrice]
   exact h L |>.cost hs
 
-theorem cost_pi {ι } [Fintype ι] {«X» : ι → Type}
+theorem cost_pi {ι } [Fintype ι] {«X» : TyOn ι}
     [Each Finite «X»] [Each Nonempty «X»] {A : Each Env «X»} (t : Q i Test ..) :
     b.cost S i (t i).pull (show Env.pi A |>.«Local» .. from
         k k k ν h h i) = S i b.cost F t i := by

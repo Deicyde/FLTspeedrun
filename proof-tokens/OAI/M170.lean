@@ -13,8 +13,8 @@ open Cone Gauss
 section
 
  
-variable {«S» : Type} {ι : «S» → Type} {A «X» «B»} [Field A] [Field «B»]
-abbrev Var («X» : Type) (ι : «S» → Type) := Sigma ι ⊕ «S» × Fin F Nat.card «X»
+variable {«S» : Type} {ι : TyOn «S»} {A «X» «B»} [Field A] [Field «B»]
+abbrev Var («X» : Type) (ι : TyOn «S») := Sigma ι ⊕ «S» × Fin F Nat.card «X»
 variable {«C» : Type}
 
 /-- Extract signal variables. -/
@@ -25,7 +25,7 @@ def mark [One «C»] (z : Var «X» ι → «C») s  «k»  :=
   if k.val = 0 then 1 else z <| .inr mk s «k»
 
 /-- Combine the two sets of weights. -/
-def extend «X» («w» : Q s ι s → ℝ) (f : «S» → ℕ → ℝ) : Var «X» ι → ℝ :=
+def extend «X» («w» : Q s ι s → ℝ) (f : «S» → FnR ℕ) : Var «X» ι → ℝ :=
   Sum.elim (ν p «w» p.1 p.2) ν p f p.1 p.2.val
 
 lemma smul_extend («w» : Q s ι s → ℝ) (g : ℝ) : g • extend «X» «w» 0 = extend «X» (g • «w») 0 := by
@@ -160,17 +160,17 @@ lemma expect_pen_le (hr : OVal r) (hb : OVal b) {n } d i :
   linear_combination WeakComposition.expect_mul_log_le d i / M 2 b + r/2 * mul_inv_cancel₀ hb.ne'
 end
 open RealInnerProductSpace
-variable {K A «X» «S» : Type} {ι : «S» → Type} [Field K] [Field A]
+variable {K A «X» «S» : Type} {ι : TyOn «S»} [Field K] [Field A]
 
 def Rig.RMS [Each Fintype ι] [NumberField K] [Fintype «X»]
     («R» : Rig A «X» ι) e  (ρ : (K →+* ℂ) → Q s ι s → ℝ)  :=
-  ∃ «B» : _ → «S» → ℝ,
+  ∃ «B» : _ → FnR «S»,
     (∀ (σ : A →+* ℂ) s, S i exp M 2 W ρ F σ.comp e s i *
       𝔼 x, ‖σ <| R.coeff s i x‖ ^ 2 ≤ «B» F σ.comp e s) ∧
     Q s 𝔼 σ, «B» σ s ≤ 1
 
 /-- Weights of the marker variables in the initial trial. -/
-def charges (m : «S» → ℝ) α b ε s «k» :=
+def charges (m : FnR «S») α b ε s «k» :=
   ε * pen (m s * exp (-2*α)) b «k»
 
 @[simp] lemma charges_zero m α b ε (s : «S») :
@@ -214,7 +214,7 @@ lemma average [Fintype «X»] s {«B» } : OVal b → OVal m s → S i exp M 2 G
       exp M 2 α * S i exp M 2 G ρ s i * ‖σ <| R.coeff ..‖ ^ 2
   have auxLemma {«ν» ι : Type} [Fintype ι] [Fintype <| «ν» → Bool]
     v (hv : Function.Injective v) (z : ι → ℂ) :
-    𝔼 d : «ν» → Bool, ‖ S i if d <| v i then -z i else z i‖ ^ 2 = S i ‖z i‖ ^ 2
+    𝔼 d : FnB «ν», ‖ S i if d <| v i then -z i else z i‖ ^ 2 = S i ‖z i‖ ^ 2
   classical
   simp_rw [← real_inner_self_eq_norm_sq, sum_inner, inner_sum, expect_sum_comm]
   apply sum_congr rfl

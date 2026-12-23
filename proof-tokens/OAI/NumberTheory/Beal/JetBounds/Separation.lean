@@ -7,7 +7,7 @@ variable {ι} {«u» : Ultrafilter ι} {L : Series «u»}
   {p K} [Field K]
   {α β : Type*} {«S» : Finset α} {I}
 namespace ProbeCalculus.BProbe
-variable {«X» : ι → Type} [Each Finite «X»] [Each AddCommGroup «X»]
+variable {«X» : TyOn ι} [Each Finite «X»] [Each AddCommGroup «X»]
 theorem additive_down {A «B» : α → BProbe L I «X»} : V S.sup «B» «cap» = ∑ i ∈ «S», V «B» i «cap» →
     (Local i «S» A i ≤ «B» i) → V S.sup A «cap» = ∑ i ∈ «S», V A i «cap» :=
   by

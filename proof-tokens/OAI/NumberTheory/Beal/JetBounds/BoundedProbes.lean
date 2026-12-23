@@ -3,7 +3,7 @@ import OAI.NumberTheory.Beal.ProbeCalculus.Push
 noncomputable section
 namespace OAI.NumberTheory.Beal.ProbeCalculus.Probe
 variable {ι «u»} {L : Series «u»} {I}
-  {«X» Y : ι → Type} [Each Finite «X»] [Each AddCommGroup «X»]
+  {«X» Y : TyOn ι} [Each Finite «X»] [Each AddCommGroup «X»]
   [Each Finite Y] [Each AddCommGroup Y]
   {a b} {«P» : Probe L I «X»} 
   (f : Q i «X» i →+ Y i)
@@ -26,7 +26,7 @@ namespace OAI.NumberTheory.Beal.ProbeCalculus
 open Cone 
 /-- Probe with bounded length above floor zero. -/
 @[ext]
-structure BProbe {ι «u» } L I («X» : ι → Type)
+structure BProbe {ι «u» } L I («X» : TyOn ι)
     [Each Finite «X»] [Each AddCommGroup «X»] where
   raw : Probe L I «X»
   floor : Probe.tap 0 ≤ raw
@@ -34,7 +34,7 @@ structure BProbe {ι «u» } L I («X» : ι → Type)
 
 namespace BProbe
 variable {ι «u» } {L : Series «u»}
-  {I «J» K } {«X» Y «Z» : ι → Type} [Each Finite «X»] [Each AddCommGroup «X»]
+  {I «J» K } {«X» Y «Z» : TyOn ι} [Each Finite «X»] [Each AddCommGroup «X»]
   [Each Finite Y] [Each AddCommGroup Y]
   [Each Finite «Z»] [Each AddCommGroup «Z»]
   {«P» «Q»  : BProbe L I «X»} {«F» «G» : BProbe L I Y}

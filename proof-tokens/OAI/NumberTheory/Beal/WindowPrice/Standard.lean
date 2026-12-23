@@ -45,7 +45,7 @@ theorem Aff.sub : Aff f → Aff g → Aff ν b f b - g b := by
 theorem Aff.div_const (hf : Aff f) c : Aff (f · / c) := by
   simpa  [div_eq_inv_mul] using hf.const_mul _
 
-theorem Aff.sum {ι } s {f : TestPrice K → ι → ℝ}
+theorem Aff.sum {ι } s {f : TestPrice K → FnR ι}
     (hf : Local i s Aff (f · i)) : Aff (fee i  s f · i) := by
   classical
   induction s using Finset.induction_on with

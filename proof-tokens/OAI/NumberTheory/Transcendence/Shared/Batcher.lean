@@ -217,7 +217,7 @@ theorem strides_fold a «k» h ha site x
 variable (x : Wires b α)
 theorem sort_monotone : Monotone <| sort x := by
   have auxLemma' cut (hc : Monotone cut) (ls : List _)
-    (x : Wires b α) (y : ℕ → Bool) (h : Q i cut F x i = y i) :
+    (x : Wires b α) (y : FnB ℕ) (h : Q i cut F x i = y i) :
     Q i cut W ls.foldl advance x i = ls.foldl act y i
   induction ls generalizing x y with
   | nil => assumption

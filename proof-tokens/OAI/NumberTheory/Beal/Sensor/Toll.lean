@@ -22,7 +22,7 @@ variable {K} [Field K] [NumberField K] {v : FinPlace K} {κ}
     (L : ScaledModel v κ) {f g}
 
 /-- Space taken up by a scalar profile. -/
-def toll I  (f : ℝ → ℝ)  :=
+def toll I  (f : EndR)  :=
   Asymptotic.mk L.U ν «k» ∫ r, f r ∂ V L.lab «k».1 «μ» I F L.b «k».1
 theorem len_win [L.WindowLaws] I : Radial 0 f → (L.win I .id 0 f).len = toll L I f := by
   intro hf
@@ -90,7 +90,7 @@ open OAI.NumberTheory.Transcendence.Arith Cone ProbeCalculus  Asymptotic
 variable {K} [Field K] [NumberField K] {v : FinPlace K} {κ}
     (L : ScaledModel v κ) [Bose]
 
-  {b : L.I → ℝ} (hb : ∃ g > 0, Q i L.b i = g * b i)
+  {b : FnR L.I} (hb : ∃ g > 0, Q i L.b i = g * b i)
 include hb
 variable [L.WindowLaws]
 theorem win_seed I {«F» } [Field «F»] [CharZero «F»] [IsAlgClosed «F»] (σ : «F» →+* L.B)

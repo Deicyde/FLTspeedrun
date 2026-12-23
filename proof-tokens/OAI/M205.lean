@@ -826,7 +826,7 @@ theorem Frame.le_envelope g σ : T.C.star c.a (T.jet I (0,σ) 2 g) ≤ T.envelop
   T.C.star_mono _ <| Finset.le_sup (f := ν σ T.jet ..) <| Finset.mem_univ _
 end
 section
-variable {Y : ι → Type} [Each AddCommGroup Y] [Each Finite Y]
+variable {Y : TyOn ι} [Each AddCommGroup Y] [Each Finite Y]
   {I }
 /-! ## Linear combinations with coefficients -/
 namespace Coeff
@@ -990,7 +990,7 @@ def remainder A U D   :=
 def Priced («P» : Prism v.resPrime K)
     b A U D   :=
   ∀ {ι «u» } {L : Series «u»} («T» : Frame L «P» b)
-    {I } {Y : ι → Type} [Each AddCommGroup Y] [Each Finite Y]
+    {I } {Y : TyOn ι} [Each AddCommGroup Y] [Each Finite Y]
     {α β } {«G» : BProbe L I Y},
     T.Covers α «G» B A  cap  V s.flag v «w»  2 →
     T.Covers β «G» C A  cap  V s.flag v «w»  2 →
@@ -1551,7 +1551,7 @@ variable {c : Cut} {d}
 /-! ## Supply above the basal height -/
 section
 variable {ι «u» } {L : Series «u»} {«W» : World L}
-  {«X» Y : ι → Type} [Each Finite «X»] [Each AddCommGroup «X»]
+  {«X» Y : TyOn ι} [Each Finite «X»] [Each AddCommGroup «X»]
   [Each Finite Y] [Each AddCommGroup Y]
   {«P» «Q»} {«G» : BProbe L c.J Y} {x : W.Val «X»}
 

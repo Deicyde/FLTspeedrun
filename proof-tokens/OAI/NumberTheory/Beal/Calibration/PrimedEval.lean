@@ -91,7 +91,7 @@ theorem resp_mix U t v :
   rfl
 
 /-- Convert from system-normalized price. -/
-theorem sum_j_denom (f : A → ℝ) : ∑ j : A × Fin q, S.P.angle.ω * f j.1 = S.denom * 𝔼 x, f x := by
+theorem sum_j_denom (f : FnR A) : ∑ j : A × Fin q, S.P.angle.ω * f j.1 = S.denom * 𝔼 x, f x := by
   simp [← S.sum_eq_denom, Fintype.sum_prod_type, mul_assoc, mul_left_comm S.P.angle.ω]
 
 theorem sum_j_const [Nonempty A] c : ∑ _ : A × Fin q, S.P.angle.ω * c = S.denom * c := by

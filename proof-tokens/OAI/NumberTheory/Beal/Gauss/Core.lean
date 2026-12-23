@@ -9,7 +9,7 @@ import OAI.NumberTheory.Beal.Mean.Refine
 namespace OAI.NumberTheory.Beal.Gauss
 variable {«ν» A «B» : Type}
 /-- Pairing of an exponent vector with weights or log radii. -/
-def wt (d : «ν» →₀ ℕ) : («ν» → ℝ) →ₗ[ℝ] ℝ where
+def wt (d : «ν» →₀ ℕ) : FnR «ν» →ₗ[ℝ] ℝ where
   toFun «w» := d.sum μ j n n * «w» j
   map_add'  := by simp [ mul_add]
   map_smul'  := by
@@ -50,7 +50,7 @@ def coeff («P» : «X» → MvPolynomial «ν» A) (d : «ν» →₀ ℕ) : «
 /-- A price on the arena is good if variables have the desired valuations
 and coefficient extraction from a polynomial tensor is cheap. -/
 structure Good (a : Arena A «B») p  where
-  inj {«ν» : Type} [Finite «ν»] («w» : «ν» → ℝ) : Function.Injective <| a.eval «w»
+  inj {«ν» : Type} [Finite «ν»] («w» : FnR «ν») : Function.Injective <| a.eval «w»
   generic : a.Generic p
   lower {«ν» «X» : Type} [Finite «ν»] [Finite «X»]
     «w» {L : Layout ..} {s : Finset Plane} (hs : s.Nonempty)
@@ -67,7 +67,7 @@ theorem eval_ne {a : Arena A «B»} [Finite «ν»] {«w» } (h : Function.Injec
 
 /-- Ability to extend prices while preserving boundedness of sets of absolute values. -/
 def Extending a   :=
-  ∀ f : A → ℝ, ∃ g : «B» → ℝ,
+  ∀ f : FnR A, ∃ g : FnR «B»,
     ∀ v («P» : PlanePrice v),
       (Q x v x ≤ f x) →
       DenseRange (fun x : Aˣ => Real.log <| v x) →

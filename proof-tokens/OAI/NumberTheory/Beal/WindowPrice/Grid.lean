@@ -24,7 +24,7 @@ structure Match (t : Test K A)  where
     (t.discount d |>.scale g).read L =
       (P.tap () |>.scale g).read .. ⊔ Test.read L G P.windows g d
 end
-def solo (tap : TapList «X») (win : D → Win K A) (base : D → Band) (top : D → ℝ) :
+def solo (tap : TapList «X») (win : D → Win K A) (base : D → Band) (top : FnR D) :
     Mux K A Unit D 1 where
   off _ := 2
   off_pos _ := by norm_num

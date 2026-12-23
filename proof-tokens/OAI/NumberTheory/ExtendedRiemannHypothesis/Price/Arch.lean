@@ -217,7 +217,7 @@ lemma val_delta [DecidableEq «X»] L (x : «X») :
   simp [logBot]
 end
 
-lemma val_tpi {I } [Fintype I] {A : I → Type} [Each Finite A]
+lemma val_tpi {I } [Fintype I] {A : TyOn I} [Each Finite A]
     (L : Q i Layout «S» <| A i) «T» : P.val F Layout.pi L F tpi «T» = S i P.val F L i F «T» i := by
   rcases isEmpty_or_nonempty I with h | ⟨⟨i⟩⟩
   simpa [show tpi «T» = k 1 from funext _] using P.val_one _
@@ -240,7 +240,7 @@ lemma tmul_ne_zero {U : Y → K} : «T» ≠ 0 → U ≠ 0 → tmul «T» U ≠ 
   obtain ⟨y,hy⟩ := Function.ne_iff.mp hU
   exact Function.ne_iff.mpr mk (x,y) mul_ne_zero hx hy
 
-lemma tpi_ne_zero {I } [Fintype I] {«X» : I → Type} {«T» : Q i «X» i → K}
+lemma tpi_ne_zero {I } [Fintype I] {«X» : TyOn I} {«T» : Q i «X» i → K}
     (h : Q i «T» i ≠ 0) : tpi «T» ≠ 0 := by
   choose x hx using (Function.ne_iff.mp <| h ·)
   exact Function.ne_iff.mpr mk x Finset.prod_ne_zero_iff.mpr μ i _ hx i
@@ -255,7 +255,7 @@ lemma real_tmul [Finite «X»] [Finite Y] (L : Layout «S» «X») («M» : Layo
   rw [← WithBot.coe_eq_coe, ← P.val_eq_real _ <| tmul_ne_zero hT hU,
     WithBot.coe_add, ← P.val_eq_real _ hT, ← P.val_eq_real _ hU, P.val_tmul]
 
-lemma real_tpi {I } [Fintype I] {A : I → Type} [Each Finite A]
+lemma real_tpi {I } [Fintype I] {A : TyOn I} [Each Finite A]
     L {«T» : Q i A i → K} (hT : Q i «T» i ≠ 0) :
     P.real F Layout.pi L F tpi «T» = S i P.real F L i F «T» i := by
   apply WithBot.coe_eq_coe.mp
@@ -349,7 +349,7 @@ lemma archEu_tmul [Finite Y] («T» : «X» → K) (U : Y → K) :
   simp_rw [← Finset.mul_sum]
   rw [← Finset.sum_mul, Real.sqrt_mul <| by positivity]
 
-lemma archEu_tpi [Fintype I] {A : I → Type} [Each Finite A] («T» : Q i A i → K) :
+lemma archEu_tpi [Fintype I] {A : TyOn I} [Each Finite A] («T» : Q i A i → K) :
     archEu v F tpi «T» = ∏ i, archEu v F «T» i := by
   classical
   let := (Fintype.ofFinite <| A ·)

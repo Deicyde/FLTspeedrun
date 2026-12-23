@@ -706,7 +706,7 @@ theorem prod_card : ∏ i, Fintype.card F L.k i ^ L.m i = D ^ finrank ℚ K := b
     Int.natAbs_natCast, map_prod] at this
   simpa only [Res.card, map_pow] using this.symm
 
-theorem crt (n : L.ι → ℕ) (x : L.ι → 𝓞 K) : E y Q i y - x i ∈ L.prime i ^ n i := by
+theorem crt (n : FnN L.ι) (x : L.ι → 𝓞 K) : E y Q i y - x i ∈ L.prime i ^ n i := by
   obtain ⟨y, h⟩ := exists_forall_sub_mem_ideal  L.prime n
     (μ i _ L.v i |>.prime) (k k k k μ h e h <| L.inj <| HeightOneSpectrum.ext e)
       (x ·)
@@ -1467,7 +1467,7 @@ def all := hx.typed.mono <| g.side_le b
 end
 
 theorem combine (hx : Side «W» g false s x) (hy : Side «W» g true t y)
-    (hh : 2 * h ≤ s + t) {«G» : ι → Type} [Each Finite «G»] [Each AddCommGroup «G»]
+    (hh : 2 * h ≤ s + t) {«G» : TyOn ι} [Each Finite «G»] [Each AddCommGroup «G»]
     (f : Q i «X» → Y → «G» i) :
     W.Has (Probe.mask (I := g.all) g.mid 0 <| up h) μ i «w» f i G x i «w» <| y i «w» := by
   obtain ⟨a, ha, hb, hc⟩ := exists_site g hx.nonneg hy.nonneg hh

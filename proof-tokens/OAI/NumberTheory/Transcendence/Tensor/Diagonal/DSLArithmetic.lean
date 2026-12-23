@@ -19,13 +19,13 @@ open  Classical
 variable {σ  α  I : Type}
   {«S» : Signals σ} {«w» «k» l m n }
 
-def lowBits (n : ℕ) (x : σ → ℤ) : Signals σ := Set.range fun i : Fin n => ν s x s |>.testBit i
+def lowBits (n : ℕ) (x : FnZ σ) : Signals σ := Set.range fun i : Fin n => ν s x s |>.testBit i
 
 /-- One derivation of all the low `n` bits of `x`. -/
 def Low «w»  («S» : Signals σ) «k» n x   := Makes «w» «S» «k» <| lowBits n x
 
 namespace Low
-variable {x y : σ → ℤ}
+variable {x y : FnZ σ}
 theorem mono (h : Low «w» «S» «k» n x) (hk : «k» ≤ l) : Low «w» «S» l n x := Makes.mono h hk
 section
 variable (h : Low «w» «S» «k» n x)
@@ -149,7 +149,7 @@ theorem mul: Low «w» «S» «k» n x → Low «w» «S» l n y → Low «w» �
     rw [Nat.mul_succ .., Nat.mul_succ, Nat.mul_succ, Nat.add_mul]
     omega
 
-variable (t) {z : I → σ → ℤ}
+variable (t) {z : I → FnZ σ}
 theorem sum (h : Local i t Low «w» «S» «k» n <| z i) :
     Low «w» «S» M t.card B «k» M 2 n n (∑ i ∈ t, z i ·) := by
   induction t using Finset.induction_on with
@@ -231,7 +231,7 @@ theorem le n
         ≤ y s:= Nat.add_comm «k» l ▸ g.lt h n hy hx |>.not.congr
       k not_lt
 
-variable (t) {z : I → σ → ℤ}
+variable (t) {z : I → FnZ σ}
 theorem sum (h : Local i t Digits «w» «S» «k» <| z i) n
     (bd : Q s (∑ i ∈ t, z i s).natAbs ≤ eK n) :
     Digits «w» «S» M t.card M B n 2 B «k» 2 (∑ i ∈ t, z i ·) := by
@@ -272,7 +272,7 @@ theorem Digits.eq {x y } (h : Digits «w» «S» «k» x) (g : Digits «w» «S�
 /-! ### Naturals -/
 
 /-- Specialization of `Digits` to naturals. -/
-def NDigits «w» «S» «k»  (x : σ → ℕ)  := Digits «w» «S» «k» (x ·)
+def NDigits «w» «S» «k»  (x : FnN σ)  := Digits «w» «S» «k» (x ·)
 
 namespace NDigits
 variable {x y}

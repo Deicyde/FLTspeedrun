@@ -10,16 +10,16 @@ variable {K «J» «S» : Type}
 def interval r   := Set.Icc (-⌊exp r⌋) ⌊exp r⌋
 
 /-- Centered integral box indexed by `J × S`, row log-radii `r`. -/
-def Box («S» : Type) (r : «J» → ℝ) := ∀ «k» : «J» × «S», interval <| r «k».1
-instance (r : «J» → ℝ) : Nonempty <| Box «S» r :=
+def Box («S» : Type) (r : FnR «J») := ∀ «k» : «J» × «S», interval <| r «k».1
+instance (r : FnR «J») : Nonempty <| Box «S» r :=
   ⟨k by
   use 0
   constructor <;> simpa using by positivity⟩
-instance [Finite «J»] [Finite «S»] (r : «J» → ℝ) : Finite <| Box «S» r := by
+instance [Finite «J»] [Finite «S»] (r : FnR «J») : Finite <| Box «S» r := by
   unfold Box interval
   infer_instance
 
-variable [Field K] [Finite «S»] {r : «J» → ℝ}
+variable [Field K] [Finite «S»] {r : FnR «J»}
 variable (b : Module.Basis «S» ℤ <| 𝓞 K)
 /-- Decode each row of a box in an integral basis. -/
 def Box.val (x : Box «S» r) (j : «J»)  :=
@@ -85,7 +85,7 @@ theorem log_card_Box_le [Finite «J»] {«R» } : Z «R» → (Q j r j ≤ «R»
 
 variable {«X» : Type} [Finite «X»] [Nonempty «X»]
 theorem log_range_le {Y: Type} [Fintype «J»] (f: «X»→Y) (c: Y→«J»→ℤ) (hc: Function.Injective c)
-    (lo hi : «J» → ℝ) (h : R x j T G c F f x j ℝ ∈ Set.Icc F lo j F hi j) :
+    (lo hi : FnR «J») (h : R x j T G c F f x j ℝ ∈ Set.Icc F lo j F hi j) :
     log V Set.range f ncard ≤ S j log u (hi j - lo j) := by
   let s j := Set.Icc ⌈lo j⌉ ⌊hi j⌋
   have hm x j : c F f x j ∈ s j := ⟨Int.ceil_le.mpr <| by grind, Int.le_floor.mpr <| by grind⟩
@@ -354,7 +354,7 @@ theorem fee_bound {n H D «R» ℓ «w» v x y } : Z n → Z H → Z D → Z «R
     _ = _ := by rw [«fee», mul_assoc <| H*n]
 
 variable {K «J» «S»} [Field K] [Finite «J»] [Finite «S»]
-  {A : Env «X»} {c : Cut} {H D «R» ℓ} {r : «J» → ℝ}
+  {A : Env «X»} {c : Cut} {H D «R» ℓ} {r : FnR «J»}
   {f : «X» → «J» → 𝓞 K}
   (L : Series «u»)
 theorem exists_one b

@@ -13,7 +13,7 @@ def grid (ι : Type) [Fintype ι] (n : ℕ) : Finset <| ι → ℕ := Fintype.pi
 def box ι [Fintype ι] n   := grid ι <| u n
 
 /-- Unit direction, with arbitrary step length. -/
-def step {ι : Type} : ι → ℕ → ι → ℕ := names i «k» j if j = i then «k» else 0
+def step {ι : Type} : ι → ℕ → FnN ι := names i «k» j if j = i then «k» else 0
 
 variable {ι : Type}
 variable (i : ι)
@@ -47,7 +47,7 @@ open Function
 lemma expect_reset (hn : OVal n) (f : _ → ℝ) i :
     𝔼 x ∈ grid ι n, f x = 𝔼 x ∈ grid ι n, 𝔼 «k» ∈ range n, f W update x i «k» := by
   symm
-  let σ : (ι → ℕ) × ℕ → _ := fun mk x «k» => (update x i «k», x i)
+  let σ : FnN ι × ℕ → _ := fun mk x «k» => (update x i «k», x i)
   let t := grid ι n ×ˢ range n
   have inv : Local a t σ F σ a = a
   simp_all [σ]
@@ -86,7 +86,7 @@ lemma expect_derivative_bound (hm : OVal m) (hn : n ≤ 2*m) i
     _ = _ := by ring
 variable (v : ι → Vec)
 /-- Position for a grid with `n` steps per axis. -/
-def pos (n : ℕ) (x : ι → ℕ)  := S i cap T F x i ℝ n • v i
+def pos (n : ℕ) (x : FnN ι)  := S i cap T F x i ℝ n • v i
 def extent  := S i ‖v i‖
 lemma extent_nonneg : Z extent v := by
   apply sum_nonneg
@@ -125,7 +125,7 @@ lemma dist_pos_add x (hy : y ∈ box ι m) n :
 section Cells
 variable {b }
 /-- Cell index with bin length `b`. -/
-def cell (b : ℕ) (x : ι → ℕ) : ι → ℕ := (x · / b)
+def cell (b : ℕ) (x : FnN ι) : FnN ι := (x · / b)
 variable (hb : OVal b)
 include hb
 lemma cell_box (hx : x ∈ box ι M n b) : cell b x ∈ box ι n :=
@@ -152,7 +152,7 @@ lemma cell_add x : y ∈ box ι b → ∃ z ∈ box ι 1, cell b B x y = cell b 
   grind [Pi.sub_apply]
   ext ; simp_all
 
-lemma cell_dist v n (x : ι → ℕ) :
+lemma cell_dist v n (x : FnN ι) :
     dist W pos v n G cell b x W pos v M n b x ≤ (n:ℝ)⁻¹ * extent v := by
   let y  := (cell b x · * b)
   let  := (x · % b)
@@ -260,7 +260,7 @@ abbrev Hidden  := BP ι <| N r b
 abbrev Tile  := ↥ G grid ι G N r b
 abbrev Sites  := Boundary ι r ⊕ Hidden ι r b
 variable {ι}
-def anchor (x : ι → ℕ) : Boundary ι r := .inl <| clip _ x
+def anchor (x : FnN ι) : Boundary ι r := .inl <| clip _ x
 def far (i : ι) : Boundary ι r := .inr <| some i
 
 /-- Reference placement. -/

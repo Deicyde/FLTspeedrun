@@ -7,7 +7,7 @@ import OAI.NumberTheory.Transcendence.Arith.Place.Value
 noncomputable section
 namespace OAI.NumberTheory.Beal.PowerPrice.Rig
 open Cone
-variable {A «X» «S» «B»} [Field A] [Field «B»] {ι : «S» → Type}
+variable {A «X» «S» «B»} [Field A] [Field «B»] {ι : TyOn «S»}
   («R» : Rig A «X» ι)
 lemma absorb_tap [Finite «X»] L :
     Body.view L R.tap + Body.tap L 0 id = Body.view L R.tap := by
@@ -30,7 +30,7 @@ def leg (p : PriceAt «B») (e : A →+* «B») (z : Q s ι s → «B») s f   :
   Leg.series p.lab W R.signal e z s f
 
 variable [Fintype «S»]
-  (p : PriceAt «B») (e z) (f : «S» → ℕ → ℝ)
+  (p : PriceAt «B») (e z) (f : «S» → FnR ℕ)
 def body  := Body.view p.lab R.tap + S s (R.leg p e z s <| f s).atSite w up R.top s
 
 def charge  := R.body p e z f |>.cost R.env
@@ -48,7 +48,7 @@ namespace OAI.NumberTheory.Beal.PowerPrice
 section
 open Gauss Cone  Finset
   BigOperators
-variable {K A «X» «S» «B»} {ι : «S» → Type} [Field A] [Field «B»]
+variable {K A «X» «S» «B»} {ι : TyOn «S»} [Field A] [Field «B»]
 lemma charges_mono m α {b ε } (hb : OVal b) (hε : Z ε) (s : «S») :
     Monotone <| charges m α b ε s := names _ _ h mul_le_mul_of_nonneg_left W pen_mono _ hb h hε
 
@@ -108,7 +108,7 @@ def debit «V» t «w» f :=
 end Finite
 
 lemma estimate {ι' : Type} [Fintype ι'] [Nonempty ι']
-    {b κ q d c p a z z' «W» } {«M» c': ι' → ℝ}: OVal b → OVal κ → 𝔼 i,«M» i ≤ b * a → z ≤ z' + «W» *
+    {b κ q d c p a z z' «W» } {«M» c': FnR ι'}: OVal b → OVal κ → 𝔼 i,«M» i ≤ b * a → z ≤ z' + «W» *
         C c p → z' ≤ 𝔼 i, B B M cap κ b B F «M» i d C F c' i p M q C c p → z ≤ 𝔼 i, C F c' i c + κ/b
         * d + κ*a + B B 1 q  «W» * C c p :=
   by
@@ -158,8 +158,8 @@ open Gauss Cone  Finset Asymptotic Filter Topology
   BigOperators
 variable {K A «S»} [Field K] [NumberField K] [Field A]
   {e : K →+* A} {«P» : System e} («Z» : Zoom «P»)
-  {ι : «S» → Type} [Fintype «S»] [Each Fintype ι]
-  {«X» : ℕ → Type} («R» : Q n Rig A F «X» n ι) [Each Nonempty «X»]
+  {ι : TyOn «S»} [Fintype «S»] [Each Fintype ι]
+  {«X» : TyOn ℕ} («R» : Q n Rig A F «X» n ι) [Each Nonempty «X»]
   («Q»)
 section
 variable [Each Finite «X»]
@@ -195,7 +195,7 @@ def Payable m   :=
         const Z.U (ε * S s m s * lossRate α)
 end
 
-lemma arch_expect {I «J» : Type} [Fintype I] U (f : «J» → I → ℝ) («F» : I → ℝ)
+lemma arch_expect {I «J» : Type} [Fintype I] U (f : «J» → FnR I) («F» : FnR I)
     (h : Q i «mk» U (f · i) ≤ const U F «F» i) :
     «mk» U (𝔼 i, f · i) ≤ const U (𝔼 i, «F» i) := by
   simp  [Fintype.expect_eq_sum_div_card, div_eq_inv_mul]

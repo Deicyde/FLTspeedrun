@@ -22,7 +22,7 @@ theorem prod_mem_sum s {«M» : ι → Leg ..} {f : ι → «X» → L.K}
   | insert  => simp_all [ Submodule.mul_mem_mul]
 
 open scoped Pointwise in
-theorem gen_sum {I } [Fintype I] {«M» : I → Leg ..} {D : I → Type} {f : Q i D i → «X» → L.K}
+theorem gen_sum {I } [Fintype I] {«M» : I → Leg ..} {D : TyOn I} {f : Q i D i → «X» → L.K}
     (h : Q i «M» i |>.Gen <| f i) : S i «M» i |>.Gen fun «k» : Q i D i => ∏ i, f i F «k» i := by
   rw [Gen, space_sum]
   unfold Gen at h

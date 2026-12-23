@@ -8,7 +8,7 @@ variable {«S» «X» Y : Type} [Fintype «X»] [Fintype Y]
 each contracting on a given stack. -/
 def SignExpansion (L : Layout «S» «X») n   :=
   ∀ (I : Type) [Fintype I] (f : I → «X» → ℂ),
-    ∃ c : Fin n → ℤ, ∃ d : Fin n → «X» → ℤ,
+    ∃ c : Fin n → ℤ, ∃ d : Fin n → FnZ «X»,
       (Q x S j c j * d j x = 1) ∧
       Q j L.Pure F d j ∧
         S i ‖ S x d j x * f i x‖ ^ 2 ≤ S i S x ‖f i x‖ ^ 2
@@ -16,11 +16,11 @@ def SignExpansion (L : Layout «S» «X») n   :=
 variable {I : Type} [Fintype I]
 
 theorem tintMask [DecidableEq «X»] (f : I → «X» → ℂ)
-    n (s : Finset «X») : s.card < eK n → ∃ c : Fin n → ℤ, ∃ d : Fin n → «X» → ℤ,
+    n (s : Finset «X») : s.card < eK n → ∃ c : Fin n → ℤ, ∃ d : Fin n → FnZ «X»,
       (Q x S j c j * d j x = if x ∈ s then 1 else 0) ∧
       Q j S i ‖ S x d j x * f i x‖ ^ 2 ≤ S i S x ‖f i x‖ ^ 2 := by
   have auxLemma (f : I → «X» → ℂ) s :
-    ∃ σ : «X» → ℤ, (Q x σ x = 1 ∨ σ x = -1) ∧
+    ∃ σ : FnZ «X», (Q x σ x = 1 ∨ σ x = -1) ∧
       S i ‖fee x  s σ x * f i x‖ ^ 2 ≤ S i fee x  s ‖f i x‖ ^ 2
   induction s using Finset.induction_on with
   | empty => use k 1
@@ -122,7 +122,7 @@ theorem tint_subsingleton [Subsingleton «X»] : SignExpansion L 1 := by
   let : Unique «X» := mk F .«mk» Classical.ofNonempty k Subsingleton.elim ..
   simp
 
-theorem tint_pi {A : I → Type} [Each Fintype A] [DecidableEq I]
+theorem tint_pi {A : TyOn I} [Each Fintype A] [DecidableEq I]
     (D : Q i Layout «S» <| A i) {b} (h : Q i SignExpansion F D i b) :
     SignExpansion F Layout.pi D <| b ^ Fintype.card I := by
   generalize hn : Fintype.card I = n

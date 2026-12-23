@@ -4,15 +4,15 @@ noncomputable section
 namespace OAI.NumberTheory.Beal.ProbeCalculus
 open OAI.NumberTheory.Beal.Cone Filter
 variable {ι «u» } {L : Series «u»} {«W» : World L}
-  {«X» Y «Z» : ι → Type}
+  {«X» Y «Z» : TyOn ι}
   {A : Each Env «X»} {«B» : Each Env Y} {«C» : Each Env «Z»}
   {I : Sector} 
   {D } [Each Finite D] [Each Nonempty D]
-  {H : ι → Type} [Each Finite H] [Each Nonempty H]
+  {H : TyOn ι} [Each Finite H] [Each Nonempty H]
   {Γ : Ctx L D} {Δ : Ctx L H}
 section
 /-- A raw demand. -/
-structure ProbeRequest (L : Series «u») («X» : ι → Type) where
+structure ProbeRequest (L : Series «u») («X» : TyOn ι) where
   Y : ι → Type
   [fin : Each Finite Y] [grp : Each AddCommGroup Y]
   «P» : Raw L Y
@@ -27,7 +27,7 @@ abbrev empty (L : Series «u») «X» : ProbeRequest L «X» :=
   receipt _ F Raw.tap 0 k k ()
 end ProbeRequest
 
-def Read (L : Series «u») {«X» : ι → Type} (A : Each Env «X»)
+def Read (L : Series «u») {«X» : TyOn ι} (A : Each Env «X»)
     [Each Finite «X»] [Each Nonempty «X»]  :=
   ↥(Set.range <| ProbeRequest.semantics (L := L) A)
 

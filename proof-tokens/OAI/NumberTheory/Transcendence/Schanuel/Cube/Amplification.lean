@@ -163,7 +163,7 @@ lemma wins (c : Challenge K ι) : c.Won := by
   let := max (∑ «W» ∈ c.L, m «W») <| c.price c.T / c.η^2
   let «fee» h := Frame.billBound c.v W tol c.v c.allowance h * this
   let floor h := C 1 h ^ Fintype.card ι * C F c.price c.T cap 1 2
-  have lim (f : ℝ → ℝ) (hf : Continuous f)  :=
+  have lim (f : EndR) (hf : Continuous f)  :=
     hf.tendsto _ |>.comp Batch.tendsto_h
   obtain ⟨«k», hs, hc⟩ := (((lim «fee» <| by unfold «fee» tol; fun_prop).eventually
     <| ge_mem_nhds <| show «fee» 0 < 1/4 by rw [(by simp [«fee», tol,

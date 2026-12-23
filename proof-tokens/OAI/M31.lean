@@ -1070,7 +1070,7 @@ theorem passed_iff z :
   rintro ⟨⟨h, h'⟩, e⟩
   use mk G congrArg (μ t p (t p).2.1) e h, congrArg (μ t p (t p).2.2) e, h'
 
-theorem transport {α β : Type} [Finite α] [Finite β] {f : α → ℤ} {g : β → ℤ}
+theorem transport {α β : Type} [Finite α] [Finite β] {f : FnZ α} {g : FnZ β}
     e : Function.Injective e → (Q a g F e a = f a) → (Q b g b ≠ 0 → b ∈ Set.range e) →
         ∑ᶠ b, g b = ∑ᶠ a, f a :=
   by
@@ -1145,7 +1145,7 @@ theorem easy_decode s «w» : siteCodec s |>.Easy «w» F s.invocCodec.ofFn enco
   exact this.snd.apply ⟨0, s.L_pos⟩ _ |>.congr k pair_index ..
   exact this.snd.apply .. |>.congr k pair_rev_index ..
 def emptyWire (s : Scale) : s.Wiring := ⟨k k k false, k k k rfl⟩
-def normal : s.Invoc → ℤ := Function.extend encode sign k 0
+def normal : FnZ s.Invoc := Function.extend encode sign k 0
 
 open Classical in
 def verifier s : Host s :=
@@ -1290,7 +1290,7 @@ theorem public_len : S.publicCodec.len ≤ span s :=
 def box (c : A.Public) : Box s :=
   (A.publicThreshold c, S.publicCodec.patch F S.publicCodec.intoFin S.public_len c)
 
-variable {σ D } {q : σ → A.Public → ℤ}
+variable {σ D } {q : σ → FnZ A.Public}
   (r : S.publicCodec.Emissions F arityGate s D F noteSlots s q w Fin noteSlots s)
 
 def notes : σ → Notes s := μ a j (S.box <| r.dst j a, mk _ r.small j a |>.trans
@@ -1316,7 +1316,7 @@ theorem easy_notes : notesCodec s |>.Easy F arityGate s D (s.B <| 10^615) <| S.n
   apply r.amount_easy j |>.mono
   diag_bound s
 
-def fromHeader (h : s.Header) : A.Public → ℤ :=
+def fromHeader (h : s.Header) : FnZ A.Public :=
   let : ℤ := h.2.2.1.val
   Sum.elim G A.extCharge h.1 h.2.1 <| once s (extra (-A.cap) this <| -this) h.1
 

@@ -92,12 +92,12 @@ variable {A K «ν» «X» } [Field A] [Field K] {«T» : Trial A «ν» «X»}
     [Fintype «X»] [Nonempty «X»]
 
 def Typical (s : Finset <| Fin n → «X») ε :=
-  Local «w» s ∀ f : «X» → ℝ, (Q x Z f x) →
+  Local «w» s ∀ f : FnR «X», (Q x Z f x) →
     S j f F «w» j ≤ n * B 1 ε * cap (S x f x) F Nat.card «X»
 
 variable («R» r) [Fintype (T.batchTape «R» r s).idx]
 theorem batch_bound (σ : A →+* ℂ) z {ε } (hs : Typical s ε)
-    (b: «X» → ℝ) (hb: R x «k» ‖MvPolynomial.eval₂Hom σ z <| T.gears.coeff x «k»‖ ≤ Real.exp F b x) :
+    (b: FnR «X») (hb: R x «k» ‖MvPolynomial.eval₂Hom σ z <| T.gears.coeff x «k»‖ ≤ Real.exp F b x) :
     anorm σ z (T.batchTape «R» r s).total ≤
       Real.exp (n * T.dim + n * B 1 ε * 𝔼 x, b x) := by
   classical
@@ -141,7 +141,7 @@ theorem batch_bound (σ : A →+* ℂ) z {ε } (hs : Typical s ε)
     Finset.card_univ, ← Nat.card_eq_fintype_card]
   exact hs «w» hw b hb0
 
-theorem Arch.batch {«J» } [Fintype «J»] {sign : «J» → «ν» → Bool} {ρ «M»}
+theorem Arch.batch {«J» } [Fintype «J»] {sign : «J» → FnB «ν»} {ρ «M»}
     (h : T.Arch i ρ «M» sign) {ε } : OVal ε → Typical s ε → SignArch i (T.batchTape «R» r s).total ρ
       (ν σ n * B M B 1 ε F «M» σ T.dim) sign := by
   intro _ hs σ z hz

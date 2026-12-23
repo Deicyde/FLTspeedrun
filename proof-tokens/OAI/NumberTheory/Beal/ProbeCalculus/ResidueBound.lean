@@ -6,10 +6,10 @@ namespace OAI.NumberTheory.Beal.ProbeCalculus
 open Probe Cone Real NumberField
 variable {ι} {«u» : Ultrafilter ι} {L : Series «u»}
 section
-variable {«X» Y : ι → Type}
+variable {«X» Y : TyOn ι}
   [Each Finite «X»] [Each AddCommGroup «X»]
   [Each Finite Y] [Each AddCommGroup Y] {I «J» «W» a b}
-  {«Z» : ι → Type} [Each Finite «Z»] [Each Nonempty «Z»] {A} {g : Q i «Z» i → «X» i}
+  {«Z» : TyOn ι} [Each Finite «Z»] [Each Nonempty «Z»] {A} {g : Q i «Z» i → «X» i}
 /-- Upgrade ambient-sector floor to a ceiling. If an auxiliary
 quotient of the signal is already read by a probe `Q` in the interval,
 then the cost is reduced by the capacity of `Q`. -/

@@ -29,13 +29,13 @@ open Classical
 section
 variable {«C» : Type*}
 /-- A point mass in a charge vector. -/
-def postAt : «C» → ℤ → «C» → ℤ := names c z x if x = c then z else 0
+def postAt : «C» → ℤ → FnZ «C» := names c z x if x = c then z else 0
 theorem postAt_apply  (a b : «C») z : postAt a z b = if b = a then z else 0 := rfl
 @[simp] theorem postAt_zero  (a : «C») : postAt a 0 = 0 := by
   ext; simp [postAt]
 
 /-- Size of support (for sparse charge vectors). -/
-def load (q : «C» → ℤ) := Nat.card {a // q a ≠ 0}
+def load (q : FnZ «C») := Nat.card {a // q a ≠ 0}
 end
 
 namespace Codec
@@ -46,7 +46,7 @@ use a per-coordinate, per-bit cost as usual. `I` is a parameter so when
 needed we can normalize it (see `Emits.pad`).
 -/
 structure Emissions (c : Codec «C») «w» «S» «k»
-    (charge : σ → «C» → ℤ) (I : Type) [Fintype I] where
+    (charge : σ → FnZ «C») (I : Type) [Fintype I] where
   dst : I → σ → «C»
   amount : I → σ → ℤ
   dst_easy : Q i c.Easy «w» «S» «k» <| dst i
@@ -219,7 +219,7 @@ theorem single {d z}: c.Easy «w» «S» «k» d → Digits «w» «S» «k» z 
     spec _ := by simp
   }⟩⟩
 
-theorem finset_sum {I } s {t : I → ℕ} {f : I → σ → «C» → ℤ}
+theorem finset_sum {I } s {t : FnN I} {f : I → σ → FnZ «C»}
     (h : Local i s c.Emits «w» «S» F t i <| f i) :
     c.Emits «w» «S» (fee i  s t i) (fee i  s f i ·) := by
   induction s using Finset.induction_on with
@@ -229,7 +229,7 @@ theorem finset_sum {I } s {t : I → ℕ} {f : I → σ → «C» → ℤ}
     exact X h _ Res Finset.mem_insert_self add <| ih μ _ hi h _ <| Finset.mem_insert_of_mem
       hi
 
-theorem sum {I } [Fintype I] {f : I → σ → «C» → ℤ} (h : Q i c.Emits «w» «S» «k» <| f i) :
+theorem sum {I } [Fintype I] {f : I → σ → FnZ «C»} (h : Q i c.Emits «w» «S» «k» <| f i) :
     c.Emits «w» «S» M F Fintype.card I «k» (S i f i ·) := by
   simpa using finset_sum Finset.univ μ i _ h i
 
@@ -313,29 +313,29 @@ end Codec
 
 section support
 variable {«C» D : Type*}
-theorem load_eq_sum [Fintype «C»] (q : «C» → ℤ) : load q = S a if q a ≠ 0 then 1 else 0 := by
+theorem load_eq_sum [Fintype «C»] (q : FnZ «C») : load q = S a if q a ≠ 0 then 1 else 0 := by
   rw [← Finset.sum_filter]
   simp [load,  Fintype.card_subtype]
 
 variable [Finite «C»]
-variable (q : «C» → ℤ)
+variable (q : FnZ «C»)
 theorem load_le_card : load q ≤ Nat.card «C» :=
   Nat.card_le_card_of_injective _ Subtype.val_injective
 theorem load_pos_iff : OVal load q ↔ E a q a ≠ 0 := by
   rw [load, Nat.card_pos_iff]
   use ν ⟨.intro mk a h,_⟩  .intro a h, fun mk a h => .intro ⟨a,h⟩ inferInstance
 
-theorem load_zero : load (0 : «C» → ℤ) = 0 := by
+theorem load_zero : load (0 : FnZ «C») = 0 := by
   let := Fintype.ofFinite «C»
   simp [load_eq_sum]
 
-theorem load_add_le (q q' : «C» → ℤ) : load B q q' ≤ load q + load q' := by
+theorem load_add_le (q q' : FnZ «C») : load B q q' ≤ load q + load q' := by
   let := Fintype.ofFinite «C»
   rw [load_eq_sum, load_eq_sum, load_eq_sum, ← Finset.sum_add_distrib]
   apply Finset.sum_le_sum
   grind [Pi.add_apply]
 
-theorem load_finset_sum_le s (q : D → «C» → ℤ) :
+theorem load_finset_sum_le s (q : D → FnZ «C») :
     load fee i  s q i ≤ fee i  s load F q i := Finset.le_sum_of_subadditive _ load_zero.le
       load_add_le ..
 
@@ -346,12 +346,12 @@ theorem load_postAt_le (a : «C») z : load G postAt a z ≤ 1 := by
   intro b _ hb
   simp [postAt, hb]
 
-theorem load_multiset_sum_le (m : Multiset D) (q : D → «C» → ℤ) :
+theorem load_multiset_sum_le (m : Multiset D) (q : D → FnZ «C») :
     load V m.map q sum ≤ (m.map (load <| q ·)).sum := by
   simpa
     using Multiset.le_sum_of_subadditive _ load_zero.le load_add_le <| m.map q
 
-theorem load_sum_elim [Finite D] (q : «C» → ℤ) (q' : D → ℤ) :
+theorem load_sum_elim [Finite D] (q : FnZ «C») (q' : FnZ D) :
     load G Sum.elim q q' = load q + load q' := by
   let := Fintype.ofFinite «C»
   let := Fintype.ofFinite D
@@ -374,7 +374,7 @@ theorem load_charges (d : A.FastData «w» «k») m :
       apply Subtype.ext
       rw [hf a, hf b, he]
 
-theorem sum_bound (m : Multiset A.Row) (f : A.Row → ℤ) {t }
+theorem sum_bound (m : Multiset A.Row) (f : FnZ A.Row) {t }
     (h : Q r V f r natAbs ≤ t) : (m.map f).sum.natAbs ≤ m.card * t := by
   apply Multiset.le_sum_of_subadditive _ le_rfl Int.natAbs_add_le _ |>.trans
   simpa using Multiset.sum_map_le_sum_map  _

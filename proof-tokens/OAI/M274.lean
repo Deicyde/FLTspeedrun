@@ -138,7 +138,7 @@ def initial  :=
   s.noisy .. ⊔ (t.markers ⊔ s.basal L).prod W s.noiseTap n L s.base
 
 /-- Read tags on `C`-rows of noise, for some array of depths. -/
-def encoded (d : A → «J» → ℝ) : s.OnNoise n L :=
+def encoded (d : A → FnR «J») : s.OnNoise n L :=
   Finset.univ.sup ν i Finset.univ.sup ν a s.labels a |>.sup ν j X t.probe j G d a j read μ _ z
       modO t.N <| (V s.reb j «C» *ᵥ n.vec i z) a
 

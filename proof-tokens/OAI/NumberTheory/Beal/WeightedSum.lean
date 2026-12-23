@@ -65,7 +65,7 @@ lemma div b : Total (f · / b) <| a / b := by
   simpa  [div_eq_inv_mul] using hf.mul _
 end
 
-lemma sum {ι s } {f : ι → FinPlace K → ℝ} {a : ι → ℝ}
+lemma sum {ι s } {f : ι → FinPlace K → ℝ} {a : FnR ι}
     (h : Local i s Total F f i <| a i) : Total (fee i  s f i ·) <| fee i  s a i := by
   classical
   induction s using Finset.induction_on with
@@ -76,7 +76,7 @@ lemma sum {ι s } {f : ι → FinPlace K → ℝ} {a : ι → ℝ}
 end Total
 
 lemma total_resPrime K [Field K] [NumberField K]
-    {f : Nat.Primes → ℝ} (hf : f.HasFiniteSupport) :
+    {f : FnR Nat.Primes} (hf : f.HasFiniteSupport) :
     Total (fun v : FinPlace K ↦ f v.resPrime) <| ∑ᶠ p, f p := by
   let g (o : Option Nat.Primes) := o.elim 0 f
   have : g.HasFiniteSupport := by
@@ -125,7 +125,7 @@ def overPrimes : Finset <| FinPlace K := finite_preimage s |>.toFinset
     v ∈ overPrimes K s ↔ v.resPrime ∈ s := Set.Finite.mem_toFinset _
 
 variable (K) in
-theorem sum_overPrimes s (f : Nat.Primes → ℝ) :
+theorem sum_overPrimes s (f : FnR Nat.Primes) :
     ∑ v ∈ overPrimes K s, v.place.weight * f v.resPrime = fee p  s f p := by
   have hg : support F (s : Set Nat.Primes).indicator f ⊆ s := Set.support_indicator_subset ..
   have := X total_resPrime K F s.finite_toSet.subset hg eq_sum _

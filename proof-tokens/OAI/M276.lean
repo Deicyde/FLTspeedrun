@@ -438,7 +438,7 @@ variable (g : Rate)
 /-- Band multiplier at a level. -/
 def freq (l : ℕ)  := exp <| C F g.r 10000 l * g.r 50000
 def band (s : Input K) g l   := s.band.scale G freq g l <| exp_pos _
-def mgf [Fintype A] (h : A → ℝ)  := 𝔼 i, exp M F g.r (-5200) (𝔼 j, h j - h i)
+def mgf [Fintype A] (h : FnR A)  := 𝔼 i, exp M F g.r (-5200) (𝔼 j, h j - h i)
 end
 namespace Run
 variable (r : Run s «C» D g ε)
@@ -465,7 +465,7 @@ structure Valid  where
   sound : x.f.Sound
   ix a : x.ix a ∈ Set.Icc F g.n 500000 B F g.n 500000 M 2 l
   scale a : x.f.scale a = 2 * V r.fam.leaf F x.ix a width
-  tags : ∃ tag : «J» → ℕ, (Q j tag j < l ∧ (x.f.reb j).slot.band = band s g F tag j) ∧
+  tags : ∃ tag : FnN «J», (Q j tag j < l ∧ (x.f.reb j).slot.band = band s g F tag j) ∧
     Function.Injective ν j (tag j, x.f.reb j |>.slot.σ)
   len σ a : |x.f.len σ a - 2 * V r.fam.leaf F g.n 500000 width| ≤ l * g.r 1
   h a : |x.f.h a - g.r 11000| ≤ l * g.r 1
@@ -738,7 +738,7 @@ theorem mgf_point {x y } : |x| ≤ g.r 1 → |y| ≤ g.r 1 → exp M F g.r (-520
   rates
 
 omit [Nonempty A] in
-theorem mgf_tail {f : A → ℝ} : l ≤ g.r 10000 → mgf g f ≤ exp M l F g.r (-10100) → 𝔼 i, max
+theorem mgf_tail {f : FnR A} : l ≤ g.r 10000 → mgf g f ≤ exp M l F g.r (-10100) → 𝔼 i, max
     (𝔼 j, f j - g.r 6000 - f i) 0 ≤ g.r (-9000000) :=
   by
   intro hl h

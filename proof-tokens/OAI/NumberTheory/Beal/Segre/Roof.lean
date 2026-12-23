@@ -4,7 +4,7 @@ noncomputable section
 namespace OAI.NumberTheory.Beal.Segre
 open Profile Filter MeasureTheory Set
 variable {«J»} [Fintype «J»] [Nonempty «J»]
-  (h s : «J» → ℝ)
+  (h s : FnR «J»)
 /-- Profile given by queries (heights `h`, scores `s`). -/
 def roof r   := Finset.univ.sup' Finset.univ_nonempty ν j max 0 <| h j - s j / r
 lemma hinge_le_roof j r : max 0 (h j - s j / r) ≤ roof h s r :=

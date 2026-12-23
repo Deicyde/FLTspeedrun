@@ -50,7 +50,7 @@ lemma sum_more («F» : WeakComposition .. → ℝ) :
   simp only [h, sum_comm, ← sum_mul, sum_val, mul_sum, Nat.cast_add, Nat.cast_one]
 
 variable (d i)
-lemma expect_step («F» «G» : ℕ → ℝ)
+lemma expect_step («F» «G» : FnR ℕ)
     (h : ∀ «k» : ℕ, u «k» * («F» u «k» - «F» «k») = «G» «k») :
     𝔼 «k» : WeakComposition n <| u d, «F» F k.val i =
       𝔼 «k» : WeakComposition n d, «F» F k.val i +
@@ -75,7 +75,7 @@ lemma expect_step («F» «G» : ℕ → ℝ)
   intro j _ hji
   simp [more, hji]
 
-lemma expect_zero i («F» : ℕ → ℝ) : 𝔼 «k» : WeakComposition n 0, «F» F k.val i = «F» 0 := by
+lemma expect_zero i («F» : FnR ℕ) : 𝔼 «k» : WeakComposition n 0, «F» F k.val i = «F» 0 := by
   have : NeZero n := .«mk» i.pos.ne'
   have z («k»: WeakComposition ..):= Nat.eq_zero_of_le_zero <| X single_le_sum
       (by omega) F mem_univ i trans_eq k.property

@@ -5,7 +5,7 @@ namespace OAI.NumberTheory.Beal.LocalModel.G
 open Cone Profile ProbeCalculus  Filter 
 variable {«B»} [Field «B»] [CharZero «B»] {«p»}
   {L : LocalModel «B» «p»} {I «J» «S»}
-  {a h «k»  : ℝ} {f g : ℝ → ℝ} {c}
+  {a h «k»  : ℝ} {f g : EndR} {c}
   {«P» «R» : L.Screen I «S»}
 local notation "p" => Asymptotic.const (U «B»)
 local notation "K" => L.μShape I «S» 1
@@ -115,7 +115,7 @@ namespace OAI.NumberTheory.Beal.LocalModel
 open Cone Profile ProbeCalculus «G»
 variable {«B»} [Field «B»] [CharZero «B»] {«p»}
 /-- Interpret a physical profile directly by completion, arbitrary off the radial domain. -/
-def raster (L : LocalModel «B» «p») I «S» (a : ℝ) (f : ℝ → ℝ) : L.Screen I «S» :=
+def raster (L : LocalModel «B» «p») I «S» (a : ℝ) (f : EndR) : L.Screen I «S» :=
   haveI : Nonempty <| L.Screen I «S» := ⟨Probe.tap <| up a⟩
   Classical.epsilon <| Completion a f
 

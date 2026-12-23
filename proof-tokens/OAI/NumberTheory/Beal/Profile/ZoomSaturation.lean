@@ -19,7 +19,7 @@ variable {K } [Field K] [NumberField K] {v : FinPlace K} {κ }
   {I «J» «S» a b f g }
 variable (i )
 /-- Profile in physical frequencies. -/
-abbrev phys (f : ℝ → ℝ) r   := f <| Z.b i * r
+abbrev phys (f : EndR) r   := f <| Z.b i * r
 def radial (hf : Radial a f) i := hf.dilate <| Z.b_pos i
 
 /-- The inner stage. -/
@@ -242,7 +242,7 @@ end
 
 section
 variable {D : Cut} {h «T» «V»}
-  {«X» : Z.ι → Type} [Each Finite «X»] [Each Nonempty «X»]
+  {«X» : TyOn Z.ι} [Each Finite «X»] [Each Nonempty «X»]
     {A : Each Env «X»} {x}
 
 lemma read_win (hx : tail j Z.U V A j Typed I <| x j) :

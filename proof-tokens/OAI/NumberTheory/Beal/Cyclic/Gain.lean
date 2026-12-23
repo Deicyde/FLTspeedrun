@@ -96,7 +96,7 @@ theorem integral_exp_neg x a b :
 
 /-- Oriented integral comparison: `g` minorizes `f` up to the crossing,
 majorizes it afterwards. -/
-theorem up_to_crossing a b (f g : ℝ → ℝ) : Continuous f → Continuous g → (∀ t ≤ b, g t ≤ f t) →
+theorem up_to_crossing a b (f g : EndR) : Continuous f → Continuous g → (∀ t ≤ b, g t ≤ f t) →
     (∀ t ≥ b, f t ≤ g t) → ∫ t in a..b, g t ≤ ∫ t in a..b, f t :=
   by
   intro hf hg h₁ h₂

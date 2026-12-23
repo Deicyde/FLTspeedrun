@@ -212,14 +212,14 @@ theorem fiberRoot (hn : Injective n) (hp : Led «G» n p) i : {v // p v = i} →
 section aggregate
 variable {«B»} («S» : SumScheme «M» «B»)
 section
-variable («G» : Map «V») (n p : «V» → Fin «M») («w» : «V» → ℕ)
+variable («G» : Map «V») (n p : «V» → Fin «M») («w» : FnN «V»)
 def Checks (a : «V» → S.alphabet)  :=
   Q v S.test F mask G G.env (ν v (p v, a v)) v (decide <| n v = p v) <| «w» v
 def onFiber i (b : {v // p v = i} → S.alphabet)  :=
   Q x S.test (G.induce _ |>.env b x) (decide <| n x = p x) <| «w» x
 end
 
-theorem checks_iff «G» n p («w» : «V» → ℕ) a :
+theorem checks_iff «G» n p («w» : FnN «V») a :
     Checks «S» «G» n p «w» a ↔ Q i onFiber «S» «G» n p «w» i ν v a v.val := by
   simp_rw [onFiber, ← masked]
   use names h _ v h v, μ h v h _ mk v rfl
@@ -238,7 +238,7 @@ end aggregate
 structure System «M» «B» (A St : Type) where
   weight : Env (Fin «M» × A) → St → ℕ
   bound : R e s weight e s ≤ «B»
-  check : Fin «M» → A → (St → ℕ) → Prop
+  check : Fin «M» → A → FnN St → Prop
 
 variable {«B» St} («S» : SumScheme «M» «B») («R» : System «M» «B» A St)
 def pay («G» : Map «V») (p : «V» → Fin «M») (a : «V» → A) s v   :=
@@ -372,7 +372,7 @@ def weight («Q» : ℕ) (e : Env <| Fin «M» × Header «M») : Stat → ℕ
   | some s => S t if e.self.1 ≠ (e.nbr t).1.1 ∧
       counts «Q» e.self.1 e.self.2 (e.nbr t).1.1 (e.nbr t).1.2 s then 1 else 0
 
-def Check «Q»  (i : Fin «M») a  (z : Stat → ℕ)  :=
+def Check «Q»  (i : Fin «M») a  (z : FnN Stat)  :=
   volOf a = z none ∧ degOf a = z F some none ∧
   (Q «k» Hit i «k» F degOf a G targetsOf a «k»
     w z some F less «k» <| z <| some <| mass «k») ∧

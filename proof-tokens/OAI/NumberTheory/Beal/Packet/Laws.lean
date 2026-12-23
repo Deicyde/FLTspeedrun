@@ -15,7 +15,7 @@ lemma expect_pi_eval {ι : Type*} [Fintype ι] {«X» : ι → Type*}
       Fintype.expect_equiv Res Equiv.piSplitAt _ _ <| by simp
     _ = _ := by rw [← Finset.univ_product_univ, Finset.expect_product]; simp
 
-lemma expect_log_le {ι } [Fintype ι] [Nonempty ι] {f : ι → ℝ} (hf : Q i OVal f i) :
+lemma expect_log_le {ι } [Fintype ι] [Nonempty ι] {f : FnR ι} (hf : Q i OVal f i) :
     𝔼 i, Real.log F f i ≤ Real.log (𝔼 i, f i) := by
   have := strictConcaveOn_log_Ioi.concaveOn.le_map_sum
     (t := Finset.univ) (p := f) («w» := k (Fintype.card ι : ℝ)⁻¹)

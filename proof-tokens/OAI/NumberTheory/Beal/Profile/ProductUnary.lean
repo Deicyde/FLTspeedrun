@@ -9,10 +9,10 @@ variable {«B» } [Field «B»] [CharZero «B»] {«p» }
   {«L» : LocalModel «B» «p»} {I «J» } {«S» : Shape}
 open «G»
 section
-abbrev layer («L» : LocalModel «B» «p») (D : Cut) «S» (a : ℝ) (f : ℝ → ℝ) : L.Screen D.I «S» :=
+abbrev layer («L» : LocalModel «B» «p») (D : Cut) «S» (a : ℝ) (f : EndR) : L.Screen D.I «S» :=
   L.raster D.J «S» a f |>.focus D.I <| up a
 
-variable {a b «k» s  : ℝ} {f g : ℝ → ℝ} {c D } [Bose]
+variable {a b «k» s  : ℝ} {f g : EndR} {c D } [Bose]
 local notation "K" => L.raster I «S»
 local notation "ΣK" "ν" => L.μShape I «S» 1
 local notation "p" => L.layer D «S»
@@ -206,9 +206,9 @@ end
 open OAI.NumberTheory.Beal.LocalModel.G Cone Profile ProbeCalculus  Filter 
 variable {«B» } [Field «B»] [CharZero «B»] {«p» }
   {«L» : LocalModel «B» «p»} {I «J» «S» }
-  {a  h «k» s t : ℝ} {c } {f g : ℝ → ℝ} [Bose]
+  {a  h «k» s t : ℝ} {c } {f g : EndR} [Bose]
 namespace H
-def transferred «k» (f g : ℝ → ℝ) r := min F f r <| g r + «k» / r
+def transferred «k» (f g : EndR) r := min F f r <| g r + «k» / r
 
 omit [Bose] in
 lemma radial_transferred (hk : Z «k») (hf : Radial a f) (hg : Radial a g) :
@@ -287,7 +287,7 @@ namespace OAI.NumberTheory.Beal.LocalModel.H
 open OAI.NumberTheory.Beal.LocalModel.G Cone Profile ProbeCalculus  Filter Set
 variable {«B» } [Field «B»] [CharZero «B»] {«p» }
   {«L» : LocalModel «B» «p»} {I «J» } {«S» «T» : Shape} {a d f }
-def re d (f : ℝ → ℝ) r := f <| d * r
+def re d (f : EndR) r := f <| d * r
 lemma re_line a b s d : re d W line a b s = line a b cap s d := by
   funext
   simp only [re, line, bend, div_eq_mul_inv, mul_inv, mul_assoc]

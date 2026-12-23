@@ -6,7 +6,7 @@ noncomputable section
 namespace OAI.NumberTheory.Transcendence.Tensor.Layout
 section
 variable {«S» S' S'' «X» Y «Z» I K }
-  {A : I → Type}
+  {A : TyOn I}
   (L : Layout «S» «X») («M» : Layout «S» Y) (N : Layout «S» «Z») (D : Q i Layout «S» F A i)
 /-! ## Supports -/
 

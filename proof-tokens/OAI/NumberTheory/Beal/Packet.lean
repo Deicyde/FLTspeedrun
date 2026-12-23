@@ -130,4 +130,4 @@ def rowTap (i : Fin q) (m : ℕ) : Tap K P.env :=
 def tap h  (m  := 0)  := S i Test.tap W P.rowTap «u» i m h
 
 /-- Array of taps after taking linear combinations. -/
-def taps («B» : Matrix A A <| 𝓞 K) (h : A → ℝ) (m  := 0)  := S a P.tap F «B» a F h a m
+def taps («B» : Matrix A A <| 𝓞 K) (h : FnR A) (m  := 0)  := S a P.tap F «B» a F h a m

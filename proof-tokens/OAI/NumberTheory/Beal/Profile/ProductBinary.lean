@@ -7,12 +7,12 @@ open Cone
 energy is at most the sum of input energies.
 
 We include zero radii (zero energy); slope sectors are closed. -/
-def EnergyLe (I «J» K : Sector) (f g h : ℝ → ℝ)  :=
+def EnergyLe (I «J» K : Sector) (f g h : EndR)  :=
   Local x I Local y «J» Local z K ∀ r₁ r₂ r ,
     Z r₁ → Z r₂ → OVal r → r₁ + r₂ = r → r₁ * x + r₂ * y = r * z →
       r * h r ≤ r₁ * f r₁ + r₂ * g r₂
 
-variable {I «J» K} {f g h f' g' h' : ℝ → ℝ}
+variable {I «J» K} {f g h f' g' h' : EndR}
 lemma weight_mono {r } : Z r → (Q r OVal r → f r ≤ g r) → r * f r ≤ r * g r := by
   intro hr h
   rcases hr.eq_or_lt with rfl|hr
@@ -59,7 +59,7 @@ the resulting joins. -/
 lemma lattice_rule (hf : Radial a f) (good : _ → Prop)
     (mono : Q g Radial a g → good g → (Q r OVal r → g r ≤ f r) → good f)
     (inf : R «u» v Radial a «u» → Radial a v → good «u» → good v → good («u» ⊓ v))
-    (g : D → ℝ → ℝ) (hg : Q i Radial a <| g i)
+    (g : D → EndR) (hg : Q i Radial a <| g i)
     (h : Q r OVal r → Q j Radial a j → (Q i g i r ≤ f r → g i ≤ j) → good j) : good f := by
   let sig r := {i | g i r ≤ f r}
   classical
@@ -95,7 +95,7 @@ structure Demand where
 
 /-- A demand is eligible at a radius if the target energy strictly
 exceeds the affine energy. This includes the test at zero. -/
-def Demand.eligible (d : Demand) (f : ℝ → ℝ) r   := r * C d.height F f r < d.score
+def Demand.eligible (d : Demand) (f : EndR) r   := r * C d.height F f r < d.score
 variable («W» : World L.series)
 abbrev Val («S» : Shape) := W.Val (S.X <| L.R ·)
 

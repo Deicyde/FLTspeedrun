@@ -17,7 +17,7 @@ variable {ι} {«u» : Ultrafilter ι} {L : Series «u»} {«W» : World L}
 -- Decode in a shadowed setting: x is the signal, y the box variable.
 theorem World.decode {x y } (hdiff : W.HasTapMod c d 0 <| x - y)
     (ht : W.Typed c.J y) (hf : W.At 0 y)
-    {«G» : ι → Type} [Each Finite «G»] [Each AddCommGroup «G»]
+    {«G» : TyOn ι} [Each Finite «G»] [Each AddCommGroup «G»]
     (φ : Q i 𝓞 K →+ «G» i) (hi : tail i «u» Set.InjOn F φ i <| Set.range <| y i)
     (hx : W.Has (Probe.mask (I := c.I) c.J 0 <| up d) μ i «w» φ i <| x i «w») :
     W.HasTapMod c d 0 x := by
@@ -34,9 +34,9 @@ include hf
 
 theorem mask_ub_any d ε : OVal ε → E s s.Finite ∧
       ∀ {ι «u» } {L : Series «u»}
-        {«G» : ι → Type} [Each Finite «G»] [Each AddCommGroup «G»]
+        {«G» : TyOn ι} [Each Finite «G»] [Each AddCommGroup «G»]
         (φ : Q i 𝓞 K →+ «G» i), (tail i «u» Set.InjOn F φ i s) →
-        ∀ {H : ι → Type} [Each Finite H] [Each AddCommGroup H]
+        ∀ {H : TyOn ι} [Each Finite H] [Each AddCommGroup H]
           (ψ : Q i 𝓞 K →+ H i),
           ((Probe.mask (I := c.I) c.J 0 <| up d).read μ i x ψ i <| f x :
             Read L k A).UB
@@ -82,7 +82,7 @@ end
 
 /-- Exact sector taps supply masked taps on every finite additive image. -/
 theorem mask_le_tapMod_exact [Fact ¬ CountableInterFilter u.toFilter] (hf : A.Typed c.I f)
-    {«G» : ι → Type} [Each Finite «G»] [Each AddCommGroup «G»] (φ : Q i 𝓞 K →+ «G» i) :
+    {«G» : TyOn ι} [Each Finite «G»] [Each AddCommGroup «G»] (φ : Q i 𝓞 K →+ «G» i) :
     ((Probe.mask (I := c.I) c.J 0 <| up d).read μ i x φ i <| f x :
       Read L k A) ≤ tapMod c d 0 f := by
   rw [le_iff_ub_zero]

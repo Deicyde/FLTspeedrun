@@ -52,7 +52,7 @@ lemma Input.gain (h : 2 * 0.5507 ≤ unitGain true + unitGain false) {g } : Inpu
   refine ⟨_, _, inactive hx hy cop hr, inactive hx hy cop <| by grind, J⟩
   grind
   -- X and Y are units here.
-  obtain ⟨«G», good, total⟩ : ∃ g : Bool → ℝ,
+  obtain ⟨«G», good, total⟩ : ∃ g : FnR Bool,
     (R b r JExact C r F ε b C t F wild p.val C C t F wild p.val 1 →
       «Local» p q r F g b) ∧
     2 * C M 0.5507 t F wild p.val ≤ g true + g false

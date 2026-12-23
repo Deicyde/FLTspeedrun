@@ -71,7 +71,7 @@ end Strip
 variable {ι : Type}
 
 /-- A map inducing a ring hom on germs. -/
-structure Coeff («u» : Ultrafilter ι) («R» : Type) («X» : ι → Type)
+structure Coeff («u» : Ultrafilter ι) («R» : Type) («X» : TyOn ι)
     [CommRing «R»] [Each CommRing «X»] where
   rep : «R» → Q i «X» i
   one : tail i «u» rep 1 i = 1
@@ -87,7 +87,7 @@ def Coeff.act {«R» «X» } [CommRing «R»] [Each CommRing «X»]
 def Curved {b : Budget p} {L : Series «u»} {I «X» }
     [Each Finite «X»] [Each AddCommGroup «X»] («P» : Strip b → BProbe L I «X»)  :=
   ∀ {t f g h}, Strip.Chord t f g h →
-    ∀ {Y : ι → Type} [Each Finite Y] [Each Nonempty Y]
+    ∀ {Y : TyOn ι} [Each Finite Y] [Each Nonempty Y]
       x,
       Read.Interp t («P» f |>.raw.read x : Read L (Env.atom I <| Y ·))
         («P» g |>.raw.read x) <| «P» h |>.raw.read x

@@ -7,7 +7,7 @@ open OAI.Combinatorics
   Finset Real
   BigOperators
 variable {I : Type} [Fintype I] [DecidableEq I]
-  {«X» : I → Type} [Each Fintype «X»] [Each Nonempty «X»]
+  {«X» : TyOn I} [Each Fintype «X»] [Each Nonempty «X»]
 variable (i) (f : «X» i → ℝ)
 omit [Q i Nonempty _] in
 theorem split (g : (∀ j : {j // j ≠ i}, «X» j) → ℝ) :
@@ -21,7 +21,7 @@ theorem split (g : (∀ j : {j // j ≠ i}, «X» j) → ℝ) :
 theorem marginal : 𝔼 x : Q j «X» j, f F x i = 𝔼 y, f y := by
   simpa using split i f k 1
 
-theorem deviation («μ» v : I → ℝ) (f : Q i «X» i → ℝ) (h : Q i 𝔼 y, f i y = «μ» i)
+theorem deviation («μ» v : FnR I) (f : Q i «X» i → ℝ) (h : Q i 𝔼 y, f i y = «μ» i)
     (hv : Q i 𝔼 y, f i y ^ 2 - «μ» i ^ 2 ≤ v i) :
     𝔼 x : Q j «X» j, |S i f i F x i| ≤
       √((S i «μ» i)^2 + S i v i) := by

@@ -45,14 +45,14 @@ def available («S» : Signals σ)  := «S» ∪ Set.range μ b _ b
 inductive Makes «w» : Signals σ → ℕ → Signals σ → Prop
   | stop {«S» «k» D} (h : D ⊆ available «S») : Makes «w» «S» «k» D
   | step {«S» «k» D n } (hn : n ≤ max 4 «w»)
-      (A : Fin n → σ → Bool) (hA : Q i A i ∈ available «S») (f : (Fin n → Bool) → Bool)
+      (A : Fin n → FnB σ) (hA : Q i A i ∈ available «S») (f : (Fin n → Bool) → Bool)
       (h : Makes «w» (insert (ν x f (A · x)) «S») «k» D) : Makes «w» «S» u «k» D
 section
 variable («w» «S» ) («k» )
-def Bit (b : σ → Bool)  := Makes «w» «S» «k» {b}
+def Bit (b : FnB σ)  := Makes «w» «S» «k» {b}
 def Test («P» : σ → Prop)  := Bit «w» «S» «k» (decide <| «P» ·)
 
-def Digits (z : σ → ℤ)  :=
+def Digits (z : FnZ σ)  :=
   Q i Bit «w» «S» «k» ν x z x |>.testBit i
 end
 
@@ -107,7 +107,7 @@ def prod (d : Codec β) : Codec <| α × β where
       (c.inj <| funext (congrFun h <| .inl ·))
       <| d.inj <| funext (congrFun h <| .inr ·)
 
-def pi {I : Type} [Finite I] {A : I → Type} (d : Each Codec A) : Codec <| Q i A i where
+def pi {I : Type} [Finite I] {A : TyOn I} (d : Each Codec A) : Codec <| Q i A i where
   idx := Σ i, V d i idx
   val x ij := d ij.1 |>.val F x ij.1 ij.2
   inj _ _ h := funext ν i d i |>.inj <| funext (congrFun h ⟨i, ·⟩)
@@ -183,7 +183,7 @@ theorem available_sup : «S» ⊆ available D → available «S» ⊆ available 
   exact h hb
   exact .inr hb
 
-theorem available_insert A (b : σ → Bool) :
+theorem available_insert A (b : FnB σ) :
     available G insert b A = insert b F available A := by
   ext
   simp only [available, Set.mem_union, Set.mem_insert_iff, or_assoc]
@@ -345,7 +345,7 @@ variable {σ τ α β I : Type}
 
 /-! ### Parallel derivations -/
 
-theorem Makes.range [Finite I] {a : I → σ → Bool} (h : Q i Bit «w» «S» «k» <| a i) :
+theorem Makes.range [Finite I] {a : I → FnB σ} (h : Q i Bit «w» «S» «k» <| a i) :
     Makes «w» «S» M F Nat.card I «k» <| Set.range a := by
   let := Fintype.ofFinite I
   have aux (t : Finset I) : Makes «w» «S» M t.card «k» <| a '' t
@@ -360,12 +360,12 @@ theorem Codec.Easy.make {c : Codec α} {x } (h : c.Easy «w» «S» «k» x) :
     Makes «w» «S» M c.len «k» <| c.ofFn x := Makes.range h
 
 theorem Makes.gateFin {D } (h : Makes «w» «S» «k» D) {n } (hn : n ≤ max 4 «w»)
-    (a : Fin n → σ → Bool) (ha : Q i a i ∈ D) (f : _ → Bool) :
+    (a : Fin n → FnB σ) (ha : Q i a i ∈ D) (f : _ → Bool) :
     Bit «w» «S» u «k» ν s f (a · s) :=
   h.trans <| .step hn a (.inl <| ha ·) f
     <| .stop <| w Set.singleton_subset_iff.mpr .inl Res Set.mem_insert
 namespace Bit
-theorem gate [Finite I] {a : I → σ → Bool}
+theorem gate [Finite I] {a : I → FnB σ}
     (h : Q i Bit «w» «S» «k» <| a i) (hw : Nat.card I ≤ max 4 «w») (f : _ → Bool) :
     Bit «w» «S» u M F Nat.card I «k» ν s f (a · s) := by
   simpa using Makes.range h |>.gateFin hw (a <| Finite.equivFin I |>.symm ·)
@@ -375,20 +375,20 @@ variable {a b c}
   (h : Bit «w» «S» «k» a)
 include h
 
-theorem map (f : Bool → Bool) : Bit «w» «S» u «k» (f <| a ·) :=
+theorem map (f : FnB Bool) : Bit «w» «S» u «k» (f <| a ·) :=
   by
   apply Makes.gateFin h (n:=1) _ G Function.const _ a _ (f <| · 0)
   omega
   simp
 
-theorem map₂ (g : Bit «w» «S» l b) (f : Bool → Bool → Bool) :
+theorem map₂ (g : Bit «w» «S» l b) (f : Bool → FnB Bool) :
     Bit «w» «S» u B «k» l ν s f F a s <| b s :=
   by
   apply Makes.union h g |>.gateFin  _ ![a, b] _ ν x f F x 0 <| x 1
   omega
   simp
 
-theorem map₃ (g : Bit «w» «S» l b) (i : Bit «w» «S» m c) (f : Bool → Bool → Bool → Bool) :
+theorem map₃ (g : Bit «w» «S» l b) (i : Bit «w» «S» m c) (f : Bool → Bool → FnB Bool) :
     Bit «w» «S» u B B «k» l  m ν s f F a s F b s <| c s :=
   by
   apply Makes.union h g |>.union i |>.gateFin  _ ![a, b, c] _ ν x f F x 0 F x 1 <| x 2
@@ -469,7 +469,7 @@ theorem Signals.pull_insert a (f : τ → σ) :
 theorem Signals.available_pull «S» (f : τ → σ) :
     available F S.pull f = V available «S» pull f := by simp [pull, available]
 
-theorem Signals.pull_range (a : I → σ → Bool) (f : τ → σ) :
+theorem Signals.pull_range (a : I → FnB σ) (f : τ → σ) :
     Signals.pull F Set.range a f = Set.range (a · ∘ f) := by grind [pull]
 theorem Codec.pull_src (c : Codec σ) (f : τ → σ) : c.src.pull f = c.ofFn f := Signals.pull_range ..
 
@@ -511,7 +511,7 @@ theorem Codec.Easy.comp {d : Codec α} {x } (h : d.Easy «w» c.src «k» x) (g 
     d.Easy «w» «S» B M c.len l «k» (x <| y ·) := ν i h i |>.comp g
 end
 section
-variable [Finite I] {«u» : σ → I → Bool}
+variable [Finite I] {«u» : σ → FnB I}
 
 theorem Bit.comp_word {b } (h : Bit «w» F coords I «k» b)
     (g : Q i Bit «w» «S» l («u» · i)) :
@@ -543,7 +543,7 @@ theorem Makes.extend {D } (h : Makes «w» «S» «k» D) {f «T» } : «S» ⊆
         <| by rw [Signals.pull_insert]; exact Set.insert_subset_insert hs
     use «E», step hn b hb gate hE
 
-theorem Bit.extend {f} {b: τ → Bool}: Bit «w» F S.pull f «k» b → E a Bit «w» «S» «k» a ∧ Q t a F f t
+theorem Bit.extend {f} {b: FnB τ}: Bit «w» F S.pull f «k» b → E a Bit «w» «S» «k» a ∧ Q t a F f t
     = b t :=
   by
   intro h
@@ -632,14 +632,14 @@ variable (h : c.Easy «w» «S» «k» x) (hw : c.len ≤ max 4 «w»)
 include h hw
 
 /-- Any function can be applied to a value encoded in few bits. -/
-theorem Easy.gate (f : α → Bool) :
+theorem Easy.gate (f : FnB α) :
     Bit «w» «S» u M c.len «k» (f <| x ·):= (Bit.gate h hw
         <| Function.extend c.val f k false).congr ν s c.inj.extend_apply ..
 
 theorem Easy.gate_test («P» : α → Prop) :
     Test «w» «S» u M c.len «k» («P» <| x ·) := h.gate hw ν a decide _
 
-theorem Easy.gate_digits (f : α → ℤ) :
+theorem Easy.gate_digits (f : FnZ α) :
     Digits «w» «S» u M c.len «k» (f <| x ·) := ν j h.gate hw ν a f a |>.testBit j
 
 theorem Easy.gate_easy (f : α → β) :
@@ -665,7 +665,7 @@ theorem Fast.test_exists {«R» } : Test «w» c.src l «R» → Test «w» F co
   apply h.test.and hQ.test |>.congr
   grind
 
-def Fast.check_input («u» : σ → c.idx → Bool) (hu : Q i Bit «w» «S» 0 («u» · i)) :=
+def Fast.check_input («u» : σ → FnB c.idx) (hu : Q i Bit «w» «S» 0 («u» · i)) :=
   h.test.rewire hu
 end
 @[simp] theorem len_word [Finite I] : V word I len = Nat.card I := rfl
@@ -760,7 +760,7 @@ theorem Fast.prod (h : c.Fast «w» «k») (g : d.Fast «w» l) : c.prod d |>.Fa
   rfl
 
 /-! ### Array -/
-variable {A : I → Type} {e : Each Codec A}
+variable {A : TyOn I} {e : Each Codec A}
 
 @[simp] theorem len_pi [Fintype I] : V pi e len = S i V e i len := by
   change Nat.card (Σ i, V e i idx) = _
@@ -820,7 +820,7 @@ end
 theorem Fast.option (h : c.Fast «w» «k») : c.option.Fast «w» <| u M 3 «k»  := by
   constructor
   simp; have := h.len_le; omega
-  let v («u» : c.option.idx → Bool) i := «u» <| .inr i
+  let v («u» : FnB c.option.idx) i := «u» <| .inr i
   have : Q i Bit «w» _ 0 (v · i) := k Bit.coord _
   refine Bit.ite (Bit.coord («k»:=0) <| .inl ()).test X h.check_input v this bit
       (Test.all ν i this i |>.eq <| .const («k»:=0) false).bit |>.test.congr J |>.mono J

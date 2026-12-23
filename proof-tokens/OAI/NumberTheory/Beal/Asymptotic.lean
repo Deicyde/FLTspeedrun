@@ -32,7 +32,7 @@ instance : AddCommGroup <| Asymptotic «u» := inferInstanceAs (AddCommGroup <| 
 instance : Module ℝ <| Asymptotic «u» := inferInstanceAs (Module ℝ <| _ ⧸ vanishing «u»)
 
 /-- Pass to the asymptotic class. -/
-def «mk» : (ι → ℝ) →ₗ[ℝ] Asymptotic «u» := vanishing «u» |>.mkQ
+def «mk» : FnR ι →ₗ[ℝ] Asymptotic «u» := vanishing «u» |>.mkQ
 theorem mk_surjective : Function.Surjective <| «mk» «u» := vanishing «u» |>.mkQ_surjective
 
 /-- The class of a constant sequence. -/
@@ -64,7 +64,7 @@ def rep x   := mk_surjective «u» x |>.choose
 
 @[simp]
 theorem mk_rep x : «mk» «u» x.rep = x := mk_surjective .. |>.choose_spec
-def Pre («u» : Ultrafilter ι) (f g : ι → ℝ)  :=
+def Pre («u» : Ultrafilter ι) (f g : FnR ι)  :=
   Q ε OVal ε → tail i «u» f i ≤ g i + ε
 theorem pre_eq (h : «mk» «u» f = «mk» «u» g) : Pre «u» f g :=
   μ _ hε V V mk_eq.mp h eventually F ge_mem_nhds hε mono k sub_le_iff_le_add'.mp
@@ -184,6 +184,6 @@ theorem mk_add f g : «mk» «u» (ν i f i + g i) = «mk» «u» f + «mk» «u
 theorem mk_sub f g : «mk» «u» (ν i f i - g i) = «mk» «u» f - «mk» «u» g := rfl
 theorem mk_const_mul a f :
     «mk» «u» (a * f ·) = a • «mk» «u» f := rfl
-theorem mk_sum {«J» } s (f : «J» → ι → ℝ) :
+theorem mk_sum {«J» } s (f : «J» → FnR ι) :
     «mk» «u» (fee j  s f j ·) = fee j  s «mk» «u» F f j := by
   simp  [  ← Finset.sum_apply]

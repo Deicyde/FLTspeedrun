@@ -356,7 +356,7 @@ structure Near (p : Price K _)  where
   estimate : |baseline p - baseline F c.ref r| ≤ 1/8
   remote «W» : «W» ∈ c.L → r.h * p.pull F far r «W» ≤ c.price «W» + c.η
 
-lemma eventually_abs {A } [TopologicalSpace A] x {f : A → ℝ}
+lemma eventually_abs {A } [TopologicalSpace A] x {f : FnR A}
     (hf : Continuous f) {ε } (hε : OVal ε) : tail y F 𝓝 x |f y - f x| ≤ ε :=
   hf.tendsto x |>.eventually <| Metric.closedBall_mem_nhds _ hε
 
@@ -432,7 +432,7 @@ end Challenge
 
 /-! ### Smoothing controls prices -/
 
-def stencil {ι «X» } : Mesh ι «X» → (ι → ℕ) → ι → «X» := names g x i g <| x + step i 1
+def stencil {ι «X» } : Mesh ι «X» → FnN ι → ι → «X» := names g x i g <| x + step i 1
 
 variable {«X»}
 /-- Fill in hidden positions. -/

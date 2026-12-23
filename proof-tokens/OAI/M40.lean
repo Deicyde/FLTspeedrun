@@ -311,7 +311,7 @@ theorem sparsity_le {«G» : Map «V»} {r } : F G.Match G onPorts P.sock r → 
       u F G.cross (P.key ∘ r) * B 1 F Nat.card L.D +
         B M s.N 2 M F G.cross (P.key ∘ r) 2 := by
   have auxLemma {Y K «C» } [Finite «C»] [Fintype K] (m : Multiset Y)
-    (key : Y → K) (q : Y → «C» → ℤ) :
+    (key : Y → K) (q : Y → FnZ «C») :
     S «k» load V (m.filter ν y key y = «k»).map q sum ≤ (m.map <| load ∘ q).sum
   apply (Finset.sum_le_sum μ «k» _ load_multiset_sum_le ..).trans
   simp [sum_filter_post, ← Multiset.sum_map_sum]
@@ -402,7 +402,7 @@ def cableTerm a (i : Fin s.L) (j : Fin s.n)  :=
 def cableFlip (x : Σ _p : s.pid, Fin s.L × Fin s.n) : Σ _p : s.pid, Fin s.L × Fin s.n :=
   receipt G s.neighbor x.1 x.2.1 x.2.1 x.2.2.rev
 
-variable {a} {«V» : s.pid → Type}
+variable {a} {«V» : TyOn s.pid}
     {«G» : (p : s.pid) → Map F «V» p} {terminal : (p : s.pid) → «V» p → Option F Fin B a M s.L s.n}
     (hp : Q p V «G» p Panel F terminal p)
 
@@ -1061,7 +1061,7 @@ local notation "ΣK" "names" => Codec.fin s.mesoNames
 
 theorem ticket_easy {σ «S» b } {a : σ → s.pid × Bool}
     (hb : Bit p «S» L b) (ha : Soup.inputCodec s |>.Easy p «S» L a)
-    (v : Bool → ℤ) (hv : Q i V v i natAbs ≤ 1) :
+    (v : FnZ Bool) (hv : Q i V v i natAbs ≤ 1) :
     ΣK receipt |>.Emits p «S» B u L  u L ν x ticket w v b x <| a x := by
   have key «p» : ΣK receipt |>.Easy p «S» _ ν x («p»,a x) :=
     Easy.prod F .const _ <| ha.mono <| Nat.le_succ _

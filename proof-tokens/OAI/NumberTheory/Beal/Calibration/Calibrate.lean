@@ -256,7 +256,7 @@ variable {K} [Field K] [NumberField K]
   {v : FinPlace K} {κ}
 /-- Aggregating interpolations with upgrade allowances. -/
 lemma aggregate {ι } {«u» : Ultrafilter ι} {L «X» } [Finite «X»] [Nonempty «X»] {A : Env «X»}
-    {«J» : Type} [Fintype «J»] {«P» «Q» «R» : «J» → Read ..} {f : «J» → ℝ}
+    {«J» : Type} [Fintype «J»] {«P» «Q» «R» : «J» → Read ..} {f : FnR «J»}
     (h : Q j E «S» Read.Interp cap 1 2 F «P» j F «Q» j «S» ∧
       V «R» j UB «S» G Asymptotic.const «u» F f j)
     («B» : Read L k A) :

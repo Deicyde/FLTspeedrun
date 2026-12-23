@@ -46,9 +46,9 @@ end
 open Cone ProbeCalculus Filter
 section
 variable {ι } {«u» : Ultrafilter ι} {L : Series «u»} {«W» : World L}
-  (g : Angle) (n : ℕ) {«R» : ι → Type} [Each CommRing «R»] [Each Finite «R»]
-abbrev envs g n («R» : ι → Type) := (env g n <| «R» ·)
-abbrev Sides (L: Series «u») (g: Angle) («R»: ι → Type) [Each CommRing «R»] [Each Finite «R»]
+  (g : Angle) (n : ℕ) {«R» : TyOn ι} [Each CommRing «R»] [Each Finite «R»]
+abbrev envs g n («R» : TyOn ι) := (env g n <| «R» ·)
+abbrev Sides (L: Series «u») (g: Angle) («R»: TyOn ι) [Each CommRing «R»] [Each Finite «R»]
   :=
   Q b Probe L F g.side b «R»
 
@@ -59,7 +59,7 @@ def inputs (A : Sides L g «R») : Read L <| envs g n «R» :=
 variable {g n}
 section
 variable («W» : World L)
-abbrev Vector n («R» : ι → Type) := W.Val (Bool × Fin n → «R» ·)
+abbrev Vector n («R» : TyOn ι) := W.Val (Bool × Fin n → «R» ·)
 abbrev get : Vector «W» n «R» → Bool × Fin n → W.Val «R» := fun x i z «w» => x z «w» i
 abbrev prodCoeff : Vector «W» n «R» → ℕ → W.Val «R» := fun x «k» z «w» => coeff G x z «w» «k»
 end
@@ -164,7 +164,7 @@ lemma outputs_le_inputs A (h : ∀ («W» : World L) x y,
 end
 
 variable {ι «u» } {L : Series «u»}
-  {g : Angle} {«R» «S» : ι → Type} [Each CommRing «R»] [Each Finite «R»]
+  {g : Angle} {«R» «S» : TyOn ι} [Each CommRing «R»] [Each Finite «R»]
   [Each CommRing «S»] [Each Finite «S»]
 variable («W» : World L)
 abbrev Base «J» x := W.Has (Probe.tap 0 : Probe L «J» «R») x

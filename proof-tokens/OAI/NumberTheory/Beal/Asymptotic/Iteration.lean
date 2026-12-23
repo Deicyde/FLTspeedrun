@@ -31,7 +31,7 @@ def pack : (ι → Asymptotic v) →ₗ[ℝ] Asymptotic <| tensor «u» v where
     apply iterEq
     simp [mk_const_mul]
 
-theorem pack_mk (f : ι → κ → ℝ) :
+theorem pack_mk (f : ι → FnR κ) :
     pack «u» v («mk» v <| f ·) = «mk» G tensor «u» v ν ik f ik.1 ik.2 :=
   by
   apply iterEq

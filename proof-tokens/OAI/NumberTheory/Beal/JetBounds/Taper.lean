@@ -7,7 +7,7 @@ variable {ι } {«u» : Ultrafilter ι} {L : Series «u»}
   {p} {K : Type} [Field K]
   {I t}
 namespace ProbeCalculus.BProbe
-variable {«X» Y : ι → Type} [Each AddCommGroup «X»] [Each Finite «X»]
+variable {«X» Y : TyOn ι} [Each AddCommGroup «X»] [Each Finite «X»]
   [Each AddCommGroup Y] [Each Finite Y]
 theorem exists_descend {«P» } (hp : P.Ceil t)
     f (hf : Q i Function.Surjective <| f i)
@@ -57,7 +57,7 @@ theorem down_mulBy {m n } [NeZero m] [NeZero n] (hd : m ∣ n)
 end Jets
 
 namespace ProbeCalculus.BProbe
-variable {«X» Y : ι → Type} [Each Finite «X»] [Each AddCommGroup «X»]
+variable {«X» Y : TyOn ι} [Each Finite «X»] [Each AddCommGroup «X»]
   [Each Finite Y] [Each Nonempty Y]
   (g : Q i Y i → «X» i)
 theorem read_finset_sup {α } («S» : Finset α) (p : α → BProbe L I «X») :
@@ -231,7 +231,7 @@ end
 
 open OAI.NumberTheory.Transcendence.Arith 
 -- Kept abstract to help kernel replay performance.
-theorem Coeff.star_merge {ι «u» L «R» } [CommRing «R»] {«X» : ι → Type} [Each CommRing «X»]
+theorem Coeff.star_merge {ι «u» L «R» } [CommRing «R»] {«X» : TyOn ι} [Each CommRing «X»]
     [Each Finite «X»]
     {I } («C» : Coeff «u» ..) {m x y z : BProbe L I «X»} {a : «R»} : m = x ⊔ y → C.star a x = ⊥ →
         C.star a y = z → C.star a m ≤ z :=

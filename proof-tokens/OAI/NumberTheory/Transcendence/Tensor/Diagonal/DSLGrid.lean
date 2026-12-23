@@ -12,7 +12,7 @@ the two copies, and each other cell tests a two-column projection.
 noncomputable section
 namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal
 open  Classical
-structure RealizationLoom {α : Type} {b } (lab : α → Fin b → Bool) (wt : α → ℤ) n m where
+structure RealizationLoom {α : Type} {b } (lab : α → Fin b → Bool) (wt : FnZ α) n m where
   le : b ≤ u m
   Word : Type
   [finite : Finite Word]
@@ -179,7 +179,7 @@ def run : α → Q v State L v := μ a v mk (L.row .., L.col ..) L.valid a ..
 def valid («u» : Q v State ..)  := grid .. |>.Match <| LocalRule.messages F rule L «u»
 
 theorem value x : V slab L value x = ∑ᶠ a, if lab a = x then wt a else 0 := by
-  have auxLemma' {«X» Y } {f : «X» → ℤ} {g : Y → ℤ} {e } (he : Function.Injective e)
+  have auxLemma' {«X» Y } {f : FnZ «X»} {g : FnZ Y} {e } (he : Function.Injective e)
     (hz : ∀ x ∉ Set.range e , f x = 0) (hv : Q y f .. = g y) : ∑ᶠ x, f x = ∑ᶠ y, g y
   rw [← funext hv, ← finsum_mem_range he]
   apply finsum_congr

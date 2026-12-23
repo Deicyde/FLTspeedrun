@@ -75,7 +75,7 @@ variable [Finite «X»] [Nonempty «X»] [Fintype D] [Fintype «J»]
 def bare (s : «J») : Read L.series R.onPage := (if R.live then P.tap s else 0).read ..
 
 /-- Collection on a page, before raising. -/
-def pageRead (f : D → Fin N → ℝ → ℝ) s   :=
+def pageRead (f : D → Fin N → EndR) s   :=
   R.bare s ⊔
     Finset.univ.sup ν i Finset.univ.sup ν j if P.page i j = s then (L.view V P.win i cut .id 0
         <| f i j).read <| R.sig i
@@ -93,26 +93,26 @@ def pages (lower : Bool) : Read L.series R.pageEnv :=
 /-- Profile heard on a particular noise input when requesting a given output profile. -/
 def ear (_R : S.Run «T» L) «u» f :=
   listen W P.level S.h «T» «u» (S.curve «T» «u».1 «u».2.2 |>.slope «u».2.1) f
-def noiseRead «u» (f : ℝ → ℝ) : Read L.series <| R.atom «u» :=
+def noiseRead «u» (f : EndR) : Read L.series <| R.atom «u» :=
   (L.win «u».2.2.val .id 0 <| R.ear «u» f).read R.noise
 def noiseBase : Read L.series R.seedEnv :=
   Read.pi (Read.raise ⊥ <| P.level S.h «T» ·)
-def noises (f : P.Noise → ℝ → ℝ) : Read L.series R.seedEnv :=
+def noises (f : P.Noise → EndR) : Read L.series R.seedEnv :=
   Read.pi ν «u» X R.noiseRead «u» F f «u» raise <| P.level S.h «T» «u»
-def extraMode (_R: S.Run «T» L) («u» : P.Noise) : ℝ → ℝ := S.curve «T» «u».1 «u».2.2 |>.comp «u».2.1
-def winMode (_R : S.Run «T» L) («u» : P.Noise) : ℝ → ℝ := S.curve «T» «u».1 «u».2.2 |>.full
+def extraMode (_R: S.Run «T» L) («u» : P.Noise) : EndR := S.curve «T» «u».1 «u».2.2 |>.comp «u».2.1
+def winMode (_R : S.Run «T» L) («u» : P.Noise) : EndR := S.curve «T» «u».1 «u».2.2 |>.full
 
 /-! ## Combined readings -/
 
 def base : Read L.series R.env := R.pageBase.prod R.noiseBase
 
 /-- One sensor, sending the given profiles. -/
-def send i (f : P.Piece i → ℝ → ℝ) : Read L.series R.env :=
+def send i (f : P.Piece i → EndR) : Read L.series R.env :=
   Finset.univ.sup ν a (L.view W focus «P» i a .id 0 <| f a).read <| R.mix i
-def transcript (f : Q i P.Piece i → ℝ → ℝ)  :=
+def transcript (f : Q i P.Piece i → EndR)  :=
   R.base ⊔ Finset.univ.sup ν i R.send i <| f i
-def full (_R : S.Run «T» L) i (a : P.Piece i) : ℝ → ℝ := S.curve «T» i a |>.full
-def «cap» (_R : S.Run «T» L) i (a : P.Piece i) : ℝ → ℝ := S.curve «T» i a |>.«cap»
+def full (_R : S.Run «T» L) i (a : P.Piece i) : EndR := S.curve «T» i a |>.full
+def «cap» (_R : S.Run «T» L) i (a : P.Piece i) : EndR := S.curve «T» i a |>.«cap»
 
 /-- Full transcript plus complementary readings (excluding the paying pieces). -/
 def padded  := R.transcript R.full ⊔ V R.noises R.extraMode right R.pageEnv
@@ -249,7 +249,7 @@ theorem sIn_tap (hx : W.Sees R.pageBase x) i j :
   rwa [shift_at, sub_neg_eq_add, zero_add, at_slot] at this
 
 variable [Profiles]
-def channel : S.Run «T» L → Bool → D → Fin N → ℝ → ℝ :=
+def channel : S.Run «T» L → Bool → D → Fin N → EndR :=
   names _R lower i S.port «T» i |>.channel W S.curve «T» i F P.core i lower
 
 variable [Fintype D]

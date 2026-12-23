@@ -15,7 +15,7 @@ def weightLog (short : Bool)  := if short then 0 else Real.log 2 / 2
 end Shape
 open Real
 abbrev Qbar := AlgebraicClosure ℚ
-def primeSum (g : Nat.Primes → ℝ)  := ∑ᶠ p , g p * log p.val
+def primeSum (g : FnR Nat.Primes)  := ∑ᶠ p , g p * log p.val
 
 /-- Budget, ex δ and frame size. Uses numerical upper bound
 −2γ − 2 log (2π) < −4.65. -/
@@ -34,7 +34,7 @@ def Global («Local» : LocalPred)  :=
 /-! Convenience lemmas for prime sums and valuations. -/
 
 open Real 
-structure HasPrimeSum (f : Nat.Primes → ℝ) x  where
+structure HasPrimeSum (f : FnR Nat.Primes) x  where
   fin : f.HasFiniteSupport
   eq : primeSum f = x
 

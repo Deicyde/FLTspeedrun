@@ -11,7 +11,7 @@ variable {«B»} [Field «B»] [CharZero «B»] {«p» }
   {«L» : LocalModel «B» «p»} {I a d f} [Bose]
   {Ω : World L.series}
 omit [Bose] in
-def Low a d  (f : ℝ → ℝ)  := Q r OVal r → r * C F f r a ≤ d
+def Low a d  (f : EndR)  := Q r OVal r → r * C F f r a ≤ d
 local notation "p" => (Probe.tap <| up a : L.Screen I Shape.id)
 local notation "ΣK" "P" => L.raster I Shape.id a f
 lemma has_low_congr (hf : Radial a f) {c} (hc : Score «L» c d) (he : Low a d f)

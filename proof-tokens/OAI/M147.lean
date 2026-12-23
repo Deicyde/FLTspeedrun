@@ -155,7 +155,7 @@ lemma covering (hpnt : PrimeEstimate.Result) {N } (f : Fin N → ℝ)
       ∃ «T» ≥ 0, ∀ y : Fin N → ℝ, ∃ x ∈ Set.Icc 0 «T»,
         Q i Close ε F log V «P» i val x <| y i
   have auxLemma (hpnt : PrimeEstimate.Result) {δ } (hδ )
-    {ι } [Fintype ι] (L : ι → ℝ) (hL : Q i OVal L i) d «R» :
+    {ι } [Fintype ι] (L : FnR ι) (hL : Q i OVal L i) d «R» :
     ∃ p : Nat.Primes, «R» ≤ log p.val ∧ Q i Close δ F L i F log p.val d
   obtain ⟨c, hc, hc'⟩ := hpnt.exists_prime
   have hfact i : Fact _ := ⟨hL i⟩
@@ -507,7 +507,7 @@ lemma finitePart_mean «S» (f : FinPlace K → ℝ) :
     simp [show v ∉ «S» from h]
 
 /-- A function supported over `P`. -/
-def primePart («P» : Finset Nat.Primes) (f : Nat.Primes → ℝ) : Place K → ℝ
+def primePart («P» : Finset Nat.Primes) (f : FnR Nat.Primes) : Place K → ℝ
   | .inf _ => 0
   | .fin v => if v.resPrime ∈ «P» then f v.resPrime else 0
 
@@ -1272,7 +1272,7 @@ lemma selection (hpnt : PrimeEstimate.Result) (hS : ∀ v ∉ «S», V s.flag v 
   refine ⟨p, hp, m, a, hB' a (ν i le_max_right .. |>.trans <| hlo i) hz,
     ⟨{ «P» with cost := ν «V» P.cost «V» |>.trans J }⟩⟩
   nlinarith
-variable {ι : Type} (n : ι → ℝ)
+variable {ι : Type} (n : FnR ι)
 
 /-- Error factor including the cooling expense coefficient `C`. -/
 def charge «S» H «C»   := 2 + ∑ v ∈ «S», n v + fee v  H n v + «C»
@@ -1285,7 +1285,7 @@ to the neutral taps; `cdisc` to discounted taps; `wf` to flagged taps.
 Cooling scales `r` may be zero off the denominators. -/
 lemma balance {«S» H «V» }
     (hSH: Disjoint «S» H) (hSV: «S» ⊆ «V») (hHV: H ⊆ «V») {c c0 cdisc «fee» «C» L ε}
-        {«w» wf w0 r: ι → ℝ} :
+        {«w» wf w0 r: FnR ι} :
         OVal ε → 1 ≤ L → C c0 c * L ≤ ε → ∑ v ∈ «V», n v * C c F «w» v ≤ cdisc - c + «fee» + ε →
         (Local v «S» «w» v ≤ wf v) → (Local v H «w» v ≤ w0 v) → (Q v Z r v) → (Q «W» ∑ v ∈ «W», n v
         * r v ≤ «C» * L) → (∀ v ∉ «S», v ∉ H → «w» v ≤ r v * c0 + C 1 F r v * c) → ∑ v ∈ «S», n v *
@@ -1295,7 +1295,7 @@ lemma balance {«S» H «V» }
   have hδ := V le_div_iff₀ F zero_lt_one.trans_le hL mpr hgap
   have := hδ.trans <| div_le_self hε.le hL
   let g v := n v * C c F «w» v
-  have inside A (f : ι → ℝ) (hf : Local v A «w» v ≤ f v) :
+  have inside A (f : FnR ι) (hf : Local v A «w» v ≤ f v) :
       fee v  A n v * C c0 F f v ≤ fee v  A g v + (fee v  A n v) * ε
   rw [Finset.sum_mul, ← Finset.sum_add_distrib]
   apply Finset.sum_le_sum

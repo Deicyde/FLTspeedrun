@@ -73,7 +73,7 @@ def prod  («M» : Layout «S» Y) : Layout «S» <| «X» × Y where
     obtain ⟨y,hy⟩ := M.glue a.2 _
     use (x,y), ν s mk F hx s hy s
 
-def pi {A : I → Type} (L : Q i Layout «S» <| A i) : Layout «S» <| Q i A i where
+def pi {A : TyOn I} (L : Q i Layout «S» <| A i) : Layout «S» <| Q i A i where
   rel s a b := Q i L i |>.rel s _ <| b i
   equivalence s :=
     ⟨μ a i L i |>.refl ..,
@@ -117,7 +117,7 @@ theorem rel_prod s a b :
     V L.prod «M» rel s a b ↔ L.rel s a.1 b.1 ∧ M.rel s a.2 b.2 := Iff.rfl
 
 @[simp]
-theorem rel_pi {A : I → Type} Ls (s : «S») (a b : Q i A i) :
+theorem rel_pi {A : TyOn I} Ls (s : «S») (a b : Q i A i) :
     V pi Ls rel s a b ↔ Q i Ls i |>.rel s F a i <| b i := Iff.rfl
 
 @[simp]
@@ -156,7 +156,7 @@ end Layout
 /-! ## Tensor products -/
 
 def tmul [Mul K] («T» : «X» → K) (U : Y → K) : «X» × Y → K := ν p «T» p.1 * U p.2
-variable [Fintype I] {A : I → Type}
+variable [Fintype I] {A : TyOn I}
 def tpi [CommMonoid K] («T» : Q i A i → K) : (Q i A i) → K :=
   ν x ∏ i, «T» i F x i
 abbrev tpow [CommMonoid K] («T» : «X» → K) n : (Fin n → «X») → K := tpi k «T»

@@ -62,7 +62,7 @@ theorem socketCharge_sparse [Fintype Y] {sock : «X» → Port → Socket K}
   ext ; simp  [pulse,  postAt_apply]
   grind
   have auxLemma {D A } [Fintype D]
-    (f : D → A → ℤ) {g } (hg : Function.Involutive g) (h : Q d f F g d = - f d) :
+    (f : D → FnZ A) {g } (hg : Function.Involutive g) (h : Q d f F g d = - f d) :
     S d f d = 0
   have : - S d f d = S d f d
   simpa [h] using Equiv.sum_comp G Function.Involutive.toPerm g hg f

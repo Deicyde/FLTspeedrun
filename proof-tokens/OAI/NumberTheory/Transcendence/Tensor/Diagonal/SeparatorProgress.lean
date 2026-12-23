@@ -150,7 +150,7 @@ theorem degree_coarsen «G» (p : «V» → I) (f : I → I) i :
   grind
 
 omit [DecidableEq I] in
-theorem layer m (a : I → ℕ) (ha : Q i a i ≤ m) :
+theorem layer m (a : FnN I) (ha : Q i a i ≤ m) :
     S i a i = ∑ t ∈ range m, (univ.filter (t < a ·)).card := by
   simp_rw [card_filter]
   rw [sum_comm]
@@ -244,7 +244,7 @@ theorem iterates «G» n (hn : Function.Injective n)
     (hs : ∀ t < 4096*b, E f Step «G» F p t «Q» f ∧ p u t = (f <| p t ·))
     {a K}: 2*a ≤ «Q» → 4 * «Q» ≤ eK b → 1025^ M 4096 b * u M «Q» 4 ≤ K →
         Cut «G» n F p M 4096 b a K:= by
-  have auxLemma (x : ℕ → ℕ) «F» b
+  have auxLemma (x : FnN ℕ) «F» b
     (h : ∀ i < 4096 * b, x i + 4096 * x u i ≤ 4096 * x i + «F») :
     eK b * C F x M 4096 b «F» ≤ x 0
   let := (x · - «F»)

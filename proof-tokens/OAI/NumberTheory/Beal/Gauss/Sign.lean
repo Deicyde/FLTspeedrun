@@ -279,7 +279,7 @@ theorem anorm_tpi {«J» } [Fintype «J»] [DecidableEq «J»] σ
   simp [anorm, Fintype.prod_sum]
 
 /-- Archimedean hypothesis on a polynomial tensor. -/
-def PolyArch i («P» : «X» → MvPolynomial «ν» A) (r : (K →+* ℂ) → «ν» → ℝ) («M» : _ → ℝ) :=
+def PolyArch i («P» : «X» → MvPolynomial «ν» A) (r : (K →+* ℂ) → FnR «ν») («M» : _ → ℝ) :=
   R σ z (Q j ‖z j‖ = Real.exp G r F σ.comp i j) →
     anorm σ z «P» ≤ Real.exp w «M» σ.comp i
 
@@ -303,7 +303,7 @@ variable {K A «ν»} [Field K] [NumberField K] [Field A]
 def Params.radius (d : Params K «ν») σ j :=
   (d.w₁ σ j - d.w j + d.q * (d.w₂ σ j - d.w j)) / d.t
 variable («S» : System i)
-abbrev Profile («ν» : Type) := PriceAt S.B → («ν» → ℝ) → ℝ
+abbrev Profile («ν» : Type) := PriceAt S.B → FnR «ν» → ℝ
 
 /-- product formula inequality anchored at `c` (typically the distinguished cold price).
 The profile `f` specifies prices at different weights. -/
@@ -438,7 +438,7 @@ end Core
 
 open   OAI.NumberTheory.Transcendence.Tensor
 variable {A «B» K «ν» «X» : Type} [Field A] [Field «B»] [Field K] [NumberField K]
-def signed {«R» : Type} [Neg «R»] (s : «ν» → Bool) (z : «ν» → «R») : «ν» → «R» :=
+def signed {«R» : Type} [Neg «R»] (s : FnB «ν») (z : «ν» → «R») : «ν» → «R» :=
   ν j if s j then -z j else z j
 
 section
@@ -502,13 +502,13 @@ end
 
 variable [Fintype «X»] {«J» : Type} [Fintype «J»] {i : K →+* A}
 def SignArch i («P» : «X» → MvPolynomial «ν» A)
-    (r : (K →+* ℂ) → «ν» → ℝ) («M» : _ → ℝ) (sign : «J» → «ν» → Bool) :=
+    (r : (K →+* ℂ) → FnR «ν») («M» : _ → ℝ) (sign : «J» → FnB «ν») :=
   R σ z (Q j ‖z j‖ = Real.exp G r F σ.comp i j) →
     ∏ j, anorm σ G signed F sign j z «P» ≤ Real.exp M F Fintype.card «J» w «M» σ.comp i
 
 theorem Core.pf_sign [Finite «ν»] [Nonempty «J»] {«S» : System i} (hs : Core «S»)
     L {«P» : «X» → MvPolynomial ..} (hP : «P» ≠ 0) (hi : Q x «P» x ∈ intPoly ..)
-    {d «M»} {sign : «J» → «ν» → Bool} (ha : SignArch i «P» d.radius «M» sign) :
+    {d «M»} {sign : «J» → FnB «ν»} (ha : SignArch i «P» d.radius «M» sign) :
     PolynomialFormula «S» d «M» G S.polyProf L «P» <| S.polyProf L «P» S.cold d.w := by
   classical
   let «R» j := reflect F sign j ∘ «P»

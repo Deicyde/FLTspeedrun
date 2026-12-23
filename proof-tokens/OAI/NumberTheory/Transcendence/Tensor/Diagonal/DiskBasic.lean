@@ -147,7 +147,7 @@ theorem Panel.rename {n } {terminal : «V» → Option F Fin n}
 Given a family of maps with marked stubs, and a wiring of those stubs (an
 involution of the combined stub set, again with fixed points allowed), join
 the maps to a single map by connecting as indicated. -/
-variable {I : Type} {«V» «B» : I → Type}
+variable {I : Type} {«V» «B» : TyOn I}
     («G» : (i : I) → Map F «V» i) (stub : (i : I) → «B» i → Dart F «V» i)
     (hinj : Q i Function.Injective F stub i) (hfix : R i s V «G» i flip G stub i s = stub i s)
     (φ : Sigma «B» → Sigma «B») (hinv : Function.Involutive φ)
@@ -368,7 +368,7 @@ theorem Subs.unique {t }
   | replace _ _ h₂ => simp [h₂]
 end
 
-variable {I : Type} {«k» : I → ℕ}
+variable {I : Type} {«k» : FnN I}
     («W» : Q i Window b F «k» i)
     (φ hinv)
 

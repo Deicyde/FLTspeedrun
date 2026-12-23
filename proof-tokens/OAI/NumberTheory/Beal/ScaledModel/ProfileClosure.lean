@@ -138,7 +138,7 @@ support of the target profile each input profile, shifted by the valuation
 of its nonzero coefficient, dominates the target.
 No separate typing hypothesis on the output is needed. -/
 theorem linearCombination s (a : ι → K)
-    {x : ι → W.Val _} {f : ι → ℝ → ℝ} : (Local i s L.RealizesProfile «W» c F f i <| x i) →
+    {x : ι → W.Val _} {f : ι → EndR} : (Local i s L.RealizesProfile «W» c F f i <| x i) →
         (R j ω y j ω = fee i  s a i * x i j ω) → (Local i s Radial 0 <| f i) → Radial 0 g →
         (Local i s a i ≠ 0 → Q r OVal r → OVal g r →
       g r ≤ f i r + κ * -Real.log w v.abv a i / r) → L.RealizesProfile «W» c g y := by
@@ -174,7 +174,7 @@ theorem linearCombination s (a : ι → K)
   grind
 
 /-- Piece together windows. -/
-theorem of_cover {s : Finset ι} {f : ι → ℝ → ℝ} : (Local i s L.RealizesProfile «W» c F f i x) →
+theorem of_cover {s : Finset ι} {f : ι → EndR} : (Local i s L.RealizesProfile «W» c F f i x) →
     (Local i s Radial 0 <| f i) → Radial 0 g → (Q r OVal r → ∃ i ∈ s, g r ≤ f i r) →
     L.RealizesProfile «W» c g x :=
   by

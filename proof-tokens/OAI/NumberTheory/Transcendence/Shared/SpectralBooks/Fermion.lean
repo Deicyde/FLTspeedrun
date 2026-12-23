@@ -54,7 +54,7 @@ abbrev MinusStates s := ↥ F states C B «E» H   M 2 s
 
 /-- The integral coefficient of the field supercommutator, with both sums
 over their allowed intermediate energies. The multiplier vanishes for `a>L`. -/
-def CoefficientIdentity («C» : State → State → ℤ) (Y : ModeMatrix)  :=
+def CoefficientIdentity («C» : State → FnZ State) (Y : ModeMatrix)  :=
   ∀ (H «E» : ℕ) s (i j : Label H) (_ : i.val.card = j.val.card)
     (α β : ↥ F states «E»),
     let := order F weight i.val <| weight j.val
@@ -164,7 +164,7 @@ end
 /-! # Pascal minors in the integral fermion pairing -/
 /-- Minor on increasing lists of occupied modes, extended by zero when the
 lists have different cardinalities. -/
-noncomputable def stateMinor (f : ℕ → ℕ → ℤ) (I «J» : Finset ℕ)  :=
+noncomputable def stateMinor (f : ℕ → FnZ ℕ) (I «J» : Finset ℕ)  :=
   if h : J.card = I.card then
     (Matrix.of μ i j f G I.orderEmbOfFin rfl i <| J.orderEmbOfFin h j).det
   else 0
@@ -518,7 +518,7 @@ theorem mixedNormal_coeff side l α β b :
     have cond «P» [Decidable «P»] (x y : ℤ) :
         (if «P» then x+y else 0) = (if «P» then x else 0) + if «P» then y else 0
     grind
-    have dist «P» [Decidable «P»] s (f : ℕ → ℤ) :
+    have dist «P» [Decidable «P»] s (f : FnZ ℕ) :
         (if «P» then ∑ r ∈ s, f r else 0) = ∑ r ∈ s, if «P» then f r else 0
     simp
     simp only [creationCoeff, annihilationCoeff, ← single_eq_C_mul_T]

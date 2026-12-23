@@ -6,7 +6,7 @@ namespace OAI.NumberTheory.Beal.ProbeCalculus.SectorTap
 open Cone Filter NumberField Real
 /-- A residual length certificate. -/
 structure Residual {K : Type} [Field K] [NumberField K] {A : Type} [Fintype A]
-    («B» : Matrix A A <| 𝓞 K) (h «w» : A → ℝ) (len : (K →+* ℂ) → A → ℝ) where
+    («B» : Matrix A A <| 𝓞 K) (h «w» : FnR A) (len : (K →+* ℂ) → FnR A) where
   /-- Specifies the earlier rows. -/
   rank : A → ℕ
   /-- Lower-triangular operations furnishing small residuals. -/
@@ -72,12 +72,12 @@ theorem sweep_basis : tail d atTop ∃ b : Basis (K →+* ℂ) ℤ _,
     <| mul_le_mul_of_nonneg_right hd' V exp_pos _ le
 end
 /-- Pair the two integers k and −(k+1) at each distance from the central cut. -/
-def bin : ℤ → ℕ := Int.rec id id
+def bin : FnN ℤ := Int.rec id id
 def charge s n   := s + log 2 + u F bin n * exp (-s)
 
 theorem tap_floor_bound {ι «u» } L
     {«X» } [Fintype «X»] [Nonempty «X»] {«E» «J» a b s } (hab : a ≤ b) (hs : Z s) (z : «X» → ℂ) :
-        E.Typed «J» z → 𝔼 x, ‖z x‖^2 ≤ exp s ^ 2 → let f : ι → «X» → ℤ := μ _ x ⌊ V z x re +
+        E.Typed «J» z → 𝔼 x, ‖z x‖^2 ≤ exp s ^ 2 → let f : ι → FnZ «X» := μ _ x ⌊ V z x re +
         V z x im ⌋
     (Read.tap F up b f : Read L k «E»).Bound G Read.tap F up a f
       <| Asymptotic.const «u» <| J.mass * C b a * B s 7 := by
@@ -252,7 +252,7 @@ theorem literal_bound L {«E» «J» t q } (ht : Q a t ≤ h a) (hq : Z q) {y : 
   simpa only [«R», World.sees_tap] using fun mk hx hy => mk hx hy.map _
 end Residual
 variable {K} [Field K] [NumberField K] {A} [Fintype A]
-  {«B»} {h : A → ℝ}
+  {«B»} {h : FnR A}
   {ι} {«u» : Ultrafilter ι} [Fact (¬ CountableInterFilter u.toFilter)] {L «X» Y} [Finite «X»]
       [Nonempty «X»] [Finite Y] [Nonempty Y]
   {c t H δ «E» «F»}

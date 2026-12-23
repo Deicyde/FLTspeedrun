@@ -270,13 +270,13 @@ end
 local notation "L" => L.μShape I «S» 1
 variable («μ») [Spectrum «μ»] {ε}
 section
-variable (hf : Radial a f) («p» : (ℝ → ℝ) → Prop)
+variable (hf : Radial a f) («p» : EndR → Prop)
 include hf
 /-- If countably many witnesses cover a target profile from below in
 the pointwise-sup sense (overshooting is allowed), some finite supremum
 approximates it from below in defect. -/
 lemma approx_of_countable (hsup : ∀ {g h}, Radial a g → Radial a h → «p» g → «p» h → «p» (g ⊔ h))
-    {α : Type*} [Countable α] [Nonempty α] (g : α → ℝ → ℝ) : (Q i Radial a F g i ∧ «p» F g i) →
+    {α : Type*} [Countable α] [Nonempty α] (g : α → EndR) : (Q i Radial a F g i ∧ «p» F g i) →
         (Q r OVal r → Q t a < t → t < f r → E i t ≤ g i r) → OVal ε → E j Radial a j ∧ «p» j
         ∧ cost «μ» f j ≤ ε :=
   by

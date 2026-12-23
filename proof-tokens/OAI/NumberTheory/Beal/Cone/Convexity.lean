@@ -45,7 +45,7 @@ theorem Encodes.map (h : b.Encodes f) p : b.map p |>.Encodes f := by
   simpa using map_mono hb p
   exact names x y r hV x y (r _ · rfl)
 
-theorem encodes_pi {I : Type} [Finite I] {Y : I → Type} {f : «X» → Q i Y i}
+theorem encodes_pi {I : Type} [Finite I] {Y : TyOn I} {f : «X» → Q i Y i}
     (h : Q i b.Encodes (f · i)) : b.Encodes f := by
   choose «V» hb hV using h
   refine receipt F .join «V» J names x y r funext ν i hV i x y ν a r ..
@@ -75,7 +75,7 @@ theorem Sep.prod {c : Body L Y} (h : b.Sep) («k» : c.Sep) :
     b.comap Prod.fst + c.comap Prod.snd |>.Sep :=
   h.encodes_comap Prod.fst |>.add_right _ |>.pair <| k.encodes_comap Prod.snd |>.add_left _
 
-theorem sep_pi {I } [Fintype I] {Y : I → Type} [Each Finite Y]
+theorem sep_pi {I } [Fintype I] {Y : TyOn I} [Each Finite Y]
     {b : Q i Body L _} (h : Q i b i |>.Sep) :
     (S i V b i comap fun x : Q i Y i => x i).Sep := by
   apply encodes_pi
@@ -334,7 +334,7 @@ class Costs  where
     : Slide t b₀ b₁ bm → t ∈ Set.Icc 0 1 → bm.ord ≤ C 1 t * b₀.ord + t * b₁.ord
 
 /-- Convex function bounded above far right. -/
-theorem antitone_of_convex_bdd {f : ℝ → ℝ} : ConvexOn ℝ Set.univ f → atTop.IsBoundedUnder (·
+theorem antitone_of_convex_bdd {f : EndR} : ConvexOn ℝ Set.univ f → atTop.IsBoundedUnder (·
     ≤ ·) f → Antitone f :=
   by
   intro hf hb x y hxy

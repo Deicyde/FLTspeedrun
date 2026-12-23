@@ -4,7 +4,7 @@ noncomputable section
 namespace OAI.NumberTheory.Beal.ProbeCalculus
 open OAI.NumberTheory.Beal.Cone Filter
 variable {ι «u»} {L : Series «u»} 
-  {«X» Y  : ι → Type}
+  {«X» Y  : TyOn ι}
   {A : Each Env «X»} {«B» : Each Env Y}
   {D } [Each Finite D] [Each Nonempty D]
   {H } [Each Finite H] [Each Nonempty H]
@@ -82,7 +82,7 @@ theorem cost_right (A : Each Env «X») («S» : Read L «B») : V S.right A cos
 end Read
 
 section Pi
-variable {κ} [Fintype κ] {«X» : κ → ι → Type}
+variable {κ} [Fintype κ] {«X» : κ → TyOn ι}
   [R j i Finite G «X» j i] [R j i Nonempty G «X» j i]
   {A : R j i Env G «X» j i}
 abbrev ProbeRequest.pi (p : Q j ProbeRequest L <| «X» j) : ProbeRequest L ν i Q j «X» j i :=

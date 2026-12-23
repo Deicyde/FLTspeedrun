@@ -135,7 +135,7 @@ structure Kit.Refines (U L : Kit b D) extends U.toKnit.Proj L.toKnit where
   wt r : L.wt F forget r = U.wt r
   bijective x : Function.Bijective <| toProj.cfg (x := x)
 namespace Kit.Refines
-variable {I} [Fintype I] {b : I → ℕ} {U L : Q i Kit F b i D}
+variable {I} [Fintype I] {b : FnN I} {U L : Q i Kit F b i D}
 
 theorem value (p : Q i U i |>.Refines <| L i) «C» x j :
     bundleValue U «C» x j = bundleValue L «C» x j := by
@@ -264,7 +264,7 @@ theorem lift_weight {c : L.Cfg x} : L.weight c ≠ 0 → E «u» L.proj.cfg «u�
   have : IsEmpty {«u» // L.proj.cfg «u» = c} := ⟨ν «u» hnone «u».1 «u».2⟩
   exact h <| finsum_of_isEmpty _
 
-theorem sigma_decompose {«X» : Type} {Y : «X» → Type}
+theorem sigma_decompose {«X» : Type} {Y : TyOn «X»}
     (g : «V» → Sigma Y) {f : «V» → «X»} (hf : Q v (g v).1 = f v) :
     ∃ s : Q v Y <| f v, g = (⟨_, s ·⟩) := funext hf ▸ .intro _ rfl
 
@@ -306,7 +306,7 @@ end Deck
 open Classical
 
 variable {I : Type} [Fintype I]
-  {«X» Y : I → Type} [Each Fintype «X»] [Each Fintype Y]
+  {«X» Y : TyOn I} [Each Fintype «X»] [Each Fintype Y]
 
 theorem Grammar.sum_pi_fiber {«R» } [AddCommMonoid «R»]
     (π : Q i Y i → «X» i) (g : _ → «R») :
@@ -318,11 +318,11 @@ theorem Grammar.sum_pi_fiber {«R» } [AddCommMonoid «R»]
         x i}) ≃ Q i Y i).sum_comp, Fintype.sum_sigma]
   rfl
 
-def CostGate.coeff : CostGate D → ℤ → (D → ℤ) → ℝ :=
+def CostGate.coeff : CostGate D → ℤ → FnZ D → ℝ :=
   names «C» j q if C.Accept j q then 2 ^ C.exponent j q else 0
 
 /-- Regroup the bundle value by structural configurations. -/
-theorem Deck.bundle_eq {b : I → ℕ} (L : Q i Deck ..) («C» : CostGate D)
+theorem Deck.bundle_eq {b : FnN I} (L : Q i Deck ..) («C» : CostGate D)
     (x : Q i Fin F b i → Bool) j :
     bundleValue (L · |>.full) «C» x j =
       ∑ c : Q i L i |>.Cfg <| x i,
@@ -383,7 +383,7 @@ theorem Bal.count_eq [DecidableEq «X»] {sock : «X» → Port → Socket K}
 /-- Matching on an index set. -/
 def Fits (φ : I → I) (s : I → Socket K)  := Q i s F φ i = V s i swap
 namespace Window
-variable {«k» : I → ℕ}
+variable {«k» : FnN I}
 open Map (embedDart)
 variable {n } («w» : Window b n)
 
@@ -396,7 +396,7 @@ theorem flip_out {d } : d ∉ Set.range w.stub →
       simpa [w.fixed] using congrArg w.G.flip h
 
 /-- Type of stubs, given family of window arities. -/
-abbrev Stubs («k» : I → ℕ) := (i : I) × Fin F «k» i
+abbrev Stubs («k» : FnN I) := (i : I) × Fin F «k» i
 variable («w» : Q i Window b F «k» i)
 
 /-- Vertices of a family of windows. -/
@@ -453,7 +453,7 @@ end Window
 namespace Grammar.Zipper
 open Window
 
-variable {«T» : Type} {«k» : «T» → ℕ} («w» : Q t Window b F «k» t)
+variable {«T» : Type} {«k» : FnN «T»} («w» : Q t Window b F «k» t)
   (edge : Q t Fin F «k» t → Socket K)
 
 /-- All records of a given window type. A record *is* a type-vertex pair. -/
@@ -606,7 +606,7 @@ theorem injective_sock (hf : Injective f) (hs : Injective <| stubs edge f) :
 end Grammar.Zipper
 /-! ### Factorization of numerical values -/
 namespace Window
-variable {«k» : I → ℕ} («w» : Q i Window b F «k» i)
+variable {«k» : FnN I} («w» : Q i Window b F «k» i)
 open Classical
 
 /-- One outgoing symbol per stub suffices. The incoming symbol is read
@@ -790,7 +790,7 @@ theorem card_lists [Finite «X»] {f : Y → I → List «X»} (hf : Injective f
   simpa [enc, Finset.sum_add_distrib] using hn y
 
 /-- Count tuples of soups with bounded total length. -/
-theorem card_soups {«Z» : I → Type} [Each Finite «Z»]
+theorem card_soups {«Z» : TyOn I} [Each Finite «Z»]
     {m } (hm : Q i Nat.card F «Z» i ≤ m) {f : Y → Each Multiset «Z»} (hf : Injective f)
     {n } (hn : Q y S i X f y i card ≤ n) : Nat.card Y ≤ B m 2^ B n F Fintype.card I := by
   let key i  := Finite.equivFin _ |>.toEmbedding.trans <| Fin.castLEEmb <| hm i

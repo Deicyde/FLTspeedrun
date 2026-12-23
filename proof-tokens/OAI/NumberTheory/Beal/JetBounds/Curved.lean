@@ -5,7 +5,7 @@ namespace OAI.NumberTheory.Beal
 section
 open ProbeCalculus  Filter
 variable {ι «u» } {L : Series «u»} {I}
-  {«X» : ι → Type} [Each CommRing «X»] [Each Finite «X»]
+  {«X» : TyOn ι} [Each CommRing «X»] [Each Finite «X»]
   {«P» «Q» : BProbe L I «X»}
   {κ} {s : Finset κ}
 namespace ProbeCalculus.BProbe
@@ -15,7 +15,7 @@ theorem Stable.sup (h : P.Stable) (h' : Q.Stable) : «P» ⊔ «Q» |>.Stable :=
   ν c pull_sup .. |>.trans_le <| sup_le_sup F h c <| h' c
 theorem stable_finset_sup {p: κ → BProbe L I «X»} (h: Local i s V p i Stable) : s.sup p |>.Stable :=
   ν c pull_finset_sup .. |>.trans_le <| Finset.sup_mono_fun μ i hi h i hi c
-theorem Stable.pull {Y : ι → Type} [Each CommRing Y] [Each Finite Y]
+theorem Stable.pull {Y : TyOn ι} [Each CommRing Y] [Each Finite Y]
     (h : P.Stable) (f : Q i Y i →+* «X» i) : P.pull (f · |>.toAddMonoidHom) |>.Stable := by
   intro c
   apply le_trans _ <| pull_mono _ <| h ν i f i <| c i
@@ -264,7 +264,7 @@ end
 open ProbeCalculus Cone   
 variable {ι } {«u» : Ultrafilter ι} {L : Series «u»} {I }
 namespace ProbeCalculus.BProbe
-variable {«X» Y «Z» : ι → Type} [Each Finite «X»] [Each AddCommGroup «X»]
+variable {«X» Y «Z» : TyOn ι} [Each Finite «X»] [Each AddCommGroup «X»]
   [Each Finite Y] [Each AddCommGroup Y]
   [Each Finite «Z»] [Each Nonempty «Z»]
 /-- Reading a bounded probe on an atomic alphabet. -/
@@ -313,7 +313,7 @@ open ProbeCalculus.BProbe
 variable {p } {b : Budget p}
    {t «E» f g «k» }
 namespace Curved
-variable {«X» Y : ι → Type} [Each Finite «X»] [Each AddCommGroup «X»]
+variable {«X» Y : TyOn ι} [Each Finite «X»] [Each AddCommGroup «X»]
   [Each Finite Y] [Each AddCommGroup Y]
   {«P» : Strip b → BProbe L I «X»}
 theorem pull (h : Curved «P») (e : Q i Y i →+ «X» i) : Curved ν g «P» g |>.pull e := by
@@ -323,7 +323,7 @@ theorem pull (h : Curved «P») (e : Q i Y i →+ «X» i) : Curved ν g «P» g
   exact h hc _
 
 /-- Read cost saturation extends from tiny rectangles. -/
-theorem cost_sat {«Z» : ι → Type} [Each Finite «Z»] [Each Nonempty «Z»]
+theorem cost_sat {«Z» : TyOn ι} [Each Finite «Z»] [Each Nonempty «Z»]
     (h: Curved «P») c (y: Q i «Z» i → «X» i): OVal «E» → (Q g («P» g |>.read y).cost
         ≤ scale «u» I M c g.area) → (∀ g {D t},Period p D → g.Flat D t → g.Low «E» →
       scale «u» I M c g.area ≤ («P» g |>.read y).cost) → g.Simple → («P» g |>.read y).cost

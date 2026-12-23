@@ -296,12 +296,12 @@ structure NameScheme «M» where
   card : Nat.card alphabet ≤ B «M» 2^10
   test : Env alphabet → Bool → Prop
   name : alphabet → Fin «M»
-  valid {«V» : Type} [Finite «V»] («G» : Map «V») (root : «V» → Bool)
+  valid {«V» : Type} [Finite «V»] («G» : Map «V») (root : FnB «V»)
     : Nat.card «V» ≤ «M» → (∃! v, root v = true) → G.Preconn → ∃! c, Q v test G G.env c v <| root v
-  sound {«V» : Type} [Finite «V»] («G» : Map «V») (root : «V» → Bool) (hr : ∃! v, root v = true)
+  sound {«V» : Type} [Finite «V»] («G» : Map «V») (root : FnB «V») (hr : ∃! v, root v = true)
     c (hc : Q v test G G.env c v <| root v) :
     G.Preconn ∧ Injective (name <| c ·) ∧ Nat.card «V» ≤ «M»
-  rooted {«V» : Type} [Finite «V»] («G» : Map «V») (root : «V» → Bool)
+  rooted {«V» : Type} [Finite «V»] («G» : Map «V») (root : FnB «V»)
     c : (Q v test G G.env c v <| root v) → «V» → E «w» root «w» = true
 attribute [instance] NameScheme.finite
 /-- Provides every vertex the total of local contributions. -/
@@ -312,11 +312,11 @@ structure SumScheme «M» «B» where
   test : Env alphabet → Bool → ℕ → Prop
   total : alphabet → ℕ
 
-  valid {«V» : Type} [Finite «V»] («G» : Map «V») (root : «V» → Bool)
+  valid {«V» : Type} [Finite «V»] («G» : Map «V») (root : FnB «V»)
     (hm : Nat.card «V» ≤ «M») (hr : ∃! v, root v = true) (hg : G.Preconn)
-    (wt : «V» → ℕ) : (Q v wt v ≤ «B») → ∃! c, Q v test G G.env c v F root v <| wt v
-  sound {«V» : Type} [Fintype «V»] («G» : Map «V») (root : «V» → Bool)
-    (hr : ∃! v, root v = true) (wt : «V» → ℕ)
+    (wt : FnN «V») : (Q v wt v ≤ «B») → ∃! c, Q v test G G.env c v F root v <| wt v
+  sound {«V» : Type} [Fintype «V»] («G» : Map «V») (root : FnB «V»)
+    (hr : ∃! v, root v = true) (wt : FnN «V»)
     c (hc : Q v test G G.env c v F root v <| wt v) v :
     total F c v = S «u» wt «u»
 attribute [instance] SumScheme.finite

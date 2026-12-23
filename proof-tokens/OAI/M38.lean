@@ -506,7 +506,7 @@ theorem structural j v :
 /-! ## Combining local checks  -/
 
 abbrev «Local» := Socket E.Color ⊕ Token s
-def check  : E.Local → ℤ := Sum.elim G socketCharge (E.socket ∘ E.tile) r <| E.token r
+def check  : FnZ E.Local := Sum.elim G socketCharge (E.socket ∘ E.tile) r <| E.token r
 def Good m := Q c Jobs.total (E.check · c) m ≤ 0
 
 theorem good_iff m : E.Good m ↔ E.Balanced m ∧ E.TokensPass m := by
@@ -557,7 +557,7 @@ set_option exponentiation.threshold 6000
 
 /-! ### Row statistics -/
 
-theorem total_at {«X» «C» : Type} (q : «X» → «C» → ℤ) m c :
+theorem total_at {«X» «C» : Type} (q : «X» → FnZ «C») m c :
     Jobs.total q m c = Jobs.total (q · c) m := by simp [Jobs.total_apply,
       Pi.multiset_sum_apply]
 namespace Stage
@@ -801,7 +801,7 @@ theorem any_tile {«X» } {c : Codec «X»} (f : E.Tile → «X») :
     c.Easy F «w» s E.rowCodec.src 1 (f <| E.tile ·) := by
   simpa only [Nat.mul_zero] using E.tile_easy.gate_easy  E.tile_len f
 
-theorem any_amount (f : E.Tile → ℤ) :
+theorem any_amount (f : FnZ E.Tile) :
     Digits F «w» s E.rowCodec.src 1 (f <| E.tile ·) := by
   simpa only [Nat.mul_zero] using E.tile_easy.gate_digits E.tile_len f
 

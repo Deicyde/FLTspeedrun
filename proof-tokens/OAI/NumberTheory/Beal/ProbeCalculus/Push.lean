@@ -6,7 +6,7 @@ noncomputable section
 namespace OAI.NumberTheory.Beal.ProbeCalculus
 open Cone Filter
 variable {ι «u»} {L : Series «u»} {«W» : World L}
-  {«X» Y «Z» : ι → Type} [Each Finite «X»] [Each AddCommGroup «X»]
+  {«X» Y «Z» : TyOn ι} [Each Finite «X»] [Each AddCommGroup «X»]
   [Each Finite Y] [Each AddCommGroup Y]
   [Each Finite «Z»] [Each AddCommGroup «Z»]
   {I a}

@@ -147,7 +147,7 @@ lemma val_le_of_entry_le {«T» b } (h : Q x logBot w v «T» x ≤ b) :
   simpa [«E», P.val_smul, P.val_delta] using h x
 
 open OAI.NumberTheory.Transcendence.Tensor Filter Topology
-variable {A : Type} [Field A] {I : Type*} {«F» : I → Type} [Each Field «F»]
+variable {A : Type} [Field A] {I : Type*} {«F» : TyOn I} [Each Field «F»]
 /-- The ring laws hold eventually for each pair of elements. -/
 structure Model l (φ : Q i A → «F» i)  where
   zero : tail i l φ i 0 = 0
@@ -208,7 +208,7 @@ variable [l.NeBot] (m : Model l φ)
 include m
 /-- Pointwise convergence of the absolute values suffices to pass all
 absolute value laws to the limit. Nonvanishing uses the inverse in the model. -/
-lemma av_of_tendsto {f : A → ℝ}
+lemma av_of_tendsto {f : FnR A}
     (hf : Q x Tendsto (ν i «w» i <| φ i x) l <| 𝓝 <| f x) :
     ∃ v : AbsoluteValue .., Q x v x = f x := by
   have fm x y : f M x y = f x * f y :=

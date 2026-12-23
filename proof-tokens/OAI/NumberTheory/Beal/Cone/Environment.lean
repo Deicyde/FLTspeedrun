@@ -52,14 +52,14 @@ theorem prod_rel «S» {x x' : «X» × Y} :
   | inl i => exact h.1 i
   | inr j => exact h.2 j
 
-def pi [Fintype κ] {«X» : κ → Type} («R» : Each Rows «X») : Rows <| Q i «X» i where
+def pi [Fintype κ] {«X» : TyOn κ} («R» : Each Rows «X») : Rows <| Q i «X» i where
   ι := Σ i, V «R» i ι
   α p := «R» p.1 |>.α p.2
   tag p := «R» p.1 |>.tag p.2
   equiv := Equiv.piCongrRight («R» · |>.equiv) |>.trans
     V Equiv.piCurry _ symm
 
-theorem pi_rel [Fintype κ] {«X» : κ → Type} «R» {x x' : Q i «X» i} :
+theorem pi_rel [Fintype κ] {«X» : TyOn κ} «R» {x x' : Q i «X» i} :
     V pi «R» rel I x x' ↔ Q i «R» i |>.rel I F x i <| x' i :=
   ⟨names h i j h mk i j, μ h p h p.1 p.2⟩
 end Rows
@@ -85,7 +85,7 @@ def prod  («B» : Env Y) : Env <| «X» × Y where
 
 @[simp] theorem prod_rel {A : Env «X»} {«B» } {x x' : «X» × Y} :
     V A.prod «B» rel I x x' ↔ A.rel I x.1 x'.1 ∧ B.rel I x.2 x'.2 := Iff.rfl
-def pi [Finite κ] {«X» : κ → Type} (A : Each Env «X») : Env <| Q i «X» i where
+def pi [Finite κ] {«X» : TyOn κ} (A : Each Env «X») : Env <| Q i «X» i where
   rel I x x' := Q i A i |>.rel I F x i <| x' i
   valid := by
     let := Fintype.ofFinite κ
@@ -146,5 +146,5 @@ namespace Rows
 @[simp] theorem env_atom : X atom I «X» env = Env.atom I «X» := Env.ext k k k atom_rel
 @[simp] theorem env_prod («R» : Rows «X») («S» : Rows Y) : V R.prod «S» env = R.env.prod S.env :=
   Env.ext k k k R.prod_rel «S»
-@[simp] theorem env_pi [Fintype κ] {«X» : κ → Type} («R» : Each Rows «X») :
+@[simp] theorem env_pi [Fintype κ] {«X» : TyOn κ} («R» : Each Rows «X») :
     V pi «R» env = Env.pi («R» · |>.env) := Env.ext k k k pi_rel _

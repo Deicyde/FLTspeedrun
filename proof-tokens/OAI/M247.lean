@@ -14,9 +14,9 @@ noncomputable section
 namespace OAI.NumberTheory.Beal.PrimeEstimate
 open MeasureTheory Complex Set Filter Asymptotics
 section
-def lap (f : ℝ → ℝ) s   := ∫ x  in Ioi 0, f x * exp (-s*x)
+def lap (f : EndR) s   := ∫ x  in Ioi 0, f x * exp (-s*x)
 
-structure Growth (f : ℝ → ℝ) a «C»  where
+structure Growth (f : EndR) a «C»  where
   meas : Measurable f
   bound : Q x Z x → |f x| ≤ «C» * Real.exp M a x
 variable {f g a «C» D s}
@@ -102,7 +102,7 @@ lemma lap_sub_exp : Growth f 1 «C» → 1 < s.re → lap (ν x f x - Real.exp x
     grind [ofReal_zero, exp_zero] : lap Real.exp s = 1/C s 1)]
   simpa [lap, sub_mul] using integral_sub F hf.integrable hs <| growth_exp.integrable hs
 
-lemma lseries_lap (c : ℕ → ℝ) : (Q n Z c n) → Growth f 1 «C» → (Q x f x
+lemma lseries_lap (c : FnR ℕ) : (Q n Z c n) → Growth f 1 «C» → (Q x f x
     = ∑ «k» ∈ Finset.Icc 1 ⌊Real.exp x⌋₊, c «k») → 1 < s.re → LSeries (c ·) s = s * lap f s :=
   by
   intro hc hf he hs
@@ -222,7 +222,7 @@ lemma D_diff : OVal s.re → «F» s ≠ 0 → DifferentiableAt ℂ D s := by
     <| V V this.deriv (isOpen_lt continuous_const continuous_re) differentiableAt F (isOpen_lt
         continuous_const continuous_re).mem_nhds hs div F F_diff hs hne
 
-lemma term_re (g : ℕ → ℝ) s n :
+lemma term_re (g : FnR ℕ) s n :
     (LSeries.term (g ·) s n).re =
       if n = 0 then 0 else g n / n^s.re * Real.cos M F Real.log n s.im := by
   rw [LSeries.term_def]
@@ -241,7 +241,7 @@ include hs hs₂
 
 /-- Bound a complex series by a nonnegative majorant on the real line,
 using the exponential growth estimate on its cumulative coefficients. -/
-lemma norm_series_le (g : ℕ → ℝ) {f } (hfg : Q n ‖f n‖ ≤ g n) (hf : LSeriesSummable f s)
+lemma norm_series_le (g : FnR ℕ) {f } (hfg : Q n ‖f n‖ ≤ g n) (hf : LSeriesSummable f s)
     (hg : LSeriesSummable (g ·) s.re) {«G» «C» } : Growth «G» 1 «C» → LSeries
         (g ·) s.re = s.re * lap «G» s.re → ‖LSeries f s‖ ≤ 2 * «C» / C s.re 1 :=
   by

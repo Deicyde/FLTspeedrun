@@ -74,7 +74,7 @@ theorem ord_prod [Nonempty «X»] [Nonempty Y] {c : Body L Y} : b.Sep → c.Sep 
       tmul b.out.total c.out.total)]
   exact P L.price.real_tmul G total_ne_zero b.out_gen hb <| total_ne_zero c.out_gen hc
 
-theorem ord_pi {ι } [Fintype ι] {«X» : ι → Type}
+theorem ord_pi {ι } [Fintype ι] {«X» : TyOn ι}
     [Each Finite «X»] [Each Nonempty «X»] {b : Q i Body L _} (hb : Q i b i |>.Sep) :
     (S i V b i comap fun x : Q i «X» i => x i).ord = S i V b i ord := by
   let (i : ι) := Fintype.ofFinite <| «X» i

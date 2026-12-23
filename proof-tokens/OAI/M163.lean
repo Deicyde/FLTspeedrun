@@ -91,8 +91,8 @@ structure Valid («S» : System i)  where
     E «C» Q «w» Q t OVal t → S.mean v t G S.loss «T» «w» ≤ t * «C»
   pf {«ν» «X» : Type} [Finite «ν»] [Fintype «X»] [Nonempty «X»]
       («T» : Trial A «ν» «X») «w» «V» {t} (ht : OVal t)
-      «M» (w₁ w₂ : (K →+* ℂ) → «ν» → ℝ) q (hq : Z q)
-      {«J» } [Fintype «J»] [Nonempty «J»] (sign : «J» → «ν» → Bool)
+      «M» (w₁ w₂ : (K →+* ℂ) → FnR «ν») q (hq : Z q)
+      {«J» } [Fintype «J»] [Nonempty «J»] (sign : «J» → FnB «ν»)
       : T.Arch i
         (μ σ j (w₁ σ j - «w» j + q * (w₂ σ j - «w» j)) / t) «M» sign → ∑ v ∈ «V», v.place.weight
             * S.mean v t G S.loss «T» «w» ≤
@@ -118,7 +118,7 @@ include h
 theorem dominated («T» : Trial A «ν» «X») «w» {v t} (ht : OVal t) (s : S.Ω v t) :
     T.price S.arena F S.lab s «w» ≤ S.coldPrice «T» «w» := sub_nonneg.mp <| h.nonneg «T» «w» ht s
 
-theorem mean_tendsto {D l } («T» : Trial A «ν» «X») v («w» : D → «ν» → ℝ)
+theorem mean_tendsto {D l } («T» : Trial A «ν» «X») v («w» : D → FnR «ν»)
     {t } (ht : Tendsto t l <| 𝓝[>] 0) :
     Tendsto (ν d S.mean v F t d <| S.loss «T» <| «w» d) l <| 𝓝 0 := by
   obtain ⟨c,hc⟩ := h.bound «T» v
@@ -134,7 +134,7 @@ namespace Zoom
 variable («Q» : Zoom «S»)
 
 theorem loss_cold (h : S.Valid) v
-    {«ν» «X» : ℕ → Type} [Each Finite «ν»] [Each Finite «X»] [Each Nonempty «X»]
+    {«ν» «X» : TyOn ℕ} [Each Finite «ν»] [Each Finite «X»] [Each Nonempty «X»]
     («T» : Q n Trial A _ <| «X» n) («w» : Q n «ν» n → ℝ) :
     Tendsto (ν j S.loss F «T» _ w «w» Q.b j <| Q.cold v j) Q.U <| 𝓝 0 :=
   Q.calm_cold  (μ n _ S.loss F «T» n <| «w» n)

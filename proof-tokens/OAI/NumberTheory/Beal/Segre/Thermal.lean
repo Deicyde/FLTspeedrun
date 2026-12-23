@@ -155,7 +155,7 @@ end
 /-! ## Cost and exposure bounds for the trial -/
 
 /-- Same profile on all inputs. -/
-def fresh (f : ℝ → ℝ) : Read Z.series <| envs g n Z.R := inputs g n k Z.win _ .id 0 f
+def fresh (f : EndR) : Read Z.series <| envs g n Z.R := inputs g n k Z.win _ .id 0 f
 
 namespace Mesh
 /-- Joint trial reading. -/
@@ -163,7 +163,7 @@ def trial («M» : Mesh)  :=
   fresh «Z» g n M.G ⊔ outputs g n (Z.win g.all .id 0 M.F)
 
 variable («M» : Mesh) [Z.WindowLaws]
-variable {I} {«X» : Z.ι → Type} [Each Finite «X»] [Each Nonempty «X»]
+variable {I} {«X» : TyOn Z.ι} [Each Finite «X»] [Each Nonempty «X»]
     {A}
 
 lemma realizes_roof [Bose] {s } (hs : Q j OVal s j)
@@ -220,7 +220,7 @@ lemma exposed [DecidableEq M.J] I :
 
 omit [Bose] in
 lemma batch {ι «u» } {L : Series «u»}
-    {«X» : ι → Type} [Each Finite «X»] [Each Nonempty «X»] {A }
+    {«X» : TyOn ι} [Each Finite «X»] [Each Nonempty «X»] {A }
     {«J» D : Type} [Fintype «J»] [Fintype D] (a : «J» → Plane)
     {«R» : D → Read L A} (p : Q z «J» → D → Leg _ F «X» z)
     (h : Q d «R» d |>.Realizes ν z S j (p z j d).atSite F a j) :
@@ -259,7 +259,7 @@ lemma mainTerm_nonneg : Z mainTerm n := by
 
 /-! ## Gluing a condition (joint interpolation) across a cut -/
 
-lemma glue {ι «u» } {L : Series «u»} {«X» : ι → Type}
+lemma glue {ι «u» } {L : Series «u»} {«X» : TyOn ι}
     [Each Finite «X»] [Each AddCommGroup «X»] {A «B» } (h : «B» ≤ A)
     («C» : Probe .. → Prop) (mono : ∀ ⦃«P» «Q»⦄, «P» ≤ «Q» → «C» «Q» → «C» «P»)
     (sup : ∀ ⦃«P» «Q»⦄, «C» «P» → «C» «Q» → «C» («P» ⊔ «Q»)) («P» : Probe L A «X»)

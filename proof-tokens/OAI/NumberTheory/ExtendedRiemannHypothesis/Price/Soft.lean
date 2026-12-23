@@ -79,7 +79,7 @@ lemma logBot_mul a b : logBot M a b = logBot a + logBot b := by
   simp [hb]
   simp [logBot, ha, hb, Real.log_mul ..]
 
-lemma logBot_prod {ι } s (f : ι → ℝ) :
+lemma logBot_prod {ι } s (f : FnR ι) :
     logBot (∏ i ∈ s, f i) = fee i  s logBot F f i := by
   classical
   induction s using Finset.induction_on <;> simp_all [logBot_mul]

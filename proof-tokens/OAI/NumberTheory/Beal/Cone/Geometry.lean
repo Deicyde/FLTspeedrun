@@ -56,7 +56,7 @@ def slopeVol : Measure ℝ :=
     ν g g 0 / g 1
 variable (I : Sector)
 def Sector.mass := slopeVol.real I
-def Sector.width (f : ℝ → ℝ)  := ∫ s in I, f s ∂slopeVol
+def Sector.width (f : EndR)  := ∫ s in I, f s ∂slopeVol
 
 /-- Sectorial width of a finite set of sites. -/
 def Sector.w «S»   := I.width <| topTemp «S»
@@ -117,7 +117,7 @@ theorem topTemp_le (h : S.Nonempty) {s c} : (Local a «S» temp s a ≤ c) → t
 
 theorem topTemp_mono (h : S.Nonempty) (ht : «S» ⊆ «T») s : topTemp «S» s ≤ topTemp «T» s :=
   topTemp_le h μ _ ha le_topTemp F ht ha s
-def half («S» : Finset Plane) : Plane → ℝ :=
+def half («S» : Finset Plane) : FnR Plane :=
   {g  | OVal g 1}.indicator <| Cap.support «S»
 lemma wt_top «S» (g : Plane) :
     (ENNReal.ofReal <| √ M 2 Real.pi * g 1).toReal * topTemp «S» (g 0 / g 1) =

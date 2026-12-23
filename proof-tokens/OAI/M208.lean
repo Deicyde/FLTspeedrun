@@ -23,7 +23,7 @@ open Cone Filter MeasureTheory Topology
 section
 
 /-- Sector additivity. -/
-def Angular (f : Sector → ℝ)  := ∀ ⦃I «J» K ⦄, I.Split «J» K → f I = f «J» + f K
+def Angular (f : FnR Sector)  := ∀ ⦃I «J» K ⦄, I.Split «J» K → f I = f «J» + f K
 variable {f g }
 
 theorem Angular.sub : Angular f → Angular g → Angular ν I f I - g I := by
@@ -87,9 +87,9 @@ section
 /-! ## Testing at a fresh letter -/
 section
 variable {ι U } {L : Series U} {I}
-  {«X» Y : ι → Type}
+  {«X» Y : TyOn ι}
 
-abbrev Test (L : Series U) I («X» : ι → Type) [Each Finite «X»] [Each Nonempty «X»] :=
+abbrev Test (L : Series U) I («X» : TyOn ι) [Each Finite «X»] [Each Nonempty «X»] :=
   Read L (Env.atom I <| «X» ·)
 
 variable [Each Finite «X»] [Each AddCommGroup «X»]
@@ -119,7 +119,7 @@ def eq_of_shift {a } (h : P.shift a = Q.shift a) :=
   le_antisymm F Probe.shift_le_shift_iff.mp h.le <| Probe.shift_le_shift_iff.mp h.ge
 
 variable [Each Finite Y] [Each AddCommGroup Y]
-  {«Z» : ι → Type} [Each Finite «Z»] [Each Nonempty «Z»] {A : Each Env «Z»}
+  {«Z» : TyOn ι} [Each Finite «Z»] [Each Nonempty «Z»] {A : Each Env «Z»}
 variable («P» : Probe L I «X»)
 
 theorem read_pull f
@@ -259,7 +259,7 @@ theorem read_coord [Fintype S.D] (hs : Z s)
 theorem tap_le_ask : Z s → Probe.tap a ≤ L.ask I a c s := tap_le_query («S» := Shape.id)
 
 omit [Costs] in
-theorem iso_atom {ι : Type} {«u» : Ultrafilter ι} {«X» Y : ι → Type} I (e : Q i «X» i ≃ Y i) :
+theorem iso_atom {ι : Type} {«u» : Ultrafilter ι} {«X» Y : TyOn ι} I (e : Q i «X» i ≃ Y i) :
     tail i «u» X Env.atom I _ IsIso G Env.atom I _ <| e i :=
   .of_forall μ i «J» by simp
 
@@ -1095,7 +1095,7 @@ theorem ask_seed [Costs] h b : OVal s → (L.ask I 0 F up h s).«cap» 0 ≤
   exact auxLemma h b hs
 
 theorem tends_seed_loss {«Z» : Type} {z } p h
-    {b s : «Z» → ℝ} (hb : Tendsto b z atTop) {c } (hc : OVal c) (hs : tail i z c ≤ b i * s i) :
+    {b s : FnR «Z»} (hb : Tendsto b z atTop) {c } (hc : OVal c) (hs : tail i z c ≤ b i * s i) :
     Tendsto (ν i Seed.loss p h F b i <| s i) z <| 𝓝 0 := by
   let m i := q p <| cutoff <| b i
   have hcut := tends_cutoff.comp hb
@@ -1147,7 +1147,7 @@ theorem trial_bounds (L : LocalModel «B» p) {«P» } (e : L.toPriceAt = «P»)
     L.pot I h 1 - Seed.loss p h b 1 ≤ (sensor A I b h).bid a «P» 1 ∧
       (sensor A I b h).bid a «P» 1 ≤ L.pot I h 1 := by
   subst «P»
-  let «u» := vars F Seed b a (1 : Unit → Unit → ℝ) () ()
+  let «u» := vars F Seed b a (1 : Unit → FnR Unit) () ()
   let c (x : Seed b) := a.emb <| Seed.value A x
   have hu : L.av «u» = Real.exp _ := av_vars ha ..
   have hc x : c x ∈ L.O := L.mem_O_of_isIntegral <| Seed.value_integral .. |>.map a.emb.toIntAlgHom
@@ -1184,7 +1184,7 @@ theorem cold_bounds I h :
     E a Tendsto a Q.U F 𝓝 W L.pot I h 1 ∧
       Q j a j ≤ (colder «Q» v j).pot I h 1 := by
   let «T» (n : ℕ) := sensor A I n h |>.trial
-  let «w» (n : ℕ) := extend F Seed n (1 : Unit → Unit → ℝ) 0
+  let «w» (n : ℕ) := extend F Seed n (1 : Unit → FnR Unit) 0
   have := tendsto_const_nhds (x := L.pot I h 1).sub <| (tends_seed_loss p h (s :=
       Function.const _ 1)
     Q.tendsto_b_real one_pos
@@ -1230,7 +1230,7 @@ end
 open Set Real
 section
 section
-variable {«F» «G» : ℝ → ℝ} {x : ℝ}
+variable {«F» «G» : EndR} {x : ℝ}
 
 theorem diff_of_sum (hF : ConvexOn ℝ univ «F») (hG : ConvexOn ℝ univ «G»)
     (h : Differentiable ℝ <| «F» + «G») : Differentiable ℝ «F» := by
@@ -1254,7 +1254,7 @@ theorem diff_of_sum (hF : ConvexOn ℝ univ «F») (hG : ConvexOn ℝ univ «G»
         (hasDerivWithinAt_iff_tendsto_slope' <| by simp).mp r
 
 /-- Convergence of derivatives by secant squeezing. -/
-theorem deriv_limit {«Z» l } {f : «Z» → ℝ → ℝ} {d y a }
+theorem deriv_limit {«Z» l } {f : «Z» → EndR} {d y a }
     (hf : tail i l ConvexOn ℝ univ F f i ∧ HasDerivAt F f i F d i F y i) (hF : HasDerivAt «F» a x)
     (h : tail t F 𝓝 x Tendsto (f · t) l <| 𝓝 <| «F» t) (hy : Tendsto y l <| 𝓝 x)
     (hv : Tendsto (ν i f i <| y i) l <| 𝓝 <| «F» x) : Tendsto d l <| 𝓝 a := by
@@ -1280,7 +1280,7 @@ theorem deriv_limit {«Z» l } {f : «Z» → ℝ → ℝ} {d y a }
   exact hi.1.le_slope_of_hasDerivAt trivial trivial yi hi.2 |>.trans_lt si
 
 /-- Regularity of a radial potential (as function of height at score 1). -/
-structure Radial («F» : ℝ → ℝ)  where
+structure Radial («F» : EndR)  where
   nonpos {x : ℝ} : x ≤ 0 → «F» x = 0
   convex : ConvexOn ℝ univ «F»
   diff : Differentiable ℝ «F»
@@ -1411,7 +1411,7 @@ theorem Ioc_eq x y :
   rw [StieltjesFunction.measure_Ioc, h.cdf_eq, h.cdf_eq]
 
 include h in
-theorem zoom_sum {ι } {«G» : ι → ℝ → ℝ}
+theorem zoom_sum {ι } {«G» : ι → EndR}
     (hg : Each Radial «G») {s } (e : Q x «F» x = fee i  s «G» i x) b :
     zoom «F» b = fee i  s zoom F «G» i b := by
   have ed x : deriv «F» x = fee i  s deriv F «G» i x
@@ -1716,7 +1716,7 @@ theorem ratio_bound {t } : OVal h → OVal s → OVal t → L.pot I h t + I.mass
 end
 section
 open ENNReal
-variable {«Z» l} {«ν» : «Z» → Measure ℝ} {ρ : Measure ℝ} {f : ℝ → ℝ}
+variable {«Z» l} {«ν» : «Z» → Measure ℝ} {ρ : Measure ℝ} {f : EndR}
 
 theorem cell (hf : Integrable f) (hρ : ρ ≤ volume)
     {a b ε } : a ≤ b → Z ε → (Local x G Ioc a b dist F f x F f a ≤ ε) → dist (∫ x in a..b, f x ∂ρ)

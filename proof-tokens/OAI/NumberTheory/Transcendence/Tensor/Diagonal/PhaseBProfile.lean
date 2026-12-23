@@ -121,7 +121,7 @@ def extra (c e ne : ℤ) : Extra → ℤ
   | some false => ne
 
 /-- Expose a constant and a signed pair in three public coordinates. -/
-theorem emits_extra {σ «w» «k» D } {f : σ → ℤ}
+theorem emits_extra {σ «w» «k» D } {f : FnZ σ}
     «u»: u.natAbs ≤ eK «k» → Digits «w» D «k» f → (Q a V f a natAbs ≤ eK «k») →
         Codec.bool.option.Emits «w» D
         M B «k» 2 B «k» 3 ν a extra «u» F f a <| -f a :=
@@ -142,7 +142,7 @@ theorem emits_extra {σ «w» «k» D } {f : σ → ℤ}
   exact Nat.le_add_left .. |>.trans <| Nat.le_mul_of_pos_left _ <| by omega
 
 /-- Supply a fixed charge from one pid. -/
-def once {«C» : Type} (v : «C» → ℤ) (p : s.pid)  :=
+def once {«C» : Type} (v : FnZ «C») (p : s.pid)  :=
   if p = Function.const _ false then v else 0
 theorem sum_once {«C» } v (c : «C») : S p once s v p c = v c := by
   simp [once, ite_apply]
@@ -152,8 +152,8 @@ namespace Soup
 open Recut
 variable {s} (A : Soup s)
 abbrev Public := A.Coord ⊕ Extra
-def publicRow (r : A.Row) : A.Public → ℤ := Sum.elim F A.charge r <| extra 1 F A.exp r <| - A.exp r
-def publicThreshold : A.Public → Bool := Sum.elim A.threshold k false
+def publicRow (r : A.Row) : FnZ A.Public := Sum.elim F A.charge r <| extra 1 F A.exp r <| - A.exp r
+def publicThreshold : FnB A.Public := Sum.elim A.threshold k false
 abbrev publicSum := Jobs.total A.publicRow
 theorem publicSum_eq m :
     A.publicSum m =
@@ -172,12 +172,12 @@ namespace Starter
 variable {s} (A : Starter s)
 open Soup
 def offsets  := extra (- A.cap) 0 <| - s.D
-def publicExt : s.pid → Bool → A.Public → ℤ :=
+def publicExt : s.pid → Bool → FnZ A.Public :=
   μ p b Sum.elim G A.extCharge p b <| once s A.offsets p
 def hot : A.Public := .inr <| some true
 
 /-- Test a public summary against the exterior data. -/
-def Admits (x : s.Input) (q : A.Public → ℤ)  :=
+def Admits (x : s.Input) (q : FnZ A.Public)  :=
   Q a q a + S p A.publicExt p F x p a ≤ V A.publicThreshold a toNat
 theorem admits_iff x q :
     A.Admits x q ↔

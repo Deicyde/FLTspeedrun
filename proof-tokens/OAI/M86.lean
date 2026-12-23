@@ -292,7 +292,7 @@ theorem frame_shift {d } (h : b.FrameLE c d) a :
   rw [← ord_shift _ a, ← ord_shift B _ F c.comap f a] at this
   simpa using this
 
-theorem frame_sum {I } s {b c : I → Body L «X»} {d : I → ℝ}
+theorem frame_sum {I } s {b c : I → Body L «X»} {d : FnR I}
     (h : Local i s V b i FrameLE F c i <| d i) :
     fee i  s b i |>.FrameLE fee i  s c i <| fee i  s d i := by
   induction s using Finset.induction_on with
@@ -349,7 +349,7 @@ variable [Finite «X»]
 
 theorem wire [Fintype I] (hg : M.Gen f) (v : «X» → Y)
     (hv : R x x' v x = v x' → Q i f i x = f i x')
-    (s : I → ℝ) (hs : R i x L.av G f i x ≤ Real.exp (-s i)) (hne : a ≠ p) :
+    (s : FnR I) (hs : R i x L.av G f i x ≤ Real.exp (-s i)) (hne : a ≠ p) :
     tap L a v + M.atSite p |>.FrameLE W tap L a v
       <| dist a p * Real.log S i Real.exp (-s i / dist a p) := by
   suffices h : V M.atSite p FrameLE (Leg.tap L v |>.atSite a)
@@ -430,7 +430,7 @@ theorem taps_congr  (he: R x y f x = f y ↔ g x = g y) : taps L «S» f = taps 
   le_antisymm (taps_mono _ Finset.Subset.rfl μ x y he .. |>.mpr)
     <| taps_mono _ Finset.Subset.rfl μ x y he .. |>.mp
 
-theorem taps_split {I : Type} [Fintype I] {«Z» : I → Type} (g : Q i «X» → «Z» i)
+theorem taps_split {I : Type} [Fintype I] {«Z» : TyOn I} (g : Q i «X» → «Z» i)
     (h : R x y f x = f y ↔ Q i g i x = g i y) : taps L «S» f = S i taps L «S» F g i := by
   simp  [taps, ← view_join]
   apply congrArg
@@ -563,11 +563,11 @@ theorem ord_taps_image (hb : b.Sep)
   rw [e] at h ⊢
   exact ord_taps_le hb hs h «T»
 end
-variable {«M» } [AddCommMonoid «M»] (price : «M» → ℝ) (b) {ι } [Fintype ι] {v : ι → «M»}
+variable {«M» } [AddCommMonoid «M»] (price : FnR «M») (b) {ι } [Fintype ι] {v : ι → «M»}
 
 /-- Add several increments successively. The hypothesis allows an extra summand
 during each increase (e.g., already includes earlier increments). -/
-theorem price_add_sum {d : ι → ℝ}
+theorem price_add_sum {d : FnR ι}
     (h : R i c price B B b c F v i ≤ price B b c + d i) :
     price (b + S i v i) ≤ price b + S i d i := by
   generalize T Finset.univ F Finset ι = s
@@ -582,7 +582,7 @@ theorem price_free_sum (h : R i c price B B b c F v i ≤ price B b c) :
     price (b + S i v i) ≤ price b := by
   simpa using price_add_sum price b  (d := Function.const _ 0) μ i c by simpa using h ..
 
-theorem taps_le_sum [Finite «X»] {ι : Type} [Fintype ι] {«Z» : ι → Type} {f : «X» → Y}
+theorem taps_le_sum [Finite «X»] {ι : Type} [Fintype ι] {«Z» : TyOn ι} {f : «X» → Y}
     (g : Q i «X» → «Z» i) (h : R x y (Q i g i x = g i y) → f x = f y) «S» :
     taps L «S» f ≤ S i taps L «S» F g i := by
   simp  [taps, ← view_join]
@@ -835,7 +835,7 @@ theorem cost_prod [Finite Y] [Nonempty Y] {c : Body ..}
   rw [stage,stage,stage,this,ord_prod Res sep_backed <| sep_backed ..,
     (by
     exact Fintype.sum_sum_type .. : localVal.base = R.base + S.base),mul_add,add_sub_add_comm]
-variable {ι } [Fintype ι] {«X» : ι → Type} [Each Finite «X»]
+variable {ι } [Fintype ι] {«X» : TyOn ι} [Each Finite «X»]
 
 omit [Costs] in
 theorem backed_pi «R» (b : Q i Body L _) r :
@@ -1026,7 +1026,7 @@ variable {n} [Fintype «X»]
 its log size is bounded in terms of `B` and the single-letter Kraft sum. -/
 theorem kraft {«Z»: Type} [Finite «Z»] [Nonempty «Z»] {e: «Z» → Fin n → «X»}
     (he: Function.Injective e)
-    (c : «X» → ℝ) {d «B» } : S x Real.exp (-c x) ≤ Real.exp d → (Q z S i c G e z i ≤ «B») → Real.log
+    (c : FnR «X») {d «B» } : S x Real.exp (-c x) ≤ Real.exp d → (Q z S i c G e z i ≤ «B») → Real.log
         F Nat.card «Z» ≤ «B» + n * d :=
   by
   intro hc h
@@ -1060,7 +1060,7 @@ theorem concentration {b : Body L «X»} «R» (hb : b.Sep) ε : OVal ε → tai
     Finset <| Fin n → «X»),
       OVal n ∧ s.Nonempty ∧
       n * C X b.backed «R» r ord ε ≤ (b.backed «R» r |>.batch s).ord ∧
-      Local «w» s ∀ f : «X» → ℝ, (Q x Z f x) →
+      Local «w» s ∀ f : FnR «X», (Q x Z f x) →
         S i f F «w» i ≤ n * B 1 ε * cap (S x f x) F Nat.card «X» := by
   have auxLemma  «R» : b.Sep → E K ∀ {r }, Z r → ∀ {n } {s : Finset <| Fin n →
     «X»}, s.Nonempty →
@@ -1212,7 +1212,7 @@ end
 
 theorem cost_entropy [Fintype «X»] [Nonempty «X»] [Fintype Y] (hb : b.Sep)
     (hf : R.env.Typed I f) (hs : S.Nonempty) (htap : Holds b <| taps L «S» f)
-    «T» (c : Y → ℝ) : S y Real.exp (-c y) ≤ 1 → (b + taps L «T» f).cost R.env ≤ b.cost R.env +
+    «T» (c : FnR Y) : S y Real.exp (-c y) ≤ 1 → (b + taps L «T» f).cost R.env ≤ b.cost R.env +
       (I.w («S» ∪ «T») - I.w «S») * cap (S x c F f x) F Nat.card «X» := by
   intro hc
   have hc0 y  :=
@@ -1245,7 +1245,7 @@ theorem cost_entropy [Fintype «X»] [Nonempty «X»] [Fintype Y] (hb : b.Sep)
 variable [Finite «X»]
 
 theorem cost_taps_le [Nonempty «X»] {A } (hb : b.Sep)
-    (hf : A.Typed I f) (hs : S.Nonempty) (htap : b + taps L «S» f ≤ b) «T» (c : Y → ℝ)
+    (hf : A.Typed I f) (hs : S.Nonempty) (htap : b + taps L «S» f ≤ b) «T» (c : FnR Y)
     (hc : ∀ y : Finset Y, T y F Set Y ⊆ Set.range f → fee z  y Real.exp (-c z) ≤ 1) :
     (b + taps L «T» f).cost A ≤ b.cost A +
       (I.w («S» ∪ «T») - I.w «S») * cap (∑' x, c F f x) F Nat.card «X» := by

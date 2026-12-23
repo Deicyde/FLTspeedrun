@@ -114,7 +114,7 @@ namespace Price
 open Filter IntermediateField
 variable {A : Type} [Field A] [CharZero A] [Algebra.IsAlgebraic ℚ A]
 namespace Tower
-variable {I : Type} {«F» : I → Type} [Each Field «F»]
+variable {I : Type} {«F» : TyOn I} [Each Field «F»]
 
 /-- Every number field in A embeds eventually. -/
 def Grows («u» : Ultrafilter I) (φ : Q i A → «F» i)  :=

@@ -15,7 +15,7 @@ structure Compatible («R» : A → A → Prop)  where
   one_le x : «R» 1 x
 
 /-- A tropical price. -/
-structure IsPrice («R» : A → A → Prop) (v : A → ℝ)  where
+structure IsPrice («R» : A → A → Prop) (v : FnR A)  where
   mono {x y} : «R» x y → v x ≤ v y
   mul x y : v M x y = v x + v y
   sup x y : v (x ⊔ y) = max F v x F v y

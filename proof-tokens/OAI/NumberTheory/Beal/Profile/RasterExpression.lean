@@ -6,7 +6,7 @@ open Cone Profile ProbeCalculus MeasureTheory Filter
 open scoped Topology 
 variable {«B»} [Field «B»] [CharZero «B»] {«p»}
   {«L» : LocalModel «B» «p»} {I «J» «S»}
-  {a b h «k» s  : ℝ} {f g : ℝ → ℝ} {c}
+  {a b h «k» s  : ℝ} {f g : EndR} {c}
   {«P» «R» : L.Screen I «S»}
 local notation "p" => q «L» I «S»
 local notation "L" => Asymptotic.const (U «B»)
@@ -21,7 +21,7 @@ lemma le_const_of_tendsto {α β } {«u» : Ultrafilter α} {x }
   exact hi.trans <| Asymptotic.const_le.mpr hy
 
 lemma tendsto_cost «μ» [Spectrum «μ»]
-    {α } {l : Filter α} [l.IsCountablyGenerated] {j : α → ℝ → ℝ}
+    {α } {l : Filter α} [l.IsCountablyGenerated] {j : α → EndR}
     (hf : Radial a f) (hj : tail i l Measurable F j i ∧ Q r OVal r → a ≤ j i r)
     (h : Q r OVal r → Tendsto (ν i max (f r - j i r) 0) l F 𝓝 G max (f r - g r) 0) :
     Tendsto (cost «μ» f <| j ·) l <| 𝓝 <| cost «μ» f g := by
@@ -35,12 +35,12 @@ lemma tendsto_cost «μ» [Spectrum «μ»]
 /-- Expressions built by joining or meeting vertical queries. The first
 index (raw temperature) is given on the whole line in inverse-frequency
 coordinates; we can use negative arguments when finding an intersection. -/
-inductive Span a : (ℝ → ℝ) → L.Screen .. → Prop
+inductive Span a : EndR → L.Screen .. → Prop
   | atom {b s : ℝ} (hs : OVal s) : Span a (b - s * ·) <| p a b s
   | hi {f g «P» «R» : _} : Span a f «P» → Span a g «R» → Span a (f ⊔ g) («P» ⊔ «R»)
   | lo {f g «P» «R» : _} : Span a f «P» → Span a g «R» → Span a (f ⊓ g) («P» ⊓ «R»)
 
-def clip : ℝ → (ℝ → ℝ) → ℝ → ℝ := names a f r max a <| f r⁻¹
+def clip : ℝ → EndR → EndR := names a f r max a <| f r⁻¹
 lemma clip_hi : clip a (f ⊔ g) = clip a f ⊔ clip a g := by
   funext ; simp only [Pi.sup_apply, clip]; ac_rfl
 
@@ -303,7 +303,7 @@ lemma pull: Span a f «P» → a ≤ h → Score «L» c «k» → Span h (ν «
 end Span
 
 /-- Clipped representation by a lattice expression. -/
-def Rep a  (f : ℝ → ℝ) («P» : L.Screen I «S»)  :=
+def Rep a  (f : EndR) («P» : L.Screen I «S»)  :=
   E e Span a e «P» ∧ Q r OVal r → clip a e r = f r
 
 namespace Rep

@@ -160,7 +160,7 @@ variable {K «S»} [Field K] {I}
 abbrev issue : ℕ → Obj K «S» → ℤ → GradedTensor K «S» := names n x j ((ofAdd n, x), ofAdd j)
 
 /-- Tokens meeting the price cut; only unit object at zero length. -/
-def WeightedPrices.bank («P»: WeightedPrices K «S» I) (b: I → ℝ): Submonoid
+def WeightedPrices.bank («P»: WeightedPrices K «S» I) (b: FnR I): Submonoid
     <| GradedTensor K «S» where
   carrier := {t | P.within (toAdd t.1.1 * b ·) t.1.2 F toAdd t.2 ∧
     (toAdd t.1.1 = 0 → t.1.2 = 1)}
@@ -200,7 +200,7 @@ lemma batch  b a δ :
     simp  [Cashable, add_mul]
     rw [add_add_add_comm <| _*δ, add_add_add_comm _]
     exact hx.mul hy k k k k μ hr hs k Submonoid.mul_mem _ hr hs
-variable {«P» : WeightedPrices K «S» I} {b : I → ℝ} {a δ}
+variable {«P» : WeightedPrices K «S» I} {b : FnR I} {a δ}
 
 lemma cash {n : ℕ} {x } {e c } : OVal n → HasSpanBound x B M n a e e (P.within
     (n * b ·)) → e ≤ n*δ + c → E s s.Finite ∧ Cashable «P» b a δ (ofAdd n, x) s c :=
@@ -308,7 +308,7 @@ open Pointwise
 def UniformBound («P» : WeightedPrices K «S» I) (U : Set <| Obj K «S») a b   :=
   Local x U PowerBound «P» x a b
 namespace UniformBound
-variable {«P» : WeightedPrices K «S» I} {U «V» a a'} {b b' : I → ℝ}
+variable {«P» : WeightedPrices K «S» I} {U «V» a a'} {b b' : FnR I}
 
 lemma singleton {x } : PowerBound «P» x a b → UniformBound «P» {x} a b := by
   rintro _ _ rfl
@@ -712,7 +712,7 @@ lemma lower (hz : z ≠ 0) (q : Price ..)
       <| q.nonneg _
 
 lemma rates {I : Type} [Fintype I] {N «J» } (card : Fintype.card I = N*«J») (npos : OVal N)
-    {t } (ht : OVal t) {e : I → ℝ} (he : S i e i ≤ N*«J») x :
+    {t } (ht : OVal t) {e : FnR I} (he : S i e i ≤ N*«J») x :
     t * S i (t⁻¹ * (N:ℝ)⁻¹ * C x 20 + 2 * (t⁻¹ * (N:ℝ)⁻¹ * e i)) ≤
       «J» * C x 18 := by
   have : T 0 ℝ < N
@@ -731,7 +731,7 @@ The scale and error here are already in the units needed
 for the tile discount lemma. -/
 lemma upper [Finite «B»] f p
     (off : BoundaryBound w.U B w.β G H.pull s z w.C D «C» Y <| p.pull f) :
-    ∃ (q' : Price K <| «B» ⊕ d.X) (scale : ℝ) (err : d.Tile → ℝ),
+    ∃ (q' : Price K <| «B» ⊕ d.X) (scale : ℝ) (err : FnR d.Tile),
       q'.pull Sum.inl = p ∧ Z scale ∧
       let q := q'.pull <| Sum.map f id
       (Q i Local x L q G d.place i x ≤ scale * H.pull s x + err i) ∧

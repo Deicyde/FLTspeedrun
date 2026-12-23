@@ -61,3 +61,11 @@ notation:max "cap" xa:arg xb:arg => xa / xb
 -- Pointwise assumptions on an indexed family: `Each Finite Y` means `∀ i, Finite (Y i)`.
 -- The idea is from Deicyde's PR 36, where it is the notation `ΣK i Finite Y`.
 abbrev Each {ι α} (xa : α → Sort*) (xb : ι → α) := Q i xa (xb i)
+
+-- Function types grouped by codomain.
+abbrev FnR (α : Sort*) := α → ℝ
+abbrev FnN (α : Sort*) := α → ℕ
+abbrev FnZ (α : Sort*) := α → ℤ
+abbrev TyOn (α : Sort*) := α → Type
+abbrev FnB (α : Sort*) := α → Bool
+abbrev EndR := ℝ → ℝ

@@ -144,7 +144,7 @@ Removing the empty state changes the logarithm of a count of at least two by
 at most one bit. The logarithm of the cubic overhead in a quadratic energy
 cutoff is sublinear in the scaling parameter.
 -/
-variable {H : ℕ → ℕ}
+variable {H : FnN ℕ}
 /-- Removing the empty state preserves the positive exponential growth rate. -/
 theorem tendsto_label_log_of_states {t } (ht : OVal t)
     (h : Tendsto (ν n logb 2 V states F H n card / n) atTop <| 𝓝 t) :
@@ -214,7 +214,7 @@ theorem tendsto_natCast_sq : Tendsto (fun n : ℕ ↦ T n ℝ ^ 2) atTop atTop :
 
 /-- A positive quadratic energy rate determines the normalized logarithmic
 state count, including for signed integer cutoffs which are eventually positive. -/
-theorem tendsto_states_log {«B» : ℕ → ℤ} {«w» } (hw : OVal «w»)
+theorem tendsto_states_log {«B» : FnZ ℕ} {«w» } (hw : OVal «w»)
     (hB : Tendsto (ν n «B» n / T n ℝ ^2) atTop
       <| 𝓝 <| «w» / countCoefficient ^ 2) :
     Tendsto (ν n logb 2 V states F «B» n card / n) atTop <| 𝓝 √«w» := by
@@ -268,7 +268,7 @@ lemma cut_limit x (hx : Z x) :
     Tendsto (ν n cut x n / T n ℝ ^2) atTop <| 𝓝 <| x / countCoefficient^2 :=
   V tendsto_nat_floor_mul_div_atTop G div_nonneg hx F sq_nonneg _ comp tendsto_natCast_sq
 
-theorem eventually_dim_pos {D: ℕ → ℕ} {l}: OVal l → W Tendsto (ν n logb 2 F D n / n) atTop F 𝓝 l →
+theorem eventually_dim_pos {D: FnN ℕ} {l}: OVal l → W Tendsto (ν n logb 2 F D n / n) atTop F 𝓝 l →
     tail n atTop OVal D n :=
   by
   intro hl h
@@ -276,7 +276,7 @@ theorem eventually_dim_pos {D: ℕ → ℕ} {l}: OVal l → W Tendsto (ν n logb
   by_contra! h
   simp [Nat.eq_zero_of_le_zero h] at hn
 
-theorem tendsto_logb_product {D «Q» : ℕ → ℕ} {«w» } (hw : OVal «w»)
+theorem tendsto_logb_product {D «Q» : FnN ℕ} {«w» } (hw : OVal «w»)
     (hD : Tendsto (ν n logb 2 F D n / n) atTop <| 𝓝 «w»)
     (hQ : Tendsto (ν n logb 2 F «Q» n / n) atTop <| 𝓝 0) (hq : Q n OVal «Q» n) :
     Tendsto (ν n logb 2 («Q» n * D n : ) / n) atTop <| 𝓝 «w» := by
@@ -289,7 +289,7 @@ theorem tendsto_logb_product {D «Q» : ℕ → ℕ} {«w» } (hw : OVal «w»)
 tagged intermediate state spaces have the shifted square-root rates. -/
 theorem exists_scaled_dimensions t «u» δ: OVal t → OVal «u» → -(t^2 + «u»^2) < δ → δ < t^2
     + «u»^2 → ∃
-    (H «E» : ℕ → ℕ) (s : ℕ → ℤ),
+    (H «E» : FnN ℕ) (s : FnZ ℕ),
       (tail n atTop OVal Fintype.card w Label H n ∧ OVal V states F «E» n card) ∧
       Tendsto (ν n logb 2 w Fintype.card Label F H n / n) atTop F 𝓝 t ∧
       Tendsto (ν n logb 2 V states F «E» n card / n) atTop F 𝓝 «u» ∧

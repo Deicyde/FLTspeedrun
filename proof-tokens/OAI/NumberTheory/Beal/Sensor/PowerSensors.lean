@@ -144,7 +144,7 @@ def coeffScore i  (j : Fin <| u N)  :=
   X bandAt F P.base i j.val lo / C 1 w ratio P.base i * M h «T»
 
 /-- Full scores. Shift `δ` controls window tops; `β` controls baseline correction. -/
-def score (δ : D → ℝ) (β : D → Fin .. → ℝ) i (t : P.Term i)  :=
+def score (δ : FnR D) (β : D → Fin .. → ℝ) i (t : P.Term i)  :=
   P.floorScore h «T» i + (P.coeffScore h «T» i t.1 + β i t.1 - if t.2.isSome then 0 else δ i)
 end
 

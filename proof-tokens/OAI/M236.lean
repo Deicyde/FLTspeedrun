@@ -32,7 +32,7 @@ variable {p : Price K «S»} {x b b'}
   {I} [Finite I] {L : Layout «S» «X»} {g : I → «S»}
 lemma AtMost.mono (h : AtMost p x b) (le : b ≤ b') : AtMost p x b' := ν hx h hx |>.trans le
 
-lemma AtMost.prod {x : Y → Obj ..} {b : Y → ℝ} (h : Q i AtMost p F x i <| b i) :
+lemma AtMost.prod {x : Y → Obj ..} {b : FnR Y} (h : Q i AtMost p F x i <| b i) :
     AtMost p (∏ i, x i) <| S i b i := ν hn p.prod_le .. |>.trans
     <| Finset.sum_le_sum μ i hi h i <| Finset.prod_ne_zero_iff.mp hn i hi
 
@@ -56,7 +56,7 @@ lemma AtMost.sum (hg : L.supp ⊆ Set.range g)
   simpa [e] using p.nonneg _ |>.trans <| h i hi
   tauto
 
-lemma tally [DecidableEq Y] {n } (f : Fin n → Y) (j : Y → ℤ) :
+lemma tally [DecidableEq Y] {n } (f : Fin n → Y) (j : FnZ Y) :
     S i j F f i = S y X wordType f y val * j y := by
   rw [← Fintype.sum_fiberwise f]
   apply Finset.sum_congr rfl
@@ -69,9 +69,9 @@ lemma tally [DecidableEq Y] {n } (f : Fin n → Y) (j : Y → ℤ) :
 budgets for one bit of summation (width on the pricing side, one on the
 size side) per copy. -/
 theorem PowerBound.binary [NumberField K] [Places K]
-    {D «P» v «u» a} {b: D → ℝ}: IntegralEntries v → L.supp ⊆ Set.range g → tax «u» ≤ a → (Q t ∃
+    {D «P» v «u» a} {b: FnR D}: IntegralEntries v → L.supp ⊆ Set.range g → tax «u» ≤ a → (Q t ∃
         («w» :
-        Bool → «X» → K) (j : Bool → ℤ),
+        Bool → «X» → K) (j : FnZ Bool),
       v = S i «w» i ∧
       Q i LocalBound t F «w» i («u» t - 1 + j i) ∧
         Q «k» AtMost F P.price «k» X Raw.of L F «w» i obj
@@ -127,7 +127,7 @@ structure PriceDefect (p : Price K «S») where
   slope : ℝ
   nonneg : Z slope
   bond {«T» } {I : Type 1}
-      f («P» : WeightedPrices K «T» I) (scale err : I → ℝ) :
+      f («P» : WeightedPrices K «T» I) (scale err : FnR I) :
     (Q i Z scale i) →
     (Q i P.slope i = scale i * slope) →
     (Q i Local x tests P.price i G Obj.map f x ≤ scale i * p x + err i) →
@@ -137,7 +137,7 @@ variable [Finite «S»] {p : Price K «S»} {L : Layout «S» «X»} {v : «X» 
 
 lemma discount_binary (hn : X Raw.of L v obj ≠ 0)
     (hv : IntegralEntries v) {«u» } (hu : tax «u» ≤ -1) {r } (hr : Z r)
-    (split : Q t ∃ («w» : Bool → «X» → K) (j : Bool → ℤ),
+    (split : Q t ∃ («w» : Bool → «X» → K) (j : FnZ Bool),
       v = S i «w» i ∧
       Q i LocalBound t F «w» i («u» t - 1 + j i) ∧
         AtMost p X Raw.of L F «w» i obj

@@ -18,7 +18,7 @@ structure World.HasTapMod («W» : World L) (c : Cut) d (m : ℕ)
     x  where
   typed : W.Typed c.I x
   floor : W.At 0 x
-  send {«G» : ι → Type} [Each Finite «G»] [Each AddCommGroup «G»]
+  send {«G» : TyOn ι} [Each Finite «G»] [Each AddCommGroup «G»]
     (φ : Q i 𝓞 K →+ «G» i) : (R i z φ i (m • z) = 0) → W.Has (Probe.mask (I := c.I) c.J 0
         <| up d) μ i «w» φ i <| x i «w»
 
@@ -96,7 +96,7 @@ theorem HasTapMod.dvd (hx : W.HasTapMod c d m x) (h : n ∣ m) : W.HasTapMod c d
     intro i z
     rw [mul_smul, hφ]
 
-theorem HasTapMod.send_exact {«G» : ι → Type} [Each Finite «G»] [Each AddCommGroup «G»]
+theorem HasTapMod.send_exact {«G» : TyOn ι} [Each Finite «G»] [Each AddCommGroup «G»]
     (hx : W.HasTapMod c d 0 x) (φ : Q i 𝓞 K →+ «G» i) :
     W.Has (Probe.mask (I := c.I) c.J 0 <| up d) μ i «w» φ i <| x i «w» := by
   apply hx.send φ
@@ -141,7 +141,7 @@ theorem hasTapMod_pointwise_sum {κ } {x : κ → W.Val k 𝓞 K} {s }
         simp [hk] : W.HasTapMod c d m <| fee j  s x j)
 
 /-- Masked homomorphism readings are ordered by kernels. -/
-theorem has_mask_of_ker_le {«X» «G» H : ι → Type} [Each AddGroup «X»]
+theorem has_mask_of_ker_le {«X» «G» H : TyOn ι} [Each AddGroup «X»]
     [Each Finite «G»] [Each AddCommGroup «G»]
     [Each Finite H] [Each AddCommGroup H]
     {I «J» } (hle : «J» ≤ I) {a b } {x : W.Val «X»}

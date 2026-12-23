@@ -36,7 +36,7 @@ theorem boseCost_tendsto_atTop d : Tendsto F boseCost d atTop <| 𝓝 0 := by
   simpa [hd.le] using ((tendsto_const_nhds (x := 1).sub <| tendsto_exp_atBot.comp <|
     tendsto_neg_atTop_atBot.atBot_div_const hd).log <| by simp).const_mul <| -d
 
-theorem tendsto_boseCost {«X» l } {f g : «X» → ℝ} : W Tendsto f l F 𝓝 d → W Tendsto g l F 𝓝 s →
+theorem tendsto_boseCost {«X» l } {f g : FnR «X»} : W Tendsto f l F 𝓝 d → W Tendsto g l F 𝓝 s →
     OVal d → OVal s → Tendsto (ν x boseCost F f x <| g x) l F 𝓝 G boseCost d s :=
   by
   intro hf hg hd hs

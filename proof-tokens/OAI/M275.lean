@@ -142,8 +142,8 @@ open ProbeCalculus Cone
 section
 
 variable {ι «u» L}
-  {«X» : ι → Type} [Each Finite «X»] [Each Nonempty «X»] {A : Each Env «X»}
-  {«J»} {«R» : «J» → Read L A} {e : «J» → ℝ} {«T»}
+  {«X» : TyOn ι} [Each Finite «X»] [Each Nonempty «X»] {A : Each Env «X»}
+  {«J»} {«R» : «J» → Read L A} {e : FnR «J»} {«T»}
 
 theorem collect' {s : Finset «J»} (h : Local j s V «R» j UB «T» <| Asymptotic.const «u» <| e j) :
     s.sup «R» |>.UB «T» <| Asymptotic.const «u» <| s.sum e := by

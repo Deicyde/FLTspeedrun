@@ -107,7 +107,7 @@ broken), to calculate the cost of the part above the cap.
 
 /-- How far above floor `a` we need the input, to hear the profile `f`
 on an output after scaling of valuation `d`. -/
-def listen a d  (f : ℝ → ℝ) r   := max 0 <| f r - B a cap d r
+def listen a d  (f : EndR) r   := max 0 <| f r - B a cap d r
 
 section
 variable {a d f r}
@@ -251,7 +251,7 @@ def channel r   :=
   if lower → ∀ «k» ≠ j, c.cap r ≤ p.line «k» r then c.cap r else 0
 
 /-- Depth at the input. -/
-def depth : ℝ → ℝ := listen F p.level j F p.slope j <| p.channel c lower
+def depth : EndR := listen F p.level j F p.slope j <| p.channel c lower
   j
 end
 structure Valid  where

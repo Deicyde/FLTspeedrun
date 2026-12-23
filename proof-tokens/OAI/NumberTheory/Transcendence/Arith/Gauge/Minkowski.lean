@@ -195,7 +195,7 @@ theorem grid c {s } : Z s → ∃ x y , x ≠ 0 ∧ IsIntegral ℤ x ∧ IsInteg
   intro hs
   let b := integralBasis K
   let I := Module.Free.ChooseBasisIndex ℤ <| 𝓞 K
-  let z («u» : I → ℤ) := S i T F «u» i ℚ • b i
+  let z («u» : FnZ I) := S i T F «u» i ℚ • b i
   have repr «u» i : b.repr F z «u» i = «u» i := congrFun F b.repr_sum_self _ i
   have int «u» : IsIntegral ℤ <| z «u»
   apply IsIntegral.sum
@@ -251,7 +251,7 @@ theorem grid c {s } : Z s → ∃ x y , x ≠ 0 ∧ IsIntegral ℤ x ∧ IsInteg
   rw [← abs_of_nonneg <| Nat.cast_nonneg (α := ℝ) this, ← abs_mul]
   convert (by
     rw [abs_sub_le_iff]
-    have := congrArg (Nat.cast : ℕ → ℝ) <| congrArg Fin.val <| congrFun e i
+    have := congrArg (Nat.cast : FnR ℕ) <| congrArg Fin.val <| congrFun e i
     constructor <;> linarith [h «u»,h t,«k» «u»,«k» t] : |g «u» i - g t i| ≤ 1)
   unfold g Int.fract
   ring

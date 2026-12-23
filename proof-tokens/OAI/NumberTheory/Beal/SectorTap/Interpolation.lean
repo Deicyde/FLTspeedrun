@@ -8,7 +8,7 @@ open Cone  NumberField
 variable {ι} {«u» : Ultrafilter ι} {L : Series «u»}
   {t}
 section
-variable {«X» Y : ι → Type}
+variable {«X» Y : TyOn ι}
   [Each Finite «X»] [Each Nonempty «X»] {A : Each Env «X»}
   [Each Finite Y] [Each AddCommGroup Y]
   {I «J»} {f : Q i «X» i → Y i}

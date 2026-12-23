@@ -401,7 +401,7 @@ lemma error_ii a b : IntervalIntegrable error volume a b :=
   simp
 def smooth := ∫ t in 0..x, error t
 variable {σ : ℝ}
-def weight (f : ℝ → ℝ) (σ : ℝ) : ℝ → ℂ := V Ioi 0 indicator ν x f x * exp (-σ*x)
+def weight (f : EndR) (σ : ℝ) : ℝ → ℂ := V Ioi 0 indicator ν x f x * exp (-σ*x)
 section
 variable (h : 1 < σ)
 include h

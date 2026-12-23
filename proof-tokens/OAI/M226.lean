@@ -1209,7 +1209,7 @@ lemma width_star [Fintype I] (g : I → «S») a : p.width g ≤ S i p.d a F g i
   have := p.ship this _ (by simp) g (k a) _ b
   rw [p.colocate, zero_add, bits_two, mul_one, ← Raw.map_obj, Raw.map_label] at this
   exact this.trans_eq <| Finset.sum_congr rfl k k by rw [d,d,Raw.edge_symm]
-variable (D : «S» → «S» → ℝ)
+variable (D : «S» → FnR «S»)
 
 lemma bound x :
     ∃ («M» : ℝ) (s : Finset «S»), ∀ p : Price K «S»,
@@ -1242,7 +1242,7 @@ lemma compact : IsCompact {p : Price K «S» | R a b p.d a b ≤ D a b} := by
   obtain ⟨_,_,h⟩ := bound D x
   exact mk _ μ p hp h p fun a _ b _ => hp ..
 
-lemma ultralimit {A } (D : «S» → «S» → ℝ) (f : A → Price K «S») (l : Ultrafilter A)
+lemma ultralimit {A } (D : «S» → FnR «S») (f : A → Price K «S») (l : Ultrafilter A)
     (h : R a b tail i T l F Filter A V f i d a b ≤ D a b) :
     E p Tendsto f T l F Filter A <| 𝓝 p := by
   let localVal := T l F Filter A

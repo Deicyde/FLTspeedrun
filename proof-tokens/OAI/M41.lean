@@ -598,7 +598,7 @@ theorem Thin.expand (h : Thin τ d <| List.ofFn id) e n (hb : Q x |τ x| ≤ eK 
     Piece.term, ht, zpow_add₀ _,  mul_assoc]
 
 theorem spanned_of_small_family {l} {I : Type} [Fintype I] (a : I → Bdy ..) : Fintype.card I
-    ≤ eK d → (Q x ∃ c : I → ℤ,
+    ≤ eK d → (Q x ∃ c : FnZ I,
       (Q i |c i| ≤ 1) ∧ Q z τ W splice l x z = S i τ W splice l F a i z * c i) → Spanned τ d l :=
   by
   intro hI h
@@ -631,11 +631,11 @@ theorem dissociated_size {A : Type} [AddCommGroup A] [Fintype A]
     names t s e Subtype.ext <| hu F Finset.mem_powerset.mp t.property
       F Finset.mem_powerset.mp s.property e
 
-theorem signed_family {«X» «T» : Type} [Fintype «X»] [Fintype «T»] (φ : «X» → «T» → ℤ) {b d } :
+theorem signed_family {«X» «T» : Type} [Fintype «X»] [Fintype «T»] (φ : «X» → FnZ «T») {b d } :
     (R x t |φ x t| ≤ eK b) → B B b d 2 * Fintype.card «T» ≤ eK d → ∃ (I: Type) (_: Fintype I) (rep :
     I → «X»),
       Fintype.card I ≤ eK d ∧
-      Q x ∃ c : I → ℤ, (Q i |c i| ≤ 1) ∧
+      Q x ∃ c : FnZ I, (Q i |c i| ≤ 1) ∧
         Q t φ x t = S i φ F rep i t * c i := by
   intro hb hT
   classical
@@ -828,16 +828,16 @@ def Space.atom α [Fintype α] (i : ℕ) : Space where
   mix «S» x y := if «S» i then x else y
   mix_mix _ _ _ := by split <;> rfl
 
-def Space.family {«V» : Type} (pos : «V» → ℕ) (α : «V» → Type) [Fintype <| Q v α v] : Space where
+def Space.family {«V» : Type} (pos : FnN «V») (α : TyOn «V») [Fintype <| Q v α v] : Space where
   el := Q v α v
   mix «S» x y v := if «S» <| pos v then x v else y v
   mix_mix _ _ _ := by funext; beta_reduce; split <;> rfl
 variable {«X» : Space} {α β : Type}
 def «Local» i  (f : X.el → α)  := ∀ «S» x y, f W X.mix «S» x y = if «S» i then f x else f y
 
-def SeparableAt «S»  (g : X.el → ℤ)  :=
+def SeparableAt «S»  (g : FnZ X.el)  :=
   R x y g W X.mix «S» x y * g W X.mix «S» y x = g x * g y
-def Separable (g : X.el → ℤ)  := Q «S» SeparableAt «S» g
+def Separable (g : FnZ X.el)  := Q «S» SeparableAt «S» g
 variable {i } {f : X.el → α}
 
 lemma Local.post (hf : «Local» i f) (p : α → β) :
@@ -850,11 +850,11 @@ lemma Local.pair {g : X.el → β} : «Local» i f → «Local» i g → «Local
   intro hf hg «S» x y
   beta_reduce; rw [hf,hg]; split <;> rfl
 
-lemma Local.separable  {g : X.el → ℤ} : «Local» i g → Separable g := by
+lemma Local.separable  {g : FnZ X.el} : «Local» i g → Separable g := by
   intro h «S» x y
   rw [h,h]; split; rfl; exact mul_comm ..
 
-lemma Separable.mul {g t : X.el → ℤ} : Separable g → Separable t → Separable ν x g x * t x :=
+lemma Separable.mul {g t : FnZ X.el} : Separable g → Separable t → Separable ν x g x * t x :=
   by
   intro h «k» «S» x y
   rw [mul_mul_mul_comm,h,«k»,mul_mul_mul_comm]
@@ -1448,7 +1448,7 @@ theorem depth_lemma N «J»
     omega
     grind
     intro f hf zero
-    have pull («u» : P.All.el → ℤ) :
+    have pull («u» : FnZ P.All.el) :
         ∑ z : Bdy .. × P.Ω.el, f z.1 * S.kernel z * «u» z =
           S x f x * S y S.kernel (x,y) * «u» (x,y)
     simp only [Fintype.sum_prod_type, Finset.mul_sum, mul_assoc]

@@ -37,7 +37,7 @@ open OAI.NumberTheory.ExtendedRiemannHypothesis OAI.NumberTheory.ExtendedRiemann
     Filter Topology
 section
 
-variable {A} [Field A] {I} {«F» : I → Type} [Each Field «F»]
+variable {A} [Field A] {I} {«F» : TyOn I} [Each Field «F»]
   {φ : Q i A → «F» i} {«S»} {«W» : Finset «S» → ℝ}
   {«w» : Q i AbsoluteValue F «F» i ℝ}
 
@@ -161,12 +161,12 @@ def Box.Covers (b : Box H a) i (v : FinPlace K) t :=
       ∀ {«X» } [Finite «X»] L («T» : «X» → A),
         (b.lab s).price.real L (a.emb ∘ «T») = p.price.real L «T»
 
-structure Valid (H : ColdPrice A) (a : Arena A «B») (g : «B» → ℝ) p  where
+structure Valid (H : ColdPrice A) (a : Arena A «B») (g : FnR «B») p  where
   good : Good a p
   bdd y : p.av y ≤ g y
   upper {«X» : Type} [Finite «X»] L
     {«T» : «X» → A} : (Q x IsIntegral ℤ <| «T» x) → p.price.real L (a.emb ∘ «T») ≤ H.real L «T»
-abbrev Code («B» : Type) := («B» → ℝ) × ((n : ℕ) → Layout Plane F Fin n → (Fin n → «B») → ℝ)
+abbrev Code («B» : Type) := (FnR «B») × ((n : ℕ) → Layout Plane F Fin n → (Fin n → «B») → ℝ)
 def code (p : PriceAt «B») : Code «B» := (p.av, k p.price.real)
 variable [Finite «X»]
 
@@ -492,7 +492,7 @@ theorem dense_neq {d d' } (hne : d ≠ d') c c'
   classical
   obtain ⟨j,hj⟩ : E j d j ≠ d' j
   grind
-  let y : ι → ℝ := (if e j = · then 1 else 0)
+  let y : FnR ι := (if e j = · then 1 else 0)
   have hy d : wt d (y ∘ e) = d j
   simp [wt, y, he.eq_iff]
   intro hz; simp [hz]
@@ -513,7 +513,7 @@ theorem dense_neq {d d' } (hne : d ≠ d') c c'
 variable {A} [Field A] {I : Type}
 
 structure Orthogonal (v : AbsoluteValue A ℝ) «u»
-    (x : I → «ν» → A) («w» : «ν» → ℝ)  where
+    (x : I → «ν» → A) («w» : FnR «ν»)  where
   variable_lim j : Tendsto (v <| x · j) «u» <| 𝓝 <| Real.exp <| «w» j
   mon_lim d : Tendsto (v <| mon d <| x ·) «u» <| 𝓝 <| Real.exp <| wt d «w»
   dom (D : Finset _) (a : D → A) (d : D)
@@ -524,7 +524,7 @@ open Matrix
 variable {A : Type} [Field A] {v : AbsoluteValue A ℝ}
 variable {D : Type} [Fintype D] [DecidableEq D]
 
-theorem matrix {«S» : Set _} {r : D → ℝ} (hr : Q d OVal r d)
+theorem matrix {«S» : Set _} {r : FnR D} (hr : Q d OVal r d)
     {«C» } (hb : Local x «S» Q d v F x d ≤ «C»)
     (h : ∀ a : D → A, R d c c < r d * v F a d → ∃ x ∈ «S», c < v S «k» x «k» * a «k»)
     {t } : 1 < t → ∃ «M» : Matrix .., (Q j «M» j ∈ «S») ∧ IsUnit M.det ∧
@@ -579,7 +579,7 @@ theorem matrix {«S» : Set _} {r : D → ℝ} (hr : Q d OVal r d)
   rw [auxLemma hd, map_mul] at this
   exact div_lt_iff₀' ht0 |>.mp hm |>.not_ge
     <| X mul_le_mul_of_nonneg_right hpos.le F v.nonneg _ trans this
-variable {«ν» I «X»} {«u» : Filter I} {x} {«w» : «ν» → ℝ}
+variable {«ν» I «X»} {«u» : Filter I} {x} {«w» : FnR «ν»}
 
 theorem Orthogonal.interpolate [Finite «X»] [u.NeBot]
     (h : Orthogonal v «u» x «w») (p : PlanePrice v)
@@ -663,7 +663,7 @@ theorem model_fraction {I «R» : Type} [CommRing «R»] [IsDomain «R»]
   exact ν r w Germ.coe_eq.mp V this _ trans Res IsFractionRing.lift_algebraMap
 open MvPolynomial
 section
-theorem poly_lower «w» (f : A → ℝ) {«P» } : «P» ≠ 0 → E b OVal b ∧ ∀ {v } (_h : Q c v c ≤ f c)
+theorem poly_lower «w» (f : FnR A) {«P» } : «P» ≠ 0 → E b OVal b ∧ ∀ {v } (_h : Q c v c ≤ f c)
       {I } {«u» : Ultrafilter I} {x : I → «ν» → A}, Orthogonal v «u» x «w» →
       tail i «u» b < v G eval F x i «P» := by
   intro hP
@@ -684,7 +684,7 @@ theorem poly_lower «w» (f : A → ℝ) {«P» } : «P» ≠ 0 → E b OVal b �
   rwa [expand   k id]
 variable [Algebra G MvPolynomial «ν» A «B»] [IsFractionRing G MvPolynomial «ν» A «B»]
 
-theorem fraction_upper «w» (f : A → ℝ) y :
+theorem fraction_upper «w» (f : FnR A) y :
     E b ∀ {v } (_h : Q c v c ≤ f c)
       {I } {«u» : Ultrafilter I} {x }, Orthogonal v «u» x «w» →
       ∀ φ : I → «B» → A, Price.Model «u» φ →
@@ -718,14 +718,14 @@ theorem fraction_upper «w» (f : A → ℝ) y :
   exact le_div_iff₀ hc0 |>.mpr <| X mul_le_mul_of_nonneg_left hj.le F v.nonneg _ trans hi
 end
 abbrev Vars := ℝ × ℕ
-def radius : Vars → ℝ := ν j -j.1
+def radius : FnR Vars := ν j -j.1
 variable [Algebra G MvPolynomial Vars A «B»]
 
 def arena : Arena A «B» :=
   ⟨algebraMap G MvPolynomial Vars A «B» |>.comp «C»,
    μ s n algebraMap G MvPolynomial Vars A «B» <| «X» (s,n)⟩
 variable [Finite «ν»]
-def label («w» : «ν» → ℝ) (j : «ν») : Vars := («w» j, Arena.num «ν» j)
+def label («w» : FnR «ν») (j : «ν») : Vars := («w» j, Arena.num «ν» j)
 
 theorem arena_eval «w» («P» : MvPolynomial «ν» A) :
     arena.eval «w» «P» = algebraMap _ «B» G rename F label «w» «P» := by
@@ -750,7 +750,7 @@ theorem extending : Extending T arena G Arena A «B» := by
   obtain ⟨«u»,hu,hgen⟩ := generic this radius
   use «u»
   intro «ν» e he
-  let r (x : Vars → ℝ) := x ∘ e
+  let r (x : FnR Vars) := x ∘ e
   have : Continuous r := continuous_pi ν j continuous_apply _
   let x (i : Vars → Aˣ) j : A := i <| e j
   have val i j : v Res x = Real.exp G r F f i j := V Real.exp_log F v.pos V i _ ne_zero symm
@@ -829,7 +829,7 @@ variable {K A «ν» «X»} [Field K] [NumberField K] [Field A]
     {i : K →+* A} {«S» : System i} [Fintype «X»] [Nonempty «X»] {«T» : Trial A «ν» «X»}
 section
 variable [Costs] (hs : Core «S») [Finite «ν»]
-  {«J»} [Fintype «J»] [Nonempty «J»] {sign : «J» → «ν» → Bool} {d «M»}
+  {«J»} [Fintype «J»] [Nonempty «J»] {sign : «J» → FnB «ν»} {d «M»}
 include hs
 
 theorem empirical_pf (h : T.Arch i d.radius «M» sign) :

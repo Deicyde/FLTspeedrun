@@ -61,7 +61,7 @@ structure Good {H : Price K Plane} («w» : Outline H) s «T»
     ∃ q' : Price K <| B' ⊕ d.X, q'.pull Sum.inl = p ∧
       let q := q'.pull <| Sum.map f id
       q d.scaffold.obj ≤ d.J * u w.β ∧
-      ∃ e : d.Tile → ℝ, (Q i Z e i) ∧ S i e i ≤ d.N*d.J ∧
+      ∃ e : FnR d.Tile, (Q i Z e i) ∧ S i e i ≤ d.N*d.J ∧
         Q i Local «W» L d.N * q G d.place i «W» ≤ H.pull s «W» + e i
   rough {B' } f p :
     ∃ q' : Price K <| B' ⊕ d.X, q'.pull Sum.inl = p ∧

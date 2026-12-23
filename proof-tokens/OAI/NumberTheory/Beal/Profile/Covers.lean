@@ -41,9 +41,9 @@ lemma mul_me : MeasurableEmbedding (a * ·) :=
   continuous_const.mul continuous_id' |>.measurableEmbedding
     k k mul_left_cancel₀ ha.ne'
 
-lemma logHaar_integral_mul (f : ℝ → ℝ) : ∫ r, f M a r ∂logHaar = ∫ r, f r ∂logHaar :=
+lemma logHaar_integral_mul (f : EndR) : ∫ r, f M a r ∂logHaar = ∫ r, f r ∂logHaar :=
   logHaar_mul ha |>.integral_comp F mul_me ha _
-lemma logHaar_integrable_mul (f : ℝ → ℝ) :
+lemma logHaar_integrable_mul (f : EndR) :
     Integrable (f <| a * ·) logHaar ↔ Integrable f logHaar :=
   logHaar_mul ha |>.integrable_comp_emb <| mul_me ha
 
@@ -68,7 +68,7 @@ end
 open MeasureTheory Set Filter
   Topology ENNReal
 /-- Radial profile at floor `a`. -/
-structure Radial a (f : ℝ → ℝ)  where
+structure Radial a (f : EndR)  where
   measurable : Measurable f
   le ⦃r ⦄ : OVal r → a ≤ f r
   bdd : E «M» Q r OVal r → f r ≤ «M»
@@ -346,7 +346,7 @@ lemma integral_inv : ∫ r in I, r⁻¹ ∂logHaar = I.width := by
       width, one_div, one_div]
 
 /-- Rectangular profile. -/
-def up (a t : ℝ) : ℝ → ℝ := rise a t I
+def up (a t : ℝ) : EndR := rise a t I
 
 open Classical in
 /-- Profile with top height `t + c/r` on the band. -/

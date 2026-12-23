@@ -183,7 +183,7 @@ theorem add : LocalBound t v a → LocalBound t «w» a → LocalBound t B v «w
   intro h «k»
   simpa using sum («u» := fun i : Bool => if i then v else «w») ν i by cases i <;> simp [h,«k»]
 
-theorem pi [DecidableEq Y] {«u» : Y → «X» → K} {b : Y → ℝ}
+theorem pi [DecidableEq Y] {«u» : Y → «X» → K} {b : FnR Y}
     (h : Q y LocalBound t F «u» y <| b y) : LocalBound t F tpi «u» <| S y b y := by
   cases t with
   | inl «w» =>
@@ -261,7 +261,7 @@ def LocalExpansion :=
   IntegralEntries v ∧ E «u» tax «u» ≤ a ∧
   Q t ∃ (I : Type) (_ : Fintype I),
     Fintype.card I ≤ T 2 ℝ ^ b ∧
-    ∃ («w» : I → «X» → K) (j : I → ℤ),
+    ∃ («w» : I → «X» → K) (j : FnZ I),
       (Q x v x = S i «w» i x) ∧
       Q i LocalBound t F «w» i («u» t + j i) ∧
         (X Raw.of L F «w» i obj ≠ 0 → «W» X Raw.of L F «w» i obj F j i)
@@ -636,13 +636,13 @@ variable {I : Type «u»}
 variable («P» : WeightedPrices K «S» I)
 
 /-- Price cut: allowable given a bill at each price. -/
-def WeightedPrices.within (b : I → ℝ) : WeightTest K «S» :=
+def WeightedPrices.within (b : FnR I) : WeightTest K «S» :=
   μ x j Q i P.price i x + P.slope i * j ≤ b i
 
 /-- A bond: if nonzero, comes by restriction from a tensor with vaults
 for its powers, at mass per copy `a`, logarithmic overhead and bill
 per copy `b`. -/
-def PowerBound x a  (b : I → ℝ)  :=
+def PowerBound x a  (b : FnR I)  :=
   x ≠ 0 →
   ∃ («X» : Type) (_ : Fintype «X») (L : Layout ..) (v : «X» → K),
     Obj.Res X Raw.of L v obj x ∧
@@ -709,7 +709,7 @@ lemma one : PowerBound «P» 1 0 k 0 := by
   intro i
   exact P.price i |>.one.le
 
-lemma prod {«J» } t (x : «J» → Obj ..) (a : «J» → ℝ) (b : «J» → I → ℝ)
+lemma prod {«J» } t (x : «J» → Obj ..) (a : FnR «J») (b : «J» → FnR I)
     (h : Local j t PowerBound «P» F x j F a j <| b j) :
     PowerBound «P» (∏ j ∈ t, x j) (fee j  t a j) (fee j  t b j ·) := by
   induction t using Finset.induction_on with

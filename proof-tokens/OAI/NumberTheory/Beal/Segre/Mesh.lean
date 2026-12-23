@@ -26,10 +26,10 @@ def so j   := 2 * M.s j - M.e j
 lemma sopos j : OVal M.so j := by
   unfold so; linarith [M.spos j, M.ele j]
 
-def «G» : ℝ → ℝ := roof M.h M.s
-def «F» : ℝ → ℝ := roof M.h M.so
+def «G» : EndR := roof M.h M.s
+def «F» : EndR := roof M.h M.so
 def G2 r   := 2 * M.G r
-def residual («w» : ℝ → ℝ) r   := max 0 <| 2 * M.F r - «w» r
+def residual («w» : EndR) r   := max 0 <| 2 * M.F r - «w» r
 lemma radial_G : Radial 0 M.G := radial_roof M.h M.s M.spos
 lemma radial_F : Radial 0 M.F := radial_roof M.h M.so M.sopos
 lemma radial_G2 : Radial 0 M.G2 := by

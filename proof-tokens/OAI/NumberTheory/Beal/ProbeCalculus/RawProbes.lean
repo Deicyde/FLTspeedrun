@@ -31,7 +31,7 @@ structure Good {K «X» } [Finite «X»] [AddCommGroup «X»]
       (b.comap Prod.fst + b.comap Prod.snd) ε
 
 /-- Valid device sequence: arbitrary positive tolerances attained eventually. -/
-def Valid (L : Series «u») {«X» : ι → Type} [Each Finite «X»] [Each AddCommGroup «X»]
+def Valid (L : Series «u») {«X» : TyOn ι} [Each Finite «X»] [Each AddCommGroup «X»]
     (b : Q i Body F L.lab i <| «X» i)  := Q ε OVal ε → tail i «u» Good F b i ε
 
 /-! ### Packing valid devices -/
@@ -45,13 +45,13 @@ end
 /-! ### Contexts and raw probes -/
 
 variable {L : Series «u»}
-  {«X» Y : ι → Type}
+  {«X» Y : TyOn ι}
   {A «B»}
-  {«C» : ι → Type} [Each Finite «C»] [Each Nonempty «C»]
-  {D : ι → Type} [Each Finite D] [Each Nonempty D]
-  {«E» : ι → Type} [Each Finite «E»] [Each Nonempty «E»]
+  {«C» : TyOn ι} [Each Finite «C»] [Each Nonempty «C»]
+  {D : TyOn ι} [Each Finite D] [Each Nonempty D]
+  {«E» : TyOn ι} [Each Finite «E»] [Each Nonempty «E»]
 /-- A context with assignment sequence `C`. -/
-@[ext] structure Ctx (L: Series «u») («C»: ι → Type) [Each Finite «C»] [Each Nonempty «C»] where
+@[ext] structure Ctx (L: Series «u») («C»: TyOn ι) [Each Finite «C»] [Each Nonempty «C»] where
   A : Q i Env <| «C» i
   b : Q i Body F L.lab i <| «C» i
   sep : tail i «u» V b i Sep
@@ -108,7 +108,7 @@ structure AdditiveEnv {«X» } [AddCommGroup «X»] (A : Env «X»)  where
 seed space `Y` are both sequences of finite abelian groups. One body on
 (port × seed), satisfying the validity axioms; no parsing into
 generator probes needed. -/
-structure Raw (L: Series «u») («X»: ι → Type) [Each Finite «X»] [Each AddCommGroup «X»] where
+structure Raw (L: Series «u») («X»: TyOn ι) [Each Finite «X»] [Each AddCommGroup «X»] where
   Y : ι → Type
   [fin : Each Finite Y] [grp : Each AddCommGroup Y]
   «B» : Q i Env <| Y i
@@ -162,7 +162,7 @@ end Ctx
 namespace Raw
 variable {κ v}
 /-- Pack. -/
-abbrev pack «u» {L : ι → Series v} {«X» : ι → κ → Type}
+abbrev pack «u» {L : ι → Series v} {«X» : ι → TyOn κ}
     [R i j Finite <| «X» i j] [R i j AddCommGroup <| «X» i j] («P» : Q i Raw F L i <| «X» i) :
     Raw G Series.pack «u» L ν z «X» z.1 z.2 where
   Y z := «P» z.1 |>.Y z.2
@@ -300,7 +300,7 @@ end
 /-! ### Free bodies and temperature tests -/
 
 theorem tap_pi {κ } [Fintype κ] K
-    {«X» } [Finite «X»] {Y : κ → Type} a (f : «X» → Q j Y j) :
+    {«X» } [Finite «X»] {Y : TyOn κ} a (f : «X» → Q j Y j) :
     Body.tap K a f = S j Body.tap K a (f · j) := by
   unfold Body.tap
   rw [← Body.view_join]
@@ -391,7 +391,7 @@ theorem At.pair (hy : Γ.At s y) : Γ.At s μ i c (x i c, y i c) := by
   simpa  [At, Body.tap_pair, free_add] using And.intro hx hy
 end
 
-theorem at_pi {κ : Type} [Finite κ] {«X» : κ → ι → Type} {x : Q i «C» i → Q j «X» j i} :
+theorem at_pi {κ : Type} [Finite κ] {«X» : κ → TyOn ι} {x : Q i «C» i → Q j «X» j i} :
     Γ.At s x ↔ Q j Γ.At s μ i c x i c j := by
   let := Fintype.ofFinite κ
   simp_rw [At, tap_pi ..]
@@ -441,7 +441,7 @@ theorem at_body (h : tail i «u» Γ.b i + Body.tap _ F s i F x i ≤ Γ.b i) : 
   rw [more_b,hb,add_right_comm,← Body.comap_add]
   exact add_le_add G Body.comap_mono hi _ le_rfl
 
-theorem exists_at (Γ : Ctx L «C») : ∃ t : ι → ℝ, Γ.At (up <| t ·) k id := by
+theorem exists_at (Γ : Ctx L «C») : ∃ t : FnR ι, Γ.At (up <| t ·) k id := by
   classical
   obtain ⟨I,hI⟩ := env_i_exists Γ.A
   let t i := if hs : V Γ.b i Sep then X Costs.free_low hs F I i choose else 0
@@ -455,6 +455,6 @@ theorem exists_at (Γ : Ctx L «C») : ∃ t : ι → ℝ, Γ.At (up <| t ·) k 
   rw [more_b,hc,Body.comap_tap,← Body.taps_singleton]
   apply Costs.free_low hg _ |>.choose_spec (hI i |>.comp he) _ hd
   simp [t,hg]
-theorem _root_.OAI.NumberTheory.Beal.etype {ι } {U : Filter ι} {I} {«X» Y : ι → Type}
+theorem _root_.OAI.NumberTheory.Beal.etype {ι } {U : Filter ι} {I} {«X» Y : TyOn ι}
     {f : Q i «X» i → Y i} : tail i U (Env.atom I _).Typed I <| f i :=
  by simp

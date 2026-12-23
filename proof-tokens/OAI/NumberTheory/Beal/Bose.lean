@@ -20,7 +20,7 @@ end Seed
 
 namespace BoseDist
 open  Classical
-variable («F» : ℝ → ℝ)
+variable («F» : EndR)
 /-- For a convex C¹ function, the Stieltjes function given by its derivative.
 We will use this in the height coordinate at score 1. -/
 def cdf :=
@@ -104,7 +104,7 @@ class Bose  where
       (L : «Z» → LocalModel «B» p) I (hb : Tendsto b z atTop)
       {f } : Integrable f logHaar → Tendsto (ν i ∫ r, f r ∂ V L i «μ» I F b i) z (𝓝 <| I.mass
           * ∫ r, f r ∂logHaar)
-  tends_seed_loss {«Z» : Type} {z } p h {b s : «Z» → ℝ} (hb : Tendsto b z atTop)
+  tends_seed_loss {«Z» : Type} {z } p h {b s : FnR «Z»} (hb : Tendsto b z atTop)
       {c} : OVal c → (tail i z c ≤ b i * s i) → Tendsto (ν i Seed.loss p h F b i <| s i) z
           F 𝓝 0
 

@@ -15,7 +15,7 @@ variable {K} [Field K] [NumberField K] {v : FinPlace K} {κ}
 section
 variable {«Z» : ScaledModel v κ} [WindowLaws «Z»] {«W» : World Z.series}
   {I «J» : Sector} {c : Cut} {«S» «T» «V» : Shape}
-  {a b t : ℝ} {f g h : ℝ → ℝ}
+  {a b t : ℝ} {f g h : EndR}
 omit [WindowLaws «Z»] in
 lemma view_full : Z.view F .full I «S» a f = Z.win I «S» a f := Probe.focus_self ..
 lemma win_mono₂ : Radial a f → Radial b g → a ≤ b → (Q r OVal r → f r ≤ g r) → Z.win I «S» a f
@@ -189,7 +189,7 @@ lemma view_cap_up :
 
 lemma interp_win {m } (hf : Radial a f) (hg : Radial b g) (hh : Radial m h)
     (ht : t ∈ Set.Icc 0 1) (hle : Q r OVal r → h r ≤ C 1 t * f r + t * g r)
-    {«X» : Z.ι → Type} [Each Finite «X»] [Each Nonempty «X»]
+    {«X» : TyOn Z.ι} [Each Finite «X»] [Each Nonempty «X»]
     {A } {x : Q j «X» j → S.X _} (hx : tail j Z.U V A j Typed I <| x j) :
     Read.Interp t (Z.win I «S» a f |>.read x : Read Z.series A)
       (Z.win I «S» b g |>.read x) <| Z.win I «S» m h |>.read x := by
@@ -200,7 +200,7 @@ variable {«Z» : ScaledModel v κ} [WindowLaws «Z»] [Bose]
   {I t s}
 lemma realizes_hinge (hs : OVal s)
     {«u» : Z.I → Z.B} (hu : tail i Z.u V Z.lab i av F «u» i = Real.exp (-cap s F Z.b i))
-    {«X» : Z.ι → Type} [Each Finite «X»] [Each Nonempty «X»] {A }
+    {«X» : TyOn Z.ι} [Each Finite «X»] [Each Nonempty «X»] {A }
     {x : Q j «X» j → Z.B} (hx : tail j Z.U V A j Typed I F x j ∧ Q z x j z ∈ V Z.lab j.1 «S» j.2) :
     (Z.win I .id 0 (max 0 <| t - s / ·) |>.read μ j z Z.red j <| x j z
         : Read Z.series A).Realizes

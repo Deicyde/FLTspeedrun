@@ -839,7 +839,7 @@ theorem reset [Finite D] [HasPanelCert] {U } (h : Well U K «w» «Z» n)
 /-! ## Initialization -/
 
 /-- A sigma counting helper (e.g., full record count). -/
-theorem card_semidirect {«X» : Type} [Finite «X»] {Y : «X» → Type} [Each Finite Y]
+theorem card_semidirect {«X» : Type} [Finite «X»] {Y : TyOn «X»} [Each Finite Y]
     {m n } : Nat.card «X» ≤ m → (Q i Nat.card F Y i ≤ n) → Nat.card F Sigma Y ≤ m * n := by
   intro hm hn
   let := Fintype.ofFinite «X»
@@ -978,7 +978,7 @@ end Init
 
 /-! ## Accounting across bundles -/
 
-variable {I : Type} [Fintype I] {b : I → ℕ} {x : Q i Fin F b i → Bool}
+variable {I : Type} [Fintype I] {b : FnN I} {x : Q i Fin F b i → Bool}
 variable {L : Q i Knit _ D}
 
 def volume q  (c : Q i L i |>.Cfg <| x i)  :=
@@ -1152,7 +1152,7 @@ structure GateOK («G» : CostGate D) («S» : ℕ)  where
   top : G.slope G.τ = 1
   zero : G.limit G.τ = 0
 
-theorem GateOK.nonpos {«G» «S» } (h: GateOK «G» «S») {j } {q: D → ℤ} : G.Accept j q → G.exponent j q
+theorem GateOK.nonpos {«G» «S» } (h: GateOK «G» «S») {j } {q: FnZ D} : G.Accept j q → G.exponent j q
     ≤ 0 :=
   by
   intro ha
@@ -1165,9 +1165,9 @@ abbrev Extended (D : Type) := D ⊕ Fin 4
 
 theorem extended_card [Finite D] : Nat.card F Extended D = Nat.card D + 4 := by
   simp
-def four (old : D → ℤ) (v n l e : ℤ) : Extended D → ℤ := Sum.elim old ![v,n,l,e]
+def four (old : FnZ D) (v n l e : ℤ) : Extended D → ℤ := Sum.elim old ![v,n,l,e]
 
-theorem four_bound {A } {old : D → ℤ} {v n l e } : (Q d |old d| ≤ A) → |v| ≤ A → |n| ≤ A → |l|
+theorem four_bound {A } {old : FnZ D} {v n l e } : (Q d |old d| ≤ A) → |v| ≤ A → |n| ≤ A → |l|
     ≤ A → |e| ≤ A → Q d |four old v n l e d| ≤ A :=
   by
   intro h hv hn hl he
@@ -1200,7 +1200,7 @@ theorem gate_ok {«w» N «S»} {«G»: CostGate D}: GateOK «G» «S» → OVal
   grind
 section
 variable {I : Type} [Fintype I] («w» N «G» j)
-  (old : I → D → ℤ) (m : I → ℕ) (e : I → ℤ)
+  (old : I → FnZ D) (m : FnN I) (e : FnZ I)
 
 theorem exponent_sum :
     (p.gate «w» N «G»).exponent j S i p.tariff «w» «G» F old i F m i F e i =
@@ -1262,7 +1262,7 @@ def cooled  : Alt d where
   cheap v := U.cheap _
   e := 0
 
-theorem mass_le (g : d.W.V → ℕ) {«k» } (h : Q v g v ≤ «k») :
+theorem mass_le (g : FnN d.W.V) {«k» } (h : Q v g v ≤ «k») :
     (Multiset.tab (p.q ^ g ·)).sum ≤ p.K * p.q^«k» := by
   let := Fintype.ofFinite d.W.V
   apply (Finset.sum_le_sum μ v _ Nat.pow_le_pow_right p.qpos <| h v).trans
@@ -1527,7 +1527,7 @@ end Correct
 end Params
 end
 namespace Step
-variable {p : Params} {D I : Type} {b : I → ℕ}
+variable {p : Params} {D I : Type} {b : FnN I}
     {L : Q i CutDeck F b i D p.rate p.K} (A : Q i V L i Catalog F Extended D)
     {x : Q i Fin F b i → Bool}
 
@@ -1751,7 +1751,7 @@ over a library of slabs, but require the inequalities for *any* bundle from
 that library.
 -/
 
-variable {«X» : Type} {b : «X» → ℕ}
+variable {«X» : Type} {b : FnN «X»}
   («S» : Each Slab b)
 
 structure Stage r where

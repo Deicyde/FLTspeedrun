@@ -266,7 +266,7 @@ theorem eventually_exterior {d } : z.off < d → tail «T» atTop Q r OVal r →
 abbrev sent «T»   := z.port z.off σ «T» |>.depth G z.curve γ «T» lower j
 
 /-- Target depth there. -/
-abbrev target : ℝ → ℝ := bandAt z.B j.val |>.lid 0 F z.top j.castSucc <| γ j.castSucc - σ j
+abbrev target : EndR := bandAt z.B j.val |>.lid 0 F z.top j.castSucc <| γ j.castSucc - σ j
 
 /-- Compact tail cutoff. -/
 theorem eventually_tail :

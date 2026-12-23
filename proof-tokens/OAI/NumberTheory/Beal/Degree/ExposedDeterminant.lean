@@ -6,7 +6,7 @@ open Filter Topology Cone Real
 variable {«B» } [Field «B»] [CharZero «B»] {p Ω I «J» } [Fintype I] [Fintype «J»]
 
 theorem expose {«X» : Type} {«u» }
-    A {a f } : HasDerivAt f (-a) 0 → f 0 = 0 → (tail t F 𝓝 0 ∃ r : «X» → ℝ,
+    A {a f } : HasDerivAt f (-a) 0 → f 0 = 0 → (tail t F 𝓝 0 ∃ r : FnR «X»,
       Tendsto r «u» w 𝓝 f t ∧ tail x «u» -A x * t ≤ r x) → Tendsto A «u» F 𝓝 a := by
   intro hf h0 h
   rw [tendsto_order]
@@ -54,7 +54,7 @@ abbrev zoom (z : Sample «B» Ω) := T.b z.1.1
 theorem large : Tendsto T.zoom T.full atTop := T.rate.1.comp (tendsto_fst.mono_left curry_le_prod
     |>.comp (tendsto_fst.mono_left curry_le_prod))
 theorem pos : tail z T.full OVal T.zoom z := T.large.eventually <| eventually_gt_atTop 0
-abbrev scores : Ω → I → «J» → ℝ := names ω i j T.s i j / T.b ω
+abbrev scores : Ω → I → FnR «J» := names ω i j T.s i j / T.b ω
 end
 
 abbrev scene (z : Sample ..) := Rear.scene F T.L z.1.1 z.1.2 T.S T.d T.h z.2
@@ -91,7 +91,7 @@ def Report.frac (r : Report I «J») (b : ℝ) j i   := r.D j i/r.n/b
 theorem Valid.scale (hr : T.Valid r) i j :
     Tendsto (ν z r z |>.frac F T.zoom z j i) T.full <| 𝓝 <| T.a i j := by
   have auxLemma  «u» (L : Ω → LocalModel «B» p) b
-    (rate : Rate «u» L b) «S» d h (s : I → «J» → ℝ) (hs : Z s) :
+    (rate : Rate «u» L b) «S» d h (s : I → FnR «J») (hs : Z s) :
     multiCost «u» L «S» d h W plain L b s =
       S i oneCost «u» L b F «S» i d h F s i
   unfold  oneCost

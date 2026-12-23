@@ -115,7 +115,7 @@ theorem isometry_of_dim {E' : Type} [NormedAddCommGroup E'] [InnerProductSpace �
     <| finCongr V LinearMap.finrank_range_of_inj hf symm).toLinearIsometry⟩
 
 /-- Two consequences of realizing the lengths in a Euclidean sector. -/
-structure SectorLaws «F» a c d (D : ℝ → ℝ)  where
+structure SectorLaws «F» a c d (D : EndR)  where
   quadratic : Local t G Icc 0 1 D t ^2 = C 1 t*a^2 + t*d^2 - t*C 1 t*c^2
   acute : ¬HasPlane «F» → d < a+c → d^2 < a^2+c^2
 

@@ -127,7 +127,7 @@ mass by at least T. A bad coordinate costs at most 4 Q² times the mass
 with that factor omitted, so even the union of all bad sets misses a point. -/
 lemma simultaneous [Nonempty «G»] (L: «G»→«X»→ℝ)
     {«T» «Q»: ℕ}: OVal «Q»→4*Fintype.card «X»*T «Q» ℝ ^2
-    < «T» → (∀ f : «X» → ℤ, (Q x |f x| ≤ «T») →
+    < «T» → (∀ f : FnZ «X», (Q x |f x| ≤ «T») →
       Z S c (phase <| S x f x * L c x).re) → E c Q x ‖phase G L c x - 1‖ ≤ («Q»:ℝ)⁻¹ := by
   have auxLemma' «T» t : ker «T» t * ‖phase t - 1‖ ^ 2 ≤ 4
   have auxLemma x : ‖phase x‖ = 1
@@ -148,7 +148,7 @@ lemma simultaneous [Nonempty «G»] (L: «G»→«X»→ℝ)
   simp [ mul_comm]
   intro hq ht corr
   let p s c := ∏ x ∈ s, ker «T» G L c x
-  let m s (f : «X» → ℤ) := S c p s c * (phase <| S x f x * L c x).re
+  let m s (f : FnZ «X») := S c p s c * (phase <| S x f x * L c x).re
   let ok s := Q f (Q x |f x| ≤ T «T» ℤ) → (Local x s f x = 0) → Z m s f
   have step s (hs : ok s) x (hx )
       f (hf : Q x |f x| ≤ T «T» ℤ) (hz : Local y G insert x s f y = 0) :
@@ -232,13 +232,13 @@ lemma ortho (N : ℕ) (hp : OVal N) (a : ℤ) : |T a ℝ| < N → a ≠ 0 → �
 Orthogonality kills all nonzero frequencies. The test hypothesis
 handles the zero frequency. The carry and rounding error are then
 bounded by the same row sum estimate, independently of the modulus. -/
-theorem quantize («w» : I → «X» → ℤ) (Y : «X» → ℤ) {«Q» «T» : ℕ} r
+theorem quantize («w» : I → FnZ «X») (Y : FnZ «X») {«Q» «T» : ℕ} r
     {«M»}: r≤«Q» → OVal «Q» → 1≤«M» → (Q x S i |T G «w» i x ℝ|≤«M») → (Q x |T F Y x ℝ|≤«M») → 4
-        * Fintype.card «X» * T «Q» ℝ ^2 < «T» → (∀ f : «X» → ℤ, (Q x |f x| ≤ «T») →
-      (Q i S x f x * «w» i x = 0) → S x f x * Y x = 0) → ∃ b : I → ℤ, (Q i |b i| ≤ «Q») ∧
+        * Fintype.card «X» * T «Q» ℝ ^2 < «T» → (∀ f : FnZ «X», (Q x |f x| ≤ «T») →
+      (Q i S x f x * «w» i x = 0) → S x f x * Y x = 0) → ∃ b : FnZ I, (Q i |b i| ≤ «Q») ∧
     Q x ∃ z : ℤ, |T z ℝ| ≤ 4*«M» ∧
       |r * Y x - S i T F b i ℝ * «w» i x - «Q» * z| ≤ 4*«M» := by
-  have auxLemma {«S» : Type} [Fintype «S»] (f : «S» → ℝ) :
+  have auxLemma {«S» : Type} [Fintype «S»] (f : FnR «S») :
     phase (S x f x) = ∏ x, phase F f x
   simp [phase,Complex.exp_sum,Finset.sum_mul]
   intro hr hq hm size target weight tests
@@ -513,7 +513,7 @@ theorem CrossingImpliesPatch.assemblyStep : CrossingImpliesPatch := by
   apply Eq.trans _ (σ.sum_comp ν i «u» i |>.term this).symm
   simp only [«J»,«u»,Fintype.sum_sum_type,Fintype.sum_prod_type,Sum.elim_inl,Sum.elim_inr,
     ← et,← ey,← ez,← Finset.mul_sum, zpow_neg,zpow_natCast]
-  have := congrArg (Int.cast : ℤ → ℝ) <| dec this
+  have := congrArg (Int.cast : FnR ℤ) <| dec this
   rw [add_mul L,pow_add] at this
   push_cast at this
   field_simp

@@ -211,10 +211,10 @@ theorem cut [Nonempty A] «T» {d c}: |c| < d * log F Nat.card A → ∃ («R»:
 end
 open Function Filter Topology Classical
 section
-variable {«S» «M» : Type} {d : «S» → «S» → ℝ} {a b x t}
+variable {«S» «M» : Type} {d : «S» → FnR «S»} {a b x t}
 
 /-- Between-ness at fraction `t`. -/
-def Between (d : «S» → «S» → ℝ) a b x t := d a x = t * d a b ∧ d x b = C 1 t * d a b
+def Between (d : «S» → FnR «S») a b x t := d a x = t * d a b ∧ d x b = C 1 t * d a b
 
 /-- Upper bounds on the branch pulling leg `i` to `b` with shift `c`. -/
 def Pull d i a b c (f g : («M» → «S») → ℝ) :=

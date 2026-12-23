@@ -31,7 +31,7 @@ def RealizesRow («W» : World L.series) c  (D : Band) t  (χ : Row K)
 variable {y D t} {χ : Row K} [L.WindowLaws]
 
 lemma RealizesRow.of_linearCombination {ι : Type} [Fintype ι] (x : ι → W.Val _)
-    (a : ι → K) (f : ι → ℝ → ℝ) (hf : Q i Window 0 <| f i)
+    (a : ι → K) (f : ι → EndR) (hf : Q i Window 0 <| f i)
     (hx : Q i L.RealizesProfile «W» c F f i <| x i)
     (hy : R j ω S «k» χ «k» * y «k» j ω = S i a i * x i j ω)
     (hle : Q i a i ≠ 0 → Local r D t * r + κ * log w v.abv a i ≤ f i r * r) :
@@ -336,7 +336,7 @@ lemma sees_flag «F» :
         μ n ω S «k» (F.mat i «k» : 𝓞 K) * signal Y x j «k» n ω := by
   simp [Signals.flagTaps, signal, ha]
 
-lemma sees_aux (t : «J» → ℝ) :
+lemma sees_aux (t : FnR «J») :
     W.Sees (S i S «k» S j S σ Test.win (Y.auxWin a hd i «k» j σ)
       (a.D i |>.scale κ hk) F t j |>.read L) x ↔
       ∀ i «k» j σ, RealizesRow «W» Y.cut (a.D i |>.scale κ hk) F t j G a.χ i «k»

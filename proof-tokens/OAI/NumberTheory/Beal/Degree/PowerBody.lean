@@ -126,7 +126,7 @@ def Closed.subring : Subring <| «X» → L.K := h.subalgebra.toSubring
 
 /-! ## Series and powers -/
 
-variable [Finite «X»] {pen : ℕ → ℝ}
+variable [Finite «X»] {pen : FnR ℕ}
 theorem series_one (L : PriceModel) (f : «X» → L.K) : pen 0 = 0 → 1 ∈ Submodule.span L.int
       (Set.range fun i : Fin <| Nat.card «X» => L.scl F pen i.val • f ^ i.val) := by
   intro h
@@ -136,7 +136,7 @@ theorem series_one (L : PriceModel) (f : «X» → L.K) : pen 0 = 0 → 1 ∈ Su
 
 /-- The leg of powers with penalties, indexed from 0 to (but not including) the
 number of assignments. Dummy zero if the initial penalty is not zero. -/
-def series L (f : «X» → L.K) (pen : ℕ → ℝ) : Leg L «X» :=
+def series L (f : «X» → L.K) (pen : FnR ℕ) : Leg L «X» :=
   if h : pen 0 = 0 then span L _ <| series_one L f h else 0
 theorem gen_series_card L (f : «X» → L.K) : pen 0 = 0 → (series L f pen).Gen fun i : Fin
     <| Nat.card «X» => L.scl F pen i.val • f ^ i.val :=
@@ -275,7 +275,7 @@ theorem wire_power [Costs] {v : «X» → Y} {s } (hv : R x y v x = v y → f x 
 omit [Finite «X»]
 
 /-- Summing simultaneous additions under a common context. -/
-theorem frameLE_pay_sum {I } «S» b {f : I → Body L «X»} {e : I → ℝ}
+theorem frameLE_pay_sum {I } «S» b {f : I → Body L «X»} {e : FnR I}
     (h: Local i «S» (b + f i).FrameLE b <| e i): b + ∑ i ∈ «S»,f i |>.FrameLE b
         <| ∑ i ∈ «S»,e i:= by
   have auxLemma  «S» b

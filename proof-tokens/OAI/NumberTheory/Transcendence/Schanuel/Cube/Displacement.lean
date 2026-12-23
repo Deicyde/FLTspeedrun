@@ -10,7 +10,7 @@ structure Frame (v : ι → Vec) r b t («X» : Type) [MetricSpace «X»] where
   m : ℕ
   m_le : m ≤ N r b
   twice : N r b ≤ 2*m
-  g : (ι → ℕ) → «X»
+  g : FnN ι → «X»
   «F» : ι → «X»
   tol : r.h ≤ t
   axis : Local x G grid ι m Q i N r b * dist F g x F g B x G step i 1 ≤ ‖v i‖ + t
@@ -100,7 +100,7 @@ lemma n_mul_time r b : N r b * T G time r b ℝ = r.h :=
 
 variable [Space «X»]
 section
-variable (x : ι → ℕ)
+variable (x : FnN ι)
 /-- Replacement sites: points on reference chords. -/
 def y i   := chord F D.g x F D.F i <| time r b
 
@@ -237,12 +237,12 @@ translations, the means can be taken recursively by averaging the two
 submeans for offsets even and odd on one axis.
 -/
 variable {«X»} [MetricSpace «X»] [Space «X»]
-abbrev Mesh (ι «X» : Type) := (ι → ℕ) → «X»
+abbrev Mesh (ι «X» : Type) := (FnN ι) → «X»
 def mid (f g : Mesh ι «X») : Mesh ι «X» := ν x chord F f x F g x halfTime
 
 /-- Axis Lip bounds at specified step lengths, allowing a padding also
 determined by the lengths. -/
-def Axis (m n : ℕ) (p : ι → ℝ) (h : ι → ℕ) (g : Mesh ι «X»)  :=
+def Axis (m n : ℕ) (p : FnR ι) (h : FnN ι) (g : Mesh ι «X»)  :=
   R i x (Q j B x G step i F h i j ≤ m + h j) →
     n * dist F g x F g B x G step i F h i ≤ h i * p i
 
@@ -252,7 +252,7 @@ def Smooth l  (f g : Mesh ι «X»)  :=
     (R «u» v «P» «u» → «P» v → «P» G mid «u» v) →
     «P» g
 
-lemma descent {l } (hl : E «k» l = eK «k») («P» : (ι → ℕ) → Prop) (base : «P» k l)
+lemma descent {l } (hl : E «k» l = eK «k») («P» : FnN ι → Prop) (base : «P» k l)
     (move : R h i «P» B h G step i F h i → «P» h) : «P» k 1 := by
   obtain ⟨a,rfl⟩ := hl
   induction a with
@@ -284,7 +284,7 @@ Ask for high precision to have plenty of control of the finest anchor increments
 def Net (A : Boundary ι r → «X»)  :=
   R a b |dist F A a F A b - dist W refPos r v a W refPos r v b| ≤ r.h^3
 end
-def mark (r b : Batch) (x : ι → ℕ)  := anchor r <| cell b.n x
+def mark (r b : Batch) (x : FnN ι)  := anchor r <| cell b.n x
 section
 variable (r : Batch)
 lemma Batch.sq_le : r.h^2 ≤ r.h := by

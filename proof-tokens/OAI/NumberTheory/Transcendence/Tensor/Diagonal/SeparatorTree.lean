@@ -35,10 +35,10 @@ def Test (e : Env <| Label «M») root   :=
   (root = false → depth e.self = depth (e.nbr e.self.2).1 + 1 ∧
     Q i depth e.self = depth (e.nbr i).1 + 1 → e.self.2 ≤ i)
 
-def Valid («G»: Map «V») (root : «V» → Bool) (p : «V» → Label «M») := Q v Test G G.env p v <| root v
+def Valid («G»: Map «V») (root : FnB «V») (p : «V» → Label «M») := Q v Test G G.env p v <| root v
 
 variable {«G» root } {p : «V» → Label «M»}
-inductive Path («G» : Map «V») (root : «V» → Bool) : «V» → ℕ → Prop
+inductive Path («G» : Map «V») (root : FnB «V») : «V» → ℕ → Prop
   | nil x : root x = true → Path «G» root x 0
   | step {x y n } : G.Adj x y → Path «G» root y n → Path «G» root x u n
 
@@ -170,13 +170,13 @@ theorem exists_valid [Finite «V»] (hm : Nat.card «V» ≤ «M») (hg : G.Prec
 
 section
 variable («G» p )
-def subpay (s : «V» → ℕ) (v : «V») (i : Port)  :=
+def subpay (s : FnN «V») (v : «V») (i : Port)  :=
   if child «G» p v i then s (G.flip (v, i)).1 else 0
-def Totals (wt s : «V» → ℕ)  :=
+def Totals (wt s : FnN «V»)  :=
   Q v s v = wt v + S i subpay «G» p s v i
 end
 
-variable {s wt : «V» → ℕ}
+variable {s wt : FnN «V»}
 theorem totals (h : Valid «G» root p) wt : ∃! s, Totals «G» p wt s := by
   apply triangular (measure («M» - depth <| p ·)).wf _
   intro v a b hab
@@ -236,7 +236,7 @@ section
 variable («G» )
 def start (p : «V» → Label «M») s v i   :=
   1 + S j if j < i then subpay «G» p s v j else 0
-def Prefix (root : «V» → Bool) (p : «V» → Label «M») (s n : «V» → ℕ)  :=
+def Prefix (root : FnB «V») (p : «V» → Label «M») (s n : FnN «V»)  :=
   Q v (root v = true → n v = 0) ∧
     Q i child «G» p v i → n (G.flip (v, i)).1 = n v + start «G» p s v i
 end
@@ -406,7 +406,7 @@ def nameScheme «M» : NameScheme «M» where
     obtain ⟨s, this, uniq⟩ := totals hp k 1
     obtain ⟨n, hn⟩ : E n Prefix «G» root p s n
     let up v := G.flip (v, p v |>.2)
-    let Φ (n : «V» → ℕ) v := if root v then 0 else n (up v).1 + start «G» p s (up v).1 (up v).2
+    let Φ (n : FnN «V») v := if root v then 0 else n (up v).1 + start «G» p s (up v).1 (up v).2
     obtain ⟨n, hn, _⟩ := triangular (measure ν v depth _).wf Φ <| by
       intro v a b hab
       dsimp  [Φ]

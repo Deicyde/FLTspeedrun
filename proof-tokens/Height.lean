@@ -9,7 +9,7 @@ namespace OAI.NumberTheory.Beal.Cyclic.Fiber
 open Real Shape
 
 variable {U «V» m}
-def «ν» : Nat.Primes → ℕ → ℝ := μ p U U.factorization p.val
+def «ν» : Nat.Primes → FnR ℕ := μ p U U.factorization p.val
 
 lemma pays_int p (pos: OVal U) {«X»: ℤ}: X.natAbs = U → «ν» p U = 0 ∨ (4:) ≤ «ν» p U →
     Pays T «X» F PadicAlgCl p.val G «ν» p U :=

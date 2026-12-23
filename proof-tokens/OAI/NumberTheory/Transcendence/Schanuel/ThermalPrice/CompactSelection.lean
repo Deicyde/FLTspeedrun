@@ -25,7 +25,7 @@ namespace ScoreSystem
 variable {A : Type*} [AddCommMonoid A] {«X» } («E» : ScoreSystem A «X»)
 /-- Spendable: some sum of translates, up to arbitrarily small
 error per term, dominates a score function. -/
-def ScoreApprox (f : «X» → ℝ)  :=
+def ScoreApprox (f : FnR «X»)  :=
   Q ε OVal ε →
     ∃ (I : Type) (_ : Fintype I) (_ : Nonempty I) (a : I → A), ∃ g ∈ E.score,
       Q x g x ≤ S i B F f G E.shift F a i x ε

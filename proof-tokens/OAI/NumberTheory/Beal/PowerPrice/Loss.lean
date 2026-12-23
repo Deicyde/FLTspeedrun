@@ -7,10 +7,10 @@ namespace OAI.NumberTheory.Beal.PowerPrice
 open Gauss Cone Degree OAI.NumberTheory.Transcendence.Arith Finset Asymptotic Filter Real
 variable {«S»} [Fintype «S»]
 
-  {A «B» } [Field A] [Field «B»] {ι : «S» → Type} [Each Fintype ι]
+  {A «B» } [Field A] [Field «B»] {ι : TyOn «S»} [Each Fintype ι]
 namespace Rig
 variable {«X»} [Finite «X»] («R» : Rig A «X» ι)
-  (p : PriceAt «B») (e z s) (a b : «S» → ℕ → ℝ)
+  (p : PriceAt «B») (e z s) (a b : «S» → FnR ℕ)
 
 lemma absorb (f : «X» → «B») : R.body p e z a + Body.tap _ F up 0 f = R.body p e z a := by
   rw [body, add_right_comm, up_zero, Body.tap, ← Body.view_sup, sup_eq_left.mpr]
@@ -34,15 +34,15 @@ end Rig
 variable [PenaltyTheory]
   {K} [Field K] [NumberField K]
   {e : K →+* A} {«P» : System e} («Z» : Zoom «P»)
-  {«X» : ℕ → Type} («R» : Q n Rig A F «X» n ι) [Each Finite «X»] [Each Nonempty «X»]
+  {«X» : TyOn ℕ} («R» : Q n Rig A F «X» n ι) [Each Finite «X»] [Each Nonempty «X»]
   («Q»)
 
 theorem payable [CharZero A] [IsAlgClosed A] (v : FinPlace K) (h : P.Valid)
     I (ht : Q n «R» n |>.Typed I)
     {H } (hH : Q s OVal H s) (htop : Q n V «R» n top = H)
-    {a m : «S» → ℝ} (ha : Q s OVal a s) (hm : Q s OVal m s) (hme : Q s H s * V I s mass / a s = m s)
+    {a m : FnR «S»} (ha : Q s OVal a s) (hm : Q s OVal m s) (hme : Q s H s * V I s mass / a s = m s)
     (hQ : R s i a s < «Q» s i) : Payable «Z» «R» «Q» m := by
-  have auxLemma' v (h ) (f : ℕ → «S» → ℕ → ℝ)
+  have auxLemma' v (h ) (f : ℕ → «S» → FnR ℕ)
     (hf : R n s f n s 0 = 0) :
     («mk» Z.U ν j P.coldPrice V «R» F Z.b j trial
       <| extend _ G wt «Q» F Z.b j <| f <| Z.b j) =

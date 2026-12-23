@@ -13,7 +13,7 @@ theorem solve («S»: Set _): 0 ∈ «S» → (Local f «S» Local g «S» ∃ h
   by
   intro hz ha hw hb
   obtain ⟨x, -⟩ := hw 0 hz 1 zero_lt_one
-  let : Submodule ℝ («X» → ℝ) := {
+  let : Submodule ℝ (FnR «X») := {
     carrier := {f | Bdd f}
     zero_mem' := Bdd.const _
     add_mem' := Bdd.add
@@ -104,12 +104,12 @@ convergence step with rear prices.
 -/
 variable {«X»} [TopologicalSpace «X»]
 def Regular (m : Mean «X») :=
-  ∀ g : ℝ → «X» → ℝ, (Q t Continuous <| g t) → Antitone g →
+  ∀ g : ℝ → FnR «X», (Q t Continuous <| g t) → Antitone g →
     Q f Bdd f → (Q x Tendsto (g · x) atTop <| 𝓝 <| f x) →
     Tendsto (m ∘ g) atTop w 𝓝 m f
 
 variable [CompactSpace «X»]
-theorem bdd_of_continuous {f : «X» → ℝ} : Continuous f → Bdd f := by
+theorem bdd_of_continuous {f : FnR «X»} : Continuous f → Bdd f := by
   intro hf
   obtain ⟨c,hc⟩ := isCompact_range hf.abs |>.bddAbove
   use c, by
@@ -120,7 +120,7 @@ theorem bdd_of_continuous {f : «X» → ℝ} : Continuous f → Bdd f := by
 theorem exists_regular (m : Mean «X») :
     ∃ n : Mean «X», n.Regular ∧ Q f Continuous f → n f = m f := by
   let  :=
-    {f | Bdd f ∧ ∃ g : ℝ → «X» → ℝ, (Q t Continuous <| g t) ∧ Antitone g ∧
+    {f | Bdd f ∧ ∃ g : ℝ → FnR «X», (Q t Continuous <| g t) ∧ Antitone g ∧
       (Q x Tendsto (g · x) atTop <| 𝓝 <| f x) ∧ Q t Z m F g t}
   have single f hf (h : Z m f) : f ∈ this :=
     ⟨bdd_of_continuous hf, Function.const _ f, by grind, antitone_const,
@@ -167,7 +167,7 @@ theorem exists_regular (m : Mean «X») :
             intro t
             rw [m.sub,m.const]; grind⟩
     exact eventually_ge_atTop t |>.mono μ s hs lt_of_le_of_lt W n.mono F bg s F bg t F a hs ht
-variable {I : Type} (U : Ultrafilter I) {«X» : I → Type}
+variable {I : Type} (U : Ultrafilter I) {«X» : TyOn I}
 abbrev Space («B» : Q i «X» i → ℝ) := {x : Q i «X» i // E c tail i U «B» i F x i ≤ c}
 theorem barrier (m: Q i Mean <| «X» i) «B»: (Q i Bdd <| «B» i) →
     (R i x Z «B» i x) →
@@ -220,7 +220,7 @@ theorem barrier (m: Q i Mean <| «X» i) «B»: (Q i Bdd <| «B» i) →
   rw [M.sub, M.const] at this
   linarith
 
-variable {«J» «P» : Type} {Y : «P» → «J» → Type}
+variable {«J» «P» : Type} {Y : «P» → TyOn «J»}
 /-- A refinement of the index filter, sample sequences and means for a family of
 mean spaces at each index. -/
 structure Refinement «F» (m : R p j Mean _) where

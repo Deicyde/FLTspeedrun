@@ -153,12 +153,12 @@ structure CostGate (D : Type) where
 
 namespace CostGate
 variable {D}
-  («C» : CostGate D) (j ) (cost : D → ℤ)
+  («C» : CostGate D) (j ) (cost : FnZ D)
 def Accept := Q d cost d + C.slope d * j ≤ C.limit d
 def exponent := j + cost C.τ
 end CostGate
 
-variable {D I : Type} [Fintype I] {b : I → ℕ}
+variable {D I : Type} [Fintype I] {b : FnN I}
   (bundle : Q i Kit F b i D) («C» : CostGate D)
 
 open Classical in
@@ -226,7 +226,7 @@ structure Tiny {b D } (L : Kit b D) width height  where
   charge r d : |L.charge r d| ≤ eK height
 
 /-- Result of compressing a library of slabs. -/
-structure Compression (s : Scale) z t {A : Type} {b : A → ℕ} («S» : Q a Slab _) where
+structure Compression (s : Scale) z t {A : Type} {b : FnN A} («S» : Q a Slab _) where
   D : Type
   [finite : Finite D]
   dim : Nat.card D ≤ s.B 1
@@ -258,7 +258,7 @@ per term of the expansion, across all slabs. -/
 def HasCompression  :=
   ∀ p z t , 100 ≤ t →
     E «T» Q s «T» ≤ s.T →
-      ∀ {A } {b : A → ℕ} («S» : Each Slab b)
+      ∀ {A } {b : FnN A} («S» : Each Slab b)
         (_ : Q a OVal b a) (_ : Q a «S» a |>.Small F s.B p <| s.B t),
       Nonempty <| Grammar.Compression s z t «S»
 

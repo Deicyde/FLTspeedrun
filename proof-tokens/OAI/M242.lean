@@ -50,7 +50,7 @@ section
 variable {A «B» : Type*} [AddCommMonoid A] [AddCommMonoid «B»]
 
 /-- Prices from all decompositions. -/
-def offers (f : A → ℝ) x   :=
+def offers (f : FnR A) x   :=
   {r | ∃ (I : Type) (_ : Fintype I) (y : I → A), S i y i = x ∧
     r = S i f F y i}
 variable (f) (x : A)
@@ -66,7 +66,7 @@ lemma single_mem_offers : f x ∈ offers f x :=
   simp
   simp
 lemma offers_nonempty : offers f x |>.Nonempty := mk _ single_mem_offers ..
-variable {f : A → ℝ} {g} (hf : Q x Z f x)
+variable {f : FnR A} {g} (hf : Q x Z f x)
 include hf
 
 lemma offers_lower x : 0 ∈ lowerBounds G offers f x := by
@@ -108,12 +108,12 @@ lemma hull_map_le (hg : Q y Z g y) (e : A →+ «B») (h : Q x g F e x ≤ f x) 
 end
 open Filter Topology
 section
-variable {«M»} [CommMonoid «M»] {p q : «M» → ℝ}
+variable {«M»} [CommMonoid «M»] {p q : FnR «M»}
 
 /-- `q` satisfies all homogeneous linear inequalities satisfied by
 all shifts of `p`. -/
-def OrbitCone (p q : «M» → ℝ)  :=
-  ∀ {I : Type} [Fintype I] a (b : I → ℝ) x (y : I → «M»),
+def OrbitCone (p q : FnR «M»)  :=
+  ∀ {I : Type} [Fintype I] a (b : FnR I) x (y : I → «M»),
     (Q t a * p M x t ≤ S i b i * p M F y i t) →
       a * q x ≤ S i b i * q F y i
 namespace OrbitCone
@@ -147,7 +147,7 @@ lemma nonneg (hp : Q x Z p x) x : Z q x := by
   simp; apply hp
 end
 
-lemma refl (p : «M» → ℝ) : OrbitCone p p := by
+lemma refl (p : FnR «M») : OrbitCone p p := by
   intro I _ a b x y h
   simpa using h 1
 
@@ -159,7 +159,7 @@ lemma shift (h : OrbitCone p q) z : OrbitCone p (q <| · * z) :=
 
 lemma trans {r} : OrbitCone p q → OrbitCone q r → OrbitCone p r :=
   μ h g fun a b x y hh => g a b x y (h.shift · a b x y hh)
-def slice (p : «M» → ℝ) := {q | OrbitCone p q ∧ q 1 = 1}
+def slice (p : FnR «M») := {q | OrbitCone p q ∧ q 1 = 1}
 
 lemma compact (hn : Q x Z p x)
     (hb : Q x E «C» Q t p M x t ≤ «C» * p t) : IsCompact <| slice p := by

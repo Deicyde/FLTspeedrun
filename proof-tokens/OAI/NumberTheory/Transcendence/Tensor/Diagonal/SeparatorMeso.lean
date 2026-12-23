@@ -21,7 +21,7 @@ structure Access («S» : Source σ) n (c : Codec α) x  where
   len : c.len ≤ n
   easy : c.Easy S.scale.mesoWidth S.inputs n x
 
-structure Amount («S» : Source σ) n (x : σ → ℕ)  where
+structure Amount («S» : Source σ) n (x : FnN σ)  where
   bound : Q s x s ≤ eK n
   digits : NDigits S.scale.mesoWidth S.inputs n x
 
@@ -160,7 +160,7 @@ abbrev input t := Codec.fin «M» |>.prod <| alphabet «M» t
 end
 
 abbrev addPair n := B u B n n   2*B B n n  2
-theorem add4 {n} {x : Port → σ → ℕ} (h : Q i Amount «S» n <| x i) :
+theorem add4 {n} {x : Port → FnN σ} (h : Q i Amount «S» n <| x i) :
     Amount «S» w addPair addPair n (S i x i ·) := by
   simp  [Fin.sum_univ_four]
   simpa [add_assoc <| x .. + x ..] using V V h 0 add F h 1 add <| h 2 |>.add <| h 3
@@ -170,7 +170,7 @@ theorem add4 {n} {x : Port → σ → ℕ} (h : Q i Amount «S» n <| x i) :
 theorem port_const (i : Port) : Access «S» 2 port k i := mk Codec.len_port.le .const _
 
 theorem sumTest {e } (h : Info «S» F K 14 F sumRow «M» e)
-    {r : σ → Bool} (hr : Query «S» F K 14 (r · = true)) {«w»} : Amount «S» F K 24 «w» → Query «S»
+    {r : FnB σ} (hr : Query «S» F K 14 (r · = true)) {«w»} : Amount «S» F K 24 «w» → Query «S»
         F K 28 ν s Round.sums «M» |>.test F e s F r s <| «w» s :=
   by
   have auxLemma {e } (h : Info «S» F K 14 F label «M» e)
@@ -248,7 +248,7 @@ theorem test {e} : Info «S» F K 9 G input «M» t e → 1024*«Q» ≤ 2 ^ K 0
     diag_bound S.scale
   have auxLemma {i a} (hi: Access «S» F K 12 F Codec.fin «M» i)
       (ha: Access «S» F K 12 F header «M» a)
-    {z : σ → Round.Stat → ℕ} : (Q s Amount «S» F K 12 ν «u» z «u» s) → this → Query «S»
+    {z : σ → FnN Round.Stat} : (Q s Amount «S» F K 12 ν «u» z «u» s) → this → Query «S»
         F K 24 ν «u» Round.Check «Q» F i «u» F a «u» <| z «u»
   intro hz room
   have ok «k» := load ha room |>.lt <| V hz w some Round.eligible «k» scale room

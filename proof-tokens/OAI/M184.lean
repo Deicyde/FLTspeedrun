@@ -71,7 +71,7 @@ lemma rms_rig h «T» : P.rig e h «T» true b |>.RMS e P.radius := by
     have auxLemma σ  :
       𝔼 x : P.Assign b, ‖σ <| P.carrier true i j x.1‖^2 ≤
         ‖σ V P.win i d‖^2 * moment F P.win i σ
-    have auxLemma s (f : «X» → ℝ) : 𝔼 x : P.Assign b, f F x.1 s = 𝔼 x, f x
+    have auxLemma s (f : FnR «X») : 𝔼 x : P.Assign b, f F x.1 s = 𝔼 x, f x
     rw [Subsingleton.elim idx _,
       ← univ_product_univ, expect_product]
     simp [expect_pi_eval]
@@ -205,7 +205,7 @@ variable {v : FinPlace K} {κ}
   (h δ β live)
 variable (e) (L : ScaledModel v κ) (a : Arena «F» L.B)
 
-lemma bid_scale [Costs] {g } hg (b : L.I → ℝ) «T» :
+lemma bid_scale [Costs] {g } hg (b : FnR L.I) «T» :
     P.bid h δ β live e G L.scale g hg F a.scale g b «T» =
       g⁻¹ • (P.scale g g⁻¹ <| inv_pos.mpr hg).bid M g h δ β live e L a b «T» := by
   unfold bid PowerPrice.Rig.bid

@@ -13,8 +13,8 @@ namespace OAI.NumberTheory.Beal.LocalModel.G
 open Cone Profile ProbeCalculus MeasureTheory Filter Set
   ENNReal
 variable {«B»} [Field «B»] [CharZero «B»] {p}
-  {L : LocalModel «B» p} {I «J» : Sector} {«S» a b h s t «k»} {f g j : ℝ → ℝ}
-def bend (h «k» : ℝ) (f : ℝ → ℝ) : ℝ → ℝ := ν r max h <| f r - «k» / r
+  {L : LocalModel «B» p} {I «J» : Sector} {«S» a b h s t «k»} {f g j : EndR}
+def bend (h «k» : ℝ) (f : EndR) : EndR := ν r max h <| f r - «k» / r
 def line a b s   := bend a s k b
 lemma radial_line : OVal s → Radial a W line a b s := P .hinge
 lemma radial_bend_pos : Radial a f → OVal «k» → Radial h W bend h «k» f := by
@@ -56,7 +56,7 @@ class Spectrum («μ» : Measure ℝ)  where
 
 variable («μ» : Measure ℝ)
 /-- Directed profile defect. -/
-def cost (f g : ℝ → ℝ)  := ∫ r, max (f r - g r) 0 ∂«μ»
+def cost (f g : EndR)  := ∫ r, max (f r - g r) 0 ∂«μ»
 lemma cost_nonneg : Z cost «μ» f g := integral_nonneg k le_max_right ..
 @[simp] lemma cost_self f : cost «μ» f f = 0 := by simp [cost]
 lemma cost_shift f g t :
@@ -212,7 +212,7 @@ end
 
 section
 variable {α «u»} {s : Series «u»}
-  {«X» Y «Z» : α → Type}
+  {«X» Y «Z» : TyOn α}
   [Each Finite «X»] [Each AddCommGroup «X»]
   [Each Finite Y] [Each AddCommGroup Y]
   [Each Finite «Z»] [Each AddCommGroup «Z»]

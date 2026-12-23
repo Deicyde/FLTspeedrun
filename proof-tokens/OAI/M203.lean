@@ -125,7 +125,7 @@ section
 open Cone ProbeCalculus
 
 variable {ι «u»} {«L» : Series «u»} {I p} {b : Budget p}
-  { «X» Y : ι → Type}  
+  { «X» Y : TyOn ι}
   [Each Finite «X»] [Each AddCommGroup «X»]
   [Each Finite Y] [Each AddCommGroup Y]
 
@@ -188,7 +188,7 @@ variable {«K»} [Field «K»] [NumberField «K»]
 
 /-- Stage writable as quotient of a shape, supporting all strips. -/
 structure Project («Z» : ScaledModel v κ) (b : Budget v.resPrime) (a : ℝ) («S» : Shape)
-    {Y : Z.ι → Type} [Each CommRing Y] (q : Q j S.X F Z.R j →+ Y j)  where
+    {Y : TyOn Z.ι} [Each CommRing Y] (q : Q j S.X F Z.R j →+ Y j)  where
   pos : OVal a
   surj j : Function.Surjective <| q j
   mul : ∃ β : Shape.Bilin .., ∀ j x y, q j G β.f x y = q j x * q j y
@@ -208,7 +208,7 @@ lemma energy_strip (ha : OVal a) {g : Strip b} {«E» E' }
 namespace Project
 variable [Z.WindowLaws]
   {I «S»}
-  {Y : Z.ι → Type} [Each CommRing Y] [Each Finite Y]
+  {Y : TyOn Z.ι} [Each CommRing Y] [Each Finite Y]
   {q : Q j S.X F Z.R j →+ Y j} («P» : Project «Z» b a «S» q)
 
 lemma tracks_win (ha : OVal a) {«F» : Strip b → BProbe ..}
