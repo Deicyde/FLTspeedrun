@@ -14,7 +14,7 @@ def scl t   :=
 @[simp] theorem av_scl t : L.av F L.scl t = exp (-t) := by
   by_cases h : t = 0
   simp [h]
-  simpa  [scl, ite_eq_right h] using X L.core.onto _ F exp_pos _ choose_spec
+  simpa  [scl, ite_eq_right h] using X L.core.onto _ eK exp_pos choose_spec
 
 @[simp] theorem scl_ne_zero t : L.scl t ≠ 0 := L.av.pos_iff.mp <| V L.av_scl t symm ▸ exp_pos _
 theorem scl_mem_int {t} : L.scl t ∈ L.int ↔ Z t := by simp [L.core.mem_int]
@@ -62,11 +62,11 @@ theorem pow_mem [Finite «X»] (hf : Q x L.av F f x ≤ 1) {h } i
             this.natDegree = Nat.card «X»)]
           apply Submodule.span_mono
           intro y hy
-          let : DecidableEq <| «X» → L.K := k k Classical.propDecidable _
+          let : DecidableEq <| «X» → L.K := cap Classical.propDecidable _
           obtain ⟨j,hj,rfl⟩ := Finset.mem_image.mp hy
-          exact .intro ⟨j,Finset.mem_range.mp hj⟩ rfl : (Algebra.adjoin ..).toSubmodule ≤
+          exact .intro ⟨j,Finset.mem_range.mp hj⟩ rfl : fee Algebra.adjoin toSubmodule ≤
               Submodule.span
-            ..) <| Algebra.adjoin .. |>.pow_mem G Algebra.self_mem_adjoin_singleton _ _ _
+            ..) <| fee Algebra.adjoin pow_mem P Algebra.self_mem_adjoin_singleton _
 end PriceModel
 
 namespace Leg
@@ -95,16 +95,16 @@ theorem Closed.pow_mem (hf : f ∈ M.space) (n : ℕ) : f ^ n ∈ M.space := by
 @[simp] theorem closed_zero : Closed T 0 G Leg L «X» := zero_add _
 include h in
 theorem Closed.add («k» : N.Closed) : «M»+N |>.Closed :=
-  add_add_add_comm .. |>.trans <| congrArg₂ _ h «k»
+  fee add_add_add_comm «trans» <| congrArg₂ _ h «k»
 include h in
 theorem Closed.add_le {A «B» } (ha : A ≤ «M») (hb : «B» ≤ «M») :
     A + «B» ≤ «M» := add_le_add ha hb |>.trans h.le
-theorem Closed.sum {s } {A : I → Leg L «X»} : (Local i s V A i Closed) → (fee i  s A i).Closed :=
-  P Finset.sum_induction (k k Closed.add) closed_zero
+theorem Closed.sum {s } {A : I → Leg L «X»} : (Local i s V A i Closed) → (J S i  s A i).Closed :=
+  P Finset.sum_induction (cap Closed.add) closed_zero
 include h in
 theorem Closed.sum_le {s } {A : I → Leg ..}
-    (hle : Local i s A i ≤ «M») : fee i  s A i ≤ «M» :=
-  Finset.sum_induction _ (· ≤ «M») (k k h.add_le) M.nonneg hle
+    (hle : Local i s A i ≤ «M») : J S i  s A i ≤ «M» :=
+  Finset.sum_induction _ (· ≤ «M») (cap h.add_le) M.nonneg hle
 
 theorem const_mem («M»: Leg ..) a (ha: L.av a ≤ 1): (fun _: «X» => a) ∈ M.space:=
     (funext k mul_one _: a • 1 = k a) ▸ L.smul_mem ha M.one
@@ -212,12 +212,12 @@ theorem Closed.power_le (h : M.Closed) (hf : f ∈ M.space) : power L f ≤ «M�
 include hf in
 theorem power_add_le (hg : Q x L.av F g x ≤ 1) :
     power L B f g ≤ power L f + power L g :=
-  (closed_power .. |>.add <| closed_power ..).power_le
-    <| Submodule.add_mem _ W le_add_left _ _ F mem_power hf <| P le_add_right <| mem_power hg
+  (fee closed_power add <| closed_power ..).power_le
+    <| Submodule.add_mem _ F P le_add_left F mem_power hf <| P le_add_right <| mem_power hg
 
 theorem power_smul_le {a b } (hab : L.av a ≤ L.av b) (hb : Q x L.av M b  F f x ≤ 1) :
     power L (a • f) ≤ power L (b • f) :=
-  closed_power .. |>.power_le <| L.shrink hab <| mem_power  hb
+  fee closed_power power_le <| L.shrink hab <| mem_power  hb
 
 /-- Powers of a scaled observation, with the scalar pulled out. -/
 theorem gen_power_smul_card {a } (hf : Q x L.av M a F f x ≤ 1) :
@@ -242,11 +242,11 @@ theorem slide_power_scl {s₀ s₁ sm t a₀ a₁ am } : sm = C 1 t*s₀ + t*s�
       F (Leg.power L <| L.scl s₁ • f).atSite a₁ F (Leg.power L <| L.scl sm • f).atSite am := by
   intro hs ha h₀ h₁ hm
   have int {s } (h : Q x L.av F f x ≤ exp s) x : L.av (L.scl s * f x) ≤ 1
-  simpa [exp_neg] using V inv_mul_le_one₀ F exp_pos _ mpr <| h x
+  simpa [exp_neg] using V inv_mul_le_one₀ eK exp_pos mpr <| h x
   subst am
   let c s (i : Fin <| Nat.card «X») := L.scl s ^ i.val
   have ne s i : c s i ≠ 0 := pow_ne_zero _ <| L.scl_ne_zero s
-  apply P P P Slide.leg F ne _ F ne _ F ne _ w Leg.gen_power_smul_card int h₀
+  apply P P P Slide.leg eK ne eK ne eK ne w Leg.gen_power_smul_card int h₀
     w Leg.gen_power_smul_card int h₁ <| Leg.gen_power_smul_card <| int hm
   intro
   simp  [c,  hs]
@@ -269,7 +269,7 @@ theorem wire_power [Costs] {v : «X» → Y} {s } (hv : R x y v x = v y → f x 
   simp  [ hv x y e]
   intro i x
   rw [Pi.pow_apply, map_pow, ← mul_neg, exp_nat_mul]
-  exact pow_le_pow_left₀ F L.av.nonneg _ F hf x _
+  exact pow_le_pow_left₀ eK L.av.nonneg F hf x _
   simpa only [← Fin.sum_univ_eq_sum_range] using geom_le_boseCost
      dist_nonneg hs _
 omit [Finite «X»]

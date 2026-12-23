@@ -24,7 +24,7 @@ inductive Input («X» Y : PadicAlgCl p) g : Prop
 lemma Input.primitive : Input «X» Y g → max ‖«X»‖ ‖Y‖ = 1 := by
   rintro ⟨hx,hy,cop,-,-,-⟩
   have : Antitone fun x : ℝ => T p ℝ ^(-x) :=
-    names _ _ le rpow_le_rpow_of_exponent_le (by exact_mod_cast (Fact.out : p.Prime).one_le)
+    J P le rpow_le_rpow_of_exponent_le (by exact_mod_cast (Fact.out : p.Prime).one_le)
       <| neg_le_neg le
   rw [hx.one.val, hy.one.val, ← this.map_min, cop, neg_zero, rpow_zero]
 end
@@ -64,7 +64,7 @@ lemma Input.gain (h : 2 * 0.5507 ≤ unitGain true + unitGain false) {g } : Inpu
   use ν b 2*vf p.val b + z*unitGain b
   constructor
   intro b r hr
-  refine Local.active b z M z cap 4 5 hr J J J (by positivity)
+  refine Local.active b z M z J C 4 5 hr J J J (by positivity)
     (by grind) J
   grind
   grind [depth, vf]

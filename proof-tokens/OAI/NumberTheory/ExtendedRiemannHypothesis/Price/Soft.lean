@@ -33,7 +33,7 @@ lemma expBot_add x y : expBot B x y = expBot x * expBot y := by
   induction x <;> induction y <;> simp [← WithBot.coe_add, Real.exp_add]
 
 lemma expBot_sum {ι } s (f : ι → WithBot ℝ) :
-    expBot fee i  s f i = ∏ i ∈ s, expBot F f i := by
+    expBot J S i  s f i = ∏ i ∈ s, expBot F f i := by
   classical
   induction s using Finset.induction_on <;> simp_all [expBot_add]
 
@@ -80,7 +80,7 @@ lemma logBot_mul a b : logBot M a b = logBot a + logBot b := by
   simp [logBot, ha, hb, Real.log_mul ..]
 
 lemma logBot_prod {ι } s (f : ι → ℝ) :
-    logBot (∏ i ∈ s, f i) = fee i  s logBot F f i := by
+    logBot (∏ i ∈ s, f i) = J S i  s logBot F f i := by
   classical
   induction s using Finset.induction_on <;> simp_all [logBot_mul]
 
@@ -103,7 +103,7 @@ lemma scaleBot_scaleBot a b x : scaleBot a G scaleBot b x = scaleBot M a b x := 
   induction x <;> simp [-WithBot.coe_mul, mul_assoc]
 
 lemma scaleBot_sum {ι } s a (f : ι → WithBot ℝ) :
-    scaleBot a fee i  s f i = fee i  s scaleBot a F f i := by
+    scaleBot a J S i  s f i = J S i  s scaleBot a F f i := by
   classical
   induction s using Finset.induction_on <;> simp_all [scaleBot_add]
 
@@ -137,7 +137,7 @@ lemma expBot_soft (hw : «w» ≠ 0) (c : I → WithBot ℝ) :
   by_cases h : «w» = 0
   simp [h, soft_zero]
   rw [soft, ite_eq_right h, scaleBot_eq_bot, logBot_eq_bot,
-      Finset.sum_eq_zero_iff_of_nonneg k k expBot_nonneg _]
+      Finset.sum_eq_zero_iff_of_nonneg cap expBot_nonneg _]
   simp
 
 @[simp] lemma soft_empty [IsEmpty I] «w» (c : I → WithBot ℝ) : soft «w» c = ⊥ := by simp
@@ -147,7 +147,7 @@ lemma soft_add_const «w» (c : I → WithBot ℝ) x :
   by_cases h : «w» = 0
   rw [h, soft_zero, soft_zero]
   exact (Finset.apply_sup_eq_sup_comp (· + x)
-    (show Monotone _ from names _ _ h add_le_add_left h x).map_sup <| by simp).symm
+    (show Monotone _ from J P h add_le_add_left h x).map_sup <| by simp).symm
   refine scaleBot_injective F inv_ne_zero h <| expBot_injective J
   rw [expBot_soft h, scaleBot_add, expBot_add, expBot_soft h]
   simp_rw [scaleBot_add, expBot_add, Finset.sum_mul]
@@ -224,7 +224,7 @@ lemma sum_soft [DecidableEq I] «w» (c : Q i K i → WithBot ℝ) :
   exact Finset.le_sup (f := ν f S i c i F f i) <| Finset.mem_univ f
   obtain ⟨i, hi⟩ := not_forall.mp hn
   have := not_nonempty_iff.mp hi
-  exact le_trans (le_of_eq <| WithBot.sum_eq_bot_iff.mpr receipt i F Finset.mem_univ _ by simp)
+  exact le_trans (le_of_eq <| WithBot.sum_eq_bot_iff.mpr receipt i eK Finset.mem_univ by simp)
     bot_le
   exact Finset.sup_le μ f _ Finset.sum_le_sum μ i _ Finset.le_sup <| Finset.mem_univ _
   refine scaleBot_injective F inv_ne_zero h <| expBot_injective J

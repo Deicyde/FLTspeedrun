@@ -82,7 +82,7 @@ theorem correct (hs : s.1 ≤ b.shifts) (hx : W.Has (T.jet I s 1 f).raw x) :
       x = x' + T.etaVal «W» s * e := by
   rw [T.one_eq_ker I hs, Coeff.has_ker] at hx
   obtain ⟨e, h, hx⟩ := hx
-  use x - T.etaVal «W» s * e, e, hx, h, sub_add_cancel .. |>.symm
+  use x - T.etaVal «W» s * e, e, hx, h, fee sub_add_cancel «symm»
 
 theorem gate_F (h : Strip.Gate a f g «k») (hx : W.Has X T.F a.left f raw x)
     (hy : W.Has X T.F a.right g raw y) : W.SuppliesAtCut F output a G T.F a.mid «k» <| x*y :=

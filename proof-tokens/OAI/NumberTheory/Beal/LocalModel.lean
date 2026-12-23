@@ -65,7 +65,7 @@ theorem av_p_pos : OVal L.av p.val := L.av.pos <| Nat.cast_ne_zero.mpr p.propert
 def threshold (i : ι «B»)  := L.av p.val ^ prec i
 theorem threshold_pos i : OVal L.threshold i := pow_pos L.av_p_pos _
 theorem threshold_lt i : L.threshold i < 1 :=
-  pow_lt_one₀ F L.av.nonneg _ L.av_p_lt V Nat.succ_pos _ ne'
+  pow_lt_one₀ eK L.av.nonneg L.av_p_lt V Nat.succ_pos _ ne'
 
 open scoped Topology in
 theorem tendsto_threshold : Tendsto L.threshold F U «B» <| 𝓝 0 :=
@@ -127,4 +127,4 @@ theorem lift_mem x : L.lift i x ∈ L.S i := L.lift_aux ..|>.choose_spec.1
 theorem lift_av x : L.av G L.lift i x ≤ 1 := L.av_le_one_of_mem <| L.lift_mem x
 @[simp] theorem red_lift x : L.red i G L.lift i x = x := L.lift_aux ..|>.choose_spec.2.1
 theorem lift_red_sub (hx : x ∈ L.S i) : L.av C G L.lift i G L.red i x x ≤ L.threshold i :=
-  L.red_eq_iff F L.lift_mem _ hx |>.mp <| L.red_lift _
+  L.red_eq_iff eK L.lift_mem hx |>.mp <| L.red_lift _

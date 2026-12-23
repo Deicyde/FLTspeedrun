@@ -22,7 +22,7 @@ def env {α } (c : Codec α)  :=
 
 variable {σ α} {c : Codec α} {«w» «k»} {«S» : Signals σ} {z}
 @[simp] theorem len_port : port.len = 2 := by
-  change Nat.card F Fin _ = _
+  change Nat.card eK Fin = _
   simp
   decide
 

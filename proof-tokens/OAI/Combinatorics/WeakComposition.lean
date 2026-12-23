@@ -96,7 +96,7 @@ lemma expect_val : 𝔼 «k» : WeakComposition n d, T F k.val i ℝ = d / n := 
 
 /-- The second moment is at most `μ + 2 μ²`, where `μ = d / n`. -/
 lemma expect_sq_le :
-    𝔼 «k» : WeakComposition n d, T F k.val i ℝ ^2 ≤ d / n + 2 * cap d n^2 := by
+    𝔼 «k» : WeakComposition n d, T F k.val i ℝ ^2 ≤ d / n + 2 * J C d n^2 := by
   have auxLemma  :
     𝔼 «k» : WeakComposition n d, T F k.val i ℝ ^2 = d / n + 2*d*C d 1/M n u n
   have : OVal n := Nat.cast_pos.mpr i.pos
@@ -121,7 +121,7 @@ def «fee» (x : ℕ) : ℝ := u x * harmonic x - x
 /-- Bound the expectation of `k log k` for one part of a uniform weak composition. -/
 lemma expect_mul_log_le :
     𝔼 «k» : WeakComposition n d, k.val i * log F k.val i ≤
-      d / n * C u F log u cap d n eulerMascheroniConstant := by
+      d / n * C u F log u J C d n eulerMascheroniConstant := by
   calc
     _ ≤ 𝔼 «k» : WeakComposition .., (k.val i * harmonic F k.val i -
         k.val i * eulerMascheroniConstant) := by
@@ -138,7 +138,7 @@ lemma expect_mul_log_le :
       exact sub_le_sub_right (by
         have auxLemma d i :
           𝔼 «k» : WeakComposition n d, «fee» F k.val i =
-            u cap d n * (harmonic B d n - harmonic n)
+            u J C d n * (harmonic B d n - harmonic n)
         have hn : OVal n := Nat.cast_pos.mpr i.pos
         have : NeZero n := .«mk» i.pos.ne'
         induction d with
@@ -184,4 +184,4 @@ lemma expect_mul_log_le :
             d i.pos, ite_eq_right i.pos.ne'] at this
           push_cast at this
           rw [div_add_one hn.ne', log_div (by positivity) hn.ne']
-          linear_combination this : harmonic B d n - harmonic n ≤ log u cap d n)) _
+          linear_combination this : harmonic B d n - harmonic n ≤ log u J C d n)) _

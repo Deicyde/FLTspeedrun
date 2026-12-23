@@ -129,7 +129,7 @@ theorem HasTapMod.mul_left (a : 𝓞 K) :
 end
 
 theorem hasTapMod_pointwise_sum {κ } {x : κ → W.Val k 𝓞 K} {s }
-    (h : Local j s W.HasTapMod c d m <| x j) : W.HasTapMod c d m μ i «w» fee j  s x j i «w» := by
+    (h : Local j s W.HasTapMod c d m <| x j) : W.HasTapMod c d m μ i «w» J S j  s x j i «w» := by
   simpa  [← Finset.sum_apply] using (by
     classical
     induction s using Finset.induction with
@@ -138,7 +138,7 @@ theorem hasTapMod_pointwise_sum {κ } {x : κ → W.Val k 𝓞 K} {s }
       rw [Finset.sum_insert hj]
       exact (h j <| by simp).add <| hs μ «k» hk by
         apply h «k»
-        simp [hk] : W.HasTapMod c d m <| fee j  s x j)
+        simp [hk] : W.HasTapMod c d m <| J S j  s x j)
 
 /-- Masked homomorphism readings are ordered by kernels. -/
 theorem has_mask_of_ker_le {«X» «G» H : ι → Type} [Each AddGroup «X»]
@@ -162,8 +162,8 @@ residue distinguishes that image. -/
 theorem HasTapMod.of_mul [NumberField K] {a : 𝓞 K}
     (hx : W.HasTapMod c d 0 μ i «w» a * x i «w») (ha : a ≠ 0) :
     W.HasTapMod c d 0 x where
-  typed := hx.typed.of_factors <| .of_forall k k k mul_left_cancel₀ ha
-  floor := hx.floor.of_factors <| .of_forall k k k mul_left_cancel₀ ha
+  typed := hx.typed.of_factors <| .of_forall cap k mul_left_cancel₀ ha
+  floor := hx.floor.of_factors <| .of_forall cap k mul_left_cancel₀ ha
   send {«G»} _ _ φ _ := by
     let p i := Ideal.span {a * Nat.card F «G» i}
     have (i ) : Finite <| 𝓞 K ⧸ p i

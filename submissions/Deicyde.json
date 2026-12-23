@@ -1,5 +1,5 @@
 {
   "submitter": "Deicyde",
   "models": ["GPT-6 (Codex)"],
-  "summary": "Build on xuanji’s #33 by simplifying proof-valued conditionals and choosing between lambda applications and local definitions after pattern sharing."
+  "summary": "Shorten roy7’s #40 by compressing calls and projections with inferred arguments and reusing term notation for products and constant functions."
 }

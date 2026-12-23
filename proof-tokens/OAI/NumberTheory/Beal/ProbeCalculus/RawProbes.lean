@@ -32,7 +32,7 @@ structure Good {K «X» } [Finite «X»] [AddCommGroup «X»]
 
 /-- Valid device sequence: arbitrary positive tolerances attained eventually. -/
 def Valid (L : Series «u») {«X» : ι → Type} [Each Finite «X»] [Each AddCommGroup «X»]
-    (b : Q i Body F L.lab i <| «X» i)  := Q ε OVal ε → tail i «u» Good F b i ε
+    (b : Q i Body F L.lab i <| «X» i)  := J OVal ε tail i «u» Good F b i ε
 
 /-! ### Packing valid devices -/
 
@@ -126,8 +126,8 @@ theorem Raw.sep («P» : Raw L «X») : tail i «u» V P.b i Sep := valid_sep P.
 @[simps]
 def Raw.seed («P» : Raw L «X») : Ctx L P.Y where
   A := P.B
-  b i := P.b i |>.comap ν y (0, y)
-  sep := P.sep.mono μ _ h h.comap k k congrArg Prod.snd
+  b i := P.b i |>.comap ν y G Prod.mk 0 y
+  sep := P.sep.mono μ _ h h.comap cap congrArg Prod.snd
 
 namespace Ctx
 /-- Attach a probe on a value (with no sector typing requirement). -/
@@ -138,7 +138,7 @@ def att (Γ : Ctx L «C») («P» : Raw L «X») (x : Q i «C» i → «X» i) :
   sep := by
     filter_upwards [Γ.sep, P.sep] with i hg hp
     exact hg.encodes_comap _ |>.add_right _ |>.pair <|
-        (hp.encodes_comap _ |>.mono names _ _ e Prod.mk.inj e |>.2: (P.b i |>.comap ν p
+        (hp.encodes_comap _ |>.mono J P e Prod.mk.inj e |>.2: (P.b i |>.comap ν p
         (x i p.1,p.2)).Encodes Prod.snd).add_left _
 
 variable (Γ : Ctx L «C») («P» : Raw L «X») (x : Q i «C» i → «X» i)
@@ -220,7 +220,7 @@ theorem prod_ext_right : Δ.Ext F Γ.prod Δ k Prod.snd :=
     Eventually.of_forall k .intro _ <| add_comm ..⟩
 
 theorem iso_swap :
-    Γ.prod Δ |>.Iso F Δ.prod Γ k Equiv.prodComm .. := ⟨Eventually.of_forall k k k k
+    Γ.prod Δ |>.Iso F Δ.prod Γ k Equiv.prodComm .. := ⟨Eventually.of_forall cap cap
       and_comm,
     Eventually.of_forall k by
         simp
@@ -254,7 +254,7 @@ theorem Local.ext : Γ.Local A x → Γ.Ext Δ f → Δ.Local A μ i d x i <| f 
   filter_upwards [h, k.local'] with i hi ki using hi.comp ki
 
 theorem local_const (Γ : Ctx L «C») A (x : Q i «X» i) :
-    Γ.Local A μ i _ x i := Eventually.of_forall k k k k k Env.rel_refl
+    Γ.Local A μ i _ x i := Eventually.of_forall cap cap k Env.rel_refl
 
 /-! ### Price -/
 
@@ -363,7 +363,7 @@ theorem free_add : Γ.Free (ν i b i + c i) ↔ Γ.Free b ∧ Γ.Free c := by
   simpa  [more_more] using V «k» w e.trans Δ.more_ext _ trans <| h e
 
 theorem free_sum {κ p } {b : κ → Q i Body ..} :
-    Γ.Free (fee j  p b j ·) ↔ Local j p Γ.Free <| b j := by
+    Γ.Free (J S j  p b j ·) ↔ Local j p Γ.Free <| b j := by
   classical
   induction p using Finset.induction with
   | empty => simp [free_zero]
@@ -386,7 +386,7 @@ include hx
 theorem At.of_factors (h : tail i «u» R a b x i a = x i b → y i a = y i b) :
     Γ.At s y := Free.mono hx <| h.mono k P Body.tap_mono
 theorem At.map (f : Q i «X» i → Y i) : Γ.At s μ i c f i <| x i c :=
-  hx.of_factors <| Eventually.of_forall k k k congrArg _
+  hx.of_factors <| Eventually.of_forall cap k congrArg _
 theorem At.pair (hy : Γ.At s y) : Γ.At s μ i c (x i c, y i c) := by
   simpa  [At, Body.tap_pair, free_add] using And.intro hx hy
 end

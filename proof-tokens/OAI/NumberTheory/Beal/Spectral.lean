@@ -108,15 +108,15 @@ def cross := F.α 0 * z 1 - F.α 1 * z 0
 def pivot := z 0 * F.β 1 - z 1 * F.β 0
 def slope {«R» } [Field «R»] (z : Fin 2 → «R»)  := F.cross z / F.pivot z
 def FitsLocal {p } [Fact p.Prime] (z : Fin 2 → PadicAlgCl p)  :=
-  F.pivot z ≠ 0 ∧ JBound F F.slope z cap F.c F log p cap F.d F log p
+  F.pivot z ≠ 0 ∧ JBound F F.slope z J C F.c F log p J C F.d F log p
 def Fits (v : FinPlace K) z   :=
   F.pivot z ≠ 0 ∧ JBound w v.embedding F.slope z
-    cap F.c F log v.resPrime.val cap F.d F log v.resPrime.val
+    J C F.c F log v.resPrime.val J C F.d F log v.resPrime.val
 
 /-- The local gain integral on a half-open frequency band,
 with Haar measure d u / u. -/
 def psi (band : Band)  :=
-  ∫ «u» in band, min F.w G min C cap M 2 F.c «u» F.w cap F.d «u»
+  ∫ «u» in band, min F.w G min C J C M 2 F.c «u» F.w J C F.d «u»
     ∂ volume.map exp
 
 /-- Flag norm penalty determined by the metric `M`. -/

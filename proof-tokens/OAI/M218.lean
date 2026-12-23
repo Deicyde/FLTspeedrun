@@ -140,8 +140,8 @@ theorem Matching.weightPoleApprox l r (p : Matching l r)
           else contractionPolynomial N x y := by
   have auxLemma rev i j :
     PoleApprox rev u B i j G kernelNumerator i j
-      ν N if rev then -contractionPolynomial N (true,j) (false,i)
-        else contractionPolynomial N (false,i) (true,j)
+      ν N if rev then -contractionPolynomial N G Prod.mk true j G Prod.mk false i
+        else contractionPolynomial N G Prod.mk false i G Prod.mk true j
   have auxLemma' i j :
     -kernelNumerator j i = (-1) ^ u B i j * kernelNumerator i j
   unfold kernelNumerator
@@ -225,8 +225,8 @@ theorem Matching.weightPoleApprox l r (p : Matching l r)
     simp  [residual, wordWeight, List.map_cons, List.sum_cons] at *
     omega
     have := auxLemma rev x.2 localVal.2
-    rw [show (false, x.2) = x by rw [← hl _ List.mem_cons_self],
-        show (true, localVal.2) = localVal by rw [← hr _ <| List.getElem_mem j.isLt]] at this
+    rw [show G Prod.mk false x.2 = x by rw [← hl _ List.mem_cons_self],
+        show G Prod.mk true localVal.2 = localVal by rw [← hr _ <| List.getElem_mem j.isLt]] at this
     simpa  [weight, Nat.zero_add, map_mul, map_pow, map_neg, map_one, mul_assoc]
       using (PoleApprox.constant rev <| (-1)^l.length * (-1)^j.val).mul this |>.mul <| h rev
 
@@ -271,7 +271,7 @@ theorem Matching.eventually_clear_term {l r } (p : Matching l r)
   rw [hP]
   simp only [poleEmbed, ite_true, reverseKernel]
   change (AddMonoidAlgebra.single .. *
-    M Res AddMonoidAlgebra.single F invert _).coeff s = _
+    M Res AddMonoidAlgebra.single eK invert).coeff s = _
   simp only [AddMonoidAlgebra.coeff_single_mul_apply,  invert_apply]
   grind
   obtain ⟨«k», hk, h⟩ := p.weightPoleApprox l r hl hr
@@ -338,7 +338,7 @@ theorem normal_matrix_apply N l α β :
       F creationField N F annihilationField N
       l α β = mixedNormal l α.val β.val := by
   have auxLemma  («S» : FockState N) (g : ℕ → LaurentPolynomial ℤ) :
-    (∑ r : Fin N, if r.val ∈ S.val then g r.val else 0) = fee r  S.val g r
+    (∑ r : Fin N, if r.val ∈ S.val then g r.val else 0) = J S r  S.val g r
   rw [Fin.sum_univ_eq_sum_range ν r if r ∈ S.val then g r else 0, ← Finset.sum_filter]
   congr
   exact Finset.filter_mem_eq_inter.trans <| inter_eq_right.mpr <| mem_powerset.mp S.property
@@ -356,7 +356,7 @@ theorem normal_matrix_apply N l α β :
     simp [mul_left_comm, mul_comm]
 
 /-- The increasing word of divided derivatives for a single block at one variable. -/
-def fieldWord : Bool → State → List FieldLabel := μ side I I.sort .. |>.map <| Prod.mk side
+def fieldWord : Bool → State → List FieldLabel := μ side I fee I.sort map <| Prod.mk side
 
 /-- The matrix of a normal block in the cutoff Fock space. -/
 def fieldMatrix N side I   :=

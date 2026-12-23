@@ -123,7 +123,7 @@ structure SmallA  where
   group : R x m S.Valid x m → Q «k» X S.group m «k» card ≤ s.B (10^950)
 
 /-- Final size budget is below host bandwidth even allowing large overheads. -/
-def SmallB  := S.cap ≤ s.N * s.B C peak cap gap 10
+def SmallB  := S.cap ≤ s.N * s.B C peak J C gap 10
 theorem val_by_pin x :
     S.val x = ∑ i : Fin <| u s.D, T 2 ℝ ^ (- T i.val ℤ) * S.pinCounts x i.val := by
   let := Fintype.ofFinite <| S.Config x
@@ -171,7 +171,7 @@ def val := S i T 2 ℝ ^ (- T i.1.val ℤ) * F.pinCounts x i
 /-- To show `F.val x = 1 + S.val x` (for diagonalization), it suffices to check
 integer pin counts. -/
 theorem val_eq_one_add («S» : Soup s) x
-    (h : Q i F.pinCounts x (i, true) + F.pinCounts x (i, false) =
+    (h : Q i F.pinCounts x G Prod.mk i true + F.pinCounts x G Prod.mk i false =
       (if i.val = 0 then 1 else 0) + S.pinCounts x i.val) :
     F.val x = 1 + S.val x := by
   rw [val, S.val_by_pin]

@@ -80,7 +80,7 @@ structure OK  where
   nominal i a : P.curve S.h «T» 0 i a |>.Valid
   port i : S.port «T» i |>.Valid
   window lower i j : Window 0 <| S.depth «T» lower i j
-  exterior i j {a} : a ≠ P.core i → Q r OVal r →
+  exterior i j {a} : a ≠ P.core i → J OVal r
     (S.curve «T» i a).«cap» r ≤ X S.port «T» i line j r
 
 def slotErr lower i j   :=

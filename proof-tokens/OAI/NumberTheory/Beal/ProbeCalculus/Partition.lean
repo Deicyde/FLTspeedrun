@@ -147,5 +147,5 @@ theorem Split.width (h : I.Split «J» K) f (hf : Continuous f := by fun_prop) :
 theorem Split.dot (h : I.Split «J» K) a : I.dot a = J.dot a + K.dot a :=
   h.width ..
 theorem Partition.mass (h : I.Partition p) : I.mass = ∑ «J» ∈ p, J.mass :=
-  h.sum _ k k k ν s s.mass
+  h.sum _ cap k ν s s.mass
 end OAI.NumberTheory.Beal.Cone.Sector

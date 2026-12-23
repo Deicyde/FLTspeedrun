@@ -141,7 +141,7 @@ theorem phase_O : R.phase i t «k» ∈ V L.lab «k» O := by
 
 theorem val_phase : L.Val (ν j L.red j <| R.phase i t j.1) <| R.gap i t := by
   refine ⟨_, .of_forall ν «k» mk Res R.phase_O J, .of_forall k rfl, J⟩
-  exact ne_zero_of_map <| R.av_phase .. |>.trans_ne V Real.exp_pos _ ne'
+  exact ne_zero_of_map <| fee R.av_phase trans_ne V Real.exp_pos _ ne'
   apply tendsto_const_nhds.congr
   intro «k»
   rw [av_phase, Real.log_exp, neg_neg, mul_div_cancel₀ _ V L.b_pos «k» ne']
@@ -152,7 +152,7 @@ theorem val_sigCoeff j : L.Val G R.sigCoeff i j <| S.port «T» i |>.slope j := 
 theorem val_noiseCoeff j a :
     L.Val W R.noiseCoeff i j a <| S.curve «T» i a |>.slope j := (by
     simp [ Mux.curve, γ, gap, score, add_assoc] : (S.curve «T» i a).slope j = R.gap i (j, some
-      a) + V P.win i slope v κ) ▸ (R.val_phase ..).mul <| L.val_glob V P.win i ne
+      a) + V P.win i slope v κ) ▸ fee R.val_phase mul <| L.val_glob V P.win i ne
 
 theorem sig_typed : tail j L.U A.Typed (P.win i).cut.I <| R.sig i j := by
   refine .of_forall fun j x y h => J
@@ -175,26 +175,26 @@ theorem mix_typed [Fintype D] :
   intro a _
   apply Finset.sum_congr rfl
   intro n _
-  rw [e.2 _ (focus ..).le]
+  rw [e.2 _ fee focus le]
 end
 
 include «R»
 theorem raise_nonneg s : Z S.raiseBy «T» s :=
-  X mul_pos F P.off_pos _ G mul_pos S.pos R.ok.t_pos le
+  X mul_pos eK P.off_pos G mul_pos S.pos R.ok.t_pos le
 
 omit [NumberField K] «R» in
 theorem at_slot j : S.raiseBy «T» G P.page i j = X S.port «T» i level j := by
   rw [raiseBy, P.page_off]
   rfl
 
-theorem level_nonneg «u» : Z P.level S.h «T» «u» := R.ok.curve .. |>.level «u».2.1
-theorem radial_full a : Radial 0 <| R.full i a := R.ok.curve .. |>.radial_full
-theorem radial_cap a : Radial 0 <| R.cap i a := R.ok.curve .. |>.radial_cap
+theorem level_nonneg «u» : Z P.level S.h «T» «u» := fee R.ok.curve level «u».2.1
+theorem radial_full a : Radial 0 <| R.full i a := fee R.ok.curve radial_full
+theorem radial_cap a : Radial 0 <| R.cap i a := fee R.ok.curve radial_cap
 theorem radial_extra «u» : Radial 0 <| R.extraMode «u» :=
-  R.ok.curve .. |>.radial_comp «u».2.1
+  fee R.ok.curve radial_comp «u».2.1
 theorem radial_win «u» : Radial 0 <| R.winMode «u» := R.radial_full ..
 theorem radial_ear «u» {f } : Radial 0 f → Radial 0 G R.ear «u» f :=
-  radial_listen F R.level_nonneg «u» <| R.ok.curve .. |>.slope _
+  radial_listen F R.level_nonneg «u» <| fee R.ok.curve slope _
 end Phase
 
 open World
@@ -261,7 +261,7 @@ theorem sees_pages lower :
       (W.shift <| -up G S.raiseBy «T» G P.page i j).Has
         (L.view V P.win i cut .id 0 <| S.depth «T» lower i j) _
   rw [at_slot]
-  exact has_mul_iff (S.port .. |>.radial_channel _ _ <| R.ok.curve ..)
+  exact has_mul_iff (fee S.port radial_channel _ _ <| R.ok.curve ..)
     (R.ok.port i |>.level j) Res R.val_sigCoeff (R.sIn_tap hx ..).1 (R.sIn_tap hx ..).2
   rw [pages, sees_pi]
   simp only [sees_raise <| R.raise_nonneg _, pageRead, sees_sup,
@@ -299,7 +299,7 @@ theorem sees_noiseBase :
     W.Sees R.noiseBase x ↔
       Q «u» (W.shift <| -up W P.level S.h «T» «u»).Assigns F R.atom «u» μ «k» «w» x «k» «w» «u»:= by
   rw [noiseBase, sees_pi]
-  exact forall_congr' k V sees_raise F R.level_nonneg _ trans sees_bot
+  exact forall_congr' k V sees_raise eK R.level_nonneg trans sees_bot
 
 section
 variable (hx : W.Sees R.noiseBase x)
@@ -319,7 +319,7 @@ theorem apart_block i
       ν h hne <| Subtype.ext h.symm
   exact (R.nIn_tap hx _).1.map _
   simp
-  exact hx.assigns.zero.map μ «k» y R.noiseCoeff .. * R.noise «k» F y _
+  exact hx.assigns.zero.map μ «k» y R.noiseCoeff .. * R.noise «k» eK y
 end
 
 variable [Profiles]
@@ -333,9 +333,9 @@ theorem auto_cap i a :
   intro b _
   by_cases h : b = a
   subst b
-  exact has_sum μ j _ has_mul_auto Res R.radial_cap F R.level_nonneg _ Res R.val_noiseCoeff
-      F (R.nIn_tap hx _).1.mono (focus ..).le
-      (R.nIn_tap hx _).2 μ r _ S.curve .. |>.listen_cap ..
+  exact has_sum μ j _ has_mul_auto Res R.radial_cap eK R.level_nonneg Res R.val_noiseCoeff
+      F (R.nIn_tap hx _).1.mono fee focus le
+      (R.nIn_tap hx _).2 μ r _ fee S.curve listen_cap ..
   exact R.apart_block hx _ _ _ h _
 
 def ear_iff i a j
@@ -370,7 +370,7 @@ theorem noise_recover : W.Sees F R.noises R.extraMode x → (R i a W.Has (L.view
   let c := S.curve «T» i a
   -- Hear through full = pay ∪ comp.
   let := hc.radial_pay j
-  rw [(funext k c.max_pay_comp .. |>.symm : R.winMode ⟨i,j,a⟩ = ν r max G c.pay j r <| c.comp ..),
+  rw [(funext k fee c.max_pay_comp «symm» : R.winMode ⟨i,j,a⟩ = ν r max G c.pay j r <| c.comp ..),
       ← L.view_sup this <| hc.radial_comp j, has_sup]
   refine mk J h ..
   -- Through pay, isolate this term of the sum, since the others are
@@ -378,7 +378,7 @@ theorem noise_recover : W.Sees F R.noises R.extraMode x → (R i a W.Has (L.view
   refine has_of_sum j (has_of_sum a G hs i a (μ _ hne R.apart_block hb _ _ _ hne _)|>.mono
       <| L.view_mono this hc.radial_full
     μ r _ (by unfold pay; split; rfl; exact c.full_nonneg r)) J
-  exact μ «k» hne h .. |>.mono
+  exact μ «k» hne fee h «mono»
     <| L.view_mono this F hc.radial_comp «k» μ r _ (by grind [pay, comp, full_nonneg] : c.pay j
         r ≤ c.comp ..)
 end Noises
@@ -430,13 +430,13 @@ theorem padded_lower : V R.pages true cost + V R.noises R.winMode cost ≤ R.pad
     refine R.sees_pages true |>.mpr mk hb μ i j J
     have hc := R.ok.curve i <| P.core i
     have hs := (has_add_right <| R.auto_cap hy ..).mp
-      <| h .. |>.mono <| L.view_mono hc.radial_cap hc.radial_full
-        μ r _ S.curve .. |>.cap_le_full r
+      <| fee h «mono» <| L.view_mono hc.radial_cap hc.radial_full
+        μ r _ fee S.curve cap_le_full r
     rw [sMix_eq] at hs
     have := S.port «T» i |>.radial_channel true j hc
     -- At the lower channel profile all but one summand are automatic.
     refine has_of_sum j F hs.mono J J
-    exact L.view_mono this hc.radial_cap k S.port .. |>.channel_le true j hc
+    exact L.view_mono this hc.radial_cap k fee S.port channel_le true j hc
     exact μ «k» hne has_mul_auto this (R.ok.port i |>.level «k»)
       Res R.val_sigCoeff (R.sIn_tap hb ..).1 (R.sIn_tap hb ..).2
       k R.ok.port i |>.listen_other j hne : V R.pages true left R.seedEnv ≤ R.transcript

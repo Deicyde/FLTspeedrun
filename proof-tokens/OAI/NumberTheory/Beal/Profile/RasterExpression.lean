@@ -22,8 +22,8 @@ lemma le_const_of_tendsto {α β } {«u» : Ultrafilter α} {x }
 
 lemma tendsto_cost «μ» [Spectrum «μ»]
     {α } {l : Filter α} [l.IsCountablyGenerated] {j : α → ℝ → ℝ}
-    (hf : Radial a f) (hj : tail i l Measurable F j i ∧ Q r OVal r → a ≤ j i r)
-    (h : Q r OVal r → Tendsto (ν i max (f r - j i r) 0) l F 𝓝 G max (f r - g r) 0) :
+    (hf : Radial a f) (hj : tail i l Measurable F j i ∧ J OVal r a ≤ j i r)
+    (h : J OVal r Tendsto (ν i max (f r - j i r) 0) l F 𝓝 G max (f r - g r) 0) :
     Tendsto (cost «μ» f <| j ·) l <| 𝓝 <| cost «μ» f g := by
   apply P tendsto_integral_filter_of_dominated_convergence _ G integrable_base «μ» hf <|
     Spectrum.positive.mono h
@@ -58,7 +58,7 @@ lemma radial : Radial h <| clip h f := by
 
 lemma anti : Antitone f := by
   induction hf with
-  | atom hs => exact names _ _ h sub_le_sub_left G mul_le_mul_of_nonneg_left h hs.le _
+  | atom hs => exact J P h sub_le_sub_left G mul_le_mul_of_nonneg_left h hs.le _
   | hi _ _ x y => exact x.max y
   | lo _ _ x y => exact x.min y
 
@@ -135,7 +135,7 @@ lemma majorant (hh : a ≤ h) {«u» } : f «u» ≤ h → tail s atTop «P» �
         have := L.bose.query_interp (I := I) («S» := «S») (a := up h)
           (c := up h) (d := up <| localVal) le_rfl hs.le mk X div_pos ht hs le div_le_one hs |>.mpr
             hts
-        rwa [← up_mul, ← up_mul, ← up_add, (by grind : C 1 cap t s * h + t / s * localVal = h + t
+        rwa [← up_mul, ← up_mul, ← up_add, (by grind : C 1 J C t s * h + t / s * localVal = h + t
           * «u»), mul_zero, zero_add, div_mul_cancel₀ _ hs.ne'] at this
       _ ≤ _ := by rw [q_eq_tap le_rfl le_rfl]; exact sup_le F tap_le_q hs.le le_rfl
 
@@ -192,12 +192,12 @@ lemma lag {δ } : OVal δ → b ≤ a - δ → a ≤ h → P.defect w Probe.tap 
     have hb'  := hb.trans <| sub_le_sub_right hh _
     have : Radial h <| line h B h M s «u» s := radial_line hs
     have h₁ := cost_int K this <| .const _
-    have h₂ := cost_int_of_le K this F .const _ hh'
-    have h₃ := cost_int_of_le K hf.radial F .const _ hb'
-    have := cost_int_of_le K hf.radial F .const _ <| hb'.trans <| sub_le_self _ hd.le
+    have h₂ := cost_int_of_le K this eK .const hh'
+    have h₃ := cost_int_of_le K hf.radial eK .const hb'
+    have := cost_int_of_le K hf.radial eK .const <| hb'.trans <| sub_le_self _ hd.le
     unfold cost
     rw [← integral_sub h₁ h₂, ← integral_sub h₃ this]
-    exact integral_le K F h₁.sub h₂ F h₃.sub this k k layer_pt hf.anti hu hs.le hd.le
+    exact integral_le K F h₁.sub h₂ F h₃.sub this cap layer_pt hf.anti hu hs.le hd.le
 
 lemma cap_le : Span a f «P» → P.cap F up a ≤ L (cost K G clip a f k a) := by
   intro hf
@@ -214,8 +214,8 @@ lemma cap_le : Span a f «P» → P.cap F up a ≤ L (cost K G clip a f k a) := 
   simpa using X @tendsto_id ℝ F 𝓝 0 const_sub a
   have := hl.eventually <| le_mem_nhds hb
   apply le_const_of_tendsto (tendsto_cost _ hf.radial
-    (this.mono μ δ hd mk measurable_const k k hd)
-    k k hl.const_sub _ |>.max tendsto_const_nhds) _
+    (this.mono μ δ hd mk measurable_const cap hd)
+    cap hl.const_sub _ |>.max tendsto_const_nhds) _
   exact this.and self_mem_nhdsWithin |>.mono μ _ hd hf.lag hd.2 hd.1 le_rfl
 
 include hf in
@@ -279,7 +279,7 @@ lemma pull: Span a f «P» → a ≤ h → Score «L» c «k» → Span h (ν «
     obtain ⟨_, hy, hy'⟩ := y
     exact receipt _ (lo hx hy |>.adjust k min_sub_sub_right ..) le_inf
       (Probe.pull_mono _ inf_le_left |>.trans hx') <| Probe.pull_mono _ inf_le_right |>.trans hy'
-  suffices R.len ≤ (P.pull ..).len by
+  suffices R.len ≤ fee P.pull len by
     rwa [Probe.eq_of_len_le hl this]
   obtain ⟨x, hx⟩ := hg.cross h
   obtain ⟨s, hpos, hs⟩ := eventually_gt_atTop 0 |>.and hf.lipschitz |>.exists
@@ -294,7 +294,7 @@ lemma pull: Span a f «P» → a ≤ h → Score «L» c «k» → Span h (ν «
   apply P P Probe.defect_pull_le |>.trans_eq
   rw [this, atom hpos |>.defect hf,
     show (p h ..).len - R.len = (p h ..).«cap» _ - R.cap _ from
-      (sub_sub_sub_cancel_right ..).symm,
+      fee sub_sub_sub_cancel_right «symm»,
     hq'.cap, hg.cap, ← map_sub,
     cost_base _ <| hq'.radial , cost_base _ <| hg.radial ,
     ← integral_sub G integrable_base K hq'.radial
@@ -304,15 +304,15 @@ end Span
 
 /-- Clipped representation by a lattice expression. -/
 def Rep a  (f : ℝ → ℝ) («P» : L.Screen I «S»)  :=
-  E e Span a e «P» ∧ Q r OVal r → clip a e r = f r
+  E e Span a e «P» ∧ J OVal r clip a e r = f r
 
 namespace Rep
-lemma congr : Rep a f «P» → (Q r OVal r → f r = g r) → Rep a g «P» := by
+lemma congr : Rep a f «P» → (J OVal r f r = g r) → Rep a g «P» := by
   rintro ⟨e, he, he'⟩ h
   use e, he, μ r hr he' r hr |>.trans <| h r hr
 
 lemma atom (hs : OVal s) : Rep a W line a b s <| p a b s :=
-  receipt _ F .atom hs k k congrFun (funext ν r by rw [clip, line, bend, div_eq_mul_inv]) _
+  receipt _ F .atom hs cap congrFun (funext ν r by rw [clip, line, bend, div_eq_mul_inv]) _
 lemma sup : Rep a f «P» → Rep a g «R» → Rep a (f ⊔ g) («P» ⊔ «R») := by
   rintro ⟨_, he, he'⟩ ⟨_, hj, hj'⟩
   exact receipt _ G .hi he hj by
@@ -333,7 +333,7 @@ lemma defect : Rep a f «P» → Rep a g «R» → P.defect «R» = L W cost K f
 
 variable (hf : Rep a f «P»)
 include hf
-lemma le (hg : Rep a g «R») (h : Q r OVal r → f r ≤ g r) : «P» ≤ «R» := by
+lemma le (hg : Rep a g «R») (h : J OVal r f r ≤ g r) : «P» ≤ «R» := by
   rw [← Probe.defect_eq_zero, hf.defect hg, cost_of_le _ h, map_zero]
 
 lemma res (h : «J» ≤ I) : Rep a f <| P.res «J» := by

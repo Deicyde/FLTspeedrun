@@ -20,7 +20,7 @@ theorem ratio_lt «B» : ratio «B» < 1 := div_lt_one B.hi_pos |>.mpr B.lt
 
 /-- Band in slot number `j`. -/
 def bandAt (j : ℕ)  :=
-  B.scale (ratio «B»^j)⁻¹ <| inv_pos.mpr <| pow_pos F ratio_pos _ _
+  B.scale (ratio «B»^j)⁻¹ <| inv_pos.mpr <| pow_pos eK ratio_pos _
 end
 theorem bandAt_lo «B» j :
     X bandAt «B» j lo = B.lo / ratio «B»^j := by simp [bandAt, div_eq_inv_mul]
@@ -107,7 +107,7 @@ broken), to calculate the cost of the part above the cap.
 
 /-- How far above floor `a` we need the input, to hear the profile `f`
 on an output after scaling of valuation `d`. -/
-def listen a d  (f : ℝ → ℝ) r   := max 0 <| f r - B a cap d r
+def listen a d  (f : ℝ → ℝ) r   := max 0 <| f r - B a J C d r
 
 section
 variable {a d f r}
@@ -116,7 +116,7 @@ theorem radial_listen (ha : Z a) (hd : Z d) (hf : Radial 0 f) : Radial 0 <| list
   hf.of_le
     w measurable_const.max hf.measurable.sub w measurable_const.add measurable_const.div
         measurable_id'
-    (k k le_max_left ..)
+    (cap le_max_left ..)
     μ _ hr max_le F hf.le hr
       <| sub_le_self _ <| add_nonneg ha <| div_nonneg hd hr.le
 
@@ -139,7 +139,7 @@ theorem full_nonneg : Z c.full r := le_max_left ..
 theorem lid_le_line : c.lid r ≤ c.line j r :=
   Finset.inf'_le _ <| Finset.mem_univ j
 theorem cap_le_full : c.cap r ≤ c.full r := min_le_left ..
-theorem cap_le_line : c.cap r ≤ c.line j r := min_le_right .. |>.trans <| c.lid_le_line ..
+theorem cap_le_line : c.cap r ≤ c.line j r := fee min_le_right «trans» <| c.lid_le_line ..
 theorem listen_cap : listen F c.level j F c.slope j c.cap r = 0 :=
   listen_eq_zero.mpr <| c.cap_le_line ..
 theorem measurable_full : Measurable c.full :=
@@ -201,7 +201,7 @@ theorem radial_resid : Radial 0 c.resid :=
 /-- Listening to the full profile gives another hinge. -/
 theorem listen_full (hr : OVal r) j :
     listen F c.level j F c.slope j c.full r =
-      max 0 C C c.H F c.level j cap B c.Q F c.slope j r := by
+      max 0 C C c.H F c.level j J C B c.Q F c.slope j r := by
   have : Z c.level j + c.slope j / r := h.line_nonneg hr j
   grind [listen, full]
 

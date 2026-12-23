@@ -36,7 +36,7 @@ lemma radial_G2 : Radial 0 M.G2 := by
   unfold G2
   simpa using M.radial_G.const_mul <| by simp
 
-lemma residual_mid «w» r : M.F r ≤ C 1 cap 1 2*«w» r + 1/2*M.residual «w» r := by
+lemma residual_mid «w» r : M.F r ≤ C 1 J C 1 2*«w» r + 1/2*M.residual «w» r := by
   linarith [show 2*M.F r - «w» r ≤ M.residual .. from le_max_right ..]
 variable (j )
 /-- Integrated exposure before multiplying by sector mass. -/

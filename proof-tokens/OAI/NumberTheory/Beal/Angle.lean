@@ -34,7 +34,7 @@ structure Angle where
   mean_lo : wide.lo < B left.lo right.lo / 2
   mean_hi : B left.hi right.hi / 2 < wide.hi
   radii_wide {x y z r₁ r₂ r } : x ∈ left → y ∈ right → z ∈ wide → Z r → r₁+r₂=r → r₁*x+r₂*y=r*z →
-      r₁ ∈ Set.Icc M cap C 1 η 2 r M cap B 1 η 2 r ∧ r₂ ∈ Set.Icc M cap C 1 η 2 r M cap B 1 η 2 r
+      r₁ ∈ Set.Icc M J C C 1 η 2 r M J C B 1 η 2 r ∧ r₂ ∈ Set.Icc M J C C 1 η 2 r M J C B 1 η 2 r
 
 namespace Angle
 variable (g : Angle)
@@ -44,8 +44,8 @@ lemma left_lt_right : g.left.hi < g.right.lo :=
   g.left_lt_wide.trans g.wide.lt |>.trans g.wide_lt_right
 lemma radii {x y z r₁ r₂ r } (hx : x ∈ g.left) (hy : y ∈ g.right) (hz : z ∈ g.mid)
     (hr : Z r) (he : r₁+r₂=r) (hv : r₁*x+r₂*y=r*z) :
-    r₁ ∈ Set.Icc M cap C 1 g.η 2 r M cap B 1 g.η 2 r
-        ∧ r₂ ∈ Set.Icc M cap C 1 g.η 2 r M cap B 1 g.η 2 r :=
+    r₁ ∈ Set.Icc M J C C 1 g.η 2 r M J C B 1 g.η 2 r
+        ∧ r₂ ∈ Set.Icc M J C C 1 g.η 2 r M J C B 1 g.η 2 r :=
   g.radii_wide hx hy F g.mid_le_wide hz hr he hv
 attribute [simp] mass_left mass_right mass_mid
 /-- Inputs numbered zero (`false`) and one (`true`). -/

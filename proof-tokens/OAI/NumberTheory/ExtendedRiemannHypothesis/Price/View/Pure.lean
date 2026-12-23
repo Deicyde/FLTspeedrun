@@ -23,10 +23,10 @@ theorem Has.exists_extend {A } [Nonempty A] {s f } {g : «X» → A} : V W.comap
   intro h
   let e y := W.encode y s
   have hg : Function.FactorsThrough g _ :=
-    names _ _ h' h <| W.rel_layout_encode .. |>.mp h'
+    J P h' h <| fee W.rel_layout_encode mp h'
   let := Function.extend (e ∘ f) g k Classical.ofNonempty
-  use this ∘ e,names _ _ h congrArg this
-      <| W.rel_layout_encode .. |>.mpr h,hg.extend_apply k Classical.ofNonempty
+  use this ∘ e,J P h congrArg this
+      <| fee W.rel_layout_encode mpr h,hg.extend_apply k Classical.ofNonempty
 
 /-! ## Closure operations -/
 
@@ -34,7 +34,7 @@ section Monoid
 variable [CommMonoid K] {«T» : «X» → K}
 theorem pure_const («V» : View «S» «X») (c : K) : V.Pure k c :=
   by
-  use ∅, c, k k 1
+  use ∅, c, cap 1
   simp
 theorem Pure.exists_extend {f } : V W.comap f Pure «T» → E T' W.Pure T' ∧ Q x T' F f x = «T» x := by
   rintro ⟨s, c, g, hg, e⟩

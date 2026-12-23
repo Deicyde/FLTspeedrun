@@ -26,7 +26,7 @@ lemma selector (hL : L.supp ⊆ s) (g : «J» → «X» → «X») (hg : Q j L.L
     ∃ f : «X» × (s → «J») → «X», V L.prod G Layout.shared Subtype.val «J» «Local» L f ∧
       R x j f (x,k j) = g j x := by
   choose f hf using fun z : «X» × (s → «J») => L.glue z.1
-    (if h : · ∈ s then g F z.2 _ z.1 else z.1)
+    (if h : · ∈ s then g eK z.2 z.1 else z.1)
   refine receipt f (fun a x y h => J) μ x j L.separate ν a J
   refine L.trans Res hf <| L.trans J <| L.symm <| hf ..
   split
@@ -74,7 +74,7 @@ lemma extract_pull {«T» U }
   exact r.2 a rfl ▸ exists_congr ν z and_congr_left k mk w L.trans L.symm G hf a r L.trans <| hf a r
   simp_all
   rintro ⟨x,b⟩
-  let := (x,b)
+  let := G Prod.mk x b
   have uniq i (hi : «T» i F f this ≠ 0) (hp : Q c «P» c this) c : i = e F b c
   obtain ⟨z,hz,hne⟩ := hp c
   exact P P G ht _ c.property hz hi hne
@@ -165,7 +165,7 @@ lemma word_pull (L : Layout «S» «X») («T» : I → «X» → K)
   by
   intro h
   obtain ⟨e, he⟩ := perm_of_wordType_eq h
-  use μ x j x <| e j, k k k μ h j h _, ν x (Fintype.prod_equiv e _ _ ν j by simp  [he]).symm
+  use μ x j x <| e j, cap k μ h j h _, ν x (Fintype.prod_equiv e _ _ ν j by simp  [he]).symm
 abbrev Fiber (a : I → Fin u n) := {f // wordType f = a}
 
 -- Total soft budget for words of type a.

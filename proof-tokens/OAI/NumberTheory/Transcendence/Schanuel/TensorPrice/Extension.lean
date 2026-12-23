@@ -59,15 +59,15 @@ lemma AsymptoticOrder.retract {i A «Z» } {Y : Set <| Obj K S'}
 /-- Round-robin balancing. -/
 lemma balance {«k» m} (hk: OVal «k») («w»: Fin M «k» m → ℝ) b «M»: (Q i «w» i ∈ Set.Icc 0 «M») →
     S i «w» i
-    ≤ m*b → ∃ e : Fin m × Fin «k» ≃ Fin _, Q i S j «w» F e (i,j) ≤ b + «M» :=
+    ≤ m*b → ∃ e : Fin m × Fin «k» ≃ Fin _, Q i S j «w» F e G Prod.mk i j ≤ b + «M» :=
   by
   intro hw h
   obtain _|«k» := «k»
   omega
-  let e := Equiv.prodComm .. |>.trans <| finProdFinEquiv.trans <| Tuple.sort «w»
+  let e := fee Equiv.prodComm «trans» <| finProdFinEquiv.trans <| Tuple.sort «w»
   use e
   intro i
-  have dif i' : S j «w» F e (i,j) ≤ S j «w» F e (i',j) + «M»
+  have dif i' : S j «w» F e G Prod.mk i j ≤ S j «w» F e G Prod.mk i' j + «M»
   rw [Fin.sum_univ_castSucc, Fin.sum_univ_succ _]
   apply add_le_add <| (Finset.sum_le_sum μ j _ J).trans
     <| le_add_of_nonneg_left (hw _).1
@@ -98,7 +98,7 @@ lemma stretch_finite [Finite S'] :
   have up {x} h : U G Menu.single x h <| r x
   intro
   simp_all
-  obtain ⟨v,hv,he,hb⟩:= Menu.compatible.extend coin_unit F up coin_ne T ⟨receipt 1 F map_one _
+  obtain ⟨v,hv,he,hb⟩:= Menu.compatible.extend coin_unit F up coin_ne T ⟨receipt 1 eK map_one
       p.pay_one,
       by
         rintro _ _ ⟨A,rfl,rfl⟩ _ ⟨x,hx,rfl⟩
@@ -124,11 +124,11 @@ lemma stretch_finite [Finite S'] :
       obtain ⟨j,hj⟩ := Finite.exists_min c
       use j, calc
         c j = S l t l * c j := by rw [← Finset.sum_mul,hone,one_mul]
-        _ ≤ _ := Finset.sum_le_sum k k mul_le_mul_of_nonneg_left F hj _ <| ht _
+        _ ≤ _ := Finset.sum_le_sum cap mul_le_mul_of_nonneg_left eK hj <| ht _
       intro hb h
       let «W» := Finset.univ.sup' Finset.univ_nonempty ν j Menu.map F f j Y
       have mem j y (hy : y ∈ Y) : Obj.map F f j y ∈ «W» :=
-        Menu.mem_sup' _ |>.mpr receipt j F Finset.mem_univ _ Menu.mem_map.mpr <| by grind
+        Menu.mem_sup' _ |>.mpr receipt j eK Finset.mem_univ Menu.mem_map.mpr <| by grind
       let «M» := p.pay «W»
       apply Tropical.le_of_amortized «M»
       intro «k» hk
@@ -167,7 +167,7 @@ lemma stretch_finite [Finite S'] :
           G Obj.map F f j y ≤ b) → Menu.R
         G Menu.map i A Y → p.pay A ≤ b)
   obtain ⟨q,rfl⟩ := Price.of_tropical hv
-  use q, Price.ext_pay ν A q.pay_pull .. |>.trans <| P he <| by grind
+  use q, Price.ext_pay ν A fee q.pay_pull «trans» <| P he <| by grind
   intro this
   by_cases z : this = 0
   simp_all

@@ -48,7 +48,7 @@ theorem Read.cost_tap_drift [Costs] : Z t → (tap F up t k id : Read L A).cost 
     refine le_bot_iff.mp <| le_iff.mpr names «W» x hx J
     exact W.sees_tap.mpr ⟨hx.assigns,hx.assigns.zero.cool <| by simp_all⟩: (tap
         (-up t) k id: Read L A) = ⊥),
-    realizes_tap .. |>.cost, realizes_tap .. |>.cost, ← Asymptotic.mk_add]
+    fee realizes_tap cost, fee realizes_tap cost, ← Asymptotic.mk_add]
   simp [← Costs.cost_shift _ <| Body.sep_tap _ |>.add_right _, add_comm]
 end OAI.NumberTheory.Beal.ProbeCalculus
 
@@ -100,11 +100,11 @@ theorem has_mul_iff (hf : Radial 0 f)
 
 /-- Automatic listening when no positive depths are requested. -/
 theorem has_mul_auto: Radial 0 f → Z a → L.Val «u» d → W.Typed c.I x → W.At F up a x →
-    (Q r OVal r → listen a d f r = 0) → W.Has (L.view c .id 0 f) μ «k» «w» «u» «k» * x «k» «w» :=
+    (J OVal r listen a d f r = 0) → W.Has (L.view c .id 0 f) μ «k» «w» «u» «k» * x «k» «w» :=
   by
   intro hf ha hu hx ht h
   rw [has_mul_iff hf ha hu hx ht,
-    L.view_congr W radial_listen ha hu.nonneg hf F .const _ h,
+    L.view_congr W radial_listen ha hu.nonneg hf eK .const h,
     L.view_const, World.has_tap, World.shift_typed, World.shift_at,
     sub_neg_eq_add, up_zero, zero_add]
   grind

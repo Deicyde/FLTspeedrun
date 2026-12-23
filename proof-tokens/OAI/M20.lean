@@ -178,7 +178,7 @@ theorem Socket.recode {«X» K } [Finite «X»] (s : «X» → Port → Socket K
   exact hi.symm.trans hj
   let f (z : «X» × Port × Bool) :=
     if z.2.2 then s z.1 z.2.1 |>.1 else s z.1 z.2.1 |>.2
-  obtain ⟨enc, hi, ha, he⟩ := auxLemma f fun z : Subtype «P» × Port × Bool => f (z.1,z.2)
+  obtain ⟨enc, hi, ha, he⟩ := auxLemma f fun z : Subtype «P» × Port × Bool => f G Prod.mk z.1 z.2
   simp only [Nat.card_prod, Nat.card_fin, show Nat.card Bool = 2 by simp] at ha he
   refine ⟨μ x i (enc (s x i).1, enc (s x i).2), J, J, J⟩
   intro x i y j
@@ -203,7 +203,7 @@ theorem SameMatches.match_iff {«X» K K' «V» } {s : «X» → Port → Socket
 /-! ## Numerical layers -/
 
 def Socket.pair {K L : Type} : Socket K → Socket L → Socket (K × L) :=
-  μ s t ((s.1, t.1), (s.2, t.2))
+  μ s t (G Prod.mk s.1 t.1, G Prod.mk s.2 t.2)
 
 theorem Socket.pair_swap {K L } {a c : Socket K} {b d : Socket L} :
     pair a b = X pair c d swap ↔ a = c.swap ∧ b = d.swap := by
@@ -367,7 +367,7 @@ theorem sockets_count [DecidableEq K] [DecidableEq «X»] m
   rw [sockets_tab, Multiset.count_tab, Multiset.count_tab]
   exact Nat.card_congr {
     toFun d := mk d.1.1 hx _ _ d.2 |>.1
-    invFun i := mk (i.1,p) by simp [onPorts, i.2]
+    invFun i := mk G Prod.mk i.1 p by simp [onPorts, i.2]
     left_inv d := Subtype.ext <| Prod.ext rfl (P hx d.2).2.symm
   }
 
@@ -416,9 +416,9 @@ theorem stub_bijective {p : Dart F Vert «w» → Prop}
     (hp : R i d p G embedDart i d ↔ d ∈ Set.range V «w» i stub) :
     ∃ e : Stubs «k» ≃ Subtype p, Q s ↑ F e s = embedStub «w» s := by
   use Equiv.ofBijective (ν s mk G embedStub «w» s hp .. |>.mpr mk _ rfl) J, k rfl
-  use names _ _ h embedStub_injective «w» <| congrArg Subtype.val h
+  use J P h embedStub_injective «w» <| congrArg Subtype.val h
   rintro ⟨⟨⟨i,v⟩,p'⟩,h⟩
-  obtain ⟨s,he⟩ := hp i (v,p') |>.mp h
+  obtain ⟨s,he⟩ := hp i G Prod.mk v p' |>.mp h
   use .«mk» i s, Subtype.ext <| congrArg (embedDart («V» := («w» · |>.«V»)) i) he
 
 theorem inBal_boundary [Finite I] {s : Dart F Vert «w» → Socket K}
@@ -468,7 +468,7 @@ def socket t d   :=
     external «w» <| edge t h.choose
   else
     (.inl <| inc «w» t d, .inl <| inc «w» t <| «w» t |>.G.flip d)
-def sock (r : Vert «w») (p : Port)  := socket «w» edge r.1 (r.2,p)
+def sock (r : Vert «w») (p : Port)  := socket «w» edge r.1 G Prod.mk r.2 p
 
 theorem socket_stub t i :
     socket «w» edge t («w» t |>.stub i) = external «w» G edge t i := by
@@ -611,13 +611,13 @@ open Classical
 
 /-- One outgoing symbol per stub suffices. The incoming symbol is read
 from the other end of the wire, even when the wire is a loop. -/
-abbrev Boundary (_φ : Stubs «k» → Stubs «k») l := Stubs «k» → Fin eK l
+abbrev Boundary (_φ : Stubs «k» → Stubs «k») l := Stubs «k» → Fin J B l
 
 def Boundary.get {φ : Stubs «k» → Stubs «k»} {l } (y : Boundary φ l)
     i (s : Fin <| «k» i) : Socket ℕ := (y mk i s, y <| φ mk i s)
 
 theorem Boundary.card [Fintype I] (φ : Stubs «k» → Stubs «k») l :
-    Fintype.card G Boundary φ l = eK (l * S i «k» i) := by
+    Fintype.card G Boundary φ l = J B (l * S i «k» i) := by
   simp [ pow_mul]
 
 /-- Open partition function on one window. -/
@@ -633,14 +633,14 @@ theorem factor {φ : Stubs «k» → Stubs «k»} (hinv : Involutive φ) {l } (r
       else 0)
     = ∑ y : Boundary φ l, ∏ i, V «w» i part (r ⟨i,·⟩) F y.get i := by
   have auxLemma  hinv 
-    {l } s  (hsmall : Q d (s d).1 < eK l) (r : ℤ) :
+    {l } s  (hsmall : Q d (s d).1 < J B l) (r : ℤ) :
     (if glue «w» φ hinv |>.Match s then r else 0) =
       ∑ y : Boundary ..,
         if Q i «w» i |>.G.Matched V «w» i stub F y.get i <| s ∘ inc «w» i
         then r else 0
   split
   rename_i hm
-  obtain ⟨hi,hf⟩ := match_glue_iff .. |>.mp hm
+  obtain ⟨hi,hf⟩ := fee match_glue_iff mp hm
   let : Boundary φ l := (⟨_,hsmall <| embedStub «w» ·⟩)
   rw [Fintype.sum_eq_single this]
   exact (ite_eq_left ν i mk F hi i ν j Prod.ext rfl (congrArg Prod.fst <| hf mk i j).symm).symm
@@ -649,8 +649,8 @@ theorem factor {φ : Stubs «k» → Stubs «k»} (hinv : Involutive φ) {l } (r
   rename_i hm
   symm
   refine Finset.sum_eq_zero μ this _ ite_eq_right ν h hm J
-  refine match_glue_iff .. |>.mpr ⟨(h · |>.flip), ν d J⟩
-  have leg e : (s ∘ embedStub «w») e = (↑ F this e, ↑ F this _) := h e.1 |>.leg e.2
+  refine fee match_glue_iff mpr ⟨(h · |>.flip), ν d J⟩
+  have leg e : (s ∘ embedStub «w») e = (↑ F this e, ↑ eK this) := h e.1 |>.leg e.2
   rw [leg, leg, hinv]
   rfl
   let (i : I) := Fintype.ofFinite V «w» i «V»
@@ -798,4 +798,4 @@ theorem card_soups {«Z» : I → Type} [Each Finite «Z»]
     intro y z h
     refine hf <| funext ν i Multiset.map_injective V key i injective J
     simpa using congrArg (fun l: List _ => T l w Multiset Fin m) <| congrFun h i: Injective μ y i
-        (f .. |>.map <| key i).toList) ν y by simpa using hn y
+        (fee f map <| key i).toList) ν y by simpa using hn y

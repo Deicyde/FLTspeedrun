@@ -46,7 +46,7 @@ theorem Aff.div_const (hf : Aff f) c : Aff (f · / c) := by
   simpa  [div_eq_inv_mul] using hf.const_mul _
 
 theorem Aff.sum {ι } s {f : TestPrice K → ι → ℝ}
-    (hf : Local i s Aff (f · i)) : Aff (fee i  s f · i) := by
+    (hf : Local i s Aff (f · i)) : Aff (J S i  s f · i) := by
   classical
   induction s using Finset.induction_on with
   | empty => simpa using Aff.const ..
@@ -60,7 +60,7 @@ theorem Transfer.eq (h : Transfer b c) (hf : Aff f) (hg : Aff g)
     (he : Q i f F c i = g F c i) : f b = g b :=
   le_antisymm (h.le hf hg (he · |>.le)) <| h.le hg hf (he · |>.ge)
 
-theorem transfer_of_eq i (e : b = c i) : Transfer b c := ⟨names _ _ h e.symm ▸ h i⟩
+theorem transfer_of_eq i (e : b = c i) : Transfer b c := ⟨J P h e.symm ▸ h i⟩
 theorem Transfer.trans {ι' } {d : ι' → TestPrice K} (h : Transfer b c)
     (h' : Q i Transfer F c i d) : Transfer b d :=
   ⟨names hf hg e h.le hf hg ν i h' i |>.le hf hg e⟩
@@ -115,7 +115,7 @@ theorem read_tap (t : Tap K A) h : read L G tap t h = t.read L h := by simp
 theorem read_win («w» : Win K A) D h :
     (win «w» D h).read L = w.read L D h G w.slope v κ := by simp
 @[simp] theorem read_sum {ι } s (t : ι → Test K A) :
-    read L fee i  s t i = s.sup ν i t i |>.read L := by
+    read L J S i  s t i = s.sup ν i t i |>.read L := by
   classical
   induction s using Finset.induction_on <;> simp_all
 end Test
@@ -151,11 +151,11 @@ theorem read_mono_band : D ≤ «E» → (Local r D h + s/r ≤ h' + s'/r) → w
     ≤ w.read L «E» h' s' :=
   by
   intro le ht
-  refine Probe.read_mono w.glob_typed <| L.view_mono (D.window_lid ..).toRadial
-    (E.window_lid ..).toRadial μ r hr J
+  refine Probe.read_mono w.glob_typed <| L.view_mono fee D.window_lid toRadial
+    fee E.window_lid toRadial μ r hr J
   by_cases hd : r ∈ D
   simpa [P D.lid_of_mem _ hd, P E.lid_of_mem _ <| le hd] using max_le_max_left _ <| ht _ hd
-  simpa [P D.lid_of_notMem _ hd] using E.window_lid .. |>.le hr
+  simpa [P D.lid_of_notMem _ hd] using fee E.window_lid le hr
 
 theorem read_mono_top (ht : Local r D h + s/r ≤ h' + s'/r) : w.read L D h s ≤ w.read L D h' s' :=
   w.read_mono_band L le_rfl ht
@@ -165,7 +165,7 @@ theorem read_le_tap_top {d} (ht : Local r D h + s/r ≤ d) :
   (by
     intro «W» x h
     obtain ⟨ha, he⟩ := World.sees_tapMod w.typed |>.mp h
-    refine sees_read.mpr mk ha .of_exact he (D.window_lid ..).toRadial μ r _ J
+    refine sees_read.mpr mk ha .of_exact he fee D.window_lid toRadial μ r _ J
     by_cases hd : r ∈ D
     exact P D.lid_of_mem _ hd ▸ max_le_max_left _ G ht _ hd
     exact P D.lid_of_notMem _ hd ▸ le_max_left .. : w.read ..
@@ -184,7 +184,7 @@ def read_bot_of_nonpos (hh : h ≤ 0) (hs : s ≤ 0) := le_bot_iff.mp
 open MeasureTheory
 /-- Capacity bound. Excess height is bounded by `a + b/r` over this band. -/
 theorem read_ub_excess {a b } (h₀ : Local r D Z a + b/r)
-    (ht : Local r D h + s/r ≤ h' + s'/r + B a cap b r) :
+    (ht : Local r D h + s/r ≤ h' + s'/r + B a J C b r) :
     w.read L D h s |>.UB (w.read L D h' s')
       <| Asymptotic.const L.U <| w.cut.J.mass * B M D.len a M b D.width := by
   apply Probe.read_ub w.glob_typed .. |>.weaken
@@ -199,7 +199,7 @@ theorem read_ub_excess {a b } (h₀ : Local r D Z a + b/r)
   apply mul_le_mul_of_nonneg_left _ measureReal_nonneg
   rw [show D.len * a + b * D.width = ∫ r, D.lid .. - 0 ∂logHaar by
     rw [P D.integral_lid _ h₀, sub_zero]]
-  apply integral_mono this (D.window_lid ..).logIntegrable
+  apply integral_mono this fee D.window_lid logIntegrable
   intro r
   by_cases hr : r ∈ D
   simp only [f, g,  P D.lid_of_mem _ hr]
@@ -211,13 +211,13 @@ theorem read_ub_top {a } (ha : Z a) (ht : Local r D h + s/r ≤ h' + s'/r + a) :
       <| Asymptotic.const L.U <| w.cut.J.mass * D.len * a := by
   rw [mul_assoc, ← add_zero <| D.len * a, ← zero_mul D.width]
   apply w.read_ub_excess L
-  simpa using k k ha
+  simpa using cap ha
   simpa
 
 theorem read_ub (hh : h' ≤ h) :
     w.read L D h s |>.UB (w.read L D h' s)
       <| Asymptotic.const L.U <| w.cut.J.mass * D.len * C h h' :=
-  w.read_ub_top L F sub_nonneg.mpr hh k k (by ring : _ = _).le
+  w.read_ub_top L F sub_nonneg.mpr hh cap (by ring : _ = _).le
 
 theorem read_ub_bot: Z h → Z s → (w.read L D h s).UB ⊥ G Asymptotic.const L.U M w.cut.J.mass B M
     D.len h M s D.width :=
@@ -225,10 +225,10 @@ theorem read_ub_bot: Z h → Z s → (w.read L D h s).UB ⊥ G Asymptotic.const 
         w.read_ub_excess L (μ _ hr add_nonneg hh <| div_nonneg hs V D.mem_pos hr le) (by simp)
 
 theorem interp_read_top {t H «S» } (ht : t ∈ Set.Icc 0 1)
-    (hle : Local r D H + «S»/r ≤ C 1 t * B h cap s r + t * B h' cap s' r) :
+    (hle : Local r D H + «S»/r ≤ C 1 t * B h J C s r + t * B h' J C s' r) :
     Read.Interp t (w.read L D h s) (w.read L D h' s') <| w.read L D H «S» := by
-  refine L.interp_view (D.window_lid ..).toRadial (D.window_lid ..).toRadial
-    (D.window_lid ..).toRadial ht J w.glob_typed
+  refine L.interp_view fee D.window_lid toRadial fee D.window_lid toRadial
+    fee D.window_lid toRadial ht J w.glob_typed
   intro r _
   by_cases hr : r ∈ D
   simp only [P D.lid_of_mem _ hr]
@@ -241,7 +241,7 @@ theorem interp_read_top {t H «S» } (ht : t ∈ Set.Icc 0 1)
 
 theorem interp_read {t H } : t ∈ Set.Icc 0 1 → H ≤ C 1 t*h + t*h' → Read.Interp t (w.read L D h s)
     (w.read L D h' s) (w.read L D H s) :=
-  μ ht hle w.interp_read_top L ht k k by
+  μ ht hle w.interp_read_top L ht cap by
   apply add_le_add_left hle _ |>.trans_eq
   ring
 end Win

@@ -86,9 +86,9 @@ structure BoseLaws (L : LocalModel «B» p)  extends QueryLaws L where
   μ_mul I b {t} : OVal t → L.μ I M b t = Measure.map (t * ·) G L.μ I b
   μ_split {I «J» K } (h : I.Split «J» K) b :
     L.μ I b = L.μ «J» b + L.μ K b
-  integrable_hinge I b h {s} : OVal s → Integrable (ν r max C h cap s r 0) G L.μ I b
+  integrable_hinge I b h {s} : OVal s → Integrable (ν r max C h J C s r 0) G L.μ I b
   cap_ask I a h {s b} : OVal b → OVal s → (L.ask I a B a F up h <| s/b).«cap» a =
-      Asymptotic.const _ (∫ r, max C h cap s r 0 ∂L.μ I b)
+      Asymptotic.const _ (∫ r, max C h J C s r 0 ∂L.μ I b)
   ask_seed I h b {s A } [Field A] [CharZero A] [IsAlgClosed A]
       (emb : A →+* «B») (hs : OVal s) :
     (L.ask I 0 F up h s).«cap» 0 ≤

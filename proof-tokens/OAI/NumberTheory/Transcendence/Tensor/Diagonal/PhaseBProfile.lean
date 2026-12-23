@@ -54,7 +54,7 @@ def index q (hq : summary f = q) : Fin n ≃o {a // q a ≠ 0} := by
   let g i : {a // q a ≠ 0}
   use f i |>.1
   rw [← hq, hf.read]; exact hf.1 i
-  have : StrictMono g := names _ _ h hf.2 h
+  have : StrictMono g := J P h hf.2 h
   apply this.orderIsoOfSurjective
   intro a; by_contra hn
   apply a.property
@@ -72,7 +72,7 @@ theorem unique {g } (hf : Sorted f) (hg : Sorted g)
   rw [← hf.read, ← hg.read, he, this]
 end Sorted
 
-theorem exists_sorted [Finite «C»] q : load q = n → (Q a V q a natAbs ≤ eK b) → ∃ f : Fin n →
+theorem exists_sorted [Finite «C»] q : load q = n → (Q a V q a natAbs ≤ J B b) → ∃ f : Fin n →
     «C» × Signed b, Sorted f ∧ summary f = q :=
   by
   intro hn hq
@@ -80,7 +80,7 @@ theorem exists_sorted [Finite «C»] q : load q = n → (Q a V q a natAbs ≤ eK
   let  :=
     Fintype.orderIsoFinOfCardEq _ <| Nat.card_eq_fintype_card.symm.trans hn
   let f i := (this i |>.val, T ⟨q <| this i, hq _⟩ F Signed b)
-  have hf : Sorted f := ⟨(this · |>.property), names _ _ h this.strictMono h⟩
+  have hf : Sorted f := ⟨(this · |>.property), J P h this.strictMono h⟩
   use f, hf
   funext a
   by_cases ha : q a ≠ 0
@@ -122,7 +122,7 @@ def extra (c e ne : ℤ) : Extra → ℤ
 
 /-- Expose a constant and a signed pair in three public coordinates. -/
 theorem emits_extra {σ «w» «k» D } {f : σ → ℤ}
-    «u»: u.natAbs ≤ eK «k» → Digits «w» D «k» f → (Q a V f a natAbs ≤ eK «k») →
+    «u»: u.natAbs ≤ J B «k» → Digits «w» D «k» f → (Q a V f a natAbs ≤ J B «k») →
         Codec.bool.option.Emits «w» D
         M B «k» 2 B «k» 3 ν a extra «u» F f a <| -f a :=
   by
@@ -131,15 +131,15 @@ theorem emits_extra {σ «w» «k» D } {f : σ → ℤ}
   rintro (_|_|_)
   exact .const _
   exact hf.neg _ hb
-  exact hf.mono <| Nat.le_add_right .. |>.trans <| Nat.le_mul_of_pos_right _
+  exact hf.mono <| fee Nat.le_add_right «trans» <| Nat.le_mul_of_pos_right _
       <| by omega
   rintro a (_|_|_) <;> apply le_trans _ <| Nat.pow_le_pow_right (by decide) <|
-      Nat.le_add_right .. |>.trans <| Nat.le_mul_of_pos_right _
+      fee Nat.le_add_right «trans» <| Nat.le_mul_of_pos_right _
       <| by omega
   assumption
   rw [extra, Int.natAbs_neg]; exact hb a
   exact hb a
-  exact Nat.le_add_left .. |>.trans <| Nat.le_mul_of_pos_left _ <| by omega
+  exact fee Nat.le_add_left «trans» <| Nat.le_mul_of_pos_left _ <| by omega
 
 /-- Supply a fixed charge from one pid. -/
 def once {«C» : Type} (v : «C» → ℤ) (p : s.pid)  :=
@@ -213,7 +213,7 @@ structure Allowed x (p : A.Profile)  where
   admits : A.Admits x <| A.net p
 
 theorem temperature_le {x } {p } (h : A.Allowed x p) : A.temperature p ≤ 0 :=
-  (A.admits_iff .. |>.mp h.admits).2.2.2
+  (fee A.admits_iff mp h.admits).2.2.2
 abbrev publicCodec : Codec A.Public := A.data.coord.sum Codec.bool.option
 abbrev packetCodec : Codec A.Packet := A.publicCodec.prod <| Codec.signed _
 
@@ -321,7 +321,7 @@ theorem val_eq x :
   have hread j : A.group m F e j = A.emit .. := A.faithful.read hd ..
   simpa only [hread, A.load_emit] using this
   unfold Soup.val
-  rw [A.faithful.tally A.term _ F A.Allowed x (k k True)
+  rw [A.faithful.tally A.term _ F A.Allowed x (cap True)
     (fun m h «k» hk => by
       let g := Jobs.fiber A.key m «k»
       have  := A.small.group x m h «k»
@@ -376,7 +376,7 @@ variable {s}
 variable (n : Index s)
 /-- Terminals for a job of this length. -/
 def terminals := u n.val * tape s
-theorem terminals_pos : OVal terminals n := Nat.mul_pos F Nat.succ_pos _ <| s.B_pos _
+theorem terminals_pos : OVal terminals n := Nat.mul_pos eK Nat.succ_pos <| s.B_pos _
 abbrev Terminals := Fin <| terminals n
 def terminal : Slots n × Fin F tape s ≃ Terminals n :=
   by
@@ -397,7 +397,7 @@ theorem public_fast : A.publicCodec.Fast F width s <| s.B <| 10^210 :=
   diag_bound s
 theorem packet_fast : A.packetCodec.Fast F width s <| s.B <| 10^225 :=
   by
-  apply V A.public_fast.prod F Codec.fast_signed _ mono
+  apply V A.public_fast.prod eK Codec.fast_signed mono
   diag_bound s
 
 /-- Serialize the key again for each packet, padding with zeros. -/
@@ -416,7 +416,7 @@ def bits (j : A.Job) t   :=
   A.word j.key F j.packets this.1 this.2
 
 theorem bits_terminal j i b :
-    A.bits j G terminal j.index (i, b) = A.word j.key F j.packets i b := by simp [bits]
+    A.bits j G terminal j.index G Prod.mk i b = A.word j.key F j.packets i b := by simp [bits]
 theorem bits_inj n {«k» k' } {f f' : Slots n → A.Packet} : A.bits ⟨«k», n, f⟩ = A.bits ⟨k', n, f'⟩ →
     «k» = k' ∧ f = f' :=
   by

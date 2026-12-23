@@ -22,7 +22,7 @@ structure Access («S» : Source σ) n (c : Codec α) x  where
   easy : c.Easy S.scale.mesoWidth S.inputs n x
 
 structure Amount («S» : Source σ) n (x : σ → ℕ)  where
-  bound : Q s x s ≤ eK n
+  bound : Q s x s ≤ J B n
   digits : NDigits S.scale.mesoWidth S.inputs n x
 
 variable {«S» : Source σ} {n m l : ℕ} {«P» : σ → Prop}
@@ -49,7 +49,7 @@ end
 theorem get [Finite I] {z } (h : Access «S» n (Codec.pi k c) z) (i : I) :
     Access «S» n c (z · i) := by
   use le_trans J h.len, h.easy.apply i
-  exact Nat.card_le_card_of_injective (.«mk» i ·) names _ _ he congrArg (·.2) he
+  exact Nat.card_le_card_of_injective (.«mk» i ·) J P he congrArg (·.2) he
 
 theorem eq (h : Access «S» n c x) (g : Access «S» m c y) : Query «S» M n B B n m  2 ν s x s = y s :=
   h.easy.eq g.easy |>.mono <| Nat.mul_le_mul_right _ h.len
@@ -87,9 +87,9 @@ theorem ite [DecidablePred «P»] : Query «S» n «P» → Amount «S» m x →
   apply Digits.ite h g.digits.cast f.digits.cast |>.congr
   simp
 
-theorem scale (h : Amount «S» n x) {«k» } (hk : «k» ≤ eK m) :
+theorem scale (h : Amount «S» n x) {«k» } (hk : «k» ≤ J B m) :
     Amount «S» M B B m n  2 B B 0 n   M 3 B B m n  2 («k» * x ·) := by
-  have bd s : «k» * x s ≤ eK B m n
+  have bd s : «k» * x s ≤ J B B m n
   simpa  [pow_add] using Nat.mul_le_mul hk <| h.bound s
   use ν s bd s |>.trans <| Nat.pow_le_pow_right (by decide)
     <| le_trans (by omega) <| Nat.le_mul_of_pos_right _
@@ -100,7 +100,7 @@ variable (h : Amount «S» n x) (g : Amount «S» m y)
 include h g
 theorem add :
     Amount «S» M B u B n m   2 B B n m  2 ν s x s + y s := by
-  have bd s : x s + y s ≤ eK u B n m
+  have bd s : x s + y s ≤ J B u B n m
   rw [pow_succ, mul_two]
   exact Nat.add_le_add F (h.mono <| by omega).bound s <| (g.mono <| by omega).bound s
   use ν s bd s |>.trans <| Nat.pow_le_pow_right (by decide)
@@ -252,7 +252,7 @@ theorem test {e} : Info «S» F K 9 G input «M» t e → 1024*«Q» ≤ 2 ^ K 0
         F K 24 ν «u» Round.Check «Q» F i «u» F a «u» <| z «u»
   intro hz room
   have ok «k» := load ha room |>.lt <| V hz w some Round.eligible «k» scale room
-  apply (V ha.snd.fst.val.eq F hz none and <| V ha.snd.snd.fst.val.eq F hz _ and <|
+  apply (V ha.snd.fst.val.eq F hz none and <| V ha.snd.snd.fst.val.eq eK hz and <|
       (Diagonal.Test.all ν «k» (by
       have room : 1024 ≤ 2 ^ K 0
       diag_bound S.scale
@@ -260,7 +260,7 @@ theorem test {e} : Info «S» F K 9 G input «M» t e → 1024*«Q» ≤ 2 ^ K 0
       have := ha.snd.snd.fst.val.eq <| .tiny 0
       apply ((this.imp <| ha.snd.snd.snd.get «k» |>.eq hi).and <| this.not.imp <|
           hz _ |>.scale room |>.le idx |>.and <| idx.lt <| hz _ |>.add
-        F hz _ |>.scale room).mono
+        eK hz |>.scale room).mono
       diag_bound S.scale : Query «S» F K 18 ν «u» Hit F i «u» «k» F (ν s ↑(a s).2.2.1) «u»
           F (ν s (a s).2.2.2 «k») «u» F (ν «u» z «u» w some Round.less «k») «u» <| (ν «u» z «u»
           w some Round.mass «k») «u»)).and <| (Diagonal.Test.all (ok · |>.not) |>.and
@@ -270,7 +270,7 @@ theorem test {e} : Info «S» F K 9 G input «M» t e → 1024*«Q» ≤ 2 ^ K 0
   simp; diag_bound S.scale
   intro h room
   have : Info «S» F K 12 _
-      ν «u» e «u» |>.map ν r (r.2.1, r.2.2.1) :=
+      ν «u» e «u» |>.map ν r G Prod.mk r.2.1 r.2.2.1 :=
     ⟨h.self.snd.fst.prod h.self.snd.snd.fst |>.mono <| by diag_bound S.scale,
       ν t by
     apply h.nbr t |>.snd.fst.prod (h.nbr t).snd.snd.fst |>.mono
@@ -350,7 +350,7 @@ theorem meso s : Nonempty <| MesoScheme s := by
     u M (s.B <| 10^902) 4 ≤ s.mesoSize), _, this.mono <| by diag_bound s, J, J⟩
   exact (Codec.Easy.id <| alphabet ..).fst.apply _
   let src := input «M» t |>.env.src
-  have easy : input .. |>.env.Easy s.mesoWidth src G cost s 9 id := .id _
+  have easy : fee input env.Easy s.mesoWidth src G cost s 9 id := .id _
   have := (V Codec.fast_fin «M» prod this|>.mono (k' := cost s 9) <| by diag_bound
         s [(Nat.clog_le_iff_le_pow <| by decide).mpr <| show «M» ≤ localVal by omega]).len_le
   apply (test (⟨.«mk» this easy.self,ν i mk this easy.nbr i |>.fst,ν i ⟨Codec.len_port.le.trans

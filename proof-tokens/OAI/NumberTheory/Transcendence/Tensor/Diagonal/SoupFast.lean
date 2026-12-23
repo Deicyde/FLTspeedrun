@@ -51,7 +51,7 @@ structure Emissions (c : Codec «C») «w» «S» «k»
   amount : I → σ → ℤ
   dst_easy : Q i c.Easy «w» «S» «k» <| dst i
   amount_easy : Q i Digits «w» «S» «k» <| amount i
-  small : R i x X amount i x natAbs ≤ eK «k»
+  small : R i x X amount i x natAbs ≤ J B «k»
   spec : Q x charge x = S i postAt G dst i x G amount i x
 
 /-- Can emit sparse charges at cost budget `k`. -/
@@ -76,7 +76,7 @@ structure FastData (A : Soup s) «w» «k» where
   key_easy : key.Easy «w» row.src «k» A.key
   threshold_easy : Bit «w» coord.src «k» A.threshold
   weight_easy : Digits «w» row.src «k» A.weight
-  exp_small : Q r V A.exp r natAbs ≤ eK «k»
+  exp_small : Q r V A.exp r natAbs ≤ J B «k»
   exp_easy : Digits «w» row.src «k» A.exp
   charge_emits : coord.Emits «w» row.src «k» A.charge
   ext_emits : coord.Emits «w» V inputCodec s src «k» ν p A.extCharge p.1 p.2
@@ -96,7 +96,7 @@ the phase-B requirements.
 def PhaseB  :=
   E «T» Q s «T» ≤ s.T →
     ∀ A : Soup s, A.SmallA → A.FastA →
-      ∃ «B» : Soup s, B.SmallB ∧ B.FastB ∧ Q x Near cap 1 4 F A.val x <| B.val x
+      ∃ «B» : Soup s, B.SmallB ∧ B.FastB ∧ Q x Near J C 1 4 F A.val x <| B.val x
 
 /-! ## Emission calculus  -/
 
@@ -119,7 +119,7 @@ theorem hit {x a } : q x a ≠ 0 → E i a = r.dst i x := by
   intro ha
   by_contra hn
   apply ha
-  exact r.apply .. |>.trans <| Finset.sum_eq_zero μ i _ ite_eq_right <| not_exists.mp hn i
+  exact fee r.apply «trans» <| Finset.sum_eq_zero μ i _ ite_eq_right <| not_exists.mp hn i
 
 /-- Increasing cost budget. -/
 def mono  {k'} (h : «k» ≤ k') : c.Emissions «w» «S» k' q I where
@@ -127,7 +127,7 @@ def mono  {k'} (h : «k» ≤ k') : c.Emissions «w» «S» k' q I where
   amount := r.amount
   dst_easy i := r.dst_easy i |>.mono h
   amount_easy i := r.amount_easy i |>.mono h
-  small i x := r.small .. |>.trans <| Nat.pow_le_pow_right (by decide) h
+  small i x := fee r.small «trans» <| Nat.pow_le_pow_right (by decide) h
   spec := r.spec
 
 /-- Concatenate emissions without changing the per-slot cost. -/
@@ -207,7 +207,7 @@ theorem add (h: c.Emits «w» «S» «k» q) {q' k'}: c.Emits «w» «S» k' q' 
   simpa using Nat.add_le_add hI hJ
 
 /-- Sparse zero/unit postings need no separate representation. -/
-theorem single {d z}: c.Easy «w» «S» «k» d → Digits «w» «S» «k» z → (Q x V z x natAbs ≤ eK «k») →
+theorem single {d z}: c.Easy «w» «S» «k» d → Digits «w» «S» «k» z → (Q x V z x natAbs ≤ J B «k») →
     1 ≤ «k» →
     c.Emits «w» «S» «k» ν x postAt F d x <| z x :=
   fun hd hz hm hk => ⟨Unit,_,by simpa,⟨{
@@ -221,7 +221,7 @@ theorem single {d z}: c.Easy «w» «S» «k» d → Digits «w» «S» «k» z 
 
 theorem finset_sum {I } s {t : I → ℕ} {f : I → σ → «C» → ℤ}
     (h : Local i s c.Emits «w» «S» F t i <| f i) :
-    c.Emits «w» «S» (fee i  s t i) (fee i  s f i ·) := by
+    c.Emits «w» «S» (J S i  s t i) (J S i  s f i ·) := by
   induction s using Finset.induction_on with
   | empty => simpa using zero ..
   | insert a s ha ih =>
@@ -235,7 +235,7 @@ theorem sum {I } [Fintype I] {f : I → σ → «C» → ℤ} (h : Q i c.Emits �
 
 /-- Emit densely when there are at most `k` destination coordinates. -/
 theorem dense [Fintype «C»] (hq : Q b Digits «w» «S» «k» (q · b))
-    (hm : R x b X q x b natAbs ≤ eK «k») (hs : Fintype.card «C» ≤ «k») : c.Emits «w» «S» «k» q :=
+    (hm : R x b X q x b natAbs ≤ J B «k») (hs : Fintype.card «C» ≤ «k») : c.Emits «w» «S» «k» q :=
   ⟨«C»,_,hs,⟨{
     dst b _ := b
     amount b x := q ..
@@ -274,7 +274,7 @@ theorem inl (d : Codec D) :
     c.sum d |>.Emits «w» «S» «k» ν x Sum.elim F q x 0 := by
   apply h.embed _ k Sum.inl_injective
   exact μ _ hf hf.inl
-  exact k k rfl
+  exact cap rfl
   simp
 
 /-- Separate charges on disjoint unions. -/
@@ -285,7 +285,7 @@ theorem sumElim {q' k' } : c.Emits «w» «S» «k» q → d.Emits «w» «S» k
   apply (h.inl d |>.add <| (by
     apply h'.embed _ k Sum.inr_injective
     exact μ _ hf hf.inr
-    exact k k rfl
+    exact cap rfl
     simp : c.sum d |>.Emits «w» «S» k' (Sum.elim 0 <| q' ·))).congr
   simp
 
@@ -295,17 +295,17 @@ theorem tag {«u» } : d.Easy «w» «S» «k» «u» →
     V d.prod c Emits «w» «S» «k» μ x a if a.1 = «u» x then q x a.2 else 0 :=
   by
   intro hu
-  apply h.embed (μ x a («u» x,a)) k k k congrArg Prod.snd
+  apply h.embed (μ x a («u» x,a)) cap k congrArg Prod.snd
   exact k hu.prod
   simp
   grind
 
 include h in
 /-- Magnitude bound. -/
-theorem bound x a : X q x a natAbs ≤ «k» * eK «k» := by
+theorem bound x a : X q x a natAbs ≤ «k» * J B «k» := by
   obtain ⟨I,_,hI,⟨r⟩⟩ := h
   conv => lhs; rw [r.apply ..]
-  exact Int.natAbs_sum_le .. |>.trans <| (Finset.sum_le_sum (g := k eK «k») <| by
+  exact fee Int.natAbs_sum_le «trans» <| (Finset.sum_le_sum (g := k J B «k») <| by
     intro
     split <;> simp [r.small]).trans <| by simpa
 end Emits
@@ -336,7 +336,7 @@ theorem load_add_le (q q' : «C» → ℤ) : load B q q' ≤ load q + load q' :=
   grind [Pi.add_apply]
 
 theorem load_finset_sum_le s (q : D → «C» → ℤ) :
-    load fee i  s q i ≤ fee i  s load F q i := Finset.le_sum_of_subadditive _ load_zero.le
+    load J S i  s q i ≤ J S i  s load F q i := Finset.le_sum_of_subadditive _ load_zero.le
       load_add_le ..
 
 theorem load_postAt_le (a : «C») z : load G postAt a z ≤ 1 := by
@@ -363,7 +363,7 @@ namespace Soup.FastData
 variable {s} {A : Soup s} {«w» «k»}
 theorem load_charges (d : A.FastData «w» «k») m :
     load F A.charges m ≤ m.card * «k» := by
-  apply load_multiset_sum_le .. |>.trans
+  apply fee load_multiset_sum_le «trans»
   simpa using Multiset.sum_map_le_sum_map  (g := k «k»)
     (f := load ∘ A.charge) μ r _ by
       obtain ⟨I,_,hI,⟨r⟩⟩ := d.charge_emits
@@ -383,12 +383,12 @@ theorem sum_bound (m : Multiset A.Row) (f : A.Row → ℤ) {t }
 variable (d : A.FastData «w» «k»)
 include d
 theorem charges_bound m a :
-    X A.charges m a natAbs ≤ m.card * M «k» eK «k» := by
+    X A.charges m a natAbs ≤ m.card * M «k» J B «k» := by
   rw [Soup.charges, Pi.multiset_sum_apply, Multiset.map_map]
   exact sum_bound m _ ν r d.charge_emits.bound ..
 
 theorem exponent_bound m :
-    V A.exponent m natAbs ≤ m.card * eK «k» := sum_bound m A.exp d.exp_small
+    V A.exponent m natAbs ≤ m.card * J B «k» := sum_bound m A.exp d.exp_small
 end Soup.FastData
 
 /-!
@@ -478,7 +478,7 @@ theorem ite {«P» } [DecidablePred «P»] (h : Test «w» «S» «k» «P»)
 include h in
 theorem neg : c.Emits «w» «S» M B «k» 2 B «k» 3 (-q ·) := by
   obtain ⟨I,_,hI,⟨r⟩⟩ := h
-  have: «k» ≤ B «k» 2*B «k» 3:= Nat.le_add_right .. |>.trans <| Nat.le_mul_of_pos_right _
+  have: «k» ≤ B «k» 2*B «k» 3:= fee Nat.le_add_right «trans» <| Nat.le_mul_of_pos_right _
       <| by omega
   exact ⟨I,_,hI.trans this,⟨{
     dst := r.dst
@@ -494,9 +494,9 @@ theorem neg : c.Emits «w» «S» M B «k» 2 B «k» 3 (-q ·) := by
   }⟩⟩
 
 include h in
-theorem bound_two s a : X q s a natAbs ≤ eK  B «k» «k» := by
+theorem bound_two s a : X q s a natAbs ≤ J B  B «k» «k» := by
   rw [pow_add]
-  exact h.bound .. |>.trans <| Nat.mul_le_mul_right _ Nat.lt_two_pow_self.le
+  exact fee h.bound «trans» <| Nat.mul_le_mul_right _ Nat.lt_two_pow_self.le
 
 def evalCost n «k» l := «k» * M B B «k» «k»  2 B B M n B B l «k»  2 «k» 3
 

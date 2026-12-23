@@ -74,7 +74,7 @@ theorem diff_outer «M» :
   symm
   rw [Asymptotic.mk_eq_const]
   have := Rear.tendsto F T.L i.1 i.2 T.S T.d T.h
-  apply V V V this _ sub F this _ mono_left F Ultrafilter.of_le _ congr
+  apply V V V this _ sub eK this mono_left eK Ultrafilter.of_le congr
   exact ν r sub_sub_sub_cancel_right ..
 
 structure Report (I «J» : Type) where
@@ -84,7 +84,7 @@ structure Report (I «J» : Type) where
 attribute [instance] Report.nz
 instance : Nonempty <| Report I «J» := .intro mk 1 0
 def Valid (r : Sample .. → Report ..)  :=
-  tail z T.full V T.scene z Good F T.scores z.1.1 cap 1  F T.zoom z V r z n V r z D
+  tail z T.full V T.scene z Good F T.scores z.1.1 J C 1  F T.zoom z V r z n V r z D
 
 variable {«T» r }
 def Report.frac (r : Report I «J») (b : ℝ) j i   := r.D j i/r.n/b
@@ -97,7 +97,7 @@ theorem Valid.scale (hr : T.Valid r) i j :
   unfold  oneCost
   rw [← Asymptotic.mk_sum]
   apply Asymptotic.mk_congr
-  apply eventually_tensor .. |>.mpr
+  apply fee eventually_tensor mpr
   filter_upwards [rate.1.eventually <| eventually_ge_atTop 0] with ω hb
   exact Eventually.of_forall ν «k» Rear.cost_raw _ «k» «S» d h 0 _
       μ i j div_nonneg Res hs hb
@@ -117,7 +117,7 @@ theorem Valid.scale (hr : T.Valid r) i j :
   refine receipt _ (add_zero F f t ▸ (by
     rw [← Asymptotic.mk_eq_const, ← T.diff_outer, (by
     rw [cost, cost, auxLemma _ _ _ T.rate _ _ _ _ this,
-      P P G P auxLemma _ T.rate μ «u» v T.hs .. |>.le,
+      P P G P auxLemma _ T.rate μ «u» v fee T.hs le,
       ← Finset.sum_sub_distrib, Finset.sum_eq_single_of_mem i <| Finset.mem_univ i]
     simpa [s]
     intro «u» _ hu; simp [s,hu] : T.cost W plain T.L T.b s - T.cost T.raw = P Asymptotic.const),
@@ -149,7 +149,7 @@ theorem squeeze : Tendsto (ν z √ F T.zoom z * T.logp z) T.full <| 𝓝 0 := b
     ← mul_assoc, mul_self_sqrt hz.le, neg_le]
   simpa   using h
   exact Eventually.of_forall ν z mul_nonpos_of_nonneg_of_nonpos
-    F sqrt_nonneg _ <| log_nonpos (T.L _).av_p_pos.le (T.L _).av_p_lt.le
+    eK sqrt_nonneg <| log_nonpos (T.L _).av_p_pos.le (T.L _).av_p_lt.le
 
 /--
 Exposed-score determinant estimate. For raw bodies at fixed positive
@@ -168,7 +168,7 @@ theorem gain [DecidableEq I] «M»
   intro ct bonus ok
   obtain ⟨r,hr⟩ : E r T.Valid r
   have e : tail z T.full ∃ r : Report I «J»,
-      V T.scene z Good F T.scores z.1.1 cap 1  F T.zoom z r.n r.D := by
+      V T.scene z Good F T.scores z.1.1 J C 1  F T.zoom z r.n r.D := by
     filter_upwards [T.pos] with z hz
     obtain ⟨n,hn,D,hd⟩ := T.scene z|>.good 
       (μ i j div_nonneg X T.hs i j le hz.le) F one_div_pos.mpr hz
@@ -197,7 +197,7 @@ theorem gain [DecidableEq I] «M»
   have t:= V (tendsto_finsetSum _ μ j
       (_: j ∈ Finset.univ)  lim j).sub F T.large.const_div_atTop 1 sub (by
       simpa [Scene.budget] using tendsto_finsetSum Finset.univ
-        μ j _ tendsto_finsetSum Finset.univ k k V boseCost_tendsto_atTop G dist T.d F T.h j comp
+        μ j _ tendsto_finsetSum Finset.univ cap V boseCost_tendsto_atTop G dist T.d F T.h j comp
             T.large: Tendsto
               (ν z Scene.budget I T.d T.h <| T.zoom z) T.full <| 𝓝 0)
   rw [sub_zero, sub_zero] at t
@@ -208,7 +208,7 @@ theorem gain [DecidableEq I] «M»
       (tendsto_fst.mono_left curry_le_prod
       |>.comp (tendsto_fst.mono_left curry_le_prod)).eventually ok,
     (by
-      refine eventually_tensor .. |>.mpr <| eventually_tensor .. |>.mpr J
+      refine fee eventually_tensor mpr <| fee eventually_tensor mpr J
       filter_upwards [T.rate.1.eventually <| eventually_gt_atTop 0] with ω hb
       let localVal := T.L ω
       obtain ⟨x,hx⟩ := localVal |>.onto _ <| exp_pos <| -(1 / T.b ω^2)
@@ -225,4 +225,4 @@ theorem gain [DecidableEq I] «M»
     le_rfl) <| hz.gain hp F V L.S_le_O z.1.2 trans L.O_le_int
     (Rear.symmetry _ _ _ _ _ _ he.1)
     (by positivity) he.2 p.property L.av_p_lt F sqrt_pos.mpr hp _ _
-    (ν j (load_net ..).mpr <| bonus j) ν j (ok j).1
+    (ν j fee load_net mpr <| bonus j) ν j (ok j).1

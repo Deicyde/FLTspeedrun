@@ -178,7 +178,7 @@ lemma integrable_temp a : Integrable (temp · a) slopeVol :=
   integrable_topTemp _ |>.congr <| .of_forall <| topTemp_singleton a
 lemma integral_abs_temp a : ∫ s, |temp s a| ∂slopeVol = ‖a‖ := by
   rw [← dist_zero_right, ← Cap.width_pair, width_eq_integral_add,
-    ← integral_add F integrable_topTemp _ <| integrable_topTemp _]
+    ← integral_add eK integrable_topTemp <| integrable_topTemp _]
   simp
 
 instance : IsProbabilityMeasure slopeVol := by
@@ -225,7 +225,7 @@ theorem slopeVol_Icc {l h } : l ≤ h → slopeVol.real G Set.Icc l h =
   intro le
   rw [← Set.Iic_sdiff_Iio, measureReal_sdiff F Set.Iio_subset_Iic_iff.mpr le measurableSet_Iio,
     cdf_aux h measurableSet_Iic Set.Iio_subset_Iic_self <| le_refl _,
-    cdf_aux l measurableSet_Iio F le_refl _ Set.Iio_subset_Iic_self]
+    cdf_aux l measurableSet_Iio eK le_refl Set.Iio_subset_Iic_self]
   ring
 
 instance : NullSingletonClass slopeVol where

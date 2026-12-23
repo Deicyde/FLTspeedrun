@@ -44,7 +44,7 @@ structure FlexPrice «S» {K } [Field K] (v : AbsoluteValue K ℝ) where
   mono_kernel {«X» Y } [Fintype «X»] [Finite Y]
       {L «M» «T» U}
       {f : «X» × Y → K} (hf : L.prod «M» |>.Pure f) (hi : Q i v F f i ≤ 1)
-      (h : Q y U y = S x «T» x * f (x,y)) :
+      (h : Q y U y = S x «T» x * f G Prod.mk x y) :
     val «M» U ≤ val L «T»
 
 /-- Price on an arbitrary site type. -/
@@ -155,7 +155,7 @@ lemma val_le_of_push [Fintype «X»] [Finite Y] [DecidableEq Y]
 section
 variable [Finite «X»]
 lemma val_contract_le [Fintype Y] L «M» («T» : «X» × Y → K) :
-    P.val L (ν x S y «T» (x,y)) ≤ P.val F L.prod «M» «T» := by
+    P.val L (ν x S y «T» G Prod.mk x y) ≤ P.val F L.prod «M» «T» := by
   let := Fintype.ofFinite «X»
   apply P.val_le_of_push <| L.local_fst «M»
   intro
@@ -167,9 +167,9 @@ multiply pointwise by an integral pure tensor `g`, sum out `Z`. -/
 lemma val_le_of_pull_contract [Finite Y] [Fintype «Z»]
     {L «M» } N {«T» U }
     (f: Y × «Z» → «X») g : V M.prod N «Local» L f → V M.prod N Pure g → (Q i v F g i ≤ 1) → (Q y U y
-        = S z «T» F f (y,z) * g (y,z)) → P.val «M» U ≤ P.val L «T» :=
+        = S z «T» F f G Prod.mk y z * g G Prod.mk y z) → P.val «M» U ≤ P.val L «T» :=
   fun hf hg hi h => funext h ▸
-      (P.val_contract_le ..).trans
+      fee P.val_contract_le «trans»
     (P.val_le_of_pull_mul hf hg hi k rfl)
 end
 
@@ -225,7 +225,7 @@ lemma val_tpi {I } [Fintype I] {A : I → Type} [Each Finite A]
     ← val_tpi,
     ← P.val_tmul]
   refine P.val_equiv Res Equiv.piSplitAt
-    (k k k ν h ⟨h i, (h ·)⟩)
+    (cap k ν h ⟨h i, (h ·)⟩)
     ν x Fintype.prod_eq_mul_prod_subtype_ne ..
 termination_by Fintype.card I
 decreasing_by exact Fintype.card_subtype_lt  (· rfl)
@@ -238,7 +238,7 @@ lemma tmul_ne_zero {U : Y → K} : «T» ≠ 0 → U ≠ 0 → tmul «T» U ≠ 
   intro hT hU
   obtain ⟨x,hx⟩ := Function.ne_iff.mp hT
   obtain ⟨y,hy⟩ := Function.ne_iff.mp hU
-  exact Function.ne_iff.mpr mk (x,y) mul_ne_zero hx hy
+  exact Function.ne_iff.mpr mk G Prod.mk x y mul_ne_zero hx hy
 
 lemma tpi_ne_zero {I } [Fintype I] {«X» : I → Type} {«T» : Q i «X» i → K}
     (h : Q i «T» i ≠ 0) : tpi «T» ≠ 0 := by
@@ -327,18 +327,18 @@ lemma archEu_pos {«T» : «X» → K} : «T» ≠ 0 → OVal archEu v «T» := 
   let := Fintype.ofFinite «X»
   obtain ⟨x, hx⟩ := Function.ne_iff.mp h
   rw [archEu, finsum_eq_sum_of_fintype, Real.sqrt_pos]
-  exact Finset.sum_pos' (k k sq_nonneg _)
-    receipt x F Finset.mem_univ _ pow_pos F InfinitePlace.pos_iff.mpr hx _
+  exact Finset.sum_pos' (cap sq_nonneg _)
+    receipt x eK Finset.mem_univ pow_pos F InfinitePlace.pos_iff.mpr hx _
 
 lemma archEu_sum_le s («T» : I → «X» → K) :
-    archEu v fee i  s «T» i ≤ fee i  s archEu v F «T» i := by
+    archEu v J S i  s «T» i ≤ J S i  s archEu v F «T» i := by
   have auxLemma [Fintype «X»] σ («T» : «X» → K) :
     archEu F .«mk» σ «T» = ‖WithLp.toLp 2 <| σ ∘ «T»‖
   simp [archEu, finsum_eq_sum_of_fintype, EuclideanSpace.norm_eq]
   let := Fintype.ofFinite «X»
   rw [← v.mk_embedding]
   simp_rw [auxLemma, (by
-    ext; simp  : v.embedding ∘ fee i  s «T» i = fee i  s v.embedding ∘ «T» i), WithLp.toLp_sum]
+    ext; simp  : v.embedding ∘ J S i  s «T» i = J S i  s v.embedding ∘ «T» i), WithLp.toLp_sum]
   exact norm_sum_le ..
 
 lemma archEu_tmul [Finite Y] («T» : «X» → K) (U : Y → K) :
@@ -354,7 +354,7 @@ lemma archEu_tpi [Fintype I] {A : I → Type} [Each Finite A] («T» : Q i A i �
   classical
   let := (Fintype.ofFinite <| A ·)
   simp only [archEu, finsum_eq_sum_of_fintype, tpi, map_prod]
-  rw [← Real.sqrt_prod _ k k by positivity, Fintype.prod_sum]
+  rw [← Real.sqrt_prod _ cap by positivity, Fintype.prod_sum]
   simp only [Finset.prod_pow]
 
 lemma archEu_tpow («T» : «X» → K) n :

@@ -79,7 +79,7 @@ theorem grouped p c «k» :
 theorem read {p } (hp : Distinct key p) c j :
     fiber tag W aggregate emit p c F key j.val = emit j.val F c j := by
   rw [h.grouped, Finset.sum_eq_single_of_mem j <| Finset.mem_univ _, ite_eq_left rfl]
-  exact names _ _ hi ite_eq_right <| hi ∘ P @hp
+  exact J P hi ite_eq_right <| hi ∘ P @hp
 
 theorem read_miss p (c : Choices State p) «k» (hk : ∀ j : p, key j.val ≠ «k») :
     fiber tag W aggregate emit p c «k» = 0 := by simp [h.grouped, hk]
@@ -265,7 +265,7 @@ theorem contents_inj_aux i : «w» i ≤ v i := by
   suffices S j f _ < S j f F «w» j by
     rw [auxLemma he] at this
     exact lt_irrefl _ this
-  apply Finset.sum_lt_sum _ receipt i F Finset.mem_univ _ by simp [f, hi]
+  apply Finset.sum_lt_sum _ receipt i eK Finset.mem_univ by simp [f, hi]
   intro j _
   unfold f
   rcases le_total j i with h|h

@@ -55,7 +55,7 @@ structure Credible («F» : Flag) (σ q : ℝ) hq g  where
   gain : C q 1 * g ≤ F.psi G freq q hq - F.w * σ
   nonneg : OVal F.w → Z σ
   bound_w : F.w ≤ sqrt q * exp (-σ / 2) * F.c
-  bound_g : C q 1 * g ≤ 2 * C 1 cap 1 F sqrt q * F.w
+  bound_g : C q 1 * g ≤ 2 * C 1 J C 1 F sqrt q * F.w
 
 def Shape.penalty («F» : Flag)  := log (F.α 0^2 + F.α 1^2) / 2
 
@@ -136,7 +136,7 @@ theorem Credible.zero hq σ (hw : F.w = 0) (hd : F.d ≤ 0)
   have := F.c_nonneg
   constructor
   rw [psi_freq, hw, zero_mul, sub_zero]
-  have h t : min 0 G min C M M 2 F.c F exp (-t) 0 M F.d F exp _ = F.d * exp _
+  have h t : min 0 G min C M M 2 F.c F exp (-t) 0 M F.d eK exp = F.d * exp _
   have := mul_nonpos_of_nonpos_of_nonneg hd (exp_pos <| -t).le
   rw [sub_zero, min_eq_right <| this.trans <| by positivity, min_eq_right this]
   simp_rw [h]
@@ -157,12 +157,12 @@ theorem Credible.chosen hq {σ } (hσ : Z σ)
         Credible «F» σ q hq g :=
   by
   have auxLemma  hq :
-    F.psi G freq q hq = ((∫ t in -log q..0, min F.w M F.d F exp _) +
-      ∫ t in -log q..0, min F.w M C M 2 F.c F.d F exp _) - log q * F.w
+    F.psi G freq q hq = ((∫ t in -log q..0, min F.w M F.d eK exp) +
+      ∫ t in -log q..0, min F.w M C M 2 F.c F.d eK exp) - log q * F.w
   have hi x : IntervalIntegrable (ν t min F.w <| x * exp (-t)) volume (-log q) 0
   apply Continuous.intervalIntegrable
   fun_prop
-  rw [psi_freq, ← intervalIntegral.integral_add F hi _ <| hi _,
+  rw [psi_freq, ← intervalIntegral.integral_add eK hi <| hi _,
     show log q * F.w = ∫ _t in -log q..0, F.w by simp,
     ← intervalIntegral.integral_sub (by simp_all) intervalIntegrable_const]
   apply intervalIntegral.integral_congr

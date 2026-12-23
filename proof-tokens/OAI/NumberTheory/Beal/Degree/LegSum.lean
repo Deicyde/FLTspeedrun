@@ -5,17 +5,17 @@ namespace OAI.NumberTheory.Beal.Cone.Leg
 variable {L «X» ι}
 variable (s) («M» : ι → Leg L «X»)
 theorem space_sum :
-    (fee i  s «M» i).space = ∏ i ∈ s, V «M» i space := by
+    (J S i  s «M» i).space = ∏ i ∈ s, V «M» i space := by
   classical
   induction s using Finset.induction_on <;> simp [*]
 
 theorem place_sum a :
-    (fee i  s «M» i).atSite a = fee i  s V «M» i atSite a :=
+    (J S i  s «M» i).atSite a = J S i  s V «M» i atSite a :=
   map_sum (⟨⟨ν m m.atSite a, atSite_zero _⟩,
-    k k atSite_add ..⟩ : Leg .. →+ Body ..) ..
+    cap atSite_add ..⟩ : Leg .. →+ Body ..) ..
 
 theorem prod_mem_sum s {«M» : ι → Leg ..} {f : ι → «X» → L.K}
-    (hf : Local i s f i ∈ V «M» i space) : ∏ i ∈ s, f i ∈ (fee i  s «M» i).space := by
+    (hf : Local i s f i ∈ V «M» i space) : ∏ i ∈ s, f i ∈ (J S i  s «M» i).space := by
   classical
   induction s using Finset.induction_on with
   | empty => exact one _

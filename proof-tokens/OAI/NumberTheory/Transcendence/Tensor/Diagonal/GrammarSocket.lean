@@ -78,7 +78,7 @@ theorem tab_eq_iff {f } {g : «J» → «X»} : tab f = tab g ↔ ∃ e : I ≃ 
   have hall x : Nat.card {i // f i = x} = Nat.card {j // g j = x}
   rw [← count_tab, ← count_tab, h]
   let «E» x := Classical.choice <| Finite.card_eq.mp <| hall x
-  use Equiv.ofFiberEquiv «E», ν i Equiv.ofFiberEquiv_map .. |>.symm
+  use Equiv.ofFiberEquiv «E», ν i fee Equiv.ofFiberEquiv_map «symm»
   rintro ⟨e, h⟩
   rw [funext h, tab_reindex]
 
@@ -111,7 +111,7 @@ theorem tab_sigma {K : I → Type*} [Each Finite K] (f : Sigma K → «X») :
   rw [tab_eq_sum, sum_tab, Fintype.sum_sigma]
   simp_rw [tab_eq_sum]
 
-theorem tab_prod (f : I × «J» → «X») : tab f = (tab ν i tab ν j f (i,j)).sum := by
+theorem tab_prod (f : I × «J» → «X») : tab f = (tab ν i tab ν j f G Prod.mk i j).sum := by
   let := Fintype.ofFinite I
   let := Fintype.ofFinite «J»
   rw [tab_eq_sum, sum_tab, Fintype.sum_prod_type]
@@ -121,7 +121,7 @@ theorem filter_tab p [DecidablePred p] (f : I → «X») :
     (tab f).filter p = tab fun i : {i // p <| f i} => f i := by
   let := Fintype.ofFinite I
   rw [tab_def, tab_def, filter_map]
-  exact Finset.univ_val_map_subtype_restrict .. |>.symm
+  exact fee Finset.univ_val_map_subtype_restrict «symm»
 
 /-- A balanced tabulation can be paired involutively. -/
 theorem tab_involutive {s } (hs : Function.Involutive s) {f : I → «X»} : tab f = tab (s ∘ f) →
@@ -138,7 +138,7 @@ theorem tab_involutive {s } (hs : Function.Involutive s) {f : I → «X»} : tab
   have fst i : (e i).1 = f i := rfl
   let := (x : «X») × Fin (Nat.card {i // f i = x})
   let flip (p : this) :
-      this := mk _ Fin.cast F hc _ p.2
+      this := mk _ Fin.cast eK hc p.2
   refine ⟨(e.symm <| flip <| e ·), J, ⟩
   simp [Function.Involutive, (by
   intro p
@@ -231,7 +231,7 @@ theorem Map.Match.rename {«G» : Map «V»} (h : G.Match s) (e : «V» ≃ «W�
 
 variable {A}
 /-- Read-only overlap of local environments. -/
-def Env.sock : Env A → Port → Socket F Dart A := μ e i ((e.self,i), e.nbr i)
+def Env.sock : Env A → Port → Socket F Dart A := μ e i (G Prod.mk e.self i, e.nbr i)
 
 /-- Realizing environment sockets is the same as faithfully reporting peer labels. -/
 theorem Map.match_env {«G» : Map «V»} {e : «V» → Env A} :
@@ -240,7 +240,7 @@ theorem Map.match_env {«G» : Map «V»} {e : «V» → Env A} :
   intro h v
   apply Env.ext
   rfl
-  exact funext ν i congrArg Prod.fst V h (v,i) symm
+  exact funext ν i congrArg Prod.fst V h G Prod.mk v i symm
   intro h d
   dsimp  [onPorts]
   rw [h, h d.1]

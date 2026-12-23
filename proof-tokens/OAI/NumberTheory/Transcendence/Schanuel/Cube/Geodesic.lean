@@ -54,7 +54,7 @@ theorem addSite p a b {t } (ht : t ∈ Icc 0 1) :
 end
 
 def family K [Field K] : Family := ⟨fun {«S»} _ _ d => ∃ p : Price K «S», p.d = d,
-    names _ _ _ proper.isClosed_range,
+    J P _ proper.isClosed_range,
     by
         rintro _ _ _ _ _ _ _ ⟨p, rfl⟩ f; exact mk _ dist_pull ..,
     by
@@ -111,7 +111,7 @@ def pull_eq (p : Price K «T») (f g : «S» → «T») (h : Q i p.d F f i F g i
     simpa [h] using p.move r r.lay.finite_supp.toFinset (by simp) f g : p.pull f x
         ≤ p.pull g x).antisymm <| (by
     obtain ⟨r, rfl⟩ := x.exists_rep
-    simpa [ν i p.wirelaws.comm .. |>.trans <| h i] using p.move r r.lay.finite_supp.toFinset
+    simpa [ν i fee p.wirelaws.comm «trans» <| h i] using p.move r r.lay.finite_supp.toFinset
         (by simp) g f : p.pull g x ≤ p.pull f x)
 
 lemma segments p :
@@ -173,7 +173,7 @@ lemma segments p :
           have r : Between .. := req _ <| Finset.mem_erase.mpr mk hh hw
           simpa  [← e, Between] using r
     rw [Price.pull_comp] at he
-    exact receipt _ ⟨μ x y q.d_pull .. |>.le.trans <| hq .., he⟩ mem_iInter₂.mpr req
+    exact receipt _ ⟨μ x y fee q.d_pull le.trans <| hq .., he⟩ mem_iInter₂.mpr req
   use r, hr, mem_iInter.mp h
   let := q.wirelaws.space
   let «X» := SeparationQuotient <| Term «S»

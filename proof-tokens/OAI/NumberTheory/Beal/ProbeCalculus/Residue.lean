@@ -24,7 +24,7 @@ theorem Probe.ScalarStable.focus {«P» : p «J»} : P.ScalarStable → «J» �
 namespace World
 variable {«P» : Probe «L» I (k ModO K N)} {x y}
 @[simp] theorem hasResidue_zero : W.HasResidue «P» 0 := by
-  change W.Has «P» k k modO N 0
+  change W.Has «P» cap modO N 0
   exact has_const ..
 
 theorem HasResidue.sub : W.HasResidue «P» x → W.HasResidue «P» y → W.HasResidue «P» C x y := Has.sub
@@ -33,7 +33,7 @@ theorem HasResidue.smul (hx : W.HasResidue «P» x) (h : P.ScalarStable) (a : �
     W.HasResidue «P» <| a • x := (has_pull.mp <| Has.mono hx <| h <| modO N a).2
 
 theorem hasResidue_pointwise_sum {A } {x : A → L «W»} {s }
-    (h : Local a s W.HasResidue «P» <| x a) : W.HasResidue «P» μ i «w» fee a  s x a i «w» := has_sum
+    (h : Local a s W.HasResidue «P» <| x a) : W.HasResidue «P» μ i «w» J S a  s x a i «w» := has_sum
       h |>.congr <| .of_forall k funext k by simp
 
 theorem hasResidue_mulVec {A «B» } [Fintype «B»] (hp : P.ScalarStable)

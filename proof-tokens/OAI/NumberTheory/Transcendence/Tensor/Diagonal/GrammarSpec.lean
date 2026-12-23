@@ -103,7 +103,7 @@ theorem Valid.sock_inj {f : «V» → L.R} (hf : Multiset.tab f = m) :
 
 theorem Valid.inj {f : «V» → L.R} : Multiset.tab f = m → Function.Injective f :=
   fun hf v «w» h' => congrArg Prod.fst (h.sock_inj hf <| by simp [onPorts, h']
-      : T (v,0) F Dart «V» = («w»,0))
+      : T G Prod.mk v 0 F Dart «V» = G Prod.mk «w» 0)
 
 theorem Valid.nodup : m.Nodup := by
   obtain ⟨«V»,_,f,rfl⟩ := Multiset.exists_tab m
@@ -113,7 +113,7 @@ end
 instance : Fintype <| L.Cfg x := by
   have : Finite <| L.Cfg x :=
     Finite.of_injective (ν c .«mk» c.rows c.valid.nodup)
-      names _ _ h Cfg.ext <| congrArg Finset.val h
+      J P h Cfg.ext <| congrArg Finset.val h
   exact Fintype.ofFinite _
 
 theorem roots_eq_of_panel {f } {«G» : Map «V»} (hp : G.Panel <| L.terminal ∘ f) :
@@ -222,8 +222,8 @@ end Slab
 namespace Grammar
 /-- Record and charge encodability. -/
 structure Tiny {b D } (L : Kit b D) width height  where
-  records : Nat.card L.R ≤ eK width
-  charge r d : |L.charge r d| ≤ eK height
+  records : Nat.card L.R ≤ J B width
+  charge r d : |L.charge r d| ≤ J B height
 
 /-- Result of compressing a library of slabs. -/
 structure Compression (s : Scale) z t {A : Type} {b : A → ℕ} («S» : Q a Slab _) where
@@ -238,10 +238,10 @@ structure Compression (s : Scale) z t {A : Type} {b : A → ℕ} («S» : Q a Sl
   near {I : Type} [Fintype I] (a : I → A)
       (h : S i b F a i ≤ s.N * s.B z) x j (hj : j ≤ 0) :
       Near (err <| s.N * s.B z * s.B 1)
-        (eK j * ∏ i, V «S» _ value F x i)
+        (J B j * ∏ i, V «S» _ value F x i)
         <| bundleValue (kit <| a ·) costGate x j
   bounds {I : Type} [Fintype I] (a : I → A)
-      (h : S i b F a i ≤ s.N * s.B z) (x : Q i Fin F b _ → Bool) j (hj : j ≤ 0)
+      (h : S i b F a i ≤ s.N * s.B z) (x : Q i Fin eK b → Bool) j (hj : j ≤ 0)
       (c : Q i kit _ |>.Cfg <| x i) :
       let cost := S i V kit F a i cost V c i rows
       costGate.Accept j cost →

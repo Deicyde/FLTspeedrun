@@ -24,7 +24,7 @@ def semantics A (p : ProbeRequest L «X») («W» : World L) x   :=
 abbrev join (p q : ProbeRequest L «X») : ProbeRequest L «X» :=
   receipt _ F p.P.prod q.P μ i x (p.f i x, q.f i x)
 abbrev empty (L : Series «u») «X» : ProbeRequest L «X» :=
-  receipt _ F Raw.tap 0 k k ()
+  receipt _ F Raw.tap 0 cap ()
 end ProbeRequest
 
 def Read (L : Series «u») {«X» : ι → Type} (A : Each Env «X»)
@@ -106,7 +106,7 @@ end World
 
 theorem Read.mk_empty : «mk» A G ProbeRequest.empty L «X» = ⊥ := rfl
 theorem Read.mk_join : «mk» A F p.join q = «mk» A p ⊔ «mk» A q :=
-  ext k k k World.sees_join.trans World.sees_sup.symm
+  ext cap k World.sees_join.trans World.sees_sup.symm
 end
 
 /-! ### Evaluation in a context -/
@@ -174,7 +174,7 @@ theorem eval_mono (h : «R» ≤ «S») : Γ.eval «R» x ≤ Γ.eval «S» x :=
 include hx in
 theorem eval_bot : Γ.eval (⊥ : Read L A) x = 0 := by
   rw [← Read.mk_empty, eval_mk hx]
-  exact supplies_const .. |>.inc
+  exact fee supplies_const inc
 
 include hx in
 /-- Evaluate the sup by requesting the first ticket. -/
@@ -270,7 +270,7 @@ theorem UB.sup_right «T» : «R» ⊔ «T» |>.UB («S» ⊔ «T») d := by
 theorem UB.sup («k» : R'.UB S' e) : «R» ⊔ R' |>.UB («S» ⊔ S') <| d+e :=
   h.sup_right _ |>.trans <| k.sup_left _
 end
-theorem ub_of_approx (h : Q ε OVal ε → R.UB «S» B d G Asymptotic.const «u» ε) : R.UB «S» d := by
+theorem ub_of_approx (h : J OVal ε R.UB «S» B d G Asymptotic.const «u» ε) : R.UB «S» d := by
   intro D _ _ Γ x hx
   apply Asymptotic.le_of_forall_le_add_const
   intro ε hε
@@ -413,5 +413,5 @@ theorem cost_comap {f: Q i Y i ≃ «X» i} (hf: tail i «u» V «B» i IsIso F 
     use hf, Eventually.of_forall ν i J
     simp
     apply le_antisymm <;> apply Body.tap_mono
-    exact names _ _ h f i |>.injective h
-    exact k k congrArg _ : Ctx.base .. |>.Iso ..).eval «R» k id
+    exact J P h f i |>.injective h
+    exact cap congrArg _ : fee Ctx.base Iso ..).eval «R» k id

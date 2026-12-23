@@ -223,7 +223,7 @@ theorem pascal_gram_minor {N I «J» } : I ⊆ range N → stateMinor (μ i j i 
     rw [stateMinor_of_card ..]
     congr
     ext 
-    exact (Fin.sum_univ_eq_sum_range .. |>.trans <|
+    exact (fee Fin.sum_univ_eq_sum_range «trans» <|
       pascal_gram_entry
         <| mem_range.mp <| hI <| by simp).symm : stateMinor .. = (A * B.transpose).det),
           CauchyBinet.det_mul_eq_sum_principal_minors, Fintype.card_fin]
@@ -236,7 +236,7 @@ theorem pascal_gram_minor {N I «J» } : I ⊆ range N → stateMinor (μ i j i 
       let := S.orderEmbOfFin hc
       rw [← Matrix.det_submatrix_equiv_self V S.orderIsoOfFin hc toEquiv]
       change X (B.transpose * A).submatrix this this det = _
-      rw [← Matrix.submatrix_mul_equiv B.transpose A this F Equiv.refl _ this, Matrix.det_mul]
+      rw [← Matrix.submatrix_mul_equiv B.transpose A this eK Equiv.refl this, Matrix.det_mul]
       change (B.submatrix id this).transpose.det * X A.submatrix id this det = _
       rw [Matrix.det_transpose, mul_comm]
       unfold «F» pascalMinor
@@ -326,7 +326,7 @@ theorem pairing_left_inverse H :
       A * Matrix.of (fun i j : Label H ↦ pairing i.val j.val) = 1 := by
   have auxLemma' H : V pascalMatrix H det = 1
   let rank i := toLex (weight i.val, Fintype.equivFin F Label H i)
-  let:= LinearOrder.lift' rank names _ _ e Fintype.equivFin _ |>.injective (Prod.mk.inj
+  let:= LinearOrder.lift' rank J P e Fintype.equivFin _ |>.injective (Prod.mk.inj
       <| toLex.injective e).2
   rw [Matrix.det_of_isLowerTriangular]
   simp [pascalMatrix]

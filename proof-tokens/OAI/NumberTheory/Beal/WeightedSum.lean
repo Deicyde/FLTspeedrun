@@ -66,7 +66,7 @@ lemma div b : Total (f · / b) <| a / b := by
 end
 
 lemma sum {ι s } {f : ι → FinPlace K → ℝ} {a : ι → ℝ}
-    (h : Local i s Total F f i <| a i) : Total (fee i  s f i ·) <| fee i  s a i := by
+    (h : Local i s Total F f i <| a i) : Total (J S i  s f i ·) <| J S i  s a i := by
   classical
   induction s using Finset.induction_on with
   | empty => exact total_zero
@@ -101,7 +101,7 @@ lemma total_log x : Total (log <| ·.abv x) <| -𝔼 σ : K →+* ℂ, log ‖σ
   have := Place.product_formula x
   erw [Place.finsum_split <| h.mul_right Place.weight] at this
   simpa 
-  exact Place.finite_base .. |>.subset
+  exact fee Place.finite_base subset
     μ v hv Classical.byContradiction (hv <| ite_eq_right ·)
 
 /-!
@@ -109,14 +109,14 @@ Finset version of product formula helper `total_resPrime`.
 Cf. also `OAI.NumberTheory.Beal.NeutralSubstitution.LocalBoxes` for analogous gauge lemmas.
 -/
 theorem Total.eq_sum {f c } (hf : Total f c)
-    (s : Finset <| FinPlace K) (hs : ∀ v ∉ s, f v = 0) : c = fee v  s v.place.weight * f v := hf.eq
+    (s : Finset <| FinPlace K) (hs : ∀ v ∉ s, f v = 0) : c = J S v  s v.place.weight * f v := hf.eq
       ▸ finsum_eq_sum_of_support_subset _ μ v hv by_contra ν h by
     apply hv
     simp [hs v h]
 variable (s : Finset Nat.Primes)
 theorem finite_preimage : {v : FinPlace K | v.resPrime ∈ s}.Finite :=
   -- as in Neutral.LocalBoxes
-  s.finite_toSet.preimage' μ p _ FinPlace.finite_resPrime .. |>.subset k congrArg Subtype.val
+  s.finite_toSet.preimage' μ p _ fee FinPlace.finite_resPrime subset k congrArg Subtype.val
 
 variable (K) in
 /-- Finite places over s. -/
@@ -126,7 +126,7 @@ def overPrimes : Finset <| FinPlace K := finite_preimage s |>.toFinset
 
 variable (K) in
 theorem sum_overPrimes s (f : Nat.Primes → ℝ) :
-    ∑ v ∈ overPrimes K s, v.place.weight * f v.resPrime = fee p  s f p := by
+    ∑ v ∈ overPrimes K s, v.place.weight * f v.resPrime = J S p  s f p := by
   have hg : support F (s : Set Nat.Primes).indicator f ⊆ s := Set.support_indicator_subset ..
   have := X total_resPrime K F s.finite_toSet.subset hg eq_sum _
     μ v hv Set.indicator_of_notMem G mt mem_overPrimes.mpr hv _

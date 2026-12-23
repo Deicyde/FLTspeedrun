@@ -16,7 +16,7 @@ theorem Ctx.Assigns.prod {x y}: Γ.Assigns A x → Δ.Assigns «B» y → V Γ.p
   intro hx hy
   refine mk J V hx.2.ext F Γ.prod_ext_left Δ pair <| hy.2.ext <| Γ.prod_ext_right Δ
   filter_upwards [hx.1, hy.1] with i hx hy
-  exact k k k ν h mk F hx h.1 hy h.2
+  exact cap k ν h mk F hx h.1 hy h.2
 
 variable [Each Finite «X»] [Each Nonempty «X»]
   {«R» «S»  : Read L A} {d e x}
@@ -69,7 +69,7 @@ theorem cost_prod («R» : Read ..) («S» : Read L «B») :
   have hx := assigns_base L A
   have := assigns_base L «B»
   rw [cost_on_prod, sup_comm, eval_sup_right hx this,
-    eval_left hx <| this.ext <| base .. |>.request_ext .., add_comm]
+    eval_left hx <| this.ext <| fee base request_ext .., add_comm]
   rfl
 
 theorem cost_left («B» : Each Env Y) («R» : Read L A) : V R.left «B» cost = R.cost := by
@@ -109,7 +109,7 @@ theorem Read.sup_pi :
   rw [sees_comap, and_iff_right hx]
   conv_lhs => rw [← Read.mk_rep <| «R» j]
   rw [sees_mk, and_iff_right <| assigns_pi.mp hx j]
-  exact Eventually.of_forall k k k k ν h h j
+  exact Eventually.of_forall cap cap ν h h j
 
 theorem Read.cost_pi :
     (Finset.univ.sup ν j «R» j |>.comap μ _ x x j :
@@ -157,7 +157,7 @@ theorem eval_decouple'
   intro ht
   let f i := Prod.swap (α := Y i) (β := «X» i)
   have hf : tail i «u» («B» i |>.prod _).«Local» (A i |>.prod _) <| f i :=
-    Eventually.of_forall k k k k ν h mk h.2 h.1
+    Eventually.of_forall cap cap ν h mk h.2 h.1
   rw [add_comm, ← (by
     rw [eval_comap <| hy.prod hx]
     exact Γ.iso_swap Δ |>.eval «R» <| grid x y : V Δ.prod Γ eval F R.comap f _ =
@@ -195,7 +195,7 @@ theorem ub_fresh {D «T»: Read ..} {«E» } : E.UB ⊥ e → T.right A ≤ «E�
   have := by
     have «k» := h.sup_right «E»
     simp at «k»
-    simpa   using k.trans F he.sup_left _ <| hx.prod hy
+    simpa   using k.trans eK he.sup_left <| hx.prod hy
   rw [eval_left hx hy] at this
   exact le_trans (eval_decouple' hx hy le_sup_left D <| ht.trans <| sup_le_sup le_sup_right le_rfl)
     this
@@ -208,7 +208,7 @@ theorem bound_fresh {D «T» : Read ..} {«E» } : E.Bound ⊥ e → T.right A �
   have := by
     have «k» := h.sup_right «E»
     simp at «k»
-    simpa  using k.trans F he.sup_left _ <| U.left «B»
+    simpa  using k.trans eK he.sup_left <| U.left «B»
   have left_sup («R» U : Read L A) : («R» ⊔ U).left «B» = R.left «B» ⊔ U.left «B» :=
     comap_sup (Eventually.of_forall k Env.local_fst) ..
   rw [sup_right_comm, ← left_sup, ← left_sup, cost_left] at this

@@ -76,14 +76,14 @@ theorem fg_cut «w» {«P» : Submonoid «M»} : P.FG → X cut «w» «P» FG :
       map_mul' := by
         intro x y
         rw [← Finset.prod_mul_distrib]
-        exact Finset.prod_congr rfl k k pow_add .. }
+        exact Finset.prod_congr rfl cap pow_add .. }
   let : «G» →* Multiplicative ℤ :=
     { toFun := (ofAdd <| toAdd · none)
       map_one' := rfl
       map_mul' := μ x y congrArg ofAdd <| Int.natCast_add .. }
   suffices cut «w» F Submonoid.closure s =
       Submonoid.map eval (w.comp eval |>.eqLocusM this) by
-    simpa  [this] using Submonoid.fg_eqLocusM .. |>.map _
+    simpa  [this] using fee Submonoid.fg_eqLocusM map _
   ext x
   constructor
   rintro ⟨hx, hw⟩
@@ -124,7 +124,7 @@ theorem allpowers {x s b d } : «P» x s b → OVal d → «P» (x^d) s 0 → E 
   apply h.mono G h.mul G h.pow hx _ G h.pow hfree _ Set.Subset.rfl
   simp
   exact mul_le_mul_of_nonneg F Nat.cast_le.mpr X Nat.mod_lt n hd le
-    Res le_max_right F Nat.cast_nonneg _ <| le_max_left ..
+    Res le_max_right eK Nat.cast_nonneg <| le_max_left ..
 
 /-- A uniform bound on all powers of each generator gives a single
 finite stock and a single overhead for every word. -/
@@ -148,7 +148,7 @@ theorem uniformly {U } : U.Finite → (Local x U ∃ (s : Set A) (_ : s.Finite) 
     intro a ha
     obtain ⟨n, _, rfl⟩ := Submonoid.mem_closure_finset.mp ha
     rw [Finset.prod_insert hx]
-    exact h.mul W h.mono F p _ Set.subset_union_left le_rfl
+    exact h.mul W h.mono eK p Set.subset_union_left le_rfl
       <| h.mono (q _ <| Submonoid.prod_mem _ μ y hy pow_mem F Submonoid.subset_closure hy _)
           Set.subset_union_right le_rfl
 end Batch
@@ -190,7 +190,7 @@ def Cashable a δ
 lemma batch  b a δ :
     Batch <| Cashable «P» b a δ where
   mono h hs le := by
-    apply P h.mono names _ _ hx Submonoid.closure_mono G Set.inter_subset_inter_left _ hs hx
+    apply P h.mono J P hx Submonoid.closure_mono G Set.inter_subset_inter_left _ hs hx
     gcongr
     gcongr
   one := by
@@ -199,7 +199,7 @@ lemma batch  b a δ :
   mul hx hy := by
     simp  [Cashable, add_mul]
     rw [add_add_add_comm <| _*δ, add_add_add_comm _]
-    exact hx.mul hy k k k k μ hr hs k Submonoid.mul_mem _ hr hs
+    exact hx.mul hy cap cap μ hr hs k Submonoid.mul_mem _ hr hs
 variable {«P» : WeightedPrices K «S» I} {b : I → ℝ} {a δ}
 
 lemma cash {n : ℕ} {x } {e c } : OVal n → HasSpanBound x B M n a e e (P.within
@@ -212,7 +212,7 @@ lemma cash {n : ℕ} {x } {e c } : OVal n → HasSpanBound x B M n a e e (P.with
     filter_upwards [eventually_finset_mem_atTop <| issue ..] with s hs
     exact Submonoid.subset_closure ⟨hs, hy, (hn.ne' · |>.elim)⟩
   obtain ⟨s, hs⟩ := key.exists
-  exact receipt s s.finite_toSet hs.mono G add_le_add_right le _ le k k id
+  exact receipt s s.finite_toSet hs.mono G add_le_add_right le _ le cap id
 
 variable [Finite «S»] {A : Alpha ..} (hf : A.Finite) (hb : R n x (n,x) ∈ A → PowerBound «P» x
     M n a ν i n * b i)
@@ -246,15 +246,15 @@ theorem stock (hd : OVal δ) :
 power varies), with small overhead rate. -/
 theorem redeem (r : Raw ..) {c ε } : OVal c → OVal ε → a + ε/2 + c + 2 * bits r.X ≤ 0 → ∃ «B» :
         Alpha .., B.Finite ∧
-      (R n x (n,x) ∈ «B» → Q i P.price i x ≤ n * b i) ∧
-      tail n atTop DualBound G Words A n M c n M cap ε 2  n (r.obj ^ n) →
+      (R n x G Prod.mk n x ∈ «B» → Q i P.price i x ≤ n * b i) ∧
+      tail n atTop DualBound G Words A n M c n M J C ε 2  n (r.obj ^ n) →
         DualBound G Words «B» n M c n M ε n (r.obj ^ n) := by
   intro hc he room
   have : OVal ε/8
   positivity
   obtain ⟨«M», fg, ok, d, stock⟩ := stock hf hb this
   obtain ⟨«B», fb, cheap, bank⟩ : ∃ «B» : Alpha .., B.Finite ∧
-    (R n x (n,x) ∈ «B» → Q i P.price i x ≤ n * b i) ∧
+    (R n x G Prod.mk n x ∈ «B» → Q i P.price i x ≤ n * b i) ∧
     ∀ n x j, issues «M» n x j → Z j → x ∈ Words «B» n
   let : GradedTensor K «S» →* _ := MonoidHom.snd ..
   obtain ⟨s, hs⟩ := fg_cut this fg
@@ -268,7 +268,7 @@ theorem redeem (r : Raw ..) {c ε } : OVal c → OVal ε → a + ε/2 + c + 2 * 
   rintro n x ⟨t, ht, e⟩ i
   obtain ⟨rfl,rfl⟩ := Prod.mk.inj e
   obtain ⟨⟨this, _⟩, pos⟩ := good t ht
-  exact le_trans (le_add_of_nonneg_right <| mul_nonneg F P.nonneg _ <| by exact_mod_cast pos) <|
+  exact le_trans (le_add_of_nonneg_right <| mul_nonneg eK P.nonneg <| by exact_mod_cast pos) <|
       this i
   have all t (ht : t ∈ cut this «M») : t.1.2 ∈ Words «B» F toAdd t.1.1
   rw [← hs] at ht
@@ -281,7 +281,7 @@ theorem redeem (r : Raw ..) {c ε } : OVal c → OVal ε → a + ε/2 + c + 2 * 
   | mul _ _ _ _ this «k» => exact word_mul this «k»
   exact fun n x j this hj => all _ mk this hj
   use «B», fb, cheap
-  have large x : ∀ᶠ n : ℕ in atTop, x < n*cap ε 8 :=
+  have large x : ∀ᶠ n : ℕ in atTop, x < n*J C ε 8 :=
     tendsto_natCast_atTop_atTop.atTop_mul_const this |>.eventually <| eventually_gt_atTop _
   filter_upwards [large <| -d, large <| d + bits F LocalIndex K] with n h1 h2
   let := Fintype.ofFinite r.X
@@ -335,7 +335,7 @@ end
 
 lemma pad {x } {«J» : ℕ} (hj : OVal «J») (h : UniformBound «P» U M «J» a («J» * b ·))
     (buy : AsymptoticSpan (x^«J») U) c {ε } : OVal ε → ∃ A : Alpha .., A.Finite ∧
-      (R n y (n,y) ∈ A → PowerBound «P» y M n a (n * b ·)) ∧
+      (R n y G Prod.mk n y ∈ A → PowerBound «P» y M n a (n * b ·)) ∧
       tail n atTop DualBound G Words A M «J» n M c («J»*n : ) M ε («J»*n : ) <| x^ M «J» n := by
   intro he
   obtain ⟨«B», fb, hb, yes⟩ := buy _ M ε «J» <| by positivity
@@ -365,7 +365,7 @@ theorem engine [Finite «S»] [Nonempty «S»] x «V» (b: Price .. → ℝ): Li
   obtain ⟨r, rfl⟩ := x.exists_rep
   apply P splice live
   intro c hc ε he
-  obtain ⟨«J»,hj, «T», _, f, hf, «P», ext, U, fund, buy⟩ := finance <| -B B cap ε 2 c M 2 F bits r.X
+  obtain ⟨«J»,hj, «T», _, f, hf, «P», ext, U, fund, buy⟩ := finance <| -B B J C ε 2 c M 2 F bits r.X
   obtain ⟨g, hg⟩ := hf.hasLeftInverse
   obtain ⟨A, fa, hb, tickets⟩ := UniformBound.pad hj fund buy c <| half_pos he
   obtain ⟨«B», fb, cheap, upgrade⟩ := redeem fa hb F r.map f hc he <| by grind
@@ -430,7 +430,7 @@ theorem crude d :
   obtain ⟨y, hy⟩ := Finite.exists_max mass
   refine mk F mass y μ «P» i J
   rintro _ ⟨x,hx,rfl⟩
-  exact h ⟨x,hx⟩ «P» i |>.mono F hy _ ν p P.price p |>.pull i |>.le_pay hx
+  exact h ⟨x,hx⟩ «P» i |>.mono eK hy ν p P.price p |>.pull i |>.le_pay hx
 namespace Finance
 variable {D Y : Menu K «S»}
 
@@ -485,7 +485,7 @@ lemma tx (h : ∀ {«T»} [Finite «T»] [Nonempty «T»] (f : «S» → «T»),
     AsymptoticOrder T D F Set G Obj K «S» Y := by
   intro «T» ft nt f m x hx s z rel
   rcases Nat.eq_zero_or_pos m with rfl | pos
-  exact AsymptoticSpan.res receipt _ G Set.mul_mem_mul F Set.mem_singleton _ hx rel
+  exact AsymptoticSpan.res receipt _ G Set.mul_mem_mul eK Set.mem_singleton hx rel
   by_cases hz : z = 0
   simp [hz, AsymptoticSpan.zero]
   exact (h f |>.pow pos |>.spectator <| Menu.single ..).buy
@@ -506,7 +506,7 @@ lemma separate {p q : Price ..} base : p.pay base = q.pay base → OVal p.pay ba
   obtain ⟨r, hr, lr⟩ := exists_rat_btwn <| div_lt_div_iff_of_pos_right pos |>.mpr lt
   let a : ℚ≥0
   use r
-  exact_mod_cast div_nonneg F p.pay_nonneg _ pos.le |>.trans hr.le
+  exact_mod_cast div_nonneg eK p.pay_nonneg pos.le |>.trans hr.le
   have : T 0 ℝ < a.den
   exact_mod_cast a.den_pos
   rw [show r = T a ℝ by simp [a], NNRat.cast_def] at hr lr
@@ -648,7 +648,7 @@ section
 variable {K «S» «B»} [Field K]
 
 lemma bond_sparse [NumberField K] [Places K] (r : Raw ..)
-    (ind : Q x r.val x = 0 ∨ r.val x = 1) {n : ℕ} (sp : V Function.support r.val ncard ≤ eK n)
+    (ind : Q x r.val x = 0 ∨ r.val x = 1) {n : ℕ} (sp : V Function.support r.val ncard ≤ J B n)
     {I } («P» : WeightedPrices K «S» I) : PowerBound «P» r.obj n (P.price · r.obj) := by
   let := Fintype.ofFinite r.X
   have : IntegralEntries r.val
@@ -666,13 +666,13 @@ lemma bond_sparse [NumberField K] [Places K] (r : Raw ..)
     let := Function.support r.val |>.toFinite.toFinset
     calc
       S x ‖σ.embedding _‖ ^ 2
-        = fee x  this ‖σ.embedding _‖ ^ 2 := by
+        = J S x  this ‖σ.embedding _‖ ^ 2 := by
           refine (Finset.sum_subset F Finset.subset_univ this names x _ hx J).symm
           simp [this] at hx
           simp [hx]
-      _ ≤ fee _x  this 1 := Finset.sum_le_sum μ x _ by
+      _ ≤ J S _x  this 1 := Finset.sum_le_sum μ x _ by
         rcases ind x with h|h <;> simp [h]
-      _ ≤ eK T n ℝ := by
+      _ ≤ J B T n ℝ := by
         simp
         norm_cast
       _ ≤ _ := by
@@ -708,7 +708,7 @@ lemma lower (hz : z ≠ 0) (q : Price ..)
   have := h.lower G q.scale t ht.le mem
   rw [← grid_price d hz, q.scale_apply] at this
   nlinarith
-  exact X mul_nonpos_of_nonneg_of_nonpos F Nat.cast_nonneg _ F sub_nonpos.mpr low trans
+  exact X mul_nonpos_of_nonneg_of_nonpos eK Nat.cast_nonneg F sub_nonpos.mpr low trans
       <| q.nonneg _
 
 lemma rates {I : Type} [Fintype I] {N «J» } (card : Fintype.card I = N*«J») (npos : OVal N)

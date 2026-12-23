@@ -53,7 +53,7 @@ theorem mk_congr (h : f =ᶠ[«u»] g) : «mk» «u» f = «mk» «u» g :=
 @[simp]
 theorem const_inj : const «u» a = const «u» b ↔ a = b :=
   ⟨ν h tendsto_nhds_unique tendsto_const_nhds
-    <| mk_eq_const.mp <| mk_const .. |>.trans h, congrArg _⟩
+    <| mk_eq_const.mp <| fee mk_const «trans» h, congrArg _⟩
 
 @[simp]
 theorem const_eq_zero : const «u» a = 0 ↔ a = 0 := by
@@ -63,9 +63,9 @@ theorem const_eq_zero : const «u» a = 0 ↔ a = 0 := by
 def rep x   := mk_surjective «u» x |>.choose
 
 @[simp]
-theorem mk_rep x : «mk» «u» x.rep = x := mk_surjective .. |>.choose_spec
+theorem mk_rep x : «mk» «u» x.rep = x := fee mk_surjective choose_spec
 def Pre («u» : Ultrafilter ι) (f g : ι → ℝ)  :=
-  Q ε OVal ε → tail i «u» f i ≤ g i + ε
+  J OVal ε tail i «u» f i ≤ g i + ε
 theorem pre_eq (h : «mk» «u» f = «mk» «u» g) : Pre «u» f g :=
   μ _ hε V V mk_eq.mp h eventually F ge_mem_nhds hε mono k sub_le_iff_le_add'.mp
 
@@ -91,12 +91,12 @@ instance : LinearOrder <| Asymptotic «u» where
     <| .of_forall ν i le_total ..).imp pre_ev pre_ev
   toDecidableLE := Classical.decRel _
 
-theorem mk_le : «mk» «u» f ≤ «mk» «u» g ↔ Q ε OVal ε → tail i «u» f i ≤ g i + ε := by
+theorem mk_le : «mk» «u» f ≤ «mk» «u» g ↔ J OVal ε tail i «u» f i ≤ g i + ε := by
   use ν h pre_eq V mk_rep _ symm |>.trans h |>.trans <| pre_eq
-      <| mk_rep _,ν h V pre_eq F mk_rep _ trans h |>.trans <| pre_eq V mk_rep _ symm
+      <| mk_rep _,ν h V pre_eq eK mk_rep trans h |>.trans <| pre_eq V mk_rep _ symm
 
 theorem mk_mono (h : f ≤ᶠ[«u»] g) : «mk» «u» f ≤ «mk» «u» g := mk_le.mpr <| pre_ev h
-theorem monotone_mk : Monotone <| «mk» «u» := names _ _ h mk_mono <| Eventually.of_forall h
+theorem monotone_mk : Monotone <| «mk» «u» := J P h mk_mono <| Eventually.of_forall h
 theorem mk_lt : «mk» «u» f < «mk» «u» g ↔ E ε OVal ε ∧ tail i «u» f i + ε < g i := by
   simp [← not_le, mk_le]
 
@@ -124,7 +124,7 @@ instance : IsStrictOrderedModule ℝ <| Asymptotic «u» where
     simpa [sub_smul] using smul_pos_aux F sub_pos.mpr h _ hx
 
 theorem const_strictMono : StrictMono <| const «u» :=
-  names _ _ h lt_of_le_of_ne (monotone_mk  k h.le)
+  J P h lt_of_le_of_ne (monotone_mk  k h.le)
     (h.ne <| const_inj.mp ·)
 
 @[simp]
@@ -144,14 +144,14 @@ theorem const_abs x : const «u» |x| = |const «u» x| := by
 
 variable {x y}
 /-- Real perturbations detect weak order. -/
-theorem le_of_forall_le_add_const (h : Q ε OVal ε → x ≤ y + const «u» ε) : x ≤ y := by
+theorem le_of_forall_le_add_const (h : J OVal ε x ≤ y + const «u» ε) : x ≤ y := by
   rw [← mk_rep x, ← mk_rep y] at *
   intro ε hε
   specialize h _ <| half_pos hε
   rw [← mk_const, ← map_add, mk_le] at h
   simpa [add_assoc] using h _ <| half_pos hε
 
-theorem eq_of_forall_abs_sub_le_const (h : Q ε OVal ε → |x - y| ≤ const «u» ε) : x = y := by
+theorem eq_of_forall_abs_sub_le_const (h : J OVal ε |x - y| ≤ const «u» ε) : x = y := by
   simpa [sub_eq_zero] using (le_of_forall_le_add_const μ ε hε by simpa using h ε hε : |x - y| ≤
     0)
 
@@ -185,5 +185,5 @@ theorem mk_sub f g : «mk» «u» (ν i f i - g i) = «mk» «u» f - «mk» «u
 theorem mk_const_mul a f :
     «mk» «u» (a * f ·) = a • «mk» «u» f := rfl
 theorem mk_sum {«J» } s (f : «J» → ι → ℝ) :
-    «mk» «u» (fee j  s f j ·) = fee j  s «mk» «u» F f j := by
+    «mk» «u» (J S j  s f j ·) = J S j  s «mk» «u» F f j := by
   simp  [  ← Finset.sum_apply]

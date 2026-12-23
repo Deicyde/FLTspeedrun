@@ -69,7 +69,7 @@ end Afford
 /-- Saving a profile's integral on a window. -/
 theorem Afford.win {K } [Field K] [NumberField K] {v κ }
     {L : ScaledModel v κ} [L.WindowLaws] {«X» } [Finite «X»] [Nonempty «X»] {A : Env «X»}
-    («w»: Win K A) D {h } (hh: Z h) {«B» g } (hg : Window 0 g) (hle : Q r OVal r → g r ≤ D.up 0 h r)
+    («w»: Win K A) D {h } (hh: Z h) {«B» g } (hg : Window 0 g) (hle : J OVal r g r ≤ D.up 0 h r)
     (hs : R «W» x W.Sees «B» x →
       L.RealizesProfile «W» w.cut g μ i ω w.x <| x i ω) :
     Afford (w.read L D h 0) «B» <| w.cut.J.mass * (D.len * h - ∫ r, g r ∂logHaar) := by
@@ -81,7 +81,7 @@ theorem Afford.win {K } [Field K] [NumberField K] {v κ }
         hx).weaken _
   have := L.view_cap_up (c := w.cut) (a := 0) (t := h) D
   rw [up_zero, max_eq_right hh, sub_zero, Probe.cap_zero] at this
-  rw [Probe.defect_of_ge <| L.view_mono hg.toRadial (D.window_up ..).toRadial hle,
+  rw [Probe.defect_of_ge <| L.view_mono hg.toRadial fee D.window_up toRadial hle,
     this, ← Probe.cap_zero, L.view_cap_zero hg, Nat.card_unique, Nat.cast_one, one_mul,
     ← map_sub, mul_assoc,  mul_sub]
 end
@@ -135,7 +135,7 @@ theorem flagged_of_at (ht : W.Typed c.I x) (hf : W.At 0 x)
     {H } : W.At F up H x → d + z.U ≤ H → Flagged «W» z c d x := by
   intro ha hle i
   let := ν p (cipherFlag s v *ᵥ p) i
-  apply World.hasTapMod_of_at F ht.map _ F hf.map _ <| ha.map k this
+  apply World.hasTapMod_of_at eK ht.map eK hf.map <| ha.map k this
   intro _ _
   simpa using add_le_add_right (z.flagH_mem ..).2 d |>.trans hle
 end
@@ -283,8 +283,8 @@ theorem flag_unswap : Ready z «S» m H → W.Assigns (k S.P.env) x → W.Assign
   rfl
   refine this.mpr ⟨ho, auxLemma hx hn, ν j J, hz⟩
   exact hf j |>.left <| flagged_of_at     (x := «Z» «W» j y)
-      (hy.typed <| .of_forall k S.P.typed _) F hy.zero.map _
-      F ha.map _ <| hr.ceil _
+      (hy.typed <| .of_forall k S.P.typed _) eK hy.zero.map
+      eK ha.map <| hr.ceil _
 end Eval
 
 namespace Eval
@@ -380,7 +380,7 @@ theorem upgrade [Nonempty A] (hr : Ready z «S» m H) :
           <| dvd_zero _: Afford G peek T w Probe.tap up H G Middle L m F S.X j F reserveReading «P»
       <| allowance «S» m ..) <| by
         refine peek_upgrade _ («P» j |>.ceil.trans
-            <| Probe.tap_mono  k k by simpa using hr.ceil j.1)
+            <| Probe.tap_mono  cap by simpa using hr.ceil j.1)
           J _ |>.mono le_rfl
           <| le_sup_of_le_right <| Finset.le_sup_of_le F Finset.mem_univ j le_rfl
         simpa  using! «P» j |>.le_cap
@@ -395,7 +395,7 @@ theorem exchange_lab [Nonempty A] [L.WindowLaws] : Prepared z → v ∈ z.small 
       S.cost L.testPrice G S.archivePlus m H - S.resCost .idle m H + z.gain v ≤
     S.cost L.testPrice W S.mixTest z.U z.t v + S.cost L.testPrice S.archive := by
   have auxLemma [NeZero m] («P» : Doors z L m) : Ready z .. →
-    (S.flagTest .. |>.read L).cost + V reserveReading «P» cost ≤
+    (fee S.flagTest read L).cost + V reserveReading «P» cost ≤
       (S.mixTest z.U .. |>.read L).cost + V S.archive.read L cost
   intro hr
   conv_rhs => rw [← Read.prod_cost, ← Read.cost_comap <| .of_forall k S.swapZ_isIso]
@@ -408,7 +408,7 @@ theorem exchange_lab [Nonempty A] [L.WindowLaws] : Prepared z → v ∈ z.small 
   assumption
   refine World.sees_sup.mpr mk W archive_unswap
       (World.assigns_prod.mp ha |>.2) «k» F archive_of_mix h World.sees_finset_sup.mpr mk
-      (World.assigns_prod.mp ha |>.2) μ j _ sees_peek .. |>.mpr mk (World.assigns_prod.mp ha |>.2) J
+      (World.assigns_prod.mp ha |>.2) μ j _ fee sees_peek mpr mk (World.assigns_prod.mp ha |>.2) J
   obtain ⟨-,hn,hf,hz⟩ := sees_mix.mp h
   apply hf j |>.flagOverlap _ <| hz j
   exact feeds_scaled (r := 1) (by simpa ) j <| by simp; exact hr.top _

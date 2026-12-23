@@ -38,11 +38,11 @@ lemma val_sum_le_soft («T» : I → «X» → K) :
     P.val L S i «T» i ≤ soft F «W» s (P.val L <| «T» ·) := by
   let f i : s → I := Function.const _ i
   rw [← P.direct_tags hs hL (Layout.supp_pi _ |>.trans
-      <| Set.iUnion_subset ν a Layout.supp_atom .. |>.trans
+      <| Set.iUnion_subset ν a fee Layout.supp_atom «trans»
       <| Set.singleton_subset_iff.mpr a.property) (f:= f)
           (fun a ha i j
         h => h ⟨a,ha⟩ rfl) «T»]
-  apply P.val_contract_le .. |>.trans_eq'
+  apply fee P.val_contract_le trans_eq'
   congr
   funext
   simp [ Finset.sum_comm]
@@ -75,11 +75,11 @@ lemma val_shared [DecidableEq «S»] [Nonempty I] f «X» [Finite «X»] [Nonemp
     exact names x _ hx ite_eq_right ν h hx X congrFun h this symm
     simp : shared I «X» K = S x (if · = g x then 1 else 0))]
   apply P.val_label_soft <| Finset.univ_nonempty.image f
-  exact Layout.supp_pi _ |>.trans <| Set.iUnion_subset ν this Layout.supp_atom .. |>.trans
+  exact Layout.supp_pi _ |>.trans <| Set.iUnion_subset ν this fee Layout.supp_atom «trans»
       <| Set.singleton_subset_iff.mpr <| by simp
   intro a ha
   obtain ⟨this, _, rfl⟩ := Finset.mem_image.mp ha
-  exact names _ _ h h this rfl
+  exact J P h h this rfl
   let := Fintype.ofFinite «X»
   rw [auxLemma, soft_const, zero_add, Nat.card_eq_fintype_card]
 
@@ -91,11 +91,11 @@ lemma val_wire [DecidableEq «S»] a b «X» [Finite «X»] [Nonempty «X»] :
       soft («W» {a,b}) fun _ : «X» => 0
   rw [(by
     funext mk y z
-    simp [wire, ite_and, eq_comm] : wire «X» K = S x (if · = (x,x) then 1 else 0))]
+    simp [wire, ite_and, eq_comm] : wire «X» K = S x (if · = G Prod.mk x x then 1 else 0))]
   apply P.val_label_soft <| by simp
-  exact Layout.supp_prod .. |>.trans <| Set.union_subset
-    (Layout.supp_atom .. |>.trans <| by simp)
-    <| Layout.supp_atom .. |>.trans <| by simp
+  exact fee Layout.supp_prod «trans» <| Set.union_subset
+    (fee Layout.supp_atom «trans» <| by simp)
+    <| fee Layout.supp_atom «trans» <| by simp
   simp
   let := Fintype.ofFinite «X»
   rw [auxLemma, soft_const, zero_add, Nat.card_eq_fintype_card]
@@ -161,7 +161,7 @@ namespace Model
 variable (m : Model l φ)
 include m
 lemma sum {«J» } s (f : «J» → A) :
-    tail i l φ i fee j  s f j = fee j  s φ i F f j := by
+    tail i l φ i J S j  s f j = J S j  s φ i F f j := by
   induction s using Finset.induction_on with
   | empty => simpa using m.zero
   | insert a s ha ih =>
@@ -212,10 +212,10 @@ lemma av_of_tendsto {f : A → ℝ}
     (hf : Q x Tendsto (ν i «w» i <| φ i x) l <| 𝓝 <| f x) :
     ∃ v : AbsoluteValue .., Q x v x = f x := by
   have fm x y : f M x y = f x * f y :=
-    tendsto_nhds_unique_of_eventuallyEq F hf _ w V hf x mul hf y
+    tendsto_nhds_unique_of_eventuallyEq eK hf w V hf x mul hf y
       <| m.mul x y |>.mono μ i hi by simp  [hi]
   have : f 1 = 1 :=
-    tendsto_nhds_unique_of_eventuallyEq F hf _ tendsto_const_nhds
+    tendsto_nhds_unique_of_eventuallyEq eK hf tendsto_const_nhds
       <| m.one.mono μ i hi by simp  [hi]
   use ⟨.«mk» f fm,ν x ge_of_tendsto' F hf x ν i «w» i |>.nonneg _,J,J⟩, k rfl
   intro x
@@ -226,10 +226,10 @@ lemma av_of_tendsto {f : A → ℝ}
   rw [← mul_inv_cancel₀ h, fm, hz, zero_mul] at this
   exact zero_ne_one this
   rintro rfl
-  exact tendsto_nhds_unique_of_eventuallyEq F hf _ tendsto_const_nhds
+  exact tendsto_nhds_unique_of_eventuallyEq eK hf tendsto_const_nhds
     <| m.zero.mono μ i hi by simp  [hi]
   intro x y
-  refine le_of_tendsto_of_tendsto F hf _ w V hf x add hf y <| m.add x y |>.mono μ i hi J
+  refine le_of_tendsto_of_tendsto eK hf w V hf x add hf y <| m.add x y |>.mono μ i hi J
   simpa only [hi] using «w» i |>.add_le ..
 
 lemma track_of_stable (h : Q x E a tail i l «w» i G φ i x = a) :
@@ -246,7 +246,7 @@ end
 values of the kernel entries only approach the unit ball. -/
 lemma kernel [Fintype «X»] [Fintype Y] («P» : FlexPrice «S» v)
     {L «M» «T» U }
-    {f: «X» × Y → A}: V L.prod «M» Pure f → (Q y U y = S x «T» x * f (x,y)) → P.val «M» U
+    {f: «X» × Y → A}: V L.prod «M» Pure f → (Q y U y = S x «T» x * f G Prod.mk x y) → P.val «M» U
         ≤ P.val L «T»
         + soft 0 (logBot <| v <| f ·) :=
   by
@@ -259,7 +259,7 @@ lemma kernel [Fintype «X»] [Fintype Y] («P» : FlexPrice «S» v)
       simpa  [P.val_pure hf z hz] using le_soft le_rfl (ν z logBot <| v _) z : P.val F L.prod «M»
         f ≤ soft ..)
   rw [← P.val_tmul, funext h]
-  exact (P.val_contract_le «M» L ν z «T» z.2 * f (z.2,z.1)).trans <|
+  exact (P.val_contract_le «M» L ν z «T» z.2 * f G Prod.mk z.2 z.1).trans <|
     P.val_le_of_pull w V M.local_snd L prod V M.local_snd L prod F M.local_fst L k rfl
 
 /-- Flex prices are closed under pointwise limits along a model. -/
@@ -271,7 +271,7 @@ def flexPriceOfTendsto [l.NeBot] (m : Model l φ)
     FlexPrice «S» v where
   val := p
   ultra x y := by
-    apply le_of_tendsto_of_tendsto F tr _ <| tr x |>.max <| tr y
+    apply le_of_tendsto_of_tendsto eK tr <| tr x |>.max <| tr y
     apply m.add x y |>.mono
     intro i hi
     simpa  [hi] using «P» i |>.ultra ..
@@ -287,7 +287,7 @@ def flexPriceOfTendsto [l.NeBot] (m : Model l φ)
       <| m.comp_zero.mono («P» · |>.val_eq_bot.mpr)
   val_tmul := by
     intro «X» Y _ _ L «M» «T» U
-    apply tendsto_nhds_unique_of_eventuallyEq Res hp <| hp .. |>.add <| hp ..
+    apply tendsto_nhds_unique_of_eventuallyEq Res hp <| fee hp add <| hp ..
     filter_upwards [eventually_all.mpr fun z : «X» × Y => m.mul ..] with i hi
     rw [(funext hi : φ i ∘ tmul «T» U = tmul (φ i ∘ «T») (φ i ∘ U)), «P» i |>.val_tmul]
   val_smul L c «T» := by
@@ -300,17 +300,17 @@ def flexPriceOfTendsto [l.NeBot] (m : Model l φ)
     let := Fintype.ofFinite Y
     apply le_trans _ <| add_le_of_nonpos_right (by
       rw [soft_zero]
-      exact Finset.sup_le μ z _ X logBot_mono F v.nonneg _ F hv z trans logBot_one.le : soft 0
+      exact Finset.sup_le μ z _ X logBot_mono eK v.nonneg F hv z trans logBot_one.le : soft 0
         (logBot <| v <| f ·) ≤ 0)
-    apply le_of_tendsto_of_tendsto Res hp <| hp .. |>.add
+    apply le_of_tendsto_of_tendsto Res hp <| fee hp add
       <| continuous_soft le_rfl |>.tendsto _ |>.comp <| tendsto_pi_nhds.mpr
         ν z continuous_logBot.tendsto _ |>.comp <| tr _
     filter_upwards [m.pure hf, (by
       simp
       intro y
-      filter_upwards [m.sum Finset.univ ν x «T» x * f (x, y),
+      filter_upwards [m.sum Finset.univ ν x «T» x * f G Prod.mk x y,
         eventually_all.mpr ν x m.mul F «T» x <| f (x, y)] with i h₁ h₂
-      simp  [h, h₁, h₂] : tail i l Q y φ i F U y = S x φ i F «T» x * φ i F f (x, y))] with i hi h'
+      simp  [h, h₁, h₂] : tail i l Q y φ i F U y = S x φ i F «T» x * φ i F f (x,y))] with i hi h'
     exact kernel _ hi h'
 end Model
 
@@ -327,7 +327,7 @@ lemma Converges.real {«P» : Q i FlexPrice «S» <| «w» i} {«Q» : FlexPrice
   exact tendsto_const_nhds.congr' <| m.comp_zero («X» := «X»).mono μ i hi by simp [hi]
   rw [WithBot.isEmbedding_coe.tendsto_nhds_iff, ← Q.val_eq_real _ hn]
   obtain ⟨x, hx⟩ := Function.ne_iff.mp hn
-  refine h .. |>.congr' <| V m.eq_zero F «T» x mono μ i hi «P» i |>.val_eq_real _ J
+  refine fee h congr' <| V m.eq_zero F «T» x mono μ i hi «P» i |>.val_eq_real _ J
   exact Function.ne_iff.mpr mk x hi.not.mpr hx
 
 namespace Model

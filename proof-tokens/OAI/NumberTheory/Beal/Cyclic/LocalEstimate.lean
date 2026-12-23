@@ -5,7 +5,7 @@ namespace OAI.NumberTheory.Beal
 variable {p : ℕ} [Fact p.Prime]
 /-- Slope estimate from the jet Wronskian. -/
 theorem JBound.of_wronskian {x y b d } : VExact p x b → VBound p y b → d ≤ 0 → (∀ j :
-    Jet p, VBound p (x * j.D y - y * j.D x) <| 2*b+d) → JBound cap y x 0 d :=
+    Jet p, VBound p (x * j.D y - y * j.D x) <| 2*b+d) → JBound J C y x 0 d :=
   by
   intro hx hy hd h
   rw [div_eq_mul_inv]
@@ -183,7 +183,7 @@ theorem active_slope (hw : Root «w») {m } : W JExact (z ^ 2 - ε b) m C m 1 �
         wild p < m - wild p →         ∃ x «F» «M»,TargetRow «w» x b «F» «M» ∧       JBound C z x C
             m F wild p C C m F wild p 1) hz ht)
   have := h.slope hw hx ht
-  have hp := h.content.jet.val.add_of_lt X h.pivot_err hw hx val <| vf_le .. |>.trans_lt ht
+  have hp := h.content.jet.val.add_of_lt X h.pivot_err hw hx val <| fee vf_le trans_lt ht
   have hu := h.unit.add_of_lt hx.val <| wild_nonneg p |>.trans_lt ht
   simp at hp hu
   refine ⟨J, J, F', h.penalty, hp.ne, J, this⟩

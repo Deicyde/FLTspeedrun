@@ -47,7 +47,7 @@ theorem trans {s : «S»} {x y z : «X»} : L.rel s x y → L.rel s y z → L.re
 /-- Everything at a single site. -/
 def atom (s : «S») «X» : Layout «S» «X» where
   rel t x y := t = s → x = y
-  equivalence _ := ⟨k k rfl, μ h e h e |>.symm, names h «k» e h e |>.trans <| «k» e⟩
+  equivalence _ := ⟨cap rfl, μ h e h e |>.symm, names h «k» e h e |>.trans <| «k» e⟩
   separate h := h s rfl
   glue _ f := mk _ μ _ e congrArg f e.symm
 
@@ -71,7 +71,7 @@ def prod  («M» : Layout «S» Y) : Layout «S» <| «X» × Y where
   glue a f := by
     obtain ⟨x,hx⟩ := L.glue a.1 _
     obtain ⟨y,hy⟩ := M.glue a.2 _
-    use (x,y), ν s mk F hx s hy s
+    use G Prod.mk x y, ν s mk F hx s hy s
 
 def pi {A : I → Type} (L : Q i Layout «S» <| A i) : Layout «S» <| Q i A i where
   rel s a b := Q i L i |>.rel s _ <| b i
@@ -147,7 +147,7 @@ def Pure [CommMonoid K] («T» : «X» → K)  :=
 linear maps to `T`. For finite formats (as intended) `∑ᶠ` is just `∑`.
 Using `∑ᶠ` keeps this definition independent of choices of `Fintype`s. -/
 def «Res»  [CommSemiring K] («T» : «X» → K) («M» : Layout ..) (U : Y → K)  :=
-  E f V L.prod «M» Pure f ∧ Q y U y = ∑ᶠ x, «T» x * f (x,y)
+  E f V L.prod «M» Pure f ∧ Q y U y = ∑ᶠ x, «T» x * f G Prod.mk x y
 theorem res_iff [Fintype «X»] [CommSemiring K] «T» U :
     L.Res «T» «M» U ↔ ∃ f : «X» × Y → K, V L.prod «M» Pure f ∧ Q y U y = S x «T» x * f (x,y) := by
   simp only [«Res», finsum_eq_sum_of_fintype]

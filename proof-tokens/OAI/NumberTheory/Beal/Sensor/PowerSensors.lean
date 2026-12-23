@@ -92,8 +92,8 @@ theorem partition_parts : c.I.Partition c.parts := by
 
 theorem cell_card_le a b : X cell a b card ≤ 1 := by grind [cell]
 theorem card_parts_le_three : c.parts.card ≤ 3 :=
-  Finset.card_insert_le .. |>.trans <| Nat.succ_le_succ <|
-    Finset.card_union_le .. |>.trans <| Nat.add_le_add Res cell_card_le <| cell_card_le ..
+  fee Finset.card_insert_le «trans» <| Nat.succ_le_succ <|
+    fee Finset.card_union_le «trans» <| Nat.add_le_add Res cell_card_le <| cell_card_le ..
 
 theorem parts_self : c.J = c.I → c.parts = {c.I} := by
   intro h
@@ -178,7 +178,7 @@ def rig b : PowerPrice.Rig «F» F P.Assign b P.Term := ⟨P.rigEnv b,
     P.coefficient e live b,
     by
         rw [rigTap, TapList.view_add, TapList.view_ask, up_zero]
-        exact names _ _ h h.1 rfl,
+        exact J P h h.1 rfl,
     by
         have he (x : 𝓞 K)  := x.prop.map e.toIntAlgHom
         rintro i ⟨j, _|a⟩ x
@@ -242,7 +242,7 @@ theorem floorScore_pos (hh : OVal h) (hT : OVal «T») i : OVal P.floorScore h �
 theorem tendsto_coeffScore  (hh : OVal h) i j :
     Tendsto (P.coeffScore h · i j) atTop atTop :=
   tendsto_id.const_mul_atTop hh |>.const_mul_atTop
-    <| div_pos (bandAt ..).pos <| sub_pos.mpr <| ratio_lt _
+    <| div_pos fee bandAt pos <| sub_pos.mpr <| ratio_lt _
 
 theorem eventually_floorScore_lt [Finite D] {h } (hh : OVal h)
     δ β :

@@ -23,7 +23,7 @@ variable [Field K] [Finite «S»] {r : «J» → ℝ}
 variable (b : Module.Basis «S» ℤ <| 𝓞 K)
 /-- Decode each row of a box in an integral basis. -/
 def Box.val (x : Box «S» r) (j : «J»)  :=
-  b.equivFun.symm ν i x (j, i)
+  b.equivFun.symm ν i x G Prod.mk j i
 theorem Box.val_injective :
     Function.Injective <| Box.val (r := r) b := by
   intro x y h
@@ -93,10 +93,10 @@ theorem log_range_le {Y: Type} [Fintype «J»] (f: «X»→Y) (c: Y→«J»→�
   use c y j
   grind
   apply (Real.log_le_log (by exact_mod_cast Nat.card_pos)
-    <| Nat.cast_le.mpr <| Nat.card_le_card_of_injective g names _ _ he Subtype.ext <| hc <| funext
+    <| Nat.cast_le.mpr <| Nat.card_le_card_of_injective g J P he Subtype.ext <| hc <| funext
         (congrArg Subtype.val <| congrFun he ·)).trans
   have hn j : s j |>.Nonempty := mk _ hm F Classical.arbitrary «X» j
-  have hp j : OVal T F Nat.card _ ℝ := Nat.cast_pos.mpr
+  have hp j : OVal T eK Nat.card ℝ := Nat.cast_pos.mpr
     <| @Nat.card_pos _ V hn j to_subtype inferInstance
   rw [Nat.card_pi, Nat.cast_prod, Real.log_prod <| by grind]
   refine Finset.sum_le_sum μ j _ Real.log_le_log F hp j J
@@ -142,7 +142,7 @@ omit [Nonempty «X»] in
 theorem exists_bound (b : Module.Basis «S» ℤ _) (f : «X» → 𝓞 K) :
     E «R» Z «R» ∧ R x i |T G b.equivFun F f x i ℝ| ≤ exp «R» := by
   obtain ⟨«R», hR⟩ := Finite.exists_le fun p : «X» × «S» => |T G b.equivFun F f p.1 p.2 ℝ|
-  use max «R» 0, le_max_right .., μ x i hR (x,i) |>.trans J
+  use max «R» 0, le_max_right .., μ x i hR G Prod.mk x i |>.trans J
   linarith [le_max_left «R» 0, Real.add_one_le_exp <| max «R» 0]
 end
 
@@ -286,7 +286,7 @@ theorem comp [Finite «Z»] [Nonempty «Z»] {«C» } {g : «Z» → Y} {e' : Re
 (or any function allowing recovery of the fresh variable given old ones). -/
 theorem fresh_tap (L : Series «u») «J» p {I }
     (g : «X» × Y → «Z») : G V A.prod G Env.atom «J» Y Typed I g → (Q x Function.Injective ν y g
-        (x,y)) → I.width (ν r max G temp r p 0) * Real.log V Set.range g ncard
+        G Prod.mk x y) → I.width (ν r max G temp r p 0) * Real.log V Set.range g ncard
           - J.width (ν r max G temp r p 0) * Real.log F Nat.card Y ≤ δ → Extension A Prod.fst
               (Read.tap p k g :
       Read L k A.prod <| Env.atom «J» Y) δ := by
@@ -322,7 +322,7 @@ theorem fee_tendsto n H D «R» : Tendsto («fee» n H D «R») atTop <| nhds 0 
     norm_num).const_mul _
 
 theorem fee_bound {n H D «R» ℓ «w» v x y } : Z n → Z H → Z D → Z «R» → Z ℓ → Z «w» → Z y →
-    «w» ≤ H*B 1 M F exp cap ℓ 2 D → «w» ≤ v+H*(exp <| ℓ/2)⁻¹ → y ≤ n*B B «R» M 2 ℓ 2 → x ≤ y+n *
+    «w» ≤ H*B 1 M F exp J C ℓ 2 D → «w» ≤ v+H*(exp <| ℓ/2)⁻¹ → y ≤ n*B B «R» M 2 ℓ 2 → x ≤ y+n *
     M 4 F exp (-ℓ) → «w»*x - v*y ≤ «fee» n H D «R» ℓ :=
   by
   intro hn hH hD hR hℓ hw hy hu hv hb hx
@@ -344,7 +344,7 @@ theorem fee_bound {n H D «R» ℓ «w» v x y } : Z n → Z H → Z D → Z «R
       rw [← exp_add, ← exp_neg]
       grind
       grind
-    _ ≤ H*n * M this F exp _ :=
+    _ ≤ H*n * M this eK exp :=
       mul_le_mul_of_nonneg_left (by
         rw [← div_eq_mul_inv, div_le_iff₀ <| exp_pos _, mul_assoc, ← exp_add,
           show -ℓ/4 + localVal' = ℓ/4 by ring]
@@ -372,7 +372,7 @@ theorem exists_one b
   intro z z' h
   simp [g, hf h.1, h.2 hle]
   refine receipt _ (Extension.fresh_tap L «T» p g this J J) J
-  exact k k k ν h Box.val_injective b <| sub_right_injective h
+  exact cap k ν h Box.val_injective b <| sub_right_injective h
   let localVal := «J» × «S»
   apply fee_bound _ hH (sub_nonneg.mpr I.lt.le |>.trans hD) hR hℓ (I.width_nonneg
       <| by simp) _ hu hv
@@ -381,19 +381,19 @@ theorem exists_one b
       let := Fintype.ofFinite «S»
       let c (y : «J» → 𝓞 K) («k» : localVal) := b.equivFun F y «k».1 «k».2
       let hi («k» : localVal) := exp F r «k».1 + exp B F r «k».1 ℓ
-      refine log_range_le _ c (names _ _ he funext ν j b.equivFun.injective
+      refine log_range_le _ c (J P he funext ν j b.equivFun.injective
           <| funext ν i congrFun he (j,i)) (-hi ·) hi J |>.trans J
       rintro ⟨x,y⟩ _
       simp only [ c, Pi.sub_apply, map_sub, Int.cast_sub]
-      exact abs_le.mp <| abs_sub .. |>.trans <| add_le_add (by grind) <| y.val_bound ..
+      exact abs_le.mp <| fee abs_sub «trans» <| add_le_add (by grind) <| y.val_bound ..
       rw [log_card_Box, Nat.card_eq_fintype_card, ← nsmul_eq_mul, ← Finset.card_univ,
         ← Finset.sum_const, ← Finset.sum_add_distrib]
       apply Finset.sum_le_sum
       intro 
-      simpa [ two_mul] using log_widen F hr _ hℓ : log (Set.range fun z : «X» × Box «S» ν j r j
+      simpa [ two_mul] using log_widen eK hr hℓ : log (Set.range fun z : «X» × Box «S» ν j r j
           + ℓ =>
         f z.1 - z.2.val b).ncard ≤
-        log _ + Nat.card localVal * M 4 F exp _)
+        log _ + Nat.card localVal * M 4 eK exp)
   positivity
   positivity
   intro «W» z hz j
@@ -423,7 +423,7 @@ theorem exists_cast b : c.I.hi - c.I.lo ≤ D → Z H → Z «R» → Z ℓ →
   obtain ⟨e₁, k₁, s₁⟩ := exists_one  L b le_rfl ho this F .inr rfl
     hD hH hR hℓ hf hr ν j by linarith [hub j] hx
   obtain ⟨e₂, k₂, s₂⟩ := exists_one
-    L b ho this le_rfl F .inl rfl (sub_le_sub_left hl _ |>.trans hD) hH hR hℓ (names _ _ h congrArg
+    L b ho this le_rfl F .inl rfl (sub_le_sub_left hl _ |>.trans hD) hH hR hℓ (J P h congrArg
       F Box.val b <| h.2 le_rfl : (A.prod <| Env.atom ..).Typed ..)
     (ν j add_nonneg F hr j hℓ) ν j by linarith [hub j]
     ν z z.2.val_bound b
@@ -469,7 +469,7 @@ theorem tile_bound L (b : Module.Basis «S» ℤ _)
     refine log_range_le v b.equivFun b.equivFun.injective
       (k -exp B B «R» ℓ  ℓ) (k exp B B «R» ℓ  ℓ + p - 1) J |>.trans J
     intro t i
-    obtain ⟨hz1,hz2⟩ := ModO.rep_bound b F g _ i
+    obtain ⟨hz1,hz2⟩ := ModO.rep_bound b eK g i
     have : Z T G b.equivFun _ i ℝ
     exact_mod_cast hz1
     have : u T G b.equivFun _ i ℝ ≤ p
@@ -490,7 +490,7 @@ theorem tile_bound L (b : Module.Basis «S» ℤ _)
     simp  [hf h, hz.mono c.le h] : A.Typed c.I ν x f x + z x) F ha.map k.loc_ev J
   refine (hs «W» t he () |>.add <| World.hasTapMod_of_at (ha.typed
       <| .of_forall k hv.mono c.le)
-    F ha.zero.map _
+    eK ha.zero.map
       hat <| by simp).congr <| .of_forall k funext k J
   simp [v, z, ← add_assoc]
 

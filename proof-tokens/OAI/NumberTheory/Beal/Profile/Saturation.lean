@@ -11,7 +11,7 @@ variable {«B»} [Field «B»] [CharZero «B»] {«p» }
   {«L» : LocalModel «B» «p»} {I a d f} [Bose]
   {Ω : World L.series}
 omit [Bose] in
-def Low a d  (f : ℝ → ℝ)  := Q r OVal r → r * C F f r a ≤ d
+def Low a d  (f : ℝ → ℝ)  := J OVal r r * C F f r a ≤ d
 local notation "p" => (Probe.tap <| up a : L.Screen I Shape.id)
 local notation "ΣK" "P" => L.raster I Shape.id a f
 lemma has_low_congr (hf : Radial a f) {c} (hc : Score «L» c d) (he : Low a d f)
@@ -54,7 +54,7 @@ lemma raster_push_trunc_succ: Radial a f → (L.raster I G W.shape «p» u n a f
     change Measure.sum _ =
       Measure.sum _ + _
     simp [ Fin.sum_univ_castSucc] : L.μShape I .. =
-      L.μShape I G W.shape «p» n 1 + L.μShape I .id cap 1 («p» ^ n : ℕ)),
+      L.μShape I G W.shape «p» n 1 + L.μShape I .id J C 1 («p» ^ n : ℕ)),
     integral_add_measure G integrable_base _ hf <| integrable_base _ hf,
     Nat.cast_pow, one_div, map_add, μShape_id, μShape_id, ← one_mul _⁻¹,
     L.bose.μ_mul I 1 this, one_mul, integral_map <| by fun_prop]
@@ -67,7 +67,7 @@ lemma has_base_lift n (hf : Radial a f) {x} : Ω.Has (L.raster I .id a f) x → 
   induction n with
   | zero =>
     exact receipt _ (World.has_pull.mp (by
-      simp_all [raster_pull_final] : Ω.Has (L.raster .. |>.pull F up a
+      simp_all [raster_pull_final] : Ω.Has (fee L.raster «pull» F up a
         k W.final) x) |>.2) rfl
   | succ n ih =>
     obtain ⟨z, hz, rfl⟩ := ih
@@ -114,9 +114,9 @@ lemma Labels.sep_code :
   let := l x - l y
   have hu : L.av (L.lift i G K i x - L.lift i G K i y - this) < 1
   apply lt_of_le_of_lt _ <| L.threshold_lt i
-  apply (L.red_eq_iff (L.S i |>.sub_mem F L.lift_mem _ <| L.lift_mem _)
+  apply (L.red_eq_iff (L.S i |>.sub_mem eK L.lift_mem <| L.lift_mem _)
     <| L.S i |>.sub_mem F hi x <| hi y).mp
-  rw [L.red_sub F L.lift_mem _ <| L.lift_mem _, L.red_sub F hi x <| hi y, red_lift, red_lift]
+  rw [L.red_sub eK L.lift_mem <| L.lift_mem _, L.red_sub F hi x <| hi y, red_lift, red_lift]
   rfl
   have : L.av this = 1 := hl.sep x y hxy
   simpa only [sub_add_cancel, max_eq_right hu.le, this]
@@ -301,7 +301,7 @@ theorem bound: Labels «L» q l → (E m q = p.val ^ m) → IsBand s → OVal A 
   have hy : y ∈ L.O
   apply L.mem_O_of_lt
   rw [map_div₀, hc.av]
-  exact V div_lt_one F Real.exp_pos _ mpr <| this x
+  exact V div_lt_one eK Real.exp_pos mpr <| this x
   have : c ≠ 0
   intro h
   apply Real.exp_pos _ |>.ne
@@ -322,7 +322,7 @@ theorem bound: Labels «L» q l → (E m q = p.val ^ m) → IsBand s → OVal A 
   obtain ⟨D, hD, hD'⟩ := (eventually_gt_atTop 0 |>.and
     <| (by
     have := tendsto_measure_iInter_atTop (by simp)
-      (k k Ici_subset_Ici.mpr)
+      (cap Ici_subset_Ici.mpr)
       mk 1 Spectrum.tail («μ» := L) _ one_pos |>.ne
     rw [(by ext; simp [exists_gt] : ⋂ x , Ici x = ∅)] at this
     simpa   using!

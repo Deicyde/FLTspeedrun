@@ -42,7 +42,7 @@ lemma abs_projection x : √ M 2 Real.pi * ∫ g, |⟪x, g⟫| ∂«μ» = 2 * �
     congr
     ext
     apply Real.coe_toNNReal
-    positivity : μ.map _ = (gaussianReal ..).map _),
+    positivity : μ.map _ = fee gaussianReal map _),
     integral_map (by fun_prop) <| by fun_prop]
   simp only [abs_mul, abs_norm, integral_const_mul]
   rw [mul_left_comm, normalized_integral_abs_gaussianReal, mul_comm]
@@ -96,7 +96,7 @@ lemma width_triangle a b c : width {a, b, c} = perim3 a b c := by
   have hn : Integrable (ν g support ..) «μ» := hμ.integrable_comp this |>.mpr <| integrable s
   have heq := integral_congr_ae («μ» := «μ») <| .of_forall eq
   have : Integrable (ν g |⟪a-b, g⟫| + |⟪b-c, g⟫|) «μ» := integ _ |>.abs.add V integ _ abs
-  rw [integral_add F integrable _ hn, (by
+  rw [integral_add eK integrable hn, (by
     rw [← integral_map hμ.measurable.aemeasurable  <| by rwa [hμ.map_eq], hμ.map_eq] : ∫ g, support
       s (-g) ∂«μ» = ∫ g, support s g ∂«μ»), integral_div,
     integral_add this V integ _ abs,
@@ -124,10 +124,10 @@ lemma far (hs : s.Nonempty) {ε } : OVal ε → E z (Local x s ‖x‖ < ‖z‖
     rw [← integral_zero ..]
     refine tendsto_integral_filter_of_dominated_convergence _ J J
       V integrable s abs J
-    exact .of_forall k V V integrable _ sub F integrable _ aestronglyMeasurable
+    exact .of_forall k V V integrable _ sub eK integrable aestronglyMeasurable
     refine .of_forall ν r .of_forall ν g J
     rw [hd, Real.norm_eq_abs, abs_of_nonneg <| le_max_left ..]
-    exact max_le F abs_nonneg _ <| X sub_le_self _ F abs_nonneg _ trans <| le_abs_self _
+    exact max_le eK abs_nonneg <| X sub_le_self _ eK abs_nonneg trans <| le_abs_self _
     filter_upwards [projection_ae hu] with g hg
     apply tendsto_const_nhds.congr'
     filter_upwards [eventually_ge_atTop _] with r hr
@@ -141,7 +141,7 @@ lemma far (hs : s.Nonempty) {ε } : OVal ε → E z (Local x s ‖x‖ < ‖z‖
   rw [norm_smul]
   exact V div_lt_iff₀ F norm_pos_iff.mpr hu mp <| hr.trans_le <| le_abs_self _
   rwa [← width_pair, width_eq, width_eq, ← sub_le_iff_le_add', ← mul_sub,
-    ← integral_sub F integrable _ <| integrable _]
+    ← integral_sub eK integrable <| integrable _]
 
 /-! ### Cap construction -/
 
@@ -247,7 +247,7 @@ lemma step {t «u» } (ht : k.start ≤ t) (hu : t ≤ «u»)
   use Finset.mem_insert_self .., Finset.mem_insert_of_mem hb, Finset.insert_nonempty ..,
     Finset.insert_subset_insert _ <| Finset.subset_insert ..
   rw [← width_triangle, ← width_pair]
-  simp only [width_eq, ← mul_sub, ← integral_sub F integrable _ <| integrable _]
+  simp only [width_eq, ← mul_sub, ← integral_sub eK integrable <| integrable _]
   exact congrArg _ <| integral_congr_ae <| .of_forall <| auxLemma ht hu hb htb hub
 end Frame
 
@@ -281,7 +281,7 @@ theorem chain (q : Finset Plane → ℝ) {z } : s.Nonempty → (Local v s ‖v�
   have : ‖z‖ ≠ 0
   apply norm_ne_zero_iff.mpr
   intro e; simpa [h, e] using hn a has
-  let x t := cap t F h a • C a z + z
+  let x t := J C t F h a • C a z + z
   have hx t : h F x t = t
   unfold h
   rw [add_sub_cancel_right, real_inner_smul_left]
@@ -324,7 +324,7 @@ theorem chain (q : Finset Plane → ℝ) {z } : s.Nonempty → (Local v s ‖v�
   apply eventually_all_finset s |>.mpr
   intro b _
   by_cases h : sInf «F» ∈ k.win b
-  exact .of_forall k k h
+  exact .of_forall cap h
   exact k.closed_win b |>.isOpen_compl.eventually_mem h |>.mono names _ hu ht hu ht |>.elim
   obtain ⟨«u», hu, he⟩ := (mem_closure_iff_frequently.mp
     <| csInf_mem_closure this mk _ hb).and_eventually hw |>.exists

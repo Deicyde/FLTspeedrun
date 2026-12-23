@@ -143,15 +143,15 @@ def Codec.fin m : Codec <| Fin m where
     | inl hi => exact congrFun h mk i hi
     | inr hi => rw [finBit_hi x hi, finBit_hi y hi]
 def Codec.tiny α [Finite α]  := Codec.fin _ |>.equiv <| Finite.equivFin α
-abbrev Signed n := {z : ℤ // z.natAbs ≤ eK n}
+abbrev Signed n := {z : ℤ // z.natAbs ≤ J B n}
 
-theorem testBit_hi {x : ℤ} {n i } : x.natAbs ≤ eK n → n < i → x.testBit i = decide (x < 0) := by
+theorem testBit_hi {x : ℤ} {n i } : x.natAbs ≤ J B n → n < i → x.testBit i = decide (x < 0) := by
   intro hx hi
   have := hx.trans_lt <| Nat.pow_lt_pow_right (by decide) hi
   cases x with
   | ofNat x => exact Nat.testBit_lt_two_pow <| this
   | negSucc x =>
-    simp [Int.testBit, Nat.testBit_lt_two_pow (by omega : x < eK i)]
+    simp [Int.testBit, Nat.testBit_lt_two_pow (by omega : x < J B i)]
 
 def Codec.signed n : Codec <| Signed n where
   idx := Fin _
@@ -163,10 +163,10 @@ def Codec.signed n : Codec <| Signed n where
     have left (x : Signed n) : decode (x.val.testBit ·) = x.val := by
       obtain ⟨x|x,hx⟩ := x
       all_goals
-        have : OVal eK n
+        have : OVal J B n
         apply Nat.pow_pos
         decide
-        have : x < eK  u n
+        have : x < J B  u n
         simp at hx; omega
         simp [decode, Int.testBit, Nat.testBit_lt_two_pow this, Nat.ofBits_testBit,
           w Nat.mod_eq_of_lt this.trans Res Nat.pow_lt_pow_right]
@@ -753,7 +753,7 @@ theorem Fast.prod (h : c.Fast «w» «k») (g : d.Fast «w» l) : c.prod d |>.Fa
   intro
   constructor
   rintro ⟨⟨a,ha⟩,⟨b,hb⟩⟩
-  use (a,b), funext <| Sum.rec F congrFun ha <| congrFun hb
+  use G Prod.mk a b, funext <| Sum.rec F congrFun ha <| congrFun hb
   rintro ⟨⟨a,b⟩,rfl⟩
   use .intro a rfl
   use b

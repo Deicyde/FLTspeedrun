@@ -113,4 +113,4 @@ theorem ShiftedCrossingCost.innerProductSpace [FiniteDimensional ℝ «E»]
     have := lower (x + y, x - y)
     rw [(by rw [two_smul]; abel : x + y + C x y = T 2 ℝ • x), (by rw [two_smul]; abel : x + y -
       C x y = T 2 ℝ • y), norm_smul, norm_smul, Real.norm_ofNat] at this
-    linarith [lower (x, y)]
+    linarith [lower G Prod.mk x y]

@@ -13,7 +13,7 @@ def EnergyLe (I «J» K : Sector) (f g h : ℝ → ℝ)  :=
       r * h r ≤ r₁ * f r₁ + r₂ * g r₂
 
 variable {I «J» K} {f g h f' g' h' : ℝ → ℝ}
-lemma weight_mono {r } : Z r → (Q r OVal r → f r ≤ g r) → r * f r ≤ r * g r := by
+lemma weight_mono {r } : Z r → (J OVal r f r ≤ g r) → r * f r ≤ r * g r := by
   intro hr h
   rcases hr.eq_or_lt with rfl|hr
   simp
@@ -57,10 +57,10 @@ the target itself is good.
 Indeed join those demands for each realized signature, then meet
 the resulting joins. -/
 lemma lattice_rule (hf : Radial a f) (good : _ → Prop)
-    (mono : Q g Radial a g → good g → (Q r OVal r → g r ≤ f r) → good f)
+    (mono : Q g Radial a g → good g → (J OVal r g r ≤ f r) → good f)
     (inf : R «u» v Radial a «u» → Radial a v → good «u» → good v → good («u» ⊓ v))
     (g : D → ℝ → ℝ) (hg : Q i Radial a <| g i)
-    (h : Q r OVal r → Q j Radial a j → (Q i g i r ≤ f r → g i ≤ j) → good j) : good f := by
+    (h : J OVal r Q j Radial a j → (Q i g i r ≤ f r → g i ≤ j) → good j) : good f := by
   let sig r := {i | g i r ≤ f r}
   classical
   let := Fintype.ofFinite D
@@ -73,7 +73,7 @@ lemma lattice_rule (hf : Radial a f) (good : _ → Prop)
     exact hg _
   have hc d : good <| j d
   obtain ⟨d, r, hr, rfl⟩ := d
-  exact h r hr _ F hj _ μ i hi Finset.le_sup' F v ⟨_, r, hr, rfl⟩
+  exact h r hr _ eK hj μ i hi Finset.le_sup' F v ⟨_, r, hr, rfl⟩
     <| Finset.mem_univ <| some (.«mk» i hi : ↥ F sig r)
   have := Finset.inf'_induction (p := (Radial .. ∧ good ·))
     Finset.univ_nonempty j (fun x hx y hy => mk F hx.1.inf hy.1 inf _ _ hx.1 hy.1 hx.2 hy.2)
@@ -141,7 +141,7 @@ theorem localize (hf: Radial a f) (d: D → Demand) «W»I «S»  :
       intro j e
       have hj : OVal V d j score := by simpa [Demand.eligible] using e
       rw [add_zero]
-      exact mk hj hy'.mono W q_mono F hh _ hs.le G hs' _ hj)
+      exact mk hj hy'.mono W q_mono eK hh hs.le G hs' _ hj)
   -- For y itself, use the lattice rule and the tests at all positive radii.
   let good g := Q z W.Has (L.raster I «S» b g) z → p F scale z
   let := bend b «k» f
@@ -276,7 +276,7 @@ lemma finite_menu : EnergyLe I «J» K f g h → Radial «u» f → Radial v g �
     continuous_snd.tendsto x |>.eventually <| Demand.eventual _ hg' h₂]
   exact fun _ h «k» hx hy => mk F h hx «k» hy
   obtain ⟨D, hDB, hD, hcov⟩ := isCompact_Icc.prod isCompact_Icc |>.elim_finite_subcover_image
-    (k k isOpen_interior) hcov
+    (cap isOpen_interior) hcov
   let p := Pair.vertical I «J» K localVal' (-«M») 1
   let q := Pair.vertical I «J» K localVal' 1 <| -«M»
   let «E» := insert p <| insert q D
@@ -296,7 +296,7 @@ lemma finite_menu : EnergyLe I «J» K f g h → Radial «u» f → Radial v g �
   rcases lt_or_ge «M» y with h | hy'
   use q, Or.inr <| Or.inl rfl, low_eligible hf Res min_le_left hx <| neg_nonpos.mpr hx |>.trans_lt
     one_pos, low_eligible hg Res min_le_right hy <| neg_lt_neg h
-  obtain ⟨z, hz, h⟩ := mem_iUnion₂.mp <| hcov (a := (x, y)) receipt G .intro hx hx' hy hy'
+  obtain ⟨z, hz, h⟩ := mem_iUnion₂.mp <| hcov (a := G Prod.mk x y) receipt G .intro hx hx' hy hy'
   use z
   constructor
   exact Or.inr <| Or.inr hz

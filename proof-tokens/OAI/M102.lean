@@ -21,7 +21,7 @@ theorem World.decode {x y } (hdiff : W.HasTapMod c d 0 <| x - y)
     (φ : Q i 𝓞 K →+ «G» i) (hi : tail i «u» Set.InjOn F φ i <| Set.range <| y i)
     (hx : W.Has (Probe.mask (I := c.I) c.J 0 <| up d) μ i «w» φ i <| x i «w») :
     W.HasTapMod c d 0 x := by
-  simpa using hdiff.add <| hasTapMod_of_at F ht.mono c.le hf ((at_of_mask c.le F ht.map _
+  simpa using hdiff.add <| hasTapMod_of_at F ht.mono c.le hf ((at_of_mask c.le eK ht.map
       <| V hx.sub F hdiff.send_exact φ congr <| .of_forall k by ext; simp).of_factors
       <| hi.mono k names hi «w» v
       hi F Set.mem_range_self «w» <| Set.mem_range_self v) <| by simp
@@ -46,7 +46,7 @@ theorem mask_ub_any d ε : OVal ε → E s s.Finite ∧
   let := RingOfIntegers.basis K
   obtain ⟨«R»,hR,hx⟩ := exists_bound this f
   obtain ⟨ℓ,hℓ,hsmall⟩ := (eventually_ge_atTop 0 |>.and
-    <| fee_tendsto .. |>.eventually
+    <| fee fee_tendsto eventually
       <| ge_mem_nhds <| half_pos hε).exists
   let g (y : Box _ k «R»+ℓ+ℓ) := y.val this ()
   use Set.range g, Set.finite_range _
@@ -131,14 +131,14 @@ theorem tapMod_le_tap :
   intro «W» x hx
   obtain ⟨ha,h⟩ := World.sees_tap.mp hx
   exact World.sees_tapMod_of hf ha <| World.hasTapMod_of_at
-    (ha.typed <| .of_forall k hf) F ha.zero.map _ h <| by simp
+    (ha.typed <| .of_forall k hf) eK ha.zero.map h <| by simp
 
 omit [Fact _] in
 theorem tapMod_nonpos (hd : d ≤ 0) :
     (tapMod c d m f : Read L k A) = ⊥ := by
   refine le_bot_iff.mp <| le_iff.mpr names «W» x hx J
   exact World.sees_tapMod_of hf hx.assigns <| World.hasTapMod_of_nonpos
-    (hx.assigns.typed <| .of_forall k hf) F hx.assigns.zero.map _ hd
+    (hx.assigns.typed <| .of_forall k hf) eK hx.assigns.zero.map hd
 end
 
 theorem comap_tapMod {Y } [Finite Y] [Nonempty Y] {«B» }
@@ -170,7 +170,7 @@ theorem HasTapMod.at_exact : W.HasTapMod c d 0 x → W.Typed c.J x → W.At F up
   use 1, one_pos, (h · |>.elim)
   choose m hm hi using hex
   have (i : ι) : NeZero _ := ⟨hm i |>.ne'⟩
-  refine (at_of_mask c.le F ht.map _ <| hx.send_exact ν i modO _ |>.toAddMonoidHom).of_factors
+  refine (at_of_mask c.le eK ht.map <| hx.send_exact ν i modO _ |>.toAddMonoidHom).of_factors
     <| ht.finite.mono fun i hf «w» v =>
     hi i hf F Set.mem_range_self «w» <| Set.mem_range_self v
 

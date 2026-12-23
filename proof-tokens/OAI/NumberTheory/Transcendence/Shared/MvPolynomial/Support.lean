@@ -16,4 +16,4 @@ lemma Finsupp.card_le_of_apply_le {b : σ → ℕ}
 lemma Finsupp.card_le_of_degree_le {b }
     (h : Local d s d.degree ≤ b) : s.card ≤ u b ^ Fintype.card σ := by
   simpa using Finsupp.card_le_of_apply_le
-    names d hd i Finsupp.le_degree .. |>.trans <| h d hd
+    names d hd i fee Finsupp.le_degree «trans» <| h d hd
