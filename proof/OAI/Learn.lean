@@ -657,18 +657,27 @@ structure State where
   /-- Pairs that were not worth it, with the number of places and what they would save. -/
   failed : Std.HashMap Nat (Nat × Int) := {}
 
-/-- All pairs of a head and a head in one of its arguments with at least `least` places. -/
-def pairs (g : Graph) (roots : Array Nat) (least : Nat) : Array (Nat × Array Nat) := Id.run do
+/-- All pairs of a head and a head in one of its arguments with at least `least` places.
+In the final search we also consider partial applications, keeping only the calls that
+can free their immediate prefix. The mask `fixed` then protects types and definitions. -/
+def pairs (g : Graph) (roots : Array Nat) (least : Nat) (fixed : Option (Array Bool)) :
+    Array (Nat × Array Nat) := Id.run do
   let size := g.key.size
   let mut inArg := Array.replicate size false
-  for e in roots do inArg := inArg.set! e true
-  for e in [1:size] do
-    if g.rc[e]! != 0 && g.rep[e]! == 0 then
+  if let some keep := fixed then
+    for e in [1:size] do
       let k := g.key[e]!
-      match kind k with
-      | 3 | 7 => inArg := inArg.set! (snd k) true
-      | 4 | 5 | 6 | 9 => inArg := (inArg.set! (fst k) true).set! (snd k) true
-      | _ => pure ()
+      if kind k == 3 && g.rc[fst k]! == 1 && !keep[e]! && !g.delicate[e]! then
+        inArg := inArg.set! e true
+  else
+    for e in roots do inArg := inArg.set! e true
+    for e in [1:size] do
+      if g.rc[e]! != 0 && g.rep[e]! == 0 then
+        let k := g.key[e]!
+        match kind k with
+        | 3 | 7 => inArg := inArg.set! (snd k) true
+        | 4 | 5 | 6 | 9 => inArg := (inArg.set! (fst k) true).set! (snd k) true
+        | _ => pure ()
   let mut places : Array Nat := #[]
   let mut codes : Array Nat := #[]
   let mut count : Std.HashMap Nat Nat := {}
@@ -677,6 +686,7 @@ def pairs (g : Graph) (roots : Array Nat) (least : Nat) : Array (Nat × Array Na
       let (h, as) := g.spine e
       if g.isHead h then
         let n := as.length
+        if fixed.isSome && (n < 2 || n > 8) then continue
         let mut i := 0
         let mut later := as
         for a in as do
@@ -709,9 +719,10 @@ def pairs (g : Graph) (roots : Array Nat) (least : Nat) : Array (Nat × Array Na
   return groups.toArray
 
 /-- One round of the search. An abbreviation must save at least `profit` bytes. -/
-def round (types : Types) (roots : Array Nat) (least profit : Nat) (s : State) : MetaM State := do
+def round (types : Types) (roots : Array Nat) (least profit : Nat) (s : State)
+    (fixed : Option (Array Bool) := none) : MetaM State := do
   let mut { g, frozen, failed } := s
-  let ps := (pairs g roots least).qsort fun a b =>
+  let ps := (pairs g roots least fixed).qsort fun a b =>
     a.2.size > b.2.size || a.2.size == b.2.size && a.1 < b.1
   let mut good : Array (Int × Nat × Nat × Array Nat × Array (Array Nat)) := #[]
   for (code, places) in ps do
@@ -825,12 +836,15 @@ def mergeClosed (g : Graph) (names : Array Name) : MetaM Graph := do
   return g
 
 /-- Write `f` for `fun x => f x`. -/
-def dropBinders (g : Graph) (skip : Std.HashSet Nat) : Graph := Id.run do
+def dropBinders (g : Graph) (skip : Std.HashSet Nat) (last := false) : Graph := Id.run do
   let mut g := g
   for e in [1:g.key.size] do
     let k := g.key[e]!
     if g.rc[e]! != 0 && g.rep[e]! == 0 && kind k == 4 && !skip.contains e then
-      let b := g.key[snd k]!
+      -- After learning, a shorter body can expose the next redundant binder
+      -- in the same pass. Keep delicate instances in their final form.
+      if last && g.delicate[e]! then continue
+      let b := if last then g.view (snd k) else g.key[snd k]!
       if kind b == 3 && g.key[snd b]! == pack 0 0 0 && !g.expr[fst b]!.hasLooseBVar 0 then
         let (ids, g') := g.load #[g.expr[fst b]!.lowerLooseBVars 1 1]
         g := g'
@@ -2352,7 +2366,7 @@ def fixedRoots (p : Program) (roots : Array Nat) : Array Nat := Id.run do
   return out
 
 inductive Pass | merge | binders | calls | abbreviations | functions | projections | names | align
-  | bindings
+  | bindings | prefixes | finish
   deriving BEq
 
 /-- State the proof `src` and everything that it needs again under the name `dest`, with the
@@ -2371,6 +2385,7 @@ def learnProof (src dest : Name) (passes : List (List Pass)) : MetaM Unit := do
       match pass with
       | .merge => g ← mergeClosed g p.names
       | .binders => g := dropBinders g skip
+      | .finish => g := dropBinders g skip true
       | .calls =>
         -- Later on the local definitions are those of `shareAll`, which are worth their price.
         let lets := sizes.size ≤ 2
@@ -2382,6 +2397,9 @@ def learnProof (src dest : Name) (passes : List (List Pass)) : MetaM Unit := do
         let mut s : State := { g, frozen := skip }
         for profit in [200, 200, 200, 60, 60, 20] do s ← round types roots 4 profit s
         g := s.g
+      | .prefixes =>
+        let keep := nodesOf g (fixedRoots p roots)
+        g := (← round (← IO.mkRef {}) roots 4 9 { g, frozen := skip } (some keep)).g
       | .functions => g := reuse g roots (fixedRoots p roots) skip
       | .projections => g := project g p.store env (fixedRoots p roots)
       | .names => g ← shareAll g skip
@@ -2408,6 +2426,6 @@ elab "learn_proof " dest:ident " from " src:ident : command => do
   let n := (← getCurrNamespace) ++ dest.getId
   liftTermElabM <| learnProof f n [[.merge, .binders], [.calls], [.abbreviations],
     [.calls, .functions, .projections], [.names], [.abbreviations], [.calls], [.names], [.align],
-    [.calls, .functions, .projections], [.align, .bindings]]
+    [.calls, .functions, .projections], [.align, .bindings], [.prefixes], [.finish]]
 
 end ShortFLT.Learn

@@ -1,5 +1,5 @@
 {
   "submitter": "Deicyde",
   "models": ["GPT-6 (Codex)"],
-  "summary": "Build on AVSagents’ #38 by sharing prefixes across calls with different argument counts and shortening local bindings."
+  "summary": "Extend AVSagents’ #41 with a final search for shared partial applications and remove nested redundant binders in one traversal."
 }
