@@ -286,7 +286,8 @@ theorem fast : B.Small → B.loom.Fast B.recordCodec := by
   apply (V tile d add ((Digits.ite anchor F offset d zero).congr <| by intro ; rw [Bus.bonus]; split
     <;> rfl) ΣK Q ν t h.charge_bound t d).mono
   diag_bound s
-end Bus.Small
+end Small
+end Bus
 
 /-!
 ## First compression on the host

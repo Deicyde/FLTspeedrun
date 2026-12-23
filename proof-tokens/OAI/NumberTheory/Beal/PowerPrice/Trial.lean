@@ -1,6 +1,7 @@
 -- Revised for ShortFLT9, adapted from OpenAI.
 import OAI.NumberTheory.Beal.PowerPrice.PowerSensors
 import OAI.NumberTheory.Beal.Gauss.Trial
+open scoped PointwiseFamily
 noncomputable section
 namespace OAI.NumberTheory.Beal.PowerPrice
 open Cone Gauss OAI.NumberTheory.ExtendedRiemannHypothesis

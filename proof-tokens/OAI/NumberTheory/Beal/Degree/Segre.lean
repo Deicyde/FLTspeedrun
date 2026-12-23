@@ -1,5 +1,6 @@
 -- Revised for ShortFLT9, adapted from OpenAI.
 import OAI.NumberTheory.Beal.Degree.ExposedDeterminant
+open scoped PointwiseFamily
 noncomputable section
 namespace OAI.NumberTheory.Beal.Degree.Segre
 open OAI.Combinatorics Finset Real

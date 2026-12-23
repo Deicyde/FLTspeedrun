@@ -1,5 +1,6 @@
 -- Revised for ShortFLT9, adapted from OpenAI.
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.FlexTopology
+open scoped PointwiseFamily
 
 /-!
 ## Compactness of price sets

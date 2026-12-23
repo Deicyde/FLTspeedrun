@@ -1,6 +1,7 @@
 -- Revised for ShortFLT9, adapted from OpenAI.
 import OAI.NumberTheory.Beal.ProbeCalculus.ReadInterpolation
 import OAI.NumberTheory.Beal.ProbeCalculus.ProbeAngular
+open scoped PointwiseFamily
 noncomputable section
 namespace OAI.NumberTheory.Beal.ProbeCalculus
 open OAI.NumberTheory.Beal.Cone Filter

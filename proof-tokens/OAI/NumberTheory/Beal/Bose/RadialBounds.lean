@@ -2,6 +2,7 @@
 import OAI.NumberTheory.Beal.Bose
 import OAI.NumberTheory.Beal.Bose.Newton
 import OAI.NumberTheory.Beal.Bose.Angular
+open scoped PointwiseFamily
 
 noncomputable section
 

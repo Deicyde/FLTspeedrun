@@ -2,6 +2,7 @@
 import OAI.NumberTheory.Beal.Asymptotic.Iteration
 import OAI.NumberTheory.Beal.Cone
 import OAI.NumberTheory.Beal.ProbeCalculus.Partition
+open scoped PointwiseFamily
 noncomputable section
 namespace OAI.NumberTheory.Beal
 /- Use the implementation directly, with the cone laws already established. -/

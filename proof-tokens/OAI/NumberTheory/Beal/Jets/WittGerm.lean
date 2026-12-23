@@ -1,5 +1,6 @@
 -- Revised for ShortFLT9, adapted from OpenAI.
 import OAI.NumberTheory.Beal.Jets.LateGhost
+open scoped PointwiseFamily
 
 /-!
 # Witt vectors of germs to germs of truncated Witt vectors

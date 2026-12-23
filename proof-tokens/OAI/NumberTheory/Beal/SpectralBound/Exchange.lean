@@ -4,6 +4,7 @@ import OAI.NumberTheory.Beal.JetBounds.MarkerReadings
 import OAI.NumberTheory.Beal.ProbeCalculus.TapMatrix
 import OAI.NumberTheory.Beal.Packet.Bounds
 import OAI.NumberTheory.Beal.ProbeCalculus.Tuples
+open scoped PointwiseFamily
 noncomputable section
 /-!
 Real-valued cost increments, for ease of adding up deterministic bounds.

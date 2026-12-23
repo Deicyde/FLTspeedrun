@@ -1,5 +1,5 @@
 {
   "submitter": "Deicyde",
   "models": ["GPT-6 (Codex)"],
-  "summary": "Build on #31 by abbreviating pointwise assumptions and constant functions, grouping adjacent declarations and removing redundant scopes."
+  "summary": "Build on #31 with a scoped notation for indexed families, shorter constant functions and fewer scope and variable commands."
 }

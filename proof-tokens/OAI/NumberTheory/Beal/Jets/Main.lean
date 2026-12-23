@@ -9,8 +9,8 @@ section
 open Cone ProbeCalculus Profile Filter
 variable {ι «u»} {«L» : Series «u»} {I}
   {p} {b : Budget p}
-  {A «X» Y : ι → Type} [ΣK i Finite A] [ΣK i Nonempty A]
-variable [ΣK i Finite «X»] [ΣK i AddCommGroup «X»] [ΣK i Finite Y] [ΣK i AddCommGroup Y]
+  {A «X» Y : ι → Type} [Q i Finite F A i] [Q i Nonempty F A i]
+variable [Q i Finite F «X» i] [Q i AddCommGroup F «X» i] [Q i Finite F Y i] [Q i AddCommGroup F Y i]
 structure Tracks («P» : Strip b → BProbe «L» I «X»)  where
   ceil {t g} : g.Ceil t → V «P» g Ceil t
   sup {f g h} : (Q r OVal r → h r = max F f r F g r) → «P» h = «P» f ⊔ «P» g
@@ -89,7 +89,7 @@ lemma energy_strip (ha : OVal a) {g : Strip b} {«E» E' }
 
 namespace Project
 variable [Z.WindowLaws] {I «S»}
-  {Y : Z.ι → Type} [ΣK j CommRing Y] [ΣK j Finite Y]
+  {Y : Z.ι → Type} [Q j CommRing F Y j] [Q j Finite F Y j]
   {q : Q j S.X F Z.R j →+ Y j} («P» : Project «Z» b a «S» q)
 lemma tracks_win (ha : OVal a) {«F» : Strip b → BProbe ..}
     (h : Q g V «F» g raw = Z.win I «S» 0 (g <| ·/a)) : Tracks «F» where

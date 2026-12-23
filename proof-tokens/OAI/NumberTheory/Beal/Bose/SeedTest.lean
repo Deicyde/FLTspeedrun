@@ -1,6 +1,7 @@
 -- Revised for ShortFLT9, adapted from OpenAI.
 import OAI.NumberTheory.Beal.Bose.RadialBounds
 import OAI.NumberTheory.Beal.Bose.ResidueLabels
+open scoped PointwiseFamily
 
 noncomputable section
 

@@ -1,6 +1,7 @@
 -- Revised for ShortFLT9, adapted from OpenAI.
 import OAI.NumberTheory.Beal.JetBounds.Mark
 import OAI.NumberTheory.Beal.JetBounds.Taper
+open scoped PointwiseFamily
 noncomputable section
 namespace OAI.NumberTheory.Beal.Jets
 open ProbeCalculus Cone Filter NumberField ProbeCalculus.BProbe

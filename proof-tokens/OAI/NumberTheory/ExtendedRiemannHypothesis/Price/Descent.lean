@@ -2,6 +2,7 @@
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Sampling
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.FlexTopology
 import OAI.NumberTheory.Transcendence.Arith.Place.RelativeLemmas
+open scoped PointwiseFamily
 
 /-!
 # Global price, conditionally on the AH input

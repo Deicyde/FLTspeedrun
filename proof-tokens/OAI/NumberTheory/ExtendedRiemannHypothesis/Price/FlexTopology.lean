@@ -1,6 +1,7 @@
 -- Revised for ShortFLT9, adapted from OpenAI.
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Soft
 import OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Tensor
+open scoped PointwiseFamily
 noncomputable section
 /-!
 # Sum rules and labels

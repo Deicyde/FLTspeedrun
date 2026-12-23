@@ -2,6 +2,7 @@
 import OAI.NumberTheory.Beal.PowerPrice.Zoom
 import OAI.NumberTheory.Beal.ScaledModel.Rate
 import OAI.NumberTheory.Beal.Gauss.LocalModel
+open scoped PointwiseFamily
 noncomputable section
 namespace OAI.NumberTheory.Beal.PowerPrice
 open Gauss Cone Degree OAI.NumberTheory.Transcendence.Arith Finset Asymptotic Filter Real

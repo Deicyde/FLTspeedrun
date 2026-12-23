@@ -4,6 +4,7 @@ import OAI.NumberTheory.Beal.Profile.Shape
 import OAI.NumberTheory.Beal.Degree.PowerBody
 import OAI.NumberTheory.Beal.Degree.LegSum
 import OAI.NumberTheory.Beal.ProbeCalculus.ReadingLaws
+open scoped PointwiseFamily
 
 noncomputable section
 

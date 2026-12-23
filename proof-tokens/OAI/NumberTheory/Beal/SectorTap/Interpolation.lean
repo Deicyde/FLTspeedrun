@@ -1,5 +1,6 @@
 -- Revised for ShortFLT9, adapted from OpenAI.
 import OAI.NumberTheory.Beal.SectorTap.Basic
+open scoped PointwiseFamily
 
 namespace OAI.NumberTheory.Beal.ProbeCalculus.Read
 open Cone Filter NumberField

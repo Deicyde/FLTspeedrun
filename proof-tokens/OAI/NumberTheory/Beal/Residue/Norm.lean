@@ -24,7 +24,7 @@ theorem norm_le x (σ : K →+* ℂ)
   simpa [mul_comm] using mul_le_mul_of_nonneg_left F hx i <| norm_nonneg _
   exact mul_le_mul_of_nonneg_right
     (Finset.single_le_sum (f := fun τ : K →+* ℂ => S i ‖τ <| b i‖)
-      k k by positivity F Finset.mem_univ σ) hM
+      μ _ _ by positivity F Finset.mem_univ σ) hM
 end
 
 theorem norm_rep_le {n } [NeZero n] (b : Basis ι ..) (x : ModO K n) (σ : K →+* ℂ) :

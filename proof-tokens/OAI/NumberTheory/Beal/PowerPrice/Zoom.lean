@@ -4,6 +4,7 @@ import OAI.NumberTheory.Transcendence.Arith.Place.Value
 import OAI.NumberTheory.Beal.Gauss.Mirror
 import OAI.NumberTheory.Beal.PowerPrice.Torus
 import OAI.NumberTheory.Beal.Asymptotic
+open scoped PointwiseFamily
 noncomputable section
 namespace OAI.NumberTheory.Beal.PowerPrice.Rig
 open Cone

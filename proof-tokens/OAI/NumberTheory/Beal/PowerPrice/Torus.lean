@@ -1,6 +1,7 @@
 -- Revised for ShortFLT9, adapted from OpenAI.
 import OAI.NumberTheory.Beal.PowerPrice.Trial
 import OAI.NumberTheory.Beal.PowerPrice.Penalty
+open scoped PointwiseFamily
 noncomputable section
 namespace OAI.NumberTheory.Beal.PowerPrice
 open Real Finset

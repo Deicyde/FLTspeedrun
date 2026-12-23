@@ -7,14 +7,14 @@ open scoped Classical
 variable {ι «u»} {L : Series «u»}
   {«X» Y «Z» : ι → Type}
   {A : Q i Env F «X» i} {«B» : Q i Env F Y i}
-  {«C» : ι → Type} [ΣK i Finite «C»] [ΣK i Nonempty «C»]
+  {«C» : ι → Type} [Q i Finite F «C» i] [Q i Nonempty F «C» i]
 variable {I «J»}
   {«W» : World L} {a b : Plane} {s t}
   {x x' : W.Val «X»} {y : W.Val Y}
 open Saturation
 namespace World
 theorem adm_const («W» : World L) (f : Q i «X» i) : W.Adm μ i _ f i :=
-  .of_forall k .of_forall k k rfl
+  .of_forall k .of_forall μ _ _ rfl
 section
 variable (hx : W.Adm x)
 include hx
@@ -141,13 +141,13 @@ structure Transition (c d : Chart L) where
 
 theorem transition (h : c ≤ d) : Nonempty <| Transition c d := by
   induction h with
-  | refl => use k id, k k rfl, Ctx.ext_refl _, k k Iff.rfl
+  | refl => use k id, μ _ _ rfl, Ctx.ext_refl _, μ _ _ Iff.rfl
   | @«tail» d e _ h ih =>
     obtain ⟨g⟩ := ih
     obtain ⟨«k»⟩ := (by
       rcases h with h | f
-      exact ⟨_, h.map, h.ctx.ext, k k h.ctx.supplies⟩
-      use k Prod.fst, k k rfl, Ctx.att_ext .., k k f.supplies.att : Nonempty <|
+      exact ⟨_, h.map, h.ctx.ext, μ _ _ h.ctx.supplies⟩
+      use k Prod.fst, μ _ _ rfl, Ctx.att_ext .., μ _ _ f.supplies.att : Nonempty <|
         Transition ..)
     refine ⟨_, μ i ω J, g.ext.trans k.ext, J⟩
     rw [k.map, g.map]
@@ -184,7 +184,7 @@ theorem lift_at (h : W.ctx c |>.At s x) : W.AtSeq s <| c.lift x := by
 end
 
 section
-variable [ΣK i Finite «X»] [ΣK i AddCommGroup «X»] {«P»}
+variable [Q i Finite F «X» i] [Q i AddCommGroup F «X» i] {«P»}
 theorem ctx_supplies : V W.ctx c Supplies «P» x ↔ c.ctx.Supplies (P.shift <| -W.offset) x := by
   rw [← Ctx.supplies_shift , ctx, Ctx.shift_shift, add_neg_cancel, Ctx.shift_zero]
 
@@ -211,8 +211,8 @@ theorem generic_assigns (h : Γ.Assigns A x) :
       lift_at («W» := ofCtx Γ)  le_rfl <| by rw [ctx_ofCtx]; exact h.2⟩
 
 theorem generic_supplies [Q i Finite <| «X» i] [Q i AddCommGroup <| «X» i] {«P» } :
-    V ofCtx Γ Supplies «P» (μ i ω x i <| generic Γ i ω) ↔ Γ.Supplies «P» x :=
-  lift_supplies («W» := ofCtx Γ) (x := x) le_rfl |>.trans <| by rw [ctx_ofCtx]
+    V ofCtx Γ Supplies «P» (μ i ω x i <| generic Γ i ω) ↔ Γ.Supplies «P» x := by
+  exact lift_supplies («W» := ofCtx Γ) (x := x) le_rfl |>.trans <| by rw [ctx_ofCtx]
 end
 
 /-! ### Assignments and temperature -/
@@ -307,8 +307,9 @@ theorem free_sum {κ : Type} [Fintype κ] {b : κ → Q i Body ..} :
   use ν h ⟨h.1, (⟨h.1,h.2 ·⟩)⟩, ν h ⟨h.1, (h.2 · |>.2)⟩
 end
 
-variable [ΣK i Finite «X»] [ΣK i AddCommGroup «X»] [ΣK i Finite Y] [ΣK i AddCommGroup Y]
-  {«P» «Q»}
+variable [Q i Finite F «X» i] [Q i AddCommGroup F «X» i]
+variable [Q i Finite F Y i] [Q i AddCommGroup F Y i]
+variable {«P» «Q»}
 section
 variable (h : W.Supplies «P» x)
 include h in

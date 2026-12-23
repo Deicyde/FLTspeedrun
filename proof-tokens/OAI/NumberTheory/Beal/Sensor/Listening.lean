@@ -2,6 +2,7 @@
 import OAI.NumberTheory.Beal.ProbeCalculus.Raise
 import OAI.NumberTheory.Beal.Sensor.Multiplexing
 import OAI.NumberTheory.Beal.Profile.Existence
+open scoped PointwiseFamily
 
 /-!
 # Listening lemmas

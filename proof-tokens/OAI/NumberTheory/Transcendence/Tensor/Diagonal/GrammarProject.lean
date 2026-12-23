@@ -1,5 +1,6 @@
 -- Revised for ShortFLT9, adapted from OpenAI.
 import OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarSpec
+open scoped PointwiseFamily
 
 /-!
 # Projections of soup languages

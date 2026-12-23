@@ -2,6 +2,7 @@
 import OAI.NumberTheory.Beal.Profile.Definitions
 import OAI.NumberTheory.Beal.ScaledModel.Val
 import OAI.NumberTheory.Beal.Profile.Saturation
+open scoped PointwiseFamily
 noncomputable section
 namespace OAI.NumberTheory.Beal
 /-- Profile rules are derived directly from Bose, uniformly in the scaled model. -/
