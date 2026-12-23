@@ -49,10 +49,10 @@ lemma drop {«u» v}: «u»+v ≤ «k» → «u»*q.horiz potential + v*q.vert p
     potential e = C e.tgt e.src * C N C e.tgt T e.src ℤ
   rw [potential, Nat.cast_mul, Nat.cast_sub <| Nat.sub_le .. |>.trans e.lt.le, Nat.cast_sub e.le]
   intro h
-  have hab := q.ab
-  have hbc := q.bc
-  have hcd := q.cd
-  have hn := q.bound
+  have := q.ab
+  have := q.bc
+  have := q.cd
+  have := q.bound
   have vert : q.vert potential < q.cross potential
   rw [← Int.ofNat_lt]
   simp only [Quad.vert, cross, Nat.cast_add, auxLemma, e23, e14, e13, e24]
@@ -173,9 +173,9 @@ theorem child {«C» } : «k» ≤ «w» → P.Small «C» → ∃ «Q» : Polyg
   rfl
   refine ⟨.«mk» _ «W» _ <| by
     obtain ⟨ha,hb,hc,hd⟩ := spt.aux_local t
-    have hg : Separable ν z P.g <| spt.fst t z :=
+    have : Separable ν z P.g <| spt.fst t z :=
       names «S» x y P.sep «S» Res spt.fst <| spt.fst ..
-    exact hg.mul <| (spt.lift t spt.la |>.pair ha |>.post ν r t.t₁ r.1 r.2.1
+    exact this.mul <| (spt.lift t spt.la |>.pair ha |>.post ν r t.t₁ r.1 r.2.1
         r.2.2).separable.mul
       (X spt.lift t spt.lb pair hb |>.post ν r t.t₂ r.1 r.2.1 r.2.2).separable |>.mul
           (V X spt.lift t spt.lc pair hc post ν r t.t₃ r.1 r.2.1 r.2.2).separable |>.mul
@@ -257,7 +257,7 @@ theorem eventually_exp a b D : OVal D → tail «w» atTop a*«w»+b ≤ eK  cap
 theorem div_lower «w» D : OVal D → D ≤ «w» → «w» ≤ 2*D*cap «w» D := by
   intro hD hw
   rw [mul_assoc,mul_comm D]
-  have h : D ≤ «w»/D*D := Nat.le_mul_of_pos_left _ <| Nat.div_pos hw hD
+  have : D ≤ «w»/D*D := Nat.le_mul_of_pos_left _ <| Nat.div_pos hw hD
   have := Nat.lt_div_mul_add (a := «w») hD
   omega
 
@@ -291,7 +291,7 @@ theorem depth_lemma N «J»
     have hk : «k» ≤ «w» := Nat.div_le_self ..
     by_cases plan : Noncrossing <| P.web.Fat «k»
     rw [add_mul] at grows
-    have gd : «w»/D ≤ «w» := Nat.div_le_self ..
+    have : «w»/D ≤ «w» := Nat.div_le_self ..
     refine ⟨Unit, inferInstance, _, by simpa using one_le_pow₀ <| by decide, k hP.thin
       F X Nat.mul_le_mul_right «k» hN trans Res Nat.mul_div_le hs hsN (grows.trans <|
         Nat.pow_le_pow_right (by decide) <| by omega) plan,
@@ -321,10 +321,10 @@ theorem depth_lemma N «J»
     simp
     apply Nat.mul_le_mul_right _ hr |>.trans
     rw [← pow_add]
-    let localVal'' := «k»/M D 2
-    have kd : localVal'' ≤ «w»/M D 2 := Nat.div_le_div_right hk
+    let := «k»/M D 2
+    have kd : this ≤ «w»/M D 2 := Nat.div_le_div_right hk
     apply Nat.pow_le_pow_right <| by decide
-    change localVal''+_ ≤ _
+    change this+_ ≤ _
     rw [← Nat.div_div_eq_div_mul «w»] at kd ⊢
     omega
     grind
@@ -355,9 +355,9 @@ theorem depth_lemma N «J»
     rw [show «R»*«k» = localVal*M M 2 «J»  «k» from mul_assoc ..]
     exact le_trans (le_of_eq <| by ring) <| Nat.mul_le_mul_left _ <| div_lower «w» «J» hJ ge
     intro i
-    have h := htest i f hf (zero ⟨i,·⟩)
-    simp_rw [eq] at h
-    exact pull _ |>.trans h
+    have := htest i f hf (zero ⟨i,·⟩)
+    simp_rw [eq] at this
+    exact pull _ |>.trans this
 
 theorem straighten N «C» :
     E «B» Q A tail «w» atTop Q s OVal s → s ≤ N →

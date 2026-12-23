@@ -294,9 +294,9 @@ theorem noises_ub {f } (hf : Q «u» Radial 0 <| f «u») :
   refine Read.UB.comap (.of_forall fun _ _ _ _ h => h «u») J
   have h := Probe.ub_raise_read (L.win «u».2.2.val .id 0 <| R.ear «u» <| f «u») F .tap 0
     (etype (f := R.noise)) <| R.level_nonneg «u»
-  have hr := R.radial_ear «u» <| hf «u»
+  have := R.radial_ear «u» <| hf «u»
   rwa [Probe.read_tap etype, Read.tap_zero,
-    Probe.defect_tap_right <| L.tap_le_win_zero hr, Probe.cap_zero, P len_win hr] at h
+    Probe.defect_tap_right <| L.tap_le_win_zero this, Probe.cap_zero, P len_win this] at h
 
 end -- NoiseCost
 
@@ -323,12 +323,12 @@ theorem cost_lower [Bose] :
     rw [Read.cost_raise _ <| R.level_nonneg «u», Read.cost_bot, zero_add,
       Read.cost_raise _ <| R.level_nonneg «u», add_comm]
     apply add_le_add _ le_rfl
-    have hr := R.radial_ear «u» <| R.radial_win «u»
-    rw [← P len_win hr, noiseRead]
+    have := R.radial_ear «u» <| R.radial_win «u»
+    rw [← P len_win this, noiseRead]
     rcases «u» with ⟨i,j,a⟩
     have hc  := R.ok.curve i a
     have hpos := add_pos_of_pos_of_nonneg hc.Q <| hc.slope j
-    rw [L.win_congr hr W Radial.hinge 0 _ hpos μ _ h hc.listen_full h j]
+    rw [L.win_congr this W Radial.hinge 0 _ hpos μ _ h hc.listen_full h j]
     exact L.win_seed R.scale _ R.σ _ hpos : V R.noises R.winMode cost = R.noiseBase.cost
         + R.space R.winMode)]
   exact R.padded_lower.trans ((R.noises_ub R.radial_extra |>.comap

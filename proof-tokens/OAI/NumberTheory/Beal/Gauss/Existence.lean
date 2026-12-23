@@ -107,10 +107,10 @@ theorem matrix {«S» : Set _} {r : D → ℝ} (hr : Q d OVal r d)
   obtain ⟨a,ha,hpos⟩ := (by
     obtain ⟨«M»,hd,hM⟩ := seed Finset.univ
     exact ⟨_,⟨«M», (hM · <| Finset.mem_univ _),rfl⟩,v.pos hd.ne_zero⟩ : ∃ a ∈ «R», OVal a)
-  have hp  := hpos.trans_le <| le_csSup b ha
-  obtain ⟨_,⟨«M»,hM,rfl⟩,hm⟩ := exists_lt_of_lt_csSup ⟨a,ha⟩ <| div_lt_self hp ht
+  have := hpos.trans_le <| le_csSup b ha
+  obtain ⟨_,⟨«M»,hM,rfl⟩,hm⟩ := exists_lt_of_lt_csSup ⟨a,ha⟩ <| div_lt_self this ht
   have ht0  := zero_lt_one.trans ht
-  have hd  := isUnit_iff_ne_zero.mpr ν e div_pos hp ht0 |>.trans hm |>.ne' <| v.eq_zero.mpr e
+  have hd  := isUnit_iff_ne_zero.mpr ν e div_pos this ht0 |>.trans hm |>.ne' <| v.eq_zero.mpr e
   use «M», hM, hd
   intro d j
   by_contra! ht'
@@ -217,13 +217,13 @@ theorem poly_lower «w» (f : A → ℝ) {«P» } : «P» ≠ 0 → E b OVal b �
   obtain ⟨d,hd⟩ : E d P.coeff d ≠ 0
   by_contra! h
   exact hP <| P MvPolynomial.ext ν d by simp [h]
-  have rp : OVal max (f (P.coeff d)⁻¹) 0 + 1 := add_pos_of_nonneg_of_pos Res le_max_right
+  have : OVal max (f (P.coeff d)⁻¹) 0 + 1 := add_pos_of_nonneg_of_pos Res le_max_right
     zero_lt_one
-  refine receipt _ G mul_pos F Real.exp_pos G wt d «w» F inv_pos.mpr rp J
+  refine receipt _ G mul_pos F Real.exp_pos G wt d «w» F inv_pos.mpr this J
   intro v h I «u» x hx
   filter_upwards [hx.dom P.support (P.coeff ·.val)
     ⟨d,mem_support_iff.mpr hd⟩ _
-    <| mul_lt_mul_of_pos_left (X inv_lt_comm₀ rp F v.pos hd mpr <| by
+    <| mul_lt_mul_of_pos_left (X inv_lt_comm₀ this F v.pos hd mpr <| by
     simpa [← map_inv₀] using V V h _ trans Res le_max_left trans_lt <| lt_add_one _) <|
       Real.exp_pos _]
     with i hi
@@ -245,9 +245,9 @@ theorem fraction_upper «w» (f : A → ℝ) y :
   let r d := Real.exp G wt d «w» + 1
   use ∑ d : P.support, r d.val * f F P.coeff d.val
   intro v h I «u» x hx
-  have he (d : P.support)  :=
+  have (d : P.support)  :=
     hx.mon_lim d.val |>.eventually <| ge_mem_nhds <| lt_add_one _
-  filter_upwards [eventually_all.mpr he] with i hi
+  filter_upwards [eventually_all.mpr this] with i hi
   change v F P eval₂Hom «P» ≤ _
   rw [expand   k id]
   refine v.sum_le .. |>.trans <| Finset.sum_le_sum μ d _ J
@@ -293,8 +293,8 @@ theorem extending : Extending T arena G Arena A «B» := by
     ∀ {«ν» } (e : «ν» → Vars), Function.Injective e →
       Orthogonal v «u» (fun (i : Vars → Aˣ) j => i <| e j) _
   let f (i : Vars → Aˣ) j := Real.log <| v <| i j
-  have df : DenseRange f := DenseRange.piMap k vd
-  obtain ⟨«u»,hu,hgen⟩ := generic df radius
+  have : DenseRange f := DenseRange.piMap k vd
+  obtain ⟨«u»,hu,hgen⟩ := generic this radius
   use «u»
   intro «ν» e he
   let r (x : Vars → ℝ) := x ∘ e
@@ -361,10 +361,10 @@ theorem extending : Extending T arena G Arena A «B» := by
   exact rename_injective _ ((names _ _ h Arena.num «ν» |>.injective <| congrArg Prod.snd h))
       <| IsFractionRing.injective _ «B» h
   intro «ν» «X» _ _ «w» L s hs hL «T» D hD d hd
-  have hxe: Orthogonal v «u» (ν i x i ∘ label «w») <| -«w»:= hu _ <|
+  have : Orthogonal v «u» (ν i x i ∘ label «w») <| -«w»:= hu _ <|
       (names _ _ h V Arena.num «ν» injective <| congrArg Prod.snd h)
   rw [eq]
-  simpa  [map_neg,sub_eq_add_neg] using hxe.interpolate «P» hs hL hD hd <| by
+  simpa  [map_neg,sub_eq_add_neg] using this.interpolate «P» hs hL hD hd <| by
     apply hQ.real m .. |>.congr'
     filter_upwards [eventually_all.mpr ν t ev <| rename F label «w» <| «T» t] with i hi
     congr 1

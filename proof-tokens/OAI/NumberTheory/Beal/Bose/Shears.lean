@@ -133,10 +133,10 @@ theorem presents_of_le (hu : L.av «u» ≤ 1) {x : «E» → S.X F L.S i} : wei
 
 theorem weighted_sub_le (hu : L.av «u» ≤ 1) (x y : «E» → S.X F L.S i) :
     weighted «S» «u» (ν e x e - y e) ≤ weighted «S» «u» x + weighted «S» «u» y := by
-  have h := closed_weighted «S» «u» x |>.add <| closed_weighted «S» «u» y
-  obtain ⟨x', hx⟩ := presents_of_le «S» h hu <| Leg.le_add_left ..
-  obtain ⟨y', hy⟩ := presents_of_le «S» h hu <| Leg.le_add_right ..
-  apply le_of_presents «S» h <| x' - y'
+  have := closed_weighted «S» «u» x |>.add <| closed_weighted «S» «u» y
+  obtain ⟨x', hx⟩ := presents_of_le «S» this hu <| Leg.le_add_left ..
+  obtain ⟨y', hy⟩ := presents_of_le «S» this hu <| Leg.le_add_right ..
+  apply le_of_presents «S» this <| x' - y'
   intro e
   rw [map_sub, hx e, hy e, map_sub, map_sub]
 
@@ -144,9 +144,9 @@ variable {m n}
 variable {«S» «T»} in
 theorem weighted_unary_le (g : Shape.Unary m n ..) (hu : L.av «u» ≤ 1) (x : «E» → S.X F L.S i) :
     weighted «T» («u» ^ n) (g.f <| x ·) ≤ weighted «S» («u» ^ m) x := by
-  have h := closed_weighted «S» («u» ^ m) x
-  obtain ⟨x', hx⟩ := presents_of_le «S» h G L.int.pow_mem hu m le_rfl
-  apply le_of_presents «T» h _
+  have := closed_weighted «S» («u» ^ m) x
+  obtain ⟨x', hx⟩ := presents_of_le «S» this G L.int.pow_mem hu m le_rfl
+  apply le_of_presents «T» this _
   intro e
   rw [g.map_f, hx e, g.f_scale, g.map_f]
 
@@ -154,10 +154,10 @@ variable {«S» «T» «V»} in
 theorem weighted_bilin_le (g : Shape.Bilin ..)
     (hu : L.av «u» ≤ 1) (hv : L.av v ≤ 1) x (y : «E» → T.X F L.S i) :
     weighted «V» M «u» v (ν e g.f F x e <| y e) ≤ weighted «S» «u» x + weighted «T» v y := by
-  have h := closed_weighted «S» «u» x |>.add <| closed_weighted «T» v y
-  obtain ⟨x', hx⟩ := presents_of_le «S» h hu <| Leg.le_add_left ..
-  obtain ⟨y', hy⟩ := presents_of_le «T» h hv <| Leg.le_add_right ..
-  apply le_of_presents «V» h _
+  have := closed_weighted «S» «u» x |>.add <| closed_weighted «T» v y
+  obtain ⟨x', hx⟩ := presents_of_le «S» this hu <| Leg.le_add_left ..
+  obtain ⟨y', hy⟩ := presents_of_le «T» this hv <| Leg.le_add_right ..
+  apply le_of_presents «V» this _
   intro e
   rw [g.map_f, hx e, hy e, g.scale_l, g.scale_r, g.map_f, V.scale_mul_apply]
 
@@ -296,9 +296,9 @@ theorem realizes_tap_query (hs : Z s) (hu : L.av «u» = Real.exp (-s))
       trans_eq Res Body.tap_add_self
       <| le_add_of_nonneg_right <| Body.nonneg _,
     ← weighted_congr «S» localVal <| av_scl .. |>.trans hu.symm]
-  let localVal' := select «S» ∘ f i
+  let := select «S» ∘ f i
   have hs' z «w» h :
-      localVal' z = localVal' «w» := congrArg F select «S» <| P hvf h
+      this z = this «w» := congrArg F select «S» <| P hvf h
   have heq z : S.map _ _ = S.map _ G x i z :=
     π_select .. |>.trans V hi _ symm
   use change_lift localVal heq hs' hvi .. |>.mono hfee.le, change_lift localVal

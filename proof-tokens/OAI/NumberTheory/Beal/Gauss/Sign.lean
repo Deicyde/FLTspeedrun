@@ -32,9 +32,9 @@ theorem real_tpow (hT : «T» ≠ 0) n : p.real F L.pow n G tpow «T» n = n * p
 
 theorem real_smul {c } : c ≠ 0 → «T» ≠ 0 → p.real L (c • «T») = Real.log F v c + p.real L «T» := by
   intro hc hT
-  have h := p.val_smul L c «T»
+  have := p.val_smul L c «T»
   rwa [p.val_eq_real _ <| smul_ne_zero hc hT, p.val_eq_real _ hT,
-    logBot, ite_eq_right <| v.eq_zero.not.mpr hc, ← WithBot.coe_add, WithBot.coe_eq_coe] at h
+    logBot, ite_eq_right <| v.eq_zero.not.mpr hc, ← WithBot.coe_add, WithBot.coe_eq_coe] at this
 
 theorem tendsto_log_linear d (h : Z d) :
     Tendsto (fun n : ℕ => Real.log u M n d / n) atTop <| 𝓝 0 := by
@@ -48,9 +48,9 @@ theorem tendsto_log_linear d (h : Z d) :
 /-- Regularization: an inequality up to sublinear (here logarithmic) error. -/
 theorem le_of_power {a b d } (hd : Z d) c
     (h : ∀ n : ℕ, OVal n → n * a ≤ n * b + c * Real.log u M n d) : a ≤ b := by
-  have h' := tendsto_const_nhds (x := b) |>.add <| tendsto_log_linear d hd |>.const_mul c
-  simp at h'
-  apply ge_of_tendsto h'
+  have := tendsto_const_nhds (x := b) |>.add <| tendsto_log_linear d hd |>.const_mul c
+  simp at this
+  apply ge_of_tendsto this
   filter_upwards [eventually_gt_atTop 0] with n hn
   apply le_of_mul_le_mul_left _ <| Nat.cast_pos  |>.mpr hn
   apply h n hn |>.trans
@@ -135,26 +135,26 @@ theorem extract_eval (p : PriceAt «B») e z
   rw [Finset.sum_apply]
   exact expand F hD x ..
   rw [eval_pow] at dec
-  have hnz := tpow_ne_zero hne n
-  rw [dec] at hnz
-  obtain ⟨d,hne',h⟩ := p.price.exists_term_real hs hL' hnz
-  have hd : e ∘ coeff _ d.val ≠ 0 := ν h by
+  have := tpow_ne_zero hne n
+  rw [dec] at this
+  obtain ⟨d,hne',h⟩ := p.price.exists_term_real hs hL' this
+  have : e ∘ coeff _ d.val ≠ 0 := ν h by
     apply hne'
     rw [h, smul_zero]
   rw [← dec, P real_tpow hne, P real_smul ν h by
     apply hne'
-    rw [h, zero_smul] hd, Fintype.card_coe,
+    rw [h, zero_smul] this, Fintype.card_coe,
     mon_radius  («w» := -«w») hz, Real.log_exp, map_neg, ← sub_eq_neg_add] at h
   have hcoeff : coeff _ d.val ≠ 0 := ν hh by
-    apply hd
+    apply this
     rw [hh]; funext; exact map_zero _
   use n, d, .«mk» hn hcoeff J, h.trans <| by gcongr
   intro B' _ a q hg w'
-  have h' := hg.lower w' hs hL' hD hcoeff
+  have := hg.lower w' hs hL' hD hcoeff
   rw [eval_pow, P real_tpow <| eval_ne F hg.inj w' ν h by
     apply hne
-    rw [h]; funext; exact map_zero _] at h'
-  exact h'.trans <| add_le_add le_rfl hsmall
+    rw [h]; funext; exact map_zero _] at this
+  exact this.trans <| add_le_add le_rfl hsmall
 
 variable {a b : Arena A «B»} {p q }
 section
@@ -184,9 +184,9 @@ theorem Good.scale (h : Good a p) {g } (hg : OVal g) : Good F a.scale g <| p.sca
   lower := by
     classical
     intro «ν» «X» _ _ «w» L s hs hL «P» D hD d hd
-    have h' := h.lower (g • «w») F hs.image _ (by
+    have := h.lower (g • «w») F hs.image _ (by
       simpa   using Set.image_mono hL : V L.map _ supp ⊆ (s.image (g • ·) : Set Plane)) hD hd
-    rw [map_smul, width_scale _ hg.le] at h'
+    rw [map_smul, width_scale _ hg.le] at this
     rw [PriceAt.scale_real, PriceAt.scale_real]
     apply le_of_mul_le_mul_left _ hg
     rwa [mul_sub, mul_inv_cancel_left₀ hg.ne', mul_add, mul_inv_cancel_left₀ hg.ne',
@@ -270,8 +270,8 @@ theorem cauchy_aux [Fintype «X»] r d s (hd : d ∈ s)
   let z : «ν» → ℂ := (Real.exp <| r ·)
   have hz j : ‖z j‖ = Real.exp F r j
   simp [z]
-  have nz : ‖mon d z‖ = Real.exp _ := mon_radius (f := normHom) (x := z) hz d
-  simpa [nz, Finset.mul_sum] using h z hz
+  have : ‖mon d z‖ = Real.exp _ := mon_radius (f := normHom) (x := z) hz d
+  simpa [this, Finset.mul_sum] using h z hz
 
 variable [Fintype «X»]
 def anorm (σ : A →+* ℂ) z («P» : «X» → MvPolynomial «ν» A) :=
@@ -435,8 +435,8 @@ theorem pf_poly [Finite «ν»] : «P» ≠ 0 → (Q x «P» x ∈ intPoly ..) �
       rw [expand <| hs x, ← Finset.sum_attach s]
       rfl) (names v t _ hs.bdd_real .. |>.sub <| .const _) <| hs.bounded_poly _
   intro p hp «w»
-  have h' := e.le hp «w»
-  dsimp only [System.monProf, System.polyProf, poly, Arena.eval] at h' ⊢
+  have := e.le hp «w»
+  dsimp only [System.monProf, System.polyProf, poly, Arena.eval] at this ⊢
   linarith
 end Core
 

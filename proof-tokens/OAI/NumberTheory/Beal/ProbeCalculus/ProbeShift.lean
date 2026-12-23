@@ -72,9 +72,9 @@ theorem defect_tapSeq a b :
   rw [← mk_tap a, defect_mk_tap, Ctx.inc_tap]
   refine congrArg _ <| funext ν i J
   simp  [ Raw.naked]
-  have hp := Body.taps_union F L.lab i {a i} {b i} (id : «X» i → «X» i)
-  simp at hp
-  rw [add_comm, ← hp, P Costs.cost_atom _ <| Finset.insert_nonempty ..,
+  have := Body.taps_union F L.lab i {a i} {b i} (id : «X» i → «X» i)
+  simp at this
+  rw [add_comm, ← this, P Costs.cost_atom _ <| Finset.insert_nonempty ..,
     Costs.drift_tap, drift_atom <| L.lab i, ← sub_mul, Sector.w_pair_sub,
     Sector.w_pair]
   simp
@@ -197,10 +197,10 @@ end Probe
 namespace Raw
 /-- Data at one index suffice for this pointwise representative of defect. -/
 def defectAt (I : Sector) («P» «Q» : Raw L «X») (i : ι)  :=
-  let A := Env.atom I _ |>.prod <| Q.B i
+  let := Env.atom I _ |>.prod <| Q.B i
   (V Q.b i comap Prod.fst + V P.b i comap
-    fun z : («X» i × Q.Y i) × P.Y i => (z.1.1,z.2)).cost w A.prod P.B i -
-    V Q.b i cost A - (P.b i |>.comap ν y (0,y)).cost F P.B i
+    fun z : («X» i × Q.Y i) × P.Y i => (z.1.1,z.2)).cost w this.prod P.B i -
+    V Q.b i cost this - (P.b i |>.comap ν y (0,y)).cost F P.B i
 end Raw
 
 namespace Probe
@@ -279,10 +279,10 @@ theorem exists_limit (hu : ∃ n : ι → ℕ, Tendsto n «u» atTop) («F» : �
   let «G» n := «F» n |>.rep
   choose N hN using h
   have hpair {ε } he {m «k» } (hm : N ε he ≤ m) (hk : N ε he ≤ «k»)  := by
-    have hh : X «mk» I F «G» m defect G «mk» I F «G» «k» ≤ Asymptotic.const «u» ε
+    have : X «mk» I F «G» m defect G «mk» I F «G» «k» ≤ Asymptotic.const «u» ε
     simpa [«G»] using hN ε he m hm «k» hk
-    rw [defect_eq_mk] at hh
-    exact Asymptotic.mk_le.mp hh ε he
+    rw [defect_eq_mk] at this
+    exact Asymptotic.mk_le.mp this ε he
   let p (z : ℚ × ℕ) «k» i :=
     Q hq Good («G» «k» |>.b i) z.1 ∧
       (N z.1 hq ≤ z.2 →
@@ -310,6 +310,6 @@ theorem exists_limit (hu : ∃ n : ι → ℕ, Tendsto n «u» atTop) («F» : �
   linarith
   filter_upwards [eventually_ge_atTop <| N q hq] with m hm
   rw [← (mk_rep _ : «mk» .. = «F» m), Close, defect_eq_mk, defect_eq_mk]
-  have hb := hk (q,m)
-  use Asymptotic.mk_mono <| hb.mono μ _ hi (hi hq |>.2 hm).1.trans h2, Asymptotic.mk_mono <|
-    hb.mono μ _ hi (hi hq |>.2 hm).2.trans h2
+  have := hk (q,m)
+  use Asymptotic.mk_mono <| this.mono μ _ hi (hi hq |>.2 hm).1.trans h2, Asymptotic.mk_mono <|
+    this.mono μ _ hi (hi hq |>.2 hm).2.trans h2

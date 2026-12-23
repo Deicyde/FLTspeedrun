@@ -104,10 +104,10 @@ theorem Splits.joint (s : Finset «M») (ht : t ∈ Set.Icc 0 1) {p q z } : (Q i
       simpa  [update_of_ne h] using hz j
       grind
       have rp := rest <| p i
-      have rq := rest <| q i
-      simp at rp rq
+      have := rest <| q i
+      simp at rp this
       linarith  [single splitter dsymm hf ht <| hz i,
-        mul_le_mul_of_nonneg_left rp ht', mul_le_mul_of_nonneg_left rq ht.1]
+        mul_le_mul_of_nonneg_left rp ht', mul_le_mul_of_nonneg_left this ht.1]
     | succ n hn =>
       have hu : «u» n ≤ localVal'' * t := mul_le_of_le_one_right G mul_nonneg ht' ht.1
         <| pow_le_one₀ (by norm_num) <| by norm_num
@@ -122,12 +122,12 @@ theorem Splits.joint (s : Finset «M») (ht : t ∈ Set.Icc 0 1) {p q z } : (Q i
       obtain ⟨g,hg,h,hp|hp⟩ := splitter hf i _ _ z
         cap (f p - f localVal' + f localVal - f q) 2 hε
       refine ⟨_, hg, h, hp.start dself rfl |>.1, hp.stop dself rfl, J⟩
-      have h₁ := hp.start dself e₁ |>.2
-      simp at h₁
+      have := hp.start dself e₁ |>.2
+      simp at this
       linarith  [ hp.stop dself e₂]
       refine ⟨_, hg, h, hp.stop dself rfl, hp.start dself rfl |>.1, J⟩
-      have h₂ := hp.start dself e₂ |>.2
-      simp at h₂
+      have := hp.start dself e₂ |>.2
+      simp at this
       linarith  [ hp.stop dself e₁]
       rw [show «u» _ = «u» n * cap 1 2 by simp only [«u», pow_succ, mul_assoc]]
       unfold avg

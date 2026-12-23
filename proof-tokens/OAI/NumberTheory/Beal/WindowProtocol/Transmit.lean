@@ -24,9 +24,9 @@ lemma bid_scale [Costs] {g } hg (b : L.I → ℝ) «T» :
     W PowerPrice.extend _ G PowerPrice.wt _ M g F L.b i 0 = _
   rw [Trial.price_scale, PowerPrice.smul_extend, rig_scale, PowerPrice.Rig.trial_scale, (by
     funext s t
-    have he := P.score_scale g _ F inv_pos.mpr hg h «T» δ β s t
-    rw [mul_inv_cancel₀ hg.ne', one_smul, one_smul] at he
-    simp  [ PowerPrice.wt, he]
+    have := P.score_scale g _ F inv_pos.mpr hg h «T» δ β s t
+    rw [mul_inv_cancel₀ hg.ne', one_smul, one_smul] at this
+    simp  [ PowerPrice.wt, this]
     rw [div_mul_eq_div_div_swap, mul_div_cancel₀ _ hg.ne'] : g • PowerPrice.wt _ _ =
       PowerPrice.wt (P.scale .. |>.score M g h «T» δ β) F L.b i)]
   rfl

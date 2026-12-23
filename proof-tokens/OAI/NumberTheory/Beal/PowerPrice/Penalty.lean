@@ -33,9 +33,9 @@ lemma pow_le (hr : OVal r) (hb : OVal b) «k» {z } : Z z → exp (-b * pen r b 
   simp [← h, zero_pow hk]
   rw [← log_le_log_iff (by positivity) <| by positivity,
     log_mul (by positivity) <| by positivity, log_exp, log_pow, log_exp]
-  have t := tangent F Nat.cast_nonneg «k» <| show OVal b*r*z^2 by positivity
-  rw [log_mul (by positivity) <| by positivity, log_pow] at t
-  linear_combination t / 2 + (by
+  have := tangent F Nat.cast_nonneg «k» <| show OVal b*r*z^2 by positivity
+  rw [log_mul (by positivity) <| by positivity, log_pow] at this
+  linear_combination this / 2 + (by
     rw [pen, div_mul_cancel₀ _ <| by positivity]
     apply mul_le_mul_of_nonneg_left <| le_max_right ..
     positivity : «k» * (log «k» - log _ - 1) ≤ pen r .. * M 2 b) / 2

@@ -75,7 +75,7 @@ lemma Tests.ticket : DualBound A c b X Raw.of L t obj := by
   obtain ⟨«W»,hb,hw,h⟩ := h
   apply Tests.of_family «W» (μ «w» y «w» <| e y) hb
   intro «w» hwi
-  have eq : (Raw.of «M» («w» <| e ·)).obj = X Raw.of L «w» obj :=
+  have : (Raw.of «M» («w» <| e ·)).obj = X Raw.of L «w» obj :=
     Raw.obj_eq.mpr <| .inl receipt e hl k rfl
   grind
   intro f ht g
@@ -158,9 +158,9 @@ lemma word_singleton : x ∈ Words {(n,y)} m → ∃ «k» ≤ m, m = n*«k» �
   intro h
   refine word_induction h ⟨0,le_rfl,mul_zero _ |>.symm,pow_zero _ |>.symm⟩ J J
   intro m x hm hx
-  have e := Prod.mk.inj <| Set.mem_singleton_iff.mp hx
-  rw [e.1,e.2]
-  use 1, e.1 ▸ hm, mul_one _ |>.symm, pow_one _ |>.symm
+  have := Prod.mk.inj <| Set.mem_singleton_iff.mp hx
+  rw [this.1,this.2]
+  use 1, this.1 ▸ hm, mul_one _ |>.symm, pow_one _ |>.symm
   rintro _ _ _ _ ⟨i,hi,rfl,rfl⟩ ⟨j,hj,rfl,rfl⟩
   use i+j, Nat.add_le_add hi hj, mul_add .. |>.symm, pow_add .. |>.symm
 
@@ -251,12 +251,12 @@ lemma pierce [Fintype «X»] (t : «X» → K) («W» : Finset <| «X» → K)
     S i S j f i j * (t i * r.val j) = 0 := by
   obtain ⟨d,hd,g⟩ := Obj.light_obj.mp hr
   let «F» i := S j f i j * M d F r.val j
-  have eq («w» : «X» → K) : S i «F» i * «w» i = d * S i S j f i j * («w» i * r.val j)
+  have («w» : «X» → K) : S i «F» i * «w» i = d * S i S j f i j * («w» i * r.val j)
   simp only [«F»,Finset.sum_mul,Finset.mul_sum]
   exact Finset.sum_congr rfl μ i _ Finset.sum_congr rfl μ j _ by ring
   apply mul_eq_zero.mp _ |>.resolve_left hd
-  rw [← eq]
-  refine h «F» (ν i J) μ «w» hm by rw [eq,hw _ hm,mul_zero]
+  rw [← this]
+  refine h «F» (ν i J) μ «w» hm by rw [this,hw _ hm,mul_zero]
   apply (ShortEntry.sum _ ν j hf i j |>.mul <| g j).mono
   linarith
 
@@ -285,10 +285,10 @@ lemma DualBound.mul {A «B» } {p q }
   simp_rw [mul_comm _ <| s.val _]
   apply P pierce «G» _ G hb _ G hm _ hu _ k k hf _
   intro v hv
-  have eq := hw («u»,v) <| Finset.mem_product.mpr mk hu hv
-  rw [Fintype.sum_prod_type] at eq
+  have := hw («u»,v) <| Finset.mem_product.mpr mk hu hv
+  rw [Fintype.sum_prod_type] at this
   rw [Finset.sum_comm]
-  simpa [mul_comm ..] using eq
+  simpa [mul_comm ..] using this
 
 lemma words_light {A: Alpha K «S»}: A.Finite → E «R» Z «R» ∧ Q n Local x G Words A n x.Light
     <| «R»*n :=

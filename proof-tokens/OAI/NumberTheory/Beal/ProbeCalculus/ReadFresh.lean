@@ -68,18 +68,18 @@ theorem cost_on_prod («R» : Read L ν i A i |>.prod <| «B» i) :
 theorem cost_prod («R» : Read ..) («S» : Read L «B») :
     (R.left «B» ⊔ S.right A).cost = R.cost + S.cost := by
   have hx := assigns_base L A
-  have hy := assigns_base L «B»
-  rw [cost_on_prod, sup_comm, eval_sup_right hx hy,
-    eval_left hx <| hy.ext <| base .. |>.request_ext .., add_comm]
+  have := assigns_base L «B»
+  rw [cost_on_prod, sup_comm, eval_sup_right hx this,
+    eval_left hx <| this.ext <| base .. |>.request_ext .., add_comm]
   rfl
 
 theorem cost_left («B» : Q i Env <| Y i) («R» : Read L A) : V R.left «B» cost = R.cost := by
   rw [cost_on_prod, eval_left Res assigns_base <| assigns_base ..]; rfl
 
 theorem cost_right (A : Q i Env <| «X» i) («S» : Read L «B») : V S.right A cost = S.cost := by
-  have h := cost_prod (⊥ : Read L A) «S»
+  have := cost_prod (⊥ : Read L A) «S»
   rwa [left, comap_bot <| Eventually.of_forall k Env.local_fst,
-    bot_sup_eq, cost_bot, zero_add] at h
+    bot_sup_eq, cost_bot, zero_add] at this
 end Read
 
 section -- Pi
@@ -132,13 +132,13 @@ theorem eval_unlock
   obtain ⟨t,ht,h⟩ := (eventually_ge_atTop 0 |>.and
     <| Δ.supplies_shift_up U.rep.P μ i z U.rep.f ..).exists
   let Δ' := Δ.shift (up <| t ·)
-  have hy' : Δ'.Assigns .. :=
+  have : Δ'.Assigns .. :=
     mk hy.1 at_shift.mpr <| hy.2.cool <| Eventually.of_forall μ i _ by simpa using ht i
   -- Supplied advice contributes zero, even after requesting R.
   have «k» := Γ.prod Δ' |>.request_ext R.rep <| grid x y
-  rw [← eval_left hx hy' «S»]
-  apply eval_mono F hx.prod hy' hs |>.trans
-  rw [eval_sup <| hx.prod hy', eval_comap <| hx.prod hy' |>.ext «k»]
+  rw [← eval_left hx this «S»]
+  apply eval_mono F hx.prod this hs |>.trans
+  rw [eval_sup <| hx.prod this, eval_comap <| hx.prod this |>.ext «k»]
   exact add_eq_left.mpr V V h.ext F Γ.prod_ext_right Δ' ext «k» inc |>.trans_le
       <| inc_prod_shift_le _
     _ _ _ ht
@@ -211,7 +211,7 @@ theorem bound_fresh {D «T» : Read ..} {«E» } : E.Bound ⊥ e → T.right A �
     have «k» := h.sup_right «E»
     simp at «k»
     simpa  using k.trans F he.sup_left _ <| U.left «B»
-  have left_sup («R» U : Read L A) : («R» ⊔ U).left «B» = R.left «B» ⊔ U.left «B» :=
+  have («R» U : Read L A) : («R» ⊔ U).left «B» = R.left «B» ⊔ U.left «B» :=
     comap_sup (Eventually.of_forall k Env.local_fst) ..
-  rw [sup_right_comm, ← left_sup, ← left_sup, cost_left] at «k»
+  rw [sup_right_comm, ← this, ← this, cost_left] at «k»
   exact le_trans W cost_decouple' le_sup_left D F ht.trans G sup_le_sup le_sup_right le_rfl «k»

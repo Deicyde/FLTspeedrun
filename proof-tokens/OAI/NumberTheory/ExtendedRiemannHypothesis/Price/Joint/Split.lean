@@ -58,8 +58,8 @@ lemma move_wire (L : Layout ..) («V» : «X» × «R» × «R» → K) a b x z 
       V V L.prod G atom x «R» prod G atom c «R» comap (Equiv.prodAssoc ..).symm
   ext; exact and_assoc.symm
   simpa [ha, p.real_on_comap] using le_abs_self _ |>.trans <| p.move_leg ..
-  have h' := h b x a <| flipWire «V»
-  rw [real_flipWire, real_flipWire] at h'
+  have := h b x a <| flipWire «V»
+  rw [real_flipWire, real_flipWire] at this
   rw [Finset.pair_comm z b]
   linarith  [ h x z b «V»]
 
@@ -149,8 +149,8 @@ lemma HasCut.expensive: OVal «k» → «T» ≠ 0 → Sum.inr i ∉ L.supp →
   grind
   intro z t ht hbt
   have h₁ := hc.pull p G placed L z hT hU ht.2 hbt
-  have h₂ := hf <| update z i b
-  rw [placed_update hi, update_self] at h₂
+  have := hf <| update z i b
+  rw [placed_update hi, update_self] at this
   rw [hf] at h₁
   constructor <;> apply mul_le_mul_iff_right₀ hk |>.mp <;> linarith  [h₁.1,h₁.2,hg z]
 
@@ -161,8 +161,8 @@ lemma pull_self : OVal «k» → Sum.inr i ∉ L.supp → (Q z p.real F X atom F
   dsimp [Between] at hx
   use le_rfl, mul_le_mul_iff_right₀ hk |>.mp J
   have h₁ := (abs_sub_le_iff.mp <| p.move_leg_left G placed L z «T» F z i b).1
-  have h₂ := hf <| update z i b
-  rw [placed_update hi, update_self] at h₂
+  have := hf <| update z i b
+  rw [placed_update hi, update_self] at this
   rw [hf,  hx.2] at h₁
   linarith  [ mul_le_mul_of_nonneg_left hc <| sub_nonneg.mpr ht.2]
 
@@ -210,7 +210,7 @@ theorem splits : Splits (μ a b «W» {a,b}) <| Billable («M» := «M») p := b
   let s := insert a <| insert b (placed L z₀).finite_supp.toFinset
   have ha : a ∈ s
   simp [s]
-  have hs := p.width_nonneg s mk a ha
+  have := p.width_nonneg s mk a ha
   obtain ⟨n,hn⟩ := exists_nat_gt <| «W» s * log 2 / M «k» ε
   obtain ⟨A,Y,_,_,_,L',e,_,hi,hL⟩ := L.pow n |>.exists_split <| .inr i
   have he z : X placed L z pow n = V X atom F z i A prod G placed L' z comap e

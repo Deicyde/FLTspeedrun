@@ -27,11 +27,11 @@ lemma separate {p q : Price ..} base : p.pay base = q.pay base → OVal p.pay ba
   let a : ℚ≥0
   use r
   exact_mod_cast div_nonneg F p.pay_nonneg _ pos.le |>.trans hr.le
-  have ad : T 0 ℝ < a.den
+  have : T 0 ℝ < a.den
   exact_mod_cast a.den_pos
   rw [show r = T a ℝ by simp [a], NNRat.cast_def] at hr lr
-  rw [div_lt_div_iff₀ pos ad] at hr
-  rw [div_lt_div_iff₀ ad pos] at lr
+  rw [div_lt_div_iff₀ pos this] at hr
+  rw [div_lt_div_iff₀ this pos] at lr
   use x^a.den, base^a.num
   constructor
   rwa [p.pay_pow, p.pay_pow, mul_comm]
@@ -120,9 +120,9 @@ theorem coupons p {a b } (one : p.d a b = 1) {U } (mem : U ∈ 𝓝 p)
     lt_of_lt_of_eq zero_lt_one one.symm |>.trans_le <| Price.d_width p id ..
   obtain ⟨d,c,y, gap, hd, hy⟩ : ∃ d c y : Menu K «S», p.pay y < p.pay d ∧
     p.pay d < p.pay c + C γ 1 ∧ p.pay c + C γ 10 < p.pay y
-  let A := Menu.single (Raw.edge K a b <| Fin 2).obj <| P P Raw.edge_ne
-  have anchor : p.pay A = 1 := p.pay_single _ |>.trans one
-  use A^ u ⌊γ⌋₊, A^4, A^⌊γ⌋₊
+  let := Menu.single (Raw.edge K a b <| Fin 2).obj <| P P Raw.edge_ne
+  have anchor : p.pay this = 1 := p.pay_single _ |>.trans one
+  use this^ u ⌊γ⌋₊, this^4, this^⌊γ⌋₊
   simp only [p.pay_pow, anchor, mul_one, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat]
   use lt_add_one _
   constructor

@@ -37,11 +37,11 @@ theorem launch [Profiles] («C» : WindowPrice.System K)
   rw [World.sees_comap <| .of_forall k P.reshape_iso.local, Segre.taps, Segre.sees_outputs]
   use hx, hx.map <| .of_forall k P.reshape_iso.local
   intro «k»
-  let j : Fin P.q := mk «k» k.isLt.trans_le <| Nat.sub_le .. |>.trans P.S.len.ge
-  exact (hp () j |>.send_exact k Res.red P.aux |>.toAddMonoidHom).congr
+  let : Fin P.q := mk «k» k.isLt.trans_le <| Nat.sub_le .. |>.trans P.S.len.ge
+  exact (hp () this |>.send_exact k Res.red P.aux |>.toAddMonoidHom).congr
     <| .of_forall ν z funext ν «w» by
       simp [Packet.row]
-      exact P.launch_red F P.reshape _ j
+      exact P.launch_red F P.reshape _ this
 end Setup
 
 variable {q A} [Fintype A]
@@ -223,7 +223,7 @@ theorem solo_bound t (ht : Z t) (hh : t ≤ g.r 500000) n :
     exact_mod_cast P.S.len.symm
     apply le_trans _ <| gain_bound ha ht hh (by rates [hs.q_lo])
       (by rates [hs.q_hi]) _
-    have he : OVal p := Module.finrank_pos
+    have : OVal p := Module.finrank_pos
     rw [hd, P.leaf_zero, P.S.width P.pos, start, mul_div_cancel₀ _ <| by positivity,
       Nat.card_eq_fintype_card]
     apply le_of_eq
@@ -242,12 +242,12 @@ theorem good : P.family.Good C.C.cost g D ε := by
         rw [P.width, ← P.S.width P.pos, ← P.leaf_zero]
         rates [hs.width_zero, hs.log_le, hs.degree]) <| by
         intro A _ _ n «B» hB s top htop h hh _ _ H
-        let r : Run .. := .«mk» H V g.r_pos _ le (P.leaf <| n ·) «B» hB h hh s top htop
-        refine add_le_add le_rfl J |>.trans <| coldStep «C» sat r
+        let : Run .. := .«mk» H V g.r_pos _ le (P.leaf <| n ·) «B» hB h hh s top htop
+        refine add_le_add le_rfl J |>.trans <| coldStep «C» sat this
         rw [mul_comm _ T F Fintype.card A ℝ, mul_assoc]
         apply mul_le_mul_of_nonneg_left _ <| Nat.cast_nonneg _
         exact mul_le_mul_of_nonneg_left (absorb H _ <| by rates [hs.degree, hs.log_le]) hω |>.trans
-        <| total «P» hs ha r.nonneg le_rfl
+        <| total «P» hs ha this.nonneg le_rfl
 end
 
 /-- Width API from Segre saturation in matching cold labs. -/

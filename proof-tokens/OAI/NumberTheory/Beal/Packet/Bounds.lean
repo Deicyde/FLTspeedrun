@@ -73,13 +73,13 @@ variable {v : FinPlace K} {κ}
 theorem read_marker_ub (hle : g ≤ h) :
     P.marker a s h |>.read L |>.UB (P.marker a s g |>.read L)
       <| Asymptotic.const L.U <| 2 * q * P.angle.ω * V P.angle.leaf s.band len * C h g := by
-  let localVal := h - g
+  let := h - g
   rw [P.read_marker, P.read_marker, (by
     simp only [Angle.mass_side, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
       Fintype.card_bool, nsmul_eq_mul, Nat.cast_ofNat, mul_assoc] : 2 * q * P.angle.ω *
-        V P.angle.leaf s.band len * localVal =
+        V P.angle.leaf s.band len * this =
       S b ∑ _i : Fin q, V P.angle.side b mass *
-        V P.angle.leaf s.band len * localVal), map_sum]
+        V P.angle.leaf s.band len * this), map_sum]
   apply Read.ub_finset_sup
   intro b _
   rw [map_sum]

@@ -39,8 +39,8 @@ variable («P» : WeightedPrices K «S» I) (b )
 def reserve (s : Set <| GradedTensor K «S»)  := Submonoid.closure <| s ∩ P.bank b
 def Cashable a δ 
     (t : Multiplicative ℕ × Obj K «S») s c  :=
-  let n := toAdd t.1
-  HasSpanBound t.2 B M n a B M n δ  c B M n δ  c <| issues W reserve «P» b s n
+  let := toAdd t.1
+  HasSpanBound t.2 B M this a B M this δ  c B M this δ  c <| issues W reserve «P» b s this
 
 lemma batch («P» : WeightedPrices K «S» I) b a δ :
     Batch <| Cashable «P» b a δ where
@@ -61,12 +61,12 @@ lemma cash {n : ℕ} {x } {e c } : OVal n → HasSpanBound x B M n a e e (P.with
     (n * b ·)) → e ≤ n*δ + c → E s s.Finite ∧ Cashable «P» b a δ (ofAdd n, x) s c :=
   by
   intro hn h le
-  have key : ∀ᶠ s : Finset G GradedTensor K «S» in atTop,
+  have : ∀ᶠ s : Finset G GradedTensor K «S» in atTop,
       HasSpanBound x B M n a e e G issues W reserve «P» b s n := by
     refine h.finite_mono fun y j _ hy => J
     filter_upwards [eventually_finset_mem_atTop <| issue n y j] with s hs
     exact Submonoid.subset_closure ⟨hs, hy, (hn.ne' · |>.elim)⟩
-  obtain ⟨s, hs⟩ := key.exists
+  obtain ⟨s, hs⟩ := this.exists
   exact receipt s s.finite_toSet hs.mono G add_le_add_right le _ le k k id
 
 variable [Finite «S»] {A : Alpha ..} (hf : A.Finite) (hb : R n x (n,x) ∈ A → PowerBound «P» x

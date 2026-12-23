@@ -277,7 +277,7 @@ open Classical
 def Owe (x j : ℕ)  := ∀ t < j, x.testBit t = false
 theorem borrow {x } (hx : OVal x) j :
     (x-1).testBit j = (x.testBit j ^^ decide G Owe x j) := by
-  have ho : Owe x j ↔ eK j ∣ x
+  have : Owe x j ↔ eK j ∣ x
   rw [Nat.dvd_iff_mod_eq_zero]
   constructor
   intro h
@@ -307,12 +307,12 @@ theorem source_last (i : Pos b) : source b i = prev i := by
 theorem source_succ (t : Fin b) i :
     source u t.val i = if Owe i t then source t <| xorBit t i else source t i := by
   apply pos_ext; intro j hj
-  have same (h : j ≤ t.val) : Owe G xorBit t i j ↔ Owe i j
+  have (h : j ≤ t.val) : Owe G xorBit t i j ↔ Owe i j
   refine forall_congr' ν a imp_congr_right ν ha J
   simp [xorBit_bit, ha.trans_le h |>.ne']
   rcases lt_trichotomy j t.val with h|rfl|h
   split <;> simp [source_test, xorBit_bit, h, h.ne', h.trans _,
-    same h.le]
+    this h.le]
   split <;> simp_all [source_test .., xorBit_bit]
   split <;> simp
     [P source_test hj, xorBit_bit, h.ne, not_lt_of_ge h.le, show ¬ j < u t.val by omega]
@@ -337,8 +337,8 @@ variable {p } (hp : s.pidCodec.Easy «w» «S» «k» p)
 include hp
 theorem test_owe i t :
     Test «w» «S» M t B «k» 2 ν a Owe W slot s h (p a, i) t := by
-  have hm (j : Fin t) := bit_slot hp i j.val |>.eq <| Bit.const («k» := 0) false
-  exact test_all_fin hm |>.congr ν a ⟨names e j hj e mk j hj, μ e j e _ j.isLt⟩
+  have (j : Fin t) := bit_slot hp i j.val |>.eq <| Bit.const («k» := 0) false
+  exact test_all_fin this |>.congr ν a ⟨names e j hj e mk j hj, μ e j e _ j.isLt⟩
 
 theorem shift_quick c :
     shift B s.L h α |>.Quick c «w» «S» p «k» <| u B B M B s.L h B «k» 2  «k»  «k»  := by

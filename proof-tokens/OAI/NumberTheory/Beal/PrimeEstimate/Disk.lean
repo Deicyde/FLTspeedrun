@@ -38,11 +38,11 @@ theorem disk_free (hR : OVal «R») (hL : OVal L)
     rw [logDeriv_apply,hg «w» hw |>.cexp.deriv]
     exact mul_div_cancel_left₀ _ <| exp_ne_zero _
   have hre «w» hw   := by
-    have h := hb «w» hw
-    rw [he hw,he <| mem_ball_self hR] at h
-    simp  [ hc0, norm_exp] at h
-    rw [mul_comm <| Real.exp L] at h
-    exact Real.exp_le_exp.mp <| V mul_le_mul_iff_right₀ F norm_pos_iff.mpr ha mp h
+    have := hb «w» hw
+    rw [he hw,he <| mem_ball_self hR] at this
+    simp  [ hc0, norm_exp] at this
+    rw [mul_comm <| Real.exp L] at this
+    exact Real.exp_le_exp.mp <| V mul_le_mul_iff_right₀ F norm_pos_iff.mpr ha mp this
   let localVal := ball z cap «R» 4
   have hsub : localVal ⊆ ball c «R»
   intro «w» hw
@@ -78,8 +78,8 @@ theorem disk_lower : OVal «R» → OVal L → W DifferentiableOn ℂ f G ball c
       (1 / C c ρ).re - 64 * L / «R» ≤ X logDeriv f c re := by
   intro hR hL hf hc hl hb
   obtain ⟨n,hn⟩ := pow_unbounded_of_one_lt F Real.exp L (by norm_num : T 1 ℝ < 2)
-  have hm : OVal Real.exp L := Real.exp_pos _
-  generalize he : Real.exp L = m at hn hb hm
+  have : OVal Real.exp L := Real.exp_pos _
+  generalize he : Real.exp L = m at hn hb this
   replace he := he.symm.le
   have hsub : ball c cap «R» 4 ⊆ ball c «R»
   apply ball_subset_ball

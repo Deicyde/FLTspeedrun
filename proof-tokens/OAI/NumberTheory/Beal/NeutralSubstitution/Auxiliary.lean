@@ -20,13 +20,13 @@ def finitePart («S» : Finset <| FinPlace K) (f : FinPlace K → ℝ) : Place K
 
 lemma finitePart_mean «S» (f : FinPlace K → ℝ) :
     HasMean G finitePart «S» f <| ∑ v ∈ «S», v.place.weight * f v := by
-  have hl : Light <| finitePart «S» f
+  have : Light <| finitePart «S» f
   refine Place.eventually_iff_fin.mpr ?_
   filter_upwards [S.finite_toSet.eventually_cofinite_notMem] with v hv
   exact ite_eq_right hv
-  use hl
+  use this
   have hs : Function.HasFiniteSupport ν v v.weight * finitePart «S» f v :=
-    hl.hasFiniteSupport.mul_right _
+    this.hasFiniteSupport.mul_right _
   rw [mean_place, Place.finsum_split hs]
   simp  [finitePart]
   rw [finsum_eq_sum_of_support_subset ..]
@@ -77,7 +77,7 @@ lemma flagBox_mono {«F» D D' v } {x : Row K} : X flagBox «F» D Contains v x 
   by
   rintro ⟨c, hc, hx⟩ h
   use c, ν i hc i |>.trans <| exp_le_exp.mpr J, hx
-  have hw := div_nonneg F.w_nonneg zero_le_two
+  have := div_nonneg F.w_nonneg zero_le_two
   obtain ⟨⟩ := Band.le_iff.mp h
   simp  [flagBox, flagRate]
   split <;> gcongr
@@ -458,10 +458,10 @@ lemma hasBasis_often : PrimeEstimate.Result → (∀ v ∉ «S», V s.flag v «w
   | succ n ih =>
     apply (ih <| by omega).trans
     by_contra hne
-    have hy := hx <| u n
-    rw [(by simp [t', add_mul, add_assoc] : t' _ = t' n + g)] at hy
+    have := hx <| u n
+    rw [(by simp [t', add_mul, add_assoc] : t' _ = t' n + g)] at this
     apply hbad mk n hn
-    simpa  [t', add_assoc] using overlap hd₀.le hg hb F add_halves _ F hx n hy hne
+    simpa  [t', add_assoc] using overlap hd₀.le hg hb F add_halves _ F hx n this hne
   apply X mul_lt_mul_of_pos_left hN F exp_pos t not_ge
   calc
     _ = (logBand ..).lo * a := by rw [← mul_assoc, ← exp_add]; rfl

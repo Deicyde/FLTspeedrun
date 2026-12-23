@@ -86,7 +86,7 @@ lemma exposure (hh: Function.Injective h) j: OVal h j → OVal s j → Integrabl
     apply auxLemma
     grind: ∀ᵐ r ∂logHaar,Q i h j - s j / r ≠ Function.update h j 0 i - Function.update s j 0 i /
         r)] with r hr
-  have hn  := by simpa using hr j
+  have := by simpa using hr j
   unfold rest
   grind [roof_choice]
   intro hp
@@ -94,11 +94,11 @@ lemma exposure (hh: Function.Injective h) j: OVal h j → OVal s j → Integrabl
   let f t := h j - B F s j t/r
   have hf  := by
     simpa using V V hasDerivAt_id' 0 const_add F s j div_const r |>.const_sub <| h j
-  have hf0 : f 0 = h j - s j / r
+  have : f 0 = h j - s j / r
   simp [f]
   rw [load, (by
-    simpa  [Pi.single_zero, add_zero] using roof_single h s j 0 r : ), ← hf0]
-  rw [← hf0] at hr
+    simpa  [Pi.single_zero, add_zero] using roof_single h s j 0 r : ), ← this]
+  rw [← this] at hr
   rcases hr.lt_or_gt with hr | hr
   rw [max_eq_left hr.le, ite_eq_right hr.ne', neg_zero]
   apply hasDerivAt_const .. |>.congr_of_eventuallyEq

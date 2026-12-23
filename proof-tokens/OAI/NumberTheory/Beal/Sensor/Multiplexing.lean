@@ -207,7 +207,7 @@ theorem radial_resid : Radial 0 c.resid :=
 theorem listen_full (hr : OVal r) j :
     listen F c.level j F c.slope j c.full r =
       max 0 C C c.H F c.level j cap B c.Q F c.slope j r := by
-  have hl : Z c.level j + c.slope j / r := h.line_nonneg hr j
+  have : Z c.level j + c.slope j / r := h.line_nonneg hr j
   grind [listen, full]
 
 theorem radial_pay j : Radial 0 <| c.pay j := radial_split h.radial_full <| measurableSet_eq_fun
@@ -225,7 +225,7 @@ theorem sum_savings : OVal r → S j (listen F c.level j F c.slope j c.full r -
       listen F c.level j F c.slope j F c.comp j r) = c.resid r := by
   intro hr
   rw [Finset.sum_eq_single_of_mem F c.pivot r <| Finset.mem_univ _]
-  have hl := h.line_nonneg hr <| c.pivot r
+  have := h.line_nonneg hr <| c.pivot r
   rw [resid, «cap»,  lid_eq]
   grind [listen, comp, line]
   grind [listen, comp]

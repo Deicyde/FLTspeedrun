@@ -223,10 +223,10 @@ lemma compact_of («E»: Set <| Price K «S»): IsClosed «E» → (Q x E «M» 
   by
   intro he hb
   choose «M» h using hb
-  have emb : IsClosedEmbedding fun p : Price .. => (p : Obj K «S» → ℝ) :=
+  have : IsClosedEmbedding fun p : Price .. => (p : Obj K «S» → ℝ) :=
     closed.isClosedEmbedding_subtypeVal
-  rw [emb.isEmbedding.isCompact_iff]
-  apply (isCompact_univ_pi ν x isCompact_Icc ..).of_isClosed_subset <| emb.isClosedMap _ he
+  rw [this.isEmbedding.isCompact_iff]
+  apply (isCompact_univ_pi ν x isCompact_Icc ..).of_isClosed_subset <| this.isClosedMap _ he
   rintro _ ⟨p,hp,rfl⟩ x _
   use p.nonneg _, h x _ hp
 

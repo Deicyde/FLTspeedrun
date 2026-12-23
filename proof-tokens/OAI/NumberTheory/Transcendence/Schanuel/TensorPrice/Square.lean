@@ -145,8 +145,8 @@ lemma small_card {n D N: ℕ}: OVal D → 2*D ≤ n → T N ℝ ≤ eK M cap 1 M
   suffices he : 1 / M 2  T D ℝ * n ≤ ↑ cap n D by
     exact_mod_cast h.trans <| Real.rpow_le_rpow_of_exponent_le (by norm_num) he
   rw [one_div, inv_mul_eq_div, div_le_iff₀ <| by positivity]
-  have x := Nat.mod_lt n hD
-  have y := Nat.mod_add_div n D
+  have := Nat.mod_lt n hD
+  have := Nat.mod_add_div n D
   rw [← mul_assoc, mul_comm _ 2, mul_assoc, mul_comm _ T D ℝ]
   exact_mod_cast by omega
 

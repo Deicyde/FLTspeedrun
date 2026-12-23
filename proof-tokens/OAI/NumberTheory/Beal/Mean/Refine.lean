@@ -79,7 +79,7 @@ theorem solve («S»: Set _): 0 ∈ «S» → (Local f «S» Local g «S» ∃ h
       nonneg' := names hg _ hd X hC _ G hc ⟨_, Bdd.of_interval hg hd⟩ hg trans V eM _ ge
     } μ f hf J
   refine hC _ J |>.trans (eM mk f hb f hf).ge
-  have pow (n : ℕ) : ∃ g ∈ «S», Q y g y ≤ n * f y := by
+  have (n : ℕ) : ∃ g ∈ «S», Q y g y ≤ n * f y := by
     induction n with
     | zero => exact receipt 0 hz by simp
     | succ n ih =>
@@ -89,9 +89,9 @@ theorem solve («S»: Set _): 0 ∈ «S» → (Local f «S» Local g «S» ∃ h
       simpa only [Nat.cast_succ, add_mul, one_mul] using add_le_add_left F h y _
   obtain ⟨d, hd⟩ := hb f hf
   refine mk d μ t ht J
-  obtain ⟨g,hg,h⟩ := pow ⌊t⌋₊
+  obtain ⟨g,hg,h⟩ := this ⌊t⌋₊
   refine receipt g hg ν y h y |>.trans J
-  have h₁ :=
+  have :=
     mul_le_mul_of_nonneg_left w V neg_le_abs _ trans hd y
         w sub_nonneg.mpr Nat.floor_le ht |>.trans
       <| mul_le_of_le_one_left w V abs_nonneg _ trans hd y
@@ -143,7 +143,7 @@ theorem exists_regular (m : Mean «X») :
     have mono {s t} hst : A t ⊆ A s := μ x hx le_trans hx <| a hst x
     have ne t : A t |>.Nonempty
     by_contra hempty
-    have low := m.le_const w bdd_of_continuous c t
+    have := m.le_const w bdd_of_continuous c t
       ν x le_of_not_ge (hempty ⟨x,·⟩)
     grind
     obtain ⟨x,hx⟩ := IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed A
@@ -151,7 +151,7 @@ theorem exists_regular (m : Mean «X») :
       ne (ν t cl t |>.isCompact) cl
     use x, neg_le_iff_add_nonneg.mp <| ge_of_tendsto' F l x <| Set.mem_iInter.mp hx) μ _ h h.1
   have ge f (c : Continuous f) : m f ≤ n f
-  have pos := hn _ <| single _ (c.sub <| continuous_const (y := m f)) <| by simp
+  have := hn _ <| single _ (c.sub <| continuous_const (y := m f)) <| by simp
   simp_all
   have eq f (c : Continuous f)  :=
     le_antisymm (by simpa   using ge _ c.neg) <| by grind
@@ -166,14 +166,14 @@ theorem exists_regular (m : Mean «X») :
   · intro r hr
     obtain ⟨t,ht⟩ : E t n F g t < r := by
       by_contra! h
-      have mem : _ ∈ «S» :=
+      have : _ ∈ «S» :=
         ⟨b.sub <| .const _, μ t x g t x - r, by fun_prop,
           fun _ _ le x => sub_le_sub_right G a le x _, ν x l x |>.sub_const r,
           by
             intro t
             rw [m.sub,m.const]; grind⟩
       apply hr.not_ge
-      simpa  [n.const] using hn _ mem
+      simpa  [n.const] using hn _ this
     exact eventually_ge_atTop t |>.mono μ s hs lt_of_le_of_lt W n.mono F bg s F bg t F a hs ht
 variable {I : Type} (U : Ultrafilter I) {«X» : I → Type}
 abbrev Space («B» : Q i «X» i → ℝ) := {x : Q i «X» i // E c tail i U «B» i F x i ≤ c}
@@ -211,20 +211,20 @@ theorem barrier (m: Q i Mean <| «X» i) «B»: (Q i Bdd <| «B» i) →
       rw [map_add] at hle
       linarith  [hle]
     choose x hx using pick
-    have bd : tail i U f i F x i + «B» i F x i ≤ c+ε := by
+    have : tail i U f i F x i + «B» i F x i ≤ c+ε := by
       filter_upwards [l, h0.eventually w ge_mem_nhds half_pos hε] with i hi hb
       linarith  [hx i, hi]
-    let z : Space U «B» := receipt x B c ε bd.mono ν i V le_add_of_nonneg_left G n i _ trans
-    obtain ⟨i,hi,ri⟩ := bd.and F r z |>.exists
+    let z : Space U «B» := receipt x B c ε this.mono ν i V le_add_of_nonneg_left G n i _ trans
+    obtain ⟨i,hi,ri⟩ := this.and F r z |>.exists
     grind
   obtain ⟨«M»,hM⟩ := solve «S» hz (fun _ h _ h' => receipt _ (ha _ h _ h') k le_rfl) hw μ _ h h.1
   refine mk «M» fun f b n g bg r ε hε => J
   by_contra h
-  have freq := not_eventually.mp h
+  have := not_eventually.mp h
 
   have hh : (C F «M» g cap ε 2 - g ·) ∈ «S» := by
     refine ⟨Bdd.const _ |>.sub bg, f, «M» g - ε, b, n,
-        V Ultrafilter.frequently_iff_eventually.mp freq mono μ i hi le_sub_iff_add_le.mpr V
+        V Ultrafilter.frequently_iff_eventually.mp this mono μ i hi le_sub_iff_add_le.mpr V
             not_le.mp hi le,ν z J⟩
     filter_upwards [r z _ F half_pos hε] with i hi
     linarith 
@@ -275,7 +275,7 @@ theorem exists_refinement (m : R p j Mean <| Y p j) [F.NeBot] :
     μ j y add_nonneg Res n <| n' ..,J⟩,μ j y le_add_of_nonneg_right
         <| n' ..,μ j y le_add_of_nonneg_left <| n ..
   simpa   using h.add «k»
-  have qd : IsDirectedOrder <| Q p «Q» p
+  have : IsDirectedOrder <| Q p «Q» p
   constructor
   intro x y
   choose z hx hy using (exists_ge_ge _ <| y ·)
@@ -303,6 +303,6 @@ theorem exists_refinement (m : R p j Mean <| Y p j) [F.NeBot] :
   let q := Function.update F Classical.arbitrary _ p g
   filter_upwards [V tendsto_fst.mono_left F hu.trans curry_le_prod eventually <|
     eventually_ge_atTop q, hc] with i hi he
-  have hgi := hi p
-  rw [show q p = g from Function.update_self ..] at hgi
-  exact lt_of_mul_lt_mul_left (hgi .. |>.trans he |>.trans_lt hac) ha.le
+  have := hi p
+  rw [show q p = g from Function.update_self ..] at this
+  exact lt_of_mul_lt_mul_left (this .. |>.trans he |>.trans_lt hac) ha.le

@@ -51,7 +51,7 @@ theorem one {a } (h : Q j Afford F f j «B» d) (h' : E j Afford F f j «B» <| 
     Afford F Finset.univ.sup f «B» <| Fintype.card «J» * d - a := by
   classical
   obtain ⟨j,hj⟩ := h'
-  have hs := sum («B» := «B») (f := f) (c := (d - if · = j then a else 0)) <| by
+  have := sum («B» := «B») (f := f) (c := (d - if · = j then a else 0)) <| by
     intro i
     split
     grind
@@ -80,10 +80,10 @@ theorem Afford.win {K } [Field K] [NumberField K] {v κ }
           <| Read.le_iff.mpr names «W» x hx World.sees_read w.glob_typed |>.mpr mk hx.assigns
           (names «W» x hx hs «W» x hx |>.has) «W» x
         hx).weaken _
-  have hc := L.view_cap_up (c := w.cut) (a := 0) (t := h) D
-  rw [up_zero, max_eq_right hh, sub_zero, Probe.cap_zero] at hc
+  have := L.view_cap_up (c := w.cut) (a := 0) (t := h) D
+  rw [up_zero, max_eq_right hh, sub_zero, Probe.cap_zero] at this
   rw [Probe.defect_of_ge <| L.view_mono hg.toRadial (D.window_up ..).toRadial hle,
-    hc, ← Probe.cap_zero, L.view_cap_zero hg, Nat.card_unique, Nat.cast_one, one_mul,
+    this, ← Probe.cap_zero, L.view_cap_zero hg, Nat.card_unique, Nat.cast_one, one_mul,
     ← map_sub, mul_assoc,  mul_sub]
 end
 
@@ -135,8 +135,8 @@ theorem flagged_iff :
 theorem flagged_of_at (ht : W.Typed c.I x) (hf : W.At 0 x)
     {H } : W.At F up H x → d + z.U ≤ H → Flagged «W» z c d x := by
   intro ha hle i
-  let f := ν p (cipherFlag s v *ᵥ p) i
-  apply World.hasTapMod_of_at F ht.map _ F hf.map _ <| ha.map k f
+  let := ν p (cipherFlag s v *ᵥ p) i
+  apply World.hasTapMod_of_at F ht.map _ F hf.map _ <| ha.map k this
   intro _ _
   simpa using add_le_add_right (z.flagH_mem ..).2 d |>.trans hle
 end
@@ -371,7 +371,7 @@ theorem upgrade [Nonempty A] (hr : Ready z «S» m H) :
   simp only [Act.idle, add_zero]
   exact afford_sup (by
     let d := S.d j.1
-    have hle : d ≤ H := le_add_of_nonneg_right z.U_pos.le |>.trans <| hr.ceil _
+    have : d ≤ H := le_add_of_nonneg_right z.U_pos.le |>.trans <| hr.ceil _
     rw [← sub_zero <| allowance ..]
     apply peek_upgrade w Probe.tap up d
       (Probe.tap_mono <| by simp_all) (by grind [Probe.cap]) _ |>.mono le_rfl

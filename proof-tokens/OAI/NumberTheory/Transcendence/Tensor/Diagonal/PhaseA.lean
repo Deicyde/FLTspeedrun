@@ -62,9 +62,9 @@ theorem exists_soup [HasMeso] : L.Fast row → L.Regular → ∃ A : Soup s, A.S
   obtain ⟨sep⟩ := HasMeso.scheme s
   let «P» : L.CutParams := mk sep row.embedFin hm
   use P.soup, P.smallA hr h.dim, by
-    let color := row.prod P.sep.codec
-    let dart := color.prod port
-    let rowC := color.env.subtype P.good
+    let := row.prod P.sep.codec
+    let dart := this.prod port
+    let rowC := this.env.subtype P.good
     have rk : row.len * 0 + L ≤ L
     simp
     have kc : L ≤ ΣK cap
@@ -105,13 +105,13 @@ theorem exists_soup [HasMeso] : L.Fast row → L.Regular → ∃ A : Soup s, A.S
     apply (fast_bool.prod <| fast_word _ |>.prod fast_bool).mono
     simp; diag_bound s
     have d := h.row_fast.prod P.sep.fast |>.prod fast_port
-    have hLocal : tiny L.D |>.Fast p L
+    have : tiny L.D |>.Fast p L
     have len : V tiny L.D len ≤ s.B 1
     rw [len_tiny, Nat.clog_le_iff_le_pow <| by decide]
     exact h.dim.trans Nat.lt_two_pow_self.le
     apply V fast_short w len.trans (show s.B 1 ≤ p by diag_bound s |>.trans) Res le_max_right mono
     diag_bound s [len]
-    apply V r.sum w hLocal.sum d.prod d mono
+    apply V r.sum w this.sum d.prod d mono
     diag_bound s
     let := Fintype.ofFinite L.D
     have «p» i : dart.prod dart |>.Easy p rowC.src 1 _ :=
@@ -268,9 +268,9 @@ theorem fast : B.Small → B.loom.Fast B.recordCodec := by
       V s.fast_headerCodec.prod F fast_short h.narrow mono
         <| by diag_bound s [h.tile_len],
       by
-        have hr : B.recordCodec.env.Easy ΣK W B.recordCodec.env.src 0 id := .id _
-        apply (h.preamble hr.self |>.and
-          <| Test.all ν i h.link w hr.self.prod .const i <| hr.nbr i).mono
+        have : B.recordCodec.env.Easy ΣK W B.recordCodec.env.src 0 id := .id _
+        apply (h.preamble this.self |>.and
+          <| Test.all ν i h.link w this.self.prod .const i <| this.nbr i).mono
         simp; diag_bound s,
       mark.mono <| s.B_pos _,
       r.fst.fst.prod r.fst.snd.fst |>.mono <| Nat.zero_le _,

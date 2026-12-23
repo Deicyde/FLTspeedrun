@@ -44,9 +44,9 @@ lemma test p [Fact p.Prime] [CharP «F» p] g n t :
   exact one_lt_pow₀ (Fact.out (p := p.Prime)).one_lt Module.finrank_pos.ne'
   let i : ZMod p →+* ModO K p := ZMod.castHom w ringChar.dvd ModO.cast_self _ _
   let := ZMod.castHom F dvd_refl p «F» |>.toAlgebra
-  let b := Module.finBasis F ZMod p «F»
-  exact ⟨_, AddMonoidHom.pi ν j i.toAddMonoidHom.comp V b.coord j toAddMonoidHom,
-    names _ _ h b.equivFun.injective <| funext (i.injective <| congrFun h ·)⟩
+  let := Module.finBasis F ZMod p «F»
+  exact ⟨_, AddMonoidHom.pi ν j i.toAddMonoidHom.comp V this.coord j toAddMonoidHom,
+    names _ _ h this.equivFun.injective <| funext (i.injective <| congrFun h ·)⟩
   choose lift hl using modO_surjective (K := K)
   let g i a := lift <| e a i
   let τ i : Tap .. := ⟨c, g i ∘ f, hf.post _, p⟩

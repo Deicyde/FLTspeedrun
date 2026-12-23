@@ -68,9 +68,9 @@ theorem mean_tendsto {D l } («T» : Trial A «ν» «X») v («w» : D → «ν
     Tendsto (ν d S.mean v F t d <| S.loss «T» <| «w» d) l <| 𝓝 0 := by
   obtain ⟨c,hc⟩ := h.bound «T» v
   obtain ⟨ht,hpos⟩ := tendsto_nhdsWithin_iff.mp ht
-  have hub := ht.mul_const c
-  simp at hub
-  apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hub
+  have := ht.mul_const c
+  simp at this
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds this
   filter_upwards [hpos] with d hd
   exact S.mean .. |>.nonneg (h.bdd «T» _ _ hd) <| h.nonneg «T» _ hd
   exact hpos.mono ν d hc _ _
@@ -121,13 +121,13 @@ theorem cost_scale [Costs] [Nonempty «X»] {b : Body V p.scale hg lab «X»} {c
     _ |>.congr
   intro r
   have h' : MatchBody Res b.backed <| c.backed «R» r := h.add <| view _
-  have e : V R.backs r map (g • ·) = R.backs M g r
+  have : V R.backs r map (g • ·) = R.backs M g r
   simp  [Rows.backs, View.map_map, Function.comp_def, smul_smul]
   rw [(by
     obtain ⟨t,h',«k»⟩ := h'
     rw [Costs.ord_eq h', Costs.ord_eq <| k.map _]
     exact PriceAt.scale_real .. : X b.backed «R» r ord = g⁻¹ * (c.backed «R» r |>.map _).ord)]
-  simp  [Body.backed, e]
+  simp  [Body.backed, this]
   rw [mul_sub, mul_assoc .., inv_mul_cancel_left₀ hg.ne']
 end MatchBody
 

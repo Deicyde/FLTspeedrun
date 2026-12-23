@@ -111,9 +111,9 @@ theorem tally [Finite Job] [Q j Finite <| State j] {«R» } [AddCommMonoid «R»
   rw [h.read_miss p c _ <| not_exists.mp hk] at hs
   exact absurd hs.symm <| h.ne j s
   let «C» (p : {p // outer p}) := {c // inner p.val c}
-  let pack (x : Σ p, «C» p) : {m // valid m} :=
+  let (x : Σ p, «C» p) : {m // valid m} :=
     mk _ test _ G distinct _ x.1.property _ |>.mpr mk x.1.property x.2.property
-  apply (finsum_comp_equiv  <| Equiv.ofBijective pack <| by
+  apply (finsum_comp_equiv  <| Equiv.ofBijective this <| by
 
     constructor
     rintro ⟨p,c⟩ ⟨q,d⟩ e
@@ -209,10 +209,10 @@ theorem profile_bound [Finite Key] [Finite Packet]
   rwa [funext eq]
   let target := {m : Multiset «R» // m.card ≤ t}
   let : Finite target := Multiset.finite_of_cardBound t μ _ h h
-  let enc (p : {p // «P» p}) : target
+  let (p : {p // «P» p}) : target
   use code p.val
   simpa [code, volume] using hv _ p.property
-  apply (Nat.card_le_card_of_injective enc names p q e Subtype.ext
+  apply (Nat.card_le_card_of_injective this names p q e Subtype.ext
     <| Finset.Subset.antisymm W sub p q G congrArg Subtype.val e
       <| sub q p <| congrArg Subtype.val e.symm).trans
   simpa only [«R», Nat.card_prod, Nat.card_fin] using
@@ -283,6 +283,6 @@ theorem exists_contents_eq m : m.card ≤ Fintype.card I → ∃ v : I → Optio
   by
   intro h
   obtain ⟨v,hv⟩ := Multiset.exists_contents m _ h
-  let e := Fintype.orderIsoFinOfCardEq I rfl |>.symm
-  use (v ∘ Tuple.sort v) ∘ e.toEquiv, Tuple.monotone_sort v |>.comp e.monotone
+  let := Fintype.orderIsoFinOfCardEq I rfl |>.symm
+  use (v ∘ Tuple.sort v) ∘ this.toEquiv, Tuple.monotone_sort v |>.comp this.monotone
   rw [contents_equiv, contents_equiv, hv]

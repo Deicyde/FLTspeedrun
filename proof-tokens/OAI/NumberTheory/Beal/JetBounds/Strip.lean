@@ -49,8 +49,8 @@ theorem exists_on (g : Strip b) : E D g.On D := by
   obtain ⟨l, «u», hl, hlu, hu⟩ := g.win.band.compactRange
   use .«mk» l _ hl <| hlu.trans <| lt_add_one _, on_of_pos names r hr hd J
   by_contra h
-  have hm := hu  mk hr h
-  exact hd mk hm.1 hm.2.trans_lt <| lt_add_one _
+  have := hu  mk hr h
+  exact hd mk this.1 this.2.trans_lt <| lt_add_one _
 
 /-- Height bound. -/
 def Ceil (g : Strip b) t   := Q r OVal r → g r ≤ t
@@ -305,9 +305,9 @@ theorem Chord.area : Chord t f g «k» → k.area = C 1 t * f.area + t * g.area 
 
 theorem Flat.area : g.Flat D t → g.area = D.len * t := by
   intro h
-  have he := D.integral_up 0 t
-  simp  [ max_eq_right h.1] at he
-  exact V integral_congr_ae F logHaar_ae_pos.mono h.2 trans he
+  have := D.integral_up 0 t
+  simp  [ max_eq_right h.1] at this
+  exact V integral_congr_ae F logHaar_ae_pos.mono h.2 trans this
 
 theorem area_sup : Disjoint f g → (f ⊔ g).area = f.area + g.area := by
   intro h
@@ -346,11 +346,11 @@ theorem reflect (h: g.On D) {«E»}: OVal «E» → ∃ (f «k»: Strip b) (t «
   have hu  :=
     mul_le_mul_of_nonneg_left G div_le_self hv.le F le_add_of_nonneg_right ha.le D.hi_pos.le
   have hk : rect .. |>.Flat D «u» := rect_flat X div_pos hv ha1 le <| hu.trans hvb
-  have ht := div_pos ha ha1
+  have := div_pos ha ha1
   refine ⟨r.lower (ν x r x - a * g x)
     w r.measurable.sub measurable_const.mul g.measurable
     (μ x hx mk F sub_nonneg.mpr G ag x hx sub_le_self _ <| mul_nonneg ha.le <| g.nonneg _)
-    μ _ hx by rw [r.off hx, g.off hx, mul_zero, sub_zero], _, _, «u», ht, ⟨mk ht.le div_le_one
+    μ _ hx by rw [r.off hx, g.off hx, mul_zero, sub_zero], _, _, «u», this, ⟨mk this.le div_le_one
       ha1 |>.mpr
     <| le_add_of_nonneg_left zero_le_one, J⟩, hk, hk.onBand.low hk.ceil |>.mono <| hu.trans hvE⟩
   intro x _

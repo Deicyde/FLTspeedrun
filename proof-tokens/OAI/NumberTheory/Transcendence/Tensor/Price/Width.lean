@@ -61,7 +61,7 @@ lemma diag (h «u» v g : Vec «k» m) : left h «u» + right h v + top g = 0 �
     rw [Finset.sum_eq_zero_iff_of_nonneg k k sq_nonneg _] at eq0
     constructor <;> intro i
     all_goals
-      have hg := sq_eq_zero_iff.mp <| eq0 _ <| Finset.mem_univ i
+      have := sq_eq_zero_iff.mp <| eq0 _ <| Finset.mem_univ i
       grind [entry]
   rintro ⟨h1, h2⟩
   rw [funext h1, funext h2]
@@ -75,9 +75,9 @@ lemma efficient I [Finite I] [Nonempty I] {«w» ε } : Z «w» → OVal ε → 
       «w» * bits G Terms «k» m ≤ B M «w» F bits I ε * n := by
   intro hw he
   let := Fintype.ofFinite I
-  have hb := bits_nonneg I
+  have := bits_nonneg I
   obtain ⟨«k»,hk⟩ := exists_nat_gt <| 2 * «w» * bits I / ε
-  have hk'  := Nat.cast_pos  |>.mp <| lt_of_le_of_lt (by positivity) hk
+  have := Nat.cast_pos  |>.mp <| lt_of_le_of_lt (by positivity) hk
   have hr  := sub_pos.mpr <| div_lt_iff₀ he |>.mp hk
   obtain ⟨d,hd⟩:= exists_nat_gt <| «w» * _ / C M «k» ε M M 2 «w» F bits I
   let m := Fintype.card I ^ u d
@@ -179,7 +179,7 @@ theorem Tight.triangle a b c : «W» {a,b,c} ≤ perim3 a b c := by
   obtain ⟨n,«k»,m,hn,hm,⟨e⟩,hp⟩ := efficient Bool («w» := perim3 a ..)
     (by unfold perim3; positivity) he
   let : NeZero m := .«mk» hm.ne'
-  have h := charge i j l «P» hw cover .. |>.trans
+  have := charge i j l «P» hw cover .. |>.trans
     <| (mul_le_mul_of_nonneg_left (by
       rw [bits_eq, bits_eq]
       apply Real.logb_le_logb_of_le (by norm_num) <| by positivity
@@ -187,4 +187,4 @@ theorem Tight.triangle a b c : «W» {a,b,c} ≤ perim3 a b c := by
       exact Nat.cast_le.mpr <| Nat.mul_le_mul G Nat.pow_le_pow_left (by omega) _ <| by omega :
           bits G Group' «k» m ≤ bits G Terms «k» m) <| by unfold perim3; positivity).trans hp
   rwa [← bits_congr e, bits_fun, Nat.card_fin, bits_bool, mul_one, mul_one,
-    mul_le_mul_iff_left₀ <| Nat.cast_pos.mpr hn] at h
+    mul_le_mul_iff_left₀ <| Nat.cast_pos.mpr hn] at this

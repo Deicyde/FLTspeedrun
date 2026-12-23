@@ -87,12 +87,12 @@ theorem Step.led : Step «G» p «Q» f → Led «G» n p → Led «G» n (f <| 
   use x, .refl _, hx.symm.trans x.property
   obtain ⟨d, hd, _, hd'⟩ := dart_of_pos
     <| Nat.pos_of_mul_pos_left <| Nat.zero_le _ |>.trans_lt <| h.heavy _ hx
-  have rz := G.induce _ |>.reach_flip ((⟨d.1, congrArg f hd |>.trans x.property⟩ : {v // f _ = i}),
+  have := G.induce _ |>.reach_flip ((⟨d.1, congrArg f hd |>.trans x.property⟩ : {v // f _ = i}),
     d.2)
   rw [P G.induce_flip_of_pos
-    <| V X congrArg f hd' trans F h.idem _ trans x.property] at rz
+    <| V X congrArg f hd' trans F h.idem _ trans x.property] at this
   exact receipt _ (flood F hp.part _ (μ _ e congrArg f e |>.trans x.property)
-      rfl hd |>.trans rz) hd'.trans x.property
+      rfl hd |>.trans this) hd'.trans x.property
   constructor
   intro i x y
   obtain ⟨x', r, he⟩ := toCenter ..
@@ -164,8 +164,8 @@ theorem layer m (a : I → ℕ) (ha : Q i a i ≤ m) :
 theorem Step.progress (h : Step «G» p «Q» f) (hp : G.Part p) {m}
     (hm : Q i load «G» p «Q» i ≤ m) {«k»} : G.Sparse «k» → let N := Nat.card «V»
     let x := «Q» * G.cross p
-    let y := «Q» * G.cross (f <| p ·)
-    x + 4096 * y ≤ 4096 * x + N + m * «k» := by
+    let := «Q» * G.cross (f <| p ·)
+    x + 4096 * this ≤ 4096 * x + N + m * «k» := by
   have auxLemma (h : Step «G» p «Q» f) (hp : G.Part p) {m}
     (hm: Q i load «G» p «Q» i ≤ m) {«k»}: G.Sparse «k» → (S i S j if f i = i ∧ f j = j then 1024
         * «Q»
@@ -206,7 +206,7 @@ theorem Step.progress (h : Step «G» p «Q» f) (hp : G.Part p) {m}
   intro hs
   let c i j := if f i = i ∧ f j = j then «Q» * wt «G» p i j else 0
   let s i j := if f i = i then 0 else «Q» * wt «G» p i j
-  have full : «Q» * G.cross p ≤ S i S j c i j + S i S j s i j + S i S j s i j
+  have : «Q» * G.cross p ≤ S i S j c i j + S i S j s i j + S i S j s i j
   conv_rhs => rhs; rw [sum_comm]
   rw [←sum_degree]
   simp only [degree, mul_sum, ←sum_add_distrib]
@@ -214,7 +214,7 @@ theorem Step.progress (h : Step «G» p «Q» f) (hp : G.Part p) {m}
   dsimp [c,s]
   rw [wt_symm ..]
   grind
-  have leaf : S i S j s i j ≤ 1024 * _
+  have : S i S j s i j ≤ 1024 * _
   rw [←mul_assoc, mul_sum]
   apply sum_le_sum
   intro i _
@@ -223,9 +223,9 @@ theorem Step.progress (h : Step «G» p «Q» f) (hp : G.Part p) {m}
   simp  [s, ite_eq_right hi, ←mul_sum]
   exact le_trans Res Nat.le_add_right X h.heavy i hi le
 
-  have center : 1024 * S i S j c i j ≤ 200 * («Q» * G.cross p + Nat.card «V» + m * «k»)
+  have : 1024 * S i S j c i j ≤ 200 * («Q» * G.cross p + Nat.card «V» + m * «k»)
   simpa  [mul_sum, c, mul_ite, mul_zero, mul_assoc] using auxLemma h hp hm hs
-  have rem := Nat.mul_le_mul_left «Q» (by
+  have := Nat.mul_le_mul_left «Q» (by
     simp_rw [←sum_degree, degree_coarsen]
     rw [sum_comm]
     simp  [sum_ite_eq, mem_univ, reduceIte, ←sum_add_distrib]

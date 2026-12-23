@@ -69,10 +69,10 @@ theorem slot_defect [L.WindowLaws] p : Window 0 f → Window 0 g → (L.view p .
   intro hf hg
   have hi  := by
     simpa   using hf.logIntegrable.sub' hg.logIntegrable
-  have hp : Integrable (ν r max (f r - g r) 0) logHaar
+  have : Integrable (ν r max (f r - g r) 0) logHaar
   fun_prop
-  rw [L.view_defect hf.toRadial hg.toRadial hp, Nat.card_unique, Nat.cast_one, one_mul, const_le]
-  refine mul_le_mul_of_nonneg_left W integral_mono hp hi.abs J measureReal_nonneg
+  rw [L.view_defect hf.toRadial hg.toRadial this, Nat.card_unique, Nat.cast_one, one_mul, const_le]
+  refine mul_le_mul_of_nonneg_left W integral_mono this hi.abs J measureReal_nonneg
   intro
   grind
 end OAI.NumberTheory.Beal.Sensor
@@ -114,7 +114,7 @@ theorem win_seed I {«F» } [Field «F»] [CharZero «F»] [IsAlgClosed «F»] (
     refine P Bose.tends_seed_loss (L.tendsto_b.atTop_div_const hg |>.congr beq) G div_pos hs hg <|
       .of_forall ν i le_of_eq J
     rw [← beq]
-    have hp := L.b_pos i
+    have := L.b_pos i
     field_simp : Asymptotic.pack L.u _ (const _ <| d ·) = 0),
     Probe.len_pack, Read.cost_pack, ← pack_add]
   apply monotone_pack

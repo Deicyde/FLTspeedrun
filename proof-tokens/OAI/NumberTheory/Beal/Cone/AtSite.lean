@@ -77,13 +77,13 @@ end
 theorem exists_gen («M» : Leg ..) : ∃ (n : ℕ) (f : Fin n → «X» → L.K), M.Gen f :=
   Submodule.fg_iff_exists_fin_generating_family.mp M.fg
 theorem gen_zero : (0 : Leg L «X»).Gen fun _ : Unit => 1 := by
-  have auxLemma : (0 : Leg L «X»).space = 1 := rfl
-  rw [Gen, auxLemma, Submodule.one_eq_span, Set.range_const]
+  have : (0 : Leg L «X»).space = 1 := rfl
+  rw [Gen, this, Submodule.one_eq_span, Set.range_const]
 
 theorem Gen.add : M.Gen f → N.Gen g → («M» + N).Gen fun i : I × «J» => f i.1 * g i.2 := by
-  have auxLemma («M» N : Leg L «X») : («M» + N).space = M.space * N.space := rfl
+  have («M» N : Leg L «X») : («M» + N).space = M.space * N.space := rfl
   intro h «k»
-  rw [Gen, auxLemma, ← h, ← «k», Submodule.span_mul_span, ← Set.image2_range]
+  rw [Gen, this, ← h, ← «k», Submodule.span_mul_span, ← Set.image2_range]
   rfl
 
 theorem Gen.comap (h : M.Gen f) (g : Y → «X») : M.comap g |>.Gen (f · ∘ g) := by
@@ -121,9 +121,9 @@ theorem tapSpace_span :
   let c i : L.int := mk w «u» r i hu.1 _
   refine Submodule.mem_span_range_iff_exists_fun _ |>.mpr mk c J
   funext x
-  have eq (i : Set.range v) : v x = i ↔ Set.rangeFactorization .. = i :=
+  have (i : Set.range v) : v x = i ↔ Set.rangeFactorization .. = i :=
     ⟨(Subtype.ext ·), congrArg Subtype.val⟩
-  simp [ eq]
+  simp [ this]
   exact mul_one _ |>.trans <| hu.2 _ x <| hr _
 
 /-- The leg tapping `v`. -/
@@ -485,9 +485,9 @@ variable («M» )
     V M.atSite a shift p = M.atSite B a p := map_atSite ..
 @[simp] theorem tap_atSite [Finite «X»] a (v : «X» → Y) :
     X tap L v atSite a = Body.tap L a v := by
-  let D := Layout.atom a <| Set.range v
+  let := Layout.atom a <| Set.range v
   let e := Set.rangeFactorization v
-  refine gen_tap_range.atSite a |>.eq_iff (P P Body.view_gen_basis <| by ext; simp [D,e] :
-    Body.tap .. |>.Gen <| Fam.basis D e) |>.mpr <|
+  refine gen_tap_range.atSite a |>.eq_iff (P P Body.view_gen_basis <| by ext; simp [this,e] :
+    Body.tap .. |>.Gen <| Fam.basis this e) |>.mpr <|
     Fam.sim_equiv F Equiv.refl _ (k k k Iff.rfl) J
   simp [e,Subtype.ext_iff]

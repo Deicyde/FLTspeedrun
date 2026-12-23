@@ -45,13 +45,13 @@ lemma periods : 2 ≤ q → OVal «k» → Z t → ∃ D «E» : Band,
   rw [Band.len, (by grind : D.hi/D.lo = q/cap d c), log_div hq0.ne' X div_pos hd hc ne',
     div_div_div_cancel_right₀ <| by norm_num]
   linarith  [by
-    have hp := g.pos
-    have hm : OVal 1 - g.η
+    have := g.pos
+    have : OVal 1 - g.η
     linarith [g.small]
     calc
-      _ ≤ localVal/localVal' - 1 := log_le_sub_one_of_pos <| div_pos (by positivity) hm
+      _ ≤ localVal/localVal' - 1 := log_le_sub_one_of_pos <| div_pos (by positivity) this
       _ ≤ 6*g.η * cap 1 2 := by
-        rw [sub_le_iff_le_add, div_le_iff₀ hm]
+        rw [sub_le_iff_le_add, div_le_iff₀ this]
         nlinarith [g.small]
       _ ≤ _ := mul_le_mul_of_nonneg_left (calc
       _ = 1 - 2⁻¹ := by norm_num
@@ -107,14 +107,14 @@ lemma bonus_at_line [Finite «X»] (x : Bool × Fin n → «X» → L.K)
     L.scl s • y i ∈ (S j Leg.power L (L.scl s • y j)).space
   apply Leg.le_iff.mp <| Finset.single_le_sum (k k Leg.nonneg _) <| Finset.mem_univ i
   exact Leg.mem_power ν x L.int.mul_mem F L.scl_mem_int.mpr hs <| hy ..
-  have auxLemma {A : Leg ..} (hA : A.Closed)
+  have {A : Leg ..} (hA : A.Closed)
     e (z : Bool × Fin n → «X» → L.K) (hz : Q i z i ∈ A.space)
     (hc : ∀ i : Fin <| 2*n-1, L.scl (-e) • coeff z i ∈ A.space) «k» :
     L.scl (-M e F segreCount «k») • ∏ i, z i ^ «k» i ∈ A.space
   apply L.shrink (b := L.scl (-e) ^ segreCount «k»)
   rw [L.av_scl, map_pow, L.av_scl, neg_neg, neg_neg, ← exp_nat_mul, mul_comm]
   exact synthesize hA.subring z hz _ hc «k»  le_rfl
-  apply auxLemma
+  apply this
   exact (Leg.Closed.sum k k Leg.closed_power ..).add
     <| Leg.Closed.sum k k Leg.closed_power ..
   exact (P Leg.le_add_left <| auxLemma' x hx hs ·)
@@ -201,19 +201,19 @@ lemma exposed [DecidableEq M.J] I :
   exact (realizes_roof «Z» «M» hs _ _
     (k Env.typed_atom) μ z x ⟨Z.lab z.1 |>.lift_mem x, Z.lab z.1 |>.red_lift x⟩).cost
   intro j
-  have hd := (P Segre.exposure M.inj j F M.hpos j <| M.spos j).2.const_mul I.mass
-  simp at hd
-  refine receipt _ hd J
+  have := (P Segre.exposure M.inj j F M.hpos j <| M.spos j).2.const_mul I.mass
+  simp at this
+  refine receipt _ this J
   filter_upwards [lt_mem_nhds <| neg_lt_zero.mpr <| M.spos j] with t ht
   have hs i : OVal (M.s + Pi.single j t : ) i
   have := M.spos i
   simp
   grind
   have h₁ := radial_roof M.h _ hs
-  have h₂ := radial_roof M.h M.s M.spos
+  have := radial_roof M.h M.s M.spos
   apply (congrArg₂ _ G auxLemma I hs <| auxLemma I M.spos).trans
-  refine sub_sub_sub_cancel_right .. |>.trans <| (win_len_sub h₁ h₂
-      <| h₁.logIntegrable_sub h₂ _ μ _ hr by
+  refine sub_sub_sub_cancel_right .. |>.trans <| (win_len_sub h₁ this
+      <| h₁.logIntegrable_sub this _ μ _ hr by
     simpa using roof_lip M.h M.s j t 0 hr).trans J
   simp
   rfl
@@ -276,11 +276,11 @@ lemma glue {ι «u» } {L : Series «u»} {«X» : ι → Type}
     obtain ⟨«Q»,hQ,hPQ⟩ := ih <| s.left_le.trans hi
     obtain ⟨«R»,hR,hPR⟩ := pieces K' F s.right_le.trans hi <| .inr <| s.apart.mono hJ le_rfl
     use «Q» ⊔ «R», sup hQ hR
-    let localVal := P.res I
-    have hj : localVal.res «J» ≤ («Q» ⊔ «R» |>.res I).res «J»
+    let := P.res I
+    have hj : this.res «J» ≤ («Q» ⊔ «R» |>.res I).res «J»
     rw [Probe.res_res _ hi s.left_le, Probe.res_res _ hi s.left_le]
     exact hPQ.trans <| Probe.res_mono F s.left_le.trans hi le_sup_left
-    have hk : localVal.res K' ≤ («Q» ⊔ «R» |>.res I).res K'
+    have hk : this.res K' ≤ («Q» ⊔ «R» |>.res I).res K'
     rw [Probe.res_res _ hi s.right_le, Probe.res_res _ hi s.right_le]
     exact hPR.trans <| Probe.res_mono F s.right_le.trans hi le_sup_right
     rcases s with s | s
@@ -303,12 +303,12 @@ lemma piece (h : M.Fits g D t) {I} (hi : I ≤ g.all) {«w» } : Radial 0 «w» 
     (outputs g n <| Z.view ⟨_,_,hi⟩ .id 0 M.F) :=
   by
   intro hw ok useWindow
-  have hr := M.radial_residual hw
+  have := M.radial_residual hw
   apply Read.Interp.mono _ F outputs_le useWindow
-      (outputs_le_inputs _ k k k has_view_mul M.radial_G2 M.radial_G2 hr g.left_le
+      (outputs_le_inputs _ k k k has_view_mul M.radial_G2 M.radial_G2 this g.left_le
       g.right_le <| h.energy I hw ok: outputs g n
         (Z.view ⟨_,_,hi⟩ .id 0 <| M.residual «w») ≤ fresh ..) le_rfl
-  exact Read.interp_finset_sup μ «k» _ interp_view hw hr M.radial_F half_mem
+  exact Read.interp_finset_sup μ «k» _ interp_view hw this M.radial_F half_mem
       (k k M.residual_mid ..) <| typed_output «k»
 
 lemma fresh_double g («M» : Mesh) :
@@ -364,11 +364,11 @@ lemma compare [Bose] [SegreTheory]: M.Fits g D t →
   exact win_res M.radial_F hi |>.le.trans (view_res (c := .«mk» ..)).ge
   have hu := hLocal.cost half_mem
   rw [fresh_double,smul_smul,show T cap 1 2 ℝ *2=1 by norm_num, one_smul, ← sub_le_iff_le_add] at hu
-  let localVal'' := M.trial «Z» g n
+  let := M.trial «Z» g n
   have hLocal' : Asymptotic.const Z.U M cap _ 2 M g.ω M.gain ≤
-    localVal''.cost - (fresh «Z» g n M.G).cost
+    this.cost - (fresh «Z» g n M.G).cost
   classical
-  have hLocal : localVal'' |>.Realizes
+  have hLocal : this |>.Realizes
     ν z S j (M.trialLegs «Z» n z j).atSite w up M.h j
   let p z j («k» : Fin <| 2*n-1) := Leg.power F Z.series.lab z
     <| V Z.series.lab z scl (M.so j / Z.b z.1) • convLift «Z» n z «k»
@@ -390,9 +390,9 @@ lemma compare [Bose] [SegreTheory]: M.Fits g D t →
       rw [so, sub_div, mul_div_assoc]
   intro i
   simpa   using M.exposed «Z» <| g.side i.1
-  have hb := smul_le_smul_of_nonneg_left F hLocal'.trans hu zero_le_two (α := ℝ)
+  have := smul_le_smul_of_nonneg_left F hLocal'.trans hu zero_le_two (α := ℝ)
   rwa [smul_smul, show T 2 ℝ *C 1 cap 1 2=1 by norm_num, one_smul,
-    ← map_smul, smul_eq_mul, ← mul_assoc, mul_div_cancel₀ _ <| by norm_num] at hb
+    ← map_smul, smul_eq_mul, ← mul_assoc, mul_div_cancel₀ _ <| by norm_num] at this
 end Mesh
 
 end
@@ -439,8 +439,8 @@ lemma transfer [CharP «F» v.resPrime.val] : Z t → low (v := v) (κ := κ) (t
     obtain ⟨ht₁,ha₁⟩ := World.has_tap.mp h₁
     let f (j ) := Function.invFun (modp («R» := Z.R j) v.resPrime)
     have hy := World.has_tap.mpr mk F ht₁.map f ha₁.map f
-    have hw := D.window_up 0 t |>.toRadial
-    refine has_view_congr hw Z.val_p hl F hy.mono G view_le_tap hw J ht₀ (up_zero.symm ▸ ha₀) J
+    have := D.window_up 0 t |>.toRadial
+    refine has_view_congr this Z.val_p hl F hy.mono G view_le_tap this J ht₀ (up_zero.symm ▸ ha₀) J
     · intro r _
       by_cases hr : r ∈ D
       · rw [P D.up_of_mem hr, max_eq_right ht]
@@ -486,9 +486,9 @@ lemma thermal [Bose] [SegreTheory] [CharP «F» v.resPrime.val] : OVal κ → Z 
       (taps Z.series g n «F» t).cost := by
   intro hk ht
   let localVal := Nat.card «F»
-  have hq : T 2 ℝ ≤ localVal
+  have : T 2 ℝ ≤ localVal
   exact_mod_cast Nat.succ_le_of_lt Finite.one_lt_card
-  obtain ⟨D,«E»,hc,hlen,hD,hl,he⟩ := periods g hq (mul_pos hk <| log_pos <| by exact_mod_cast
+  obtain ⟨D,«E»,hc,hlen,hD,hl,he⟩ := periods g this (mul_pos hk <| log_pos <| by exact_mod_cast
     v.resPrime.prop.one_lt : OVal κ * log v.resPrime.val) ht
   have hLocal : Asymptotic.const Z.U M F mainTerm n M g.ω M D.len t ≤
     (outputs g n <| window «Z» g D t).cost

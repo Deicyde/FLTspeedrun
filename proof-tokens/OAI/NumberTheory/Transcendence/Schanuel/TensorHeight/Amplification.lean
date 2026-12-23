@@ -69,8 +69,8 @@ lemma lower (hz : z ≠ 0) (q : Price ..)
     d.J * (V q.pull Sum.inl pay D - V q.pull Sum.inl pay «C») ≤
       q G grid d z := by
   rcases off with ⟨t, ht, mem, low, _⟩ | ⟨low, _⟩
-  have g := h.lower G q.scale t ht.le mem
-  rw [← grid_price d hz, q.scale_apply] at g
+  have := h.lower G q.scale t ht.le mem
+  rw [← grid_price d hz, q.scale_apply] at this
   nlinarith
   exact X mul_nonpos_of_nonneg_of_nonpos F Nat.cast_nonneg _ F sub_nonpos.mpr low trans
       <| q.nonneg _
@@ -79,13 +79,13 @@ lemma rates {I : Type} [Fintype I] {N «J» } (card : Fintype.card I = N*«J») 
     {t } (ht : OVal t) {e : I → ℝ} (he : S i e i ≤ N*«J») x :
     t * S i (t⁻¹ * (N:ℝ)⁻¹ * C x 20 + 2 * (t⁻¹ * (N:ℝ)⁻¹ * e i)) ≤
       «J» * C x 18 := by
-  have np : T 0 ℝ < N
+  have : T 0 ℝ < N
   positivity
   rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, card,
     nsmul_eq_mul, Nat.cast_mul, ← Finset.mul_sum, ← Finset.mul_sum]
-  let localVal := t⁻¹ * (N:ℝ)⁻¹
+  let := t⁻¹ * (N:ℝ)⁻¹
   calc
-    _ ≤ t * B M M N «J» M localVal C x 20 M 2 M localVal M N «J» := by gcongr
+    _ ≤ t * B M M N «J» M this C x 20 M 2 M this M N «J» := by gcongr
     _ = _ := by grind
 
 include h in
@@ -97,16 +97,16 @@ lemma upper [Finite «B»] f p
     (off : BoundaryBound w.U B w.β G H.pull s z w.C D «C» Y <| p.pull f) :
     ∃ (q' : Price K <| «B» ⊕ d.X) (scale : ℝ) (err : d.Tile → ℝ),
       q'.pull Sum.inl = p ∧ Z scale ∧
-      let q := q'.pull <| Sum.map f id
-      (Q i Local x L q G d.place i x ≤ scale * H.pull s x + err i) ∧
-      q d.scaffold.obj +
+      let := q'.pull <| Sum.map f id
+      (Q i Local x L this G d.place i x ≤ scale * H.pull s x + err i) ∧
+      this d.scaffold.obj +
         S i B M scale C G H.pull s z 20 M 2 F err i ≤
           d.J * (V p.pull f pay Y - V p.pull f pay «C») := by
   rcases off with ⟨t, ht, mem, _, yield⟩ | ⟨_, yield⟩
   obtain ⟨q', ext, sp, e, _, he, low⟩ := h.upper f G p.scale t ht.le mem
-  let localVal := t⁻¹ * (d.N:ℝ)⁻¹
-  refine ⟨q'.scale t⁻¹ <| by positivity, localVal,
-    (localVal * e ·), J, by positivity, J⟩
+  let := t⁻¹ * (d.N:ℝ)⁻¹
+  refine ⟨q'.scale t⁻¹ <| by positivity, this,
+    (this * e ·), J, by positivity, J⟩
   change V q'.pull Sum.inl scale _ (by positivity) = p
   ext
   grind [Price.scale_apply]

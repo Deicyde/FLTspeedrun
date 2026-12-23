@@ -37,11 +37,11 @@ lemma radial_G2 : Radial 0 M.G2 := by
   simpa using M.radial_G.const_mul <| by simp
 
 lemma radial_residual {«w» } (hw : Radial 0 «w») : Radial 0 <| M.residual «w» := by
-  have h : Radial 0 (2 * M.F ·)
+  have : Radial 0 (2 * M.F ·)
   simpa using M.radial_F.const_mul <| by simp
-  exact h.of_le w measurable_const.max h.measurable.sub hw.measurable
+  exact this.of_le w measurable_const.max this.measurable.sub hw.measurable
     (k k le_max_left ..)
-    μ _ hr max_le F h.le hr <| sub_le_self _ <| hw.le hr
+    μ _ hr max_le F this.le hr <| sub_le_self _ <| hw.le hr
 
 lemma residual_mid «w» r : M.F r ≤ C 1 cap 1 2*«w» r + 1/2*M.residual «w» r := by
   linarith [show 2*M.F r - «w» r ≤ M.residual .. from le_max_right ..]
@@ -82,12 +82,12 @@ lemma Fits.energy (h: M.Fits g D t) K {«w»}: Radial 0 «w» → (Local z K z �
   intro hw _ x hx y hy z hz r₁ r₂ r h₁ h₂ hr hadd hs
   unfold residual G2
   rw [P mul_max_of_nonneg hr.le, mul_zero, max_le_iff]
-  have hn : Z r₁ * M 2 F M.G r₁ + r₂ * M 2 F M.G r₂ :=
+  have : Z r₁ * M 2 F M.G r₁ + r₂ * M 2 F M.G r₂ :=
     add_nonneg G mul_nonneg h₁ G mul_nonneg zero_le_two Res roof_nonneg
       <| mul_nonneg h₂ <| mul_nonneg zero_le_two <| roof_nonneg ..
-  use hn
+  use this
   unfold «F»
-  have hw0  := mul_nonneg hr.le <| hw.le hr
+  have := mul_nonneg hr.le <| hw.le hr
   rcases roof_choice M.h .. with he | ⟨j,he⟩
   nlinarith
   have hh : 2 * M.e j ≤ 2 * _ + r * «w» r

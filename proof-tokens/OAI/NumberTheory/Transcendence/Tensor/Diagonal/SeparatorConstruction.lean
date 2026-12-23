@@ -64,7 +64,7 @@ theorem heavy_quantile i x : S j «w» j < 1024 * «w» x → E «k» x = quanti
   intro h
   let d := S j «w» j
   let t := below «w» x + «w» x
-  have ht : t ≤ d
+  have : t ≤ d
   rw [show t = _ from below_plus ..]
   apply sum_le_sum
   intro
@@ -75,8 +75,8 @@ theorem heavy_quantile i x : S j «w» j < 1024 * «w» x → E «k» x = quanti
   let «k» := localVal/d
   use mk «k» Nat.div_lt_iff_lt_mul hd |>.mpr <| by omega, hit_iff .. |>.mp ⟨(hd.ne' · |>.elim),
     k J⟩
-  have k1 : «k»*d ≤ localVal := Nat.div_mul_le_self ..
-  have k2  := Nat.div_lt_iff_lt_mul hd |>.mp <| Nat.lt_succ_self «k»
+  have : «k»*d ≤ localVal := Nat.div_mul_le_self ..
+  have := Nat.div_lt_iff_lt_mul hd |>.mp <| Nat.lt_succ_self «k»
   grind
 
 def Pick i  (q : Trial → Fin «M») («P» : Trial → Prop) x   :=
@@ -107,15 +107,15 @@ def Rule :=
 theorem rule : ∃! f, Rule «G» p «Q» f := by
   cases isEmpty_or_nonempty <| Fin «M»
   use id, isEmptyElim, k k funext isEmptyElim
-  let q := targets «G» p
-  let «P» f i «k» := Ok «G» p «Q» f i <| q i «k»
-  let «F» f i := (pick i F q i <| «P» f i).exists.choose
+  let := targets «G» p
+  let «P» f i «k» := Ok «G» p «Q» f i <| this i «k»
+  let «F» f i := (pick i F this i <| «P» f i).exists.choose
   have hF f i : Pick i _ _ <| «F» f i := pick .. |>.exists.choose_spec
 
   obtain ⟨f, hf, uniq⟩ := by
     apply triangular (by
-      let localVal := load «G» p «Q»
-      let r i j := Before i j F localVal i <| localVal j
+      let := load «G» p «Q»
+      let r i j := Before i j F this i <| this j
       have : IsTrans _ r := ⟨by omega⟩
       have : Std.Irrefl r := ⟨by omega⟩
       exact Finite.wellFounded_of_trans_of_irrefl r) «F»
@@ -230,9 +230,9 @@ variable [Fintype «V»]
 
 theorem total (hn : Injective n) (hp : Led «G» n p) «w» {a} (ha : Checks «S» «G» n p «w» a) v :
     S.total F a v = S «u» if p «u» = p v then «w» «u» else 0 := by
-  let x : {«u» // p «u» = p v} := .«mk» v rfl
-  apply P S.sound (fiberRoot hn hp _ x) _
-    _ (checks_iff .. |>.mp ha _) x |>.trans
+  let : {«u» // p «u» = p v} := .«mk» v rfl
+  apply P S.sound (fiberRoot hn hp _ this) _
+    _ (checks_iff .. |>.mp ha _) this |>.trans
   rw [← sum_filter]
   exact sum_subtype _ (by simp) «w» |>.symm
 end -- aggregate

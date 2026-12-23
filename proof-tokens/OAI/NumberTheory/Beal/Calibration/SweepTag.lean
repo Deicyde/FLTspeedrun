@@ -37,7 +37,7 @@ theorem tags_valid [L.WindowLaws] (hs : s.Valid g) : tags r |>.Valid F tile v <|
         F hs.base_nonneg.trans hd.1 hd.2
   joint := ν a by
     let b := s.labels a |>.map <| slotEmb hs
-    have h := r.joint V tile v play F ModO.modO_rep _ (by
+    have := r.joint V tile v play F ModO.modO_rep _ (by
       intro i hi
       obtain ⟨j, _, rfl⟩ := Finset.mem_map.mp hi
       exact hs.slot_le j) (by
@@ -46,7 +46,7 @@ theorem tags_valid [L.WindowLaws] (hs : s.Valid g) : tags r |>.Valid F tile v <|
       obtain ⟨j, _, rfl⟩ := Finset.mem_map.mp hj
       exact hs.slot_disjoint (hne <| congrArg _ ·) : (b : Set <| Slot K).Pairwise _)
         hs.base_nonneg hs.base.2
-    simp only [b, Finset.sup_map, Finset.sum_map, Angle.cut_J, Angle.mass_mid, mul_assoc] at h
+    simp only [b, Finset.sup_map, Finset.sum_map, Angle.cut_J, Angle.mass_mid, mul_assoc] at this
     simp  [← Finset.sum_mul, ← Finset.mul_sum, mul_assoc]
     assumption
   ceil j _ hd := r.ceil _ F hs.slot_le j F hs.base_nonneg.trans hd.1 hd.2

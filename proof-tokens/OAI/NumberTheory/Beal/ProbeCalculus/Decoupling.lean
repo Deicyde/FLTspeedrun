@@ -84,13 +84,13 @@ theorem prod_att_right (Γ : Ctx L «C») Δ «P» (x : Q i D i → «X» i) :
 
 theorem inc_shift (Γ : Ctx ..) («P» : Raw L «X») (x : Q i «C» i → «X» i) s :
     V Γ.shift s inc F P.shift s x = Γ.inc «P» x := by
-  have auxLemma (Γ : Ctx ..) «P»  (x : Q i «C» i → «X» i) s :
+  have (Γ : Ctx ..) «P»  (x : Q i «C» i → «X» i) s :
     X Γ.att «P» x shift s = V Γ.shift s att F P.shift s x
   refine Ctx.ext rfl J
   funext
   simp
   unfold inc
-  rw [← auxLemma,Raw.seed_shift,price_shift,price_shift,price_shift,(funext ν i drift_prod F L.lab
+  rw [← this,Raw.seed_shift,price_shift,price_shift,price_shift,(funext ν i drift_prod F L.lab
       i .. :
       ν i Γ.att .. |>.A i |>.drift _ =
       ν i V Γ.A i drift _ + V P.seed.A i drift _), Asymptotic.mk_add]
@@ -129,12 +129,12 @@ theorem inc_prod_left (Γ : Ctx ..) (Δ : Ctx L D) «P» (x : Q i «C» i → «
   (Δ.iso_swap Γ |>.inc «P» μ i p x i p.2).trans <| inc_prod_right ..
 
 theorem inc_zero («P» : Raw L «X») : Γ.inc «P» 0 = 0 := by
-  have auxLemma (Γ : Ctx L «C») («P» : Raw L «X») : Γ.att «P» 0 = Γ.prod P.seed
+  have (Γ : Ctx L «C») («P» : Raw L «X») : Γ.att «P» 0 = Γ.prod P.seed
   refine Ctx.ext rfl J
   funext
   simp
   rfl
-  simp [inc, auxLemma, price_prod]
+  simp [inc, this, price_prod]
 end
 theorem inc_swap (Γ : Ctx ..)
     «P» («Q» : Raw L Y) (x : Q i «C» i → «X» i) y :
@@ -148,14 +148,14 @@ variable (h : Γ.Supplies «P» x)
 include h
 theorem Supplies.inc_att «Q» (y : Q i «C» i → Y i) :
     X Γ.att «P» x inc «Q» (μ i p y i p.1) = Γ.inc «Q» y := by
-  have e := Γ.inc_swap «P» «Q» x y
-  rwa [h.inc,zero_add,V h.ext Res Γ.att_ext inc,add_zero] at e
+  have := Γ.inc_swap «P» «Q» x y
+  rwa [h.inc,zero_add,V h.ext Res Γ.att_ext inc,add_zero] at this
 
 theorem Supplies.att :
     X Γ.att «P» x Supplies «Q» (μ i p y i p.1) ↔ Γ.Supplies «Q» y := by
   refine mk J ν «k» k.ext <| Γ.att_ext ..
   intro «k» D _ _ Δ f he
-  have hh := «k» <| (by
+  have := «k» <| (by
     use he.local'.mono fun _ hi _ _ _ e => mk F hi e.1 e.2
     filter_upwards [he.more] with i hi
     obtain ⟨b,hb⟩ := hi
@@ -163,7 +163,7 @@ theorem Supplies.att :
     simp  [hb]
     exact add_right_comm .. : Γ.att «P» x |>.Ext (Δ.att «P» μ i d x i <| f i d)
       μ i p (f i p.1,p.2))
-  exact h.ext he |>.inc_att .. |>.symm.trans hh
+  exact h.ext he |>.inc_att .. |>.symm.trans this
 end Ctx
 
 /-! ### Occurrence and supply -/
@@ -237,11 +237,11 @@ theorem Occurs.inc_sub x' : Γ.inc «P» C x x' = Γ.inc «P» x' :=
 end
 theorem Occurs.supplies : Γ.Occurs «P» x → Γ.Supplies «P» x := by
   intro h D _ _ Δ f e
-  have hLocal : Δ.Occurs «P» μ i d x i <| f i d
+  have : Δ.Occurs «P» μ i d x i <| f i d
   obtain ⟨y,hy,hf⟩ := h
   refine receipt _ F hy.ext e J
   simpa  [Function.comp_def] using hf.ext e
-  simpa  [inc_zero] using hLocal.inc_sub 0
+  simpa  [inc_zero] using this.inc_sub 0
 
 theorem supplies_att (Γ : Ctx ..) («P» : Raw L «X») (x : Q i «C» i → «X» i) :
     Γ.att «P» x |>.Supplies «P» μ i p x i p.1 := Γ.occurs_att .. |>.supplies
@@ -266,9 +266,9 @@ theorem Supplies.add (h' : Γ.Supplies «P» x') : Γ.Supplies «P» <| x+x' := 
 
 theorem Supplies.neg : Γ.Supplies «P» <| -x := by
   intro D _ _ Δ f e
-  have eq := h.ext e |>.inc_add <| - μ i d x i <| f i d
-  rw [add_neg_cancel,inc_zero] at eq
-  exact eq.symm
+  have := h.ext e |>.inc_add <| - μ i d x i <| f i d
+  rw [add_neg_cancel,inc_zero] at this
+  exact this.symm
 end Ctx
 end
 
@@ -444,8 +444,8 @@ theorem inc_prod_shift_le (Γ : Ctx ..) Δ («P» : Raw L «X») (z : Q i «C» 
 
 theorem inc_nonneg (Γ : Ctx ..) («P» : Raw L «X») (x : Q i «C» i → «X» i) : Z Γ.inc «P» x := by
   obtain ⟨t,ht,«k»⟩ := (eventually_ge_atTop 0 |>.and <| Γ.supplies_shift_up «P» x).exists
-  have h := Γ.inc_prod_shift_le Γ «P» (μ i p x i p.2) ht
-  rwa [inc_prod_right .., inc_prod_right .., k.inc] at h
+  have := Γ.inc_prod_shift_le Γ «P» (μ i p x i p.2) ht
+  rwa [inc_prod_right .., inc_prod_right .., k.inc] at this
 
 theorem inc_le_inc_add (Γ : Ctx ..) Δ
     («P» : Raw L «X») (x : Q i «C» i → «X» i) (y : Q i D i → «X» i) :
@@ -453,9 +453,9 @@ theorem inc_le_inc_add (Γ : Ctx ..) Δ
   obtain ⟨t,ht,«k»⟩ := (eventually_ge_atTop 0 |>.and <| Δ.supplies_shift_up «P» y).exists
   apply le_trans _ <| Γ.inc_prod_shift_le Δ «P» _ ht
   rw [← inc_prod_left Γ F Δ.shift _ ..]
-  have e := V k.ext F Γ.prod_ext_right _ inc_add μ i p x i p.1
-  rw [add_comm] at e
-  exact le_of_eq e.symm
+  have := V k.ext F Γ.prod_ext_right _ inc_add μ i p x i p.1
+  rw [add_comm] at this
+  exact le_of_eq this.symm
 
 /-! ### Products of raw probes -/
 
@@ -475,9 +475,9 @@ theorem Ctx.price_pi {κ } [Fintype κ] {«C» : κ → ι → Type}
     (Γ : Q j Ctx L <| «C» j) : V Ctx.pi Γ price = S j V Γ j price := by
   unfold price
   rw [← Asymptotic.mk_sum]
-  have h : tail i «u» Q j Γ j |>.b i |>.Sep :=
+  have : tail i «u» Q j Γ j |>.b i |>.Sep :=
     eventually_all.mpr (Γ · |>.sep)
-  exact Asymptotic.mk_congr <| h.mono k Costs.cost_pi _
+  exact Asymptotic.mk_congr <| this.mono k Costs.cost_pi _
 variable {b : Q i Body F L.lab i F «X» i}
   (h : Valid L b)
 theorem Raw.seed_price_ofBody : (Raw.ofBody h).seed.price = 0 := by
@@ -537,11 +537,11 @@ theorem Ctx.supplies_prod {«P» «Q» } :
       {D } [Q i Finite <| D i] [Q i Nonempty <| D i]
       {Δ : Ctx L D} {f } (e : Γ.Ext Δ f) :
       Δ.inc «P» _ = 0 ∧ Δ.inc «Q» _ = 0
-  have he := h e
-  rw [inc_prod ..] at he
-  use X add_eq_zero_iff_of_nonneg F P inc_nonneg _ F P inc_nonneg _ mp he |>.1
-  rw [P P inc_swap μ i d y ..] at he
-  exact X add_eq_zero_iff_of_nonneg F P inc_nonneg _ F P inc_nonneg _ mp he |>.1
+  have := h e
+  rw [inc_prod ..] at this
+  use X add_eq_zero_iff_of_nonneg F P inc_nonneg _ F P inc_nonneg _ mp this |>.1
+  rw [P P inc_swap μ i d y ..] at this
+  exact X add_eq_zero_iff_of_nonneg F P inc_nonneg _ F P inc_nonneg _ mp this |>.1
   use ν h ⟨fun _ _ _ _ _ e => both h e |>.1, fun _ _ _ _ _ e => both h e |>.2⟩
   intro h D _ _ Δ f e
   rw [inc_prod ..,

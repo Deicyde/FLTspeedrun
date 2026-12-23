@@ -25,9 +25,9 @@ theorem perm {s } (hs : Z s) b
     L.tendsto_threshold.eventually <| ge_mem_nhds <| exp_pos _] with i hi hb
   use ν t Equiv.subRight k L.red i <| t/«u»
   intro x v
-  let a := L.lift i <| v ()
-  change L.av («u»*a - z x - «u»*L.lift i (v _ - L.red i _)) ≤ _
-  rw [show «u»*a - z x = «u» * C a cap F z x «u» by rw [mul_sub,mul_div_cancel₀ _
+  let := L.lift i <| v ()
+  change L.av («u»*this - z x - «u»*L.lift i (v _ - L.red i _)) ≤ _
+  rw [show «u»*this - z x = «u» * C this cap F z x «u» by rw [mul_sub,mul_div_cancel₀ _
       <| L.lab.scl_ne_zero s],
     ← mul_sub, map_mul]
   refine X mul_le_of_le_one_left F L.av.nonneg _ F L.lab.scl_mem_int.mpr hs trans <| le_trans J hb

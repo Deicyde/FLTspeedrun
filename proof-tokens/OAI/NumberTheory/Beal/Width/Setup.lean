@@ -35,10 +35,10 @@ theorem dvd_iff x : T D F 𝓞 K ∣ x ↔ Q i x ∈ L.prime i ^ L.m i := by
   exact fun _ _ _ _ h => (P HeightOneSpectrum.isCoprime_of_ne <| L.inj.ne h).pow
 
 theorem prod_card : ∏ i, Fintype.card F L.k i ^ L.m i = D ^ finrank ℚ K := by
-  have h := congrArg Ideal.absNorm L.factor
+  have := congrArg Ideal.absNorm L.factor
   rw [Ideal.absNorm_span_singleton, Algebra.norm_natCast, RingOfIntegers.rank, Int.natAbs_pow,
-    Int.natAbs_natCast, map_prod] at h
-  simpa only [Res.card, map_pow] using h.symm
+    Int.natAbs_natCast, map_prod] at this
+  simpa only [Res.card, map_pow] using this.symm
 
 theorem crt (n : L.ι → ℕ) (x : L.ι → 𝓞 K) : E y Q i y - x i ∈ L.prime i ^ n i := by
   obtain ⟨y, h⟩ := exists_forall_sub_mem_ideal  L.prime n
@@ -89,8 +89,8 @@ theorem prefix_char {i b } : b < 2 * L.m i → T (D ^ 2 : ) G L.Prefix i b = 0 :
   rw [← map_natCast <| L.clip .., clip_zero, Nat.cast_pow]
   apply Ideal.pow_le_pow_right hb
   rw [two_mul, pow_add, pow_two]
-  have hd := L.dvd_iff _ |>.mp dvd_rfl i
-  exact Ideal.mul_mem_mul hd hd
+  have := L.dvd_iff _ |>.mp dvd_rfl i
+  exact Ideal.mul_mem_mul this this
 
 theorem clip_shift_zero x :
     L.clip i b (L.δ ^ b * x) = 0 ↔ L.red i x = 0 := by
@@ -138,10 +138,10 @@ theorem signal_lead z (j : Fin q) i :
       L.prime i ^ L.m i := L.crt .. |>.choose_spec i
 
 theorem log_sum : S i L.m i * log w Nat.card L.k i = finrank ℚ K * log D := by
-  have h := congrArg (fun n : ℕ => log n) L.prod_card
-  simp at h
-  rw [Real.log_prod <| by intros; positivity] at h
-  simpa only [Nat.card_eq_fintype_card, log_pow] using h
+  have := congrArg (fun n : ℕ => log n) L.prod_card
+  simp at this
+  rw [Real.log_prod <| by intros; positivity] at this
+  simpa only [Nat.card_eq_fintype_card, log_pow] using this
 end Low
 
 structure Setup K [Field K] [NumberField K] D where
@@ -172,7 +172,7 @@ theorem D_two : T 2 ℝ ≤ D := by exact_mod_cast P.L.gt
 include «P» in
 def D_pos := two_pos.trans_le P.D_two
 theorem width_expand l : V P.expand l width = l.width + log D := by
-  have hD := P.D_pos
+  have := P.D_pos
   rw [Leaf.width, Leaf.width, (by
     rw [← Nat.card_eq_fintype_card]
     change Nat.card (l.α × P.L.Digits P.q) = _
@@ -313,11 +313,11 @@ theorem tame {«B» ε «C» c } (hB : Z «B») (hlo : ∀ z : P.L.Digits P.q, S
   rw [ show «R» ^ 9 * «u» ^ 2 = «R» * M «R» M «R» M «V» «V» by ring]
   apply P.sum_le hq _ ν i P.sum_le hq (by positivity) ν j J
   positivity
-  have h := mul_le_mul W hv _ F hx x i W hv _ F hx y j F norm_nonneg _ <| by positivity
+  have := mul_le_mul W hv _ F hx x i W hv _ F hx y j F norm_nonneg _ <| by positivity
   split_ifs
-  simpa  using h.trans <| le_mul_of_one_le_left (by positivity) hR
+  simpa  using this.trans <| le_mul_of_one_le_left (by positivity) hR
   simp
-  apply mul_le_mul F hd σ h _ hR₀
+  apply mul_le_mul F hd σ this _ hR₀
   positivity
   simp
   positivity
@@ -330,11 +330,11 @@ theorem exists_setup (hD : 1 < D) {ε } : OVal ε → tail g atTop Q a ∃ «P»
   intro hε
   obtain ⟨L⟩ : Nonempty <| Low K D
   classical
-  let I := Ideal.span {T D F 𝓞 K}
-  have hI : I ≠ 0
+  let := Ideal.span {T D F 𝓞 K}
+  have hI : this ≠ 0
   apply mt Ideal.span_singleton_eq_bot.mp
   exact_mod_cast by omega
-  let m (v : FinPlace K) := Associates.mk v.asIdeal |>.count V Associates.mk I factors
+  let m (v : FinPlace K) := Associates.mk v.asIdeal |>.count V Associates.mk this factors
   refine .intro ⟨hD, Set.Finite.toFinset <| Ideal.hasFiniteMulSupport hI, Subtype.val,
     Subtype.val_injective, (m ·), J, J⟩
   intro i

@@ -102,11 +102,11 @@ lemma pha_nat x (n : ℕ) : phase M n x = phase x ^ n := by
   simp [phase,mul_assoc,Complex.exp_nat_mul]
 
 lemma pha_near (x : ℝ) : |x - round x| ≤ ‖phase x - 1‖ := by
-  have h := Real.le_sin_mul (by positivity : Z 2 * |x - round x|) <| by linarith [abs_sub_round x]
+  have := Real.le_sin_mul (by positivity : Z 2 * |x - round x|) <| by linarith [abs_sub_round x]
   rw [(by
-    let localVal := 2 * ↑π * Complex.I
+    let := 2 * ↑π * Complex.I
     rw [show Complex.I * (2 * π * C x F round x : ) =
-        x * localVal - round x * localVal by push_cast; ring,
+        x * this - round x * this by push_cast; ring,
       Complex.exp_sub,Complex.exp_int_mul_two_pi_mul_I,div_one]
     rfl : phase x = Complex.exp M Complex.I _),
       Complex.norm_exp_I_mul_ofReal_sub_one, Real.norm_eq_abs, abs_mul,
@@ -195,13 +195,13 @@ lemma simultaneous [Nonempty «G»] (L: «G»→«X»→ℝ)
   apply le_trans _ <| mul_le_mul_of_nonneg_left
     G single_le_sum (μ y _ pw y) F mem_univ x <| by positivity
   exact (P mul_prod_erase <| mem_univ _).symm.trans_le <| mul_le_mul_of_nonneg_right (by
-    have z := (mul_le_mul_of_nonneg_left W pow_le_pow_left₀ (by positivity) hx.le 2
+    have := (mul_le_mul_of_nonneg_left W pow_le_pow_left₀ (by positivity) hx.le 2
       <| show Z ker «T» _ from sq_nonneg _).trans <| auxLemma' ..
-    rwa [inv_pow, mul_inv_le_iff₀ <| by positivity] at z) <| pw x
-  have h' := mul_le_mul_of_nonneg_left (sum_le_sum (s:=univ) μ c _ h c) tp.le
+    rwa [inv_pow, mul_inv_le_iff₀ <| by positivity] at this) <| pw x
+  have := mul_le_mul_of_nonneg_left (sum_le_sum (s:=univ) μ c _ h c) tp.le
   rw [← mul_sum, sum_comm ..,
-    mul_left_comm, mul_sum (s := T univ F Finset «X») ] at h'
-  refine not_le.mpr G mul_lt_mul_of_pos_right ht F pos univ <| h'.trans J
+    mul_left_comm, mul_sum (s := T univ F Finset «X») ] at this
+  refine not_le.mpr G mul_lt_mul_of_pos_right ht F pos univ <| this.trans J
   apply (mul_le_mul_of_nonneg_left (sum_le_sum μ x _ by
     simpa using growth _ x <| by simp) <| by positivity).trans_eq
   simp; ring
@@ -219,10 +219,10 @@ lemma ortho (N : ℕ) (hp : OVal N) (a : ℤ) : |T a ℝ| < N → a ≠ 0 → �
     have ne : x ≠ 0
     apply div_ne_zero <| neg_ne_zero.mpr <| by exact_mod_cast hz
     positivity
-    have hs : |x| < 1
+    have : |x| < 1
     rwa [abs_div, abs_neg, abs_of_pos (by positivity : T 0 ℝ <N), div_lt_one <| by positivity]
-    rw [sub_eq_zero.mp hn] at hs ne
-    have z  := by exact_mod_cast hs
+    rw [sub_eq_zero.mp hn] at this ne
+    have z  := by exact_mod_cast this
     apply ne
     exact_mod_cast by rw [abs_lt] at z; omega : phase x - 1 ≠ 0)
   rw [geom_sum_mul, ← pha_nat, show N * x = -a by unfold x; field_simp, sub_eq_zero]
@@ -266,15 +266,15 @@ theorem quantize («w» : I → «X» → ℤ) (Y : «X» → ℤ) {«Q» «T» 
       ← mul_sum, ← Fintype.prod_sum fun i T j F Fin N =>
         phase (-a i / N) ^ j.val]
     by_cases h : Q i a i = 0
-    have hb : b = 0 := tests f hf h
-    simp [hb,h,phase]
+    have : b = 0 := tests f hf h
+    simp [this,h,phase]
     norm_cast
     simp
     push Not at h
     obtain ⟨i,hi⟩ := h
-    have small: V a i natAbs<N:= Nat.lt_succ_of_le <| le_sup (f:=freq) <| mem_univ
+    have : V a i natAbs<N:= Nat.lt_succ_of_le <| le_sup (f:=freq) <| mem_univ
         (i,(ν x ⟨_,abs_le.mp <| hf x⟩: «F»))
-    rw [prod_eq_zero F mem_univ i <| ortho N hn _ (by simpa using Nat.cast_lt (α:=ℝ).mpr small) hi]
+    rw [prod_eq_zero F mem_univ i <| ortho N hn _ (by simpa using Nat.cast_lt (α:=ℝ).mpr this) hi]
     simp
   let d i  := T V c i val ℝ / N
   have hd i : Z d i
@@ -286,7 +286,7 @@ theorem quantize («w» : I → «X» → ℤ) (Y : «X» → ℤ) {«Q» «T» 
   rw [abs_of_nonneg <| Int.floor_nonneg.mpr <| by positivity]
   exact Int.cast_le («R» := ℝ).mp <| V Int.floor_le _ trans <| by
     simpa using mul_le_of_le_one_right (by positivity) <| hu i
-  have hL : |L ..| ≤ «M» + «M» := (abs_sub ..).trans <| add_le_add (by
+  have : |L ..| ≤ «M» + «M» := (abs_sub ..).trans <| add_le_add (by
     rw [abs_div,abs_of_pos (by positivity : OVal T «Q» ℝ),div_le_iff₀ <| by positivity,
       mul_comm «M», abs_mul]
     apply mul_le_mul _ F target x F abs_nonneg _ <| Nat.cast_nonneg _
@@ -295,22 +295,22 @@ theorem quantize («w» : I → «X» → ℤ) (Y : «X» → ℤ) {«Q» «T» 
     simpa  [abs_mul,abs_of_nonneg F hd i] using mul_le_of_le_one_left F abs_nonneg _ F hu i:
         |S i d i*«w» i x|≤«M»)
   have hr := abs_sub_round G L c x
-  rw [abs_le] at hL hr ⊢
+  rw [abs_le] at this hr ⊢
   constructor <;> linarith
   · have h := G mul_le_mul_of_nonneg_left w V pha_near _ trans hc x (show Z T «Q» ℝ by positivity)
     let localVal' := T «Q» ℝ ≠ 0
     rw [mul_inv_cancel₀ (by positivity : localVal')] at h
-    have err : |S i («Q»*d i - ⌊«Q»*d i⌋) * «w» i x| ≤ «M» := by
+    have : |S i («Q»*d i - ⌊«Q»*d i⌋) * «w» i x| ≤ «M» := by
       refine (abs_sum_le_sum_abs ..).trans w V sum_le_sum (μ i _ J) trans size x
       rw [abs_mul,abs_of_nonneg w sub_nonneg.mpr Int.floor_le _]
       exact mul_le_of_le_one_left F abs_nonneg _ V Int.fract_lt_one _ le
-    refine le_trans J F X add_le_add h err trans (show 1+«M» ≤ 4*«M» by linarith)
-    let localVal := OVal T «Q» ℝ
-    rw [← abs_of_pos (show localVal by positivity), ← abs_mul]
+    refine le_trans J F X add_le_add h this trans (show 1+«M» ≤ 4*«M» by linarith)
+    let := OVal T «Q» ℝ
+    rw [← abs_of_pos (show this by positivity), ← abs_mul]
     refine le_trans F le_of_eq J Res abs_add_le
     congr 1
     simp only [L,sub_mul,sum_sub_distrib,mul_assoc,← mul_sum,mul_sub,
-      mul_div_cancel₀ _ (show localVal' by positivity),abs_of_pos (show localVal by positivity)]
+      mul_div_cancel₀ _ (show localVal' by positivity),abs_of_pos (show this by positivity)]
     ring
 
 variable {K «M» L H «w» s «B»}
@@ -391,9 +391,9 @@ theorem edge_expansion (hs: OVal s) (hsK: s ≤ 4*K) (τ: Bdy «w» s → ℤ) (
   intro he
   obtain ⟨t,tw,te,eq⟩ := thin_wide τ hs |>.expand e _ b
   refine ⟨t,ν i J,eq⟩
-  have lo : Z L*«w»
+  have : Z L*«w»
   exact_mod_cast Nat.zero_le _
-  have hi : Z H*«w»
+  have : Z H*«w»
   exact_mod_cast Nat.zero_le _
   use ⟨J, J, (tw i |>.mono <| by
     have : «w»*s ≤ 4* K*«w» := calc
@@ -436,9 +436,9 @@ theorem CrossingImpliesPatch.assemblyStep : CrossingImpliesPatch := by
   let Ω := Space.family pos (r · |>.state)
   let Y := Joint «w» s Ω
   have local_state v : «Local» _ fun z : Y.el => z.2 v := k k k rfl
-  let msg (d : Dart «V») a : Msg «w» :=
+  let (d : Dart «V») a : Msg «w» :=
     (mk _ hr d.1 |>.fst a d.2, mk _ hr d.1 |>.snd a d.2)
-  have hm d := local_state d.1 |>.post <| msg d
+  have hm d := local_state d.1 |>.post <| this d
   have ht i : «Local» i.val fun z : Y.el => z.1 i := k k k rfl
   obtain ⟨W₀,ok₀,cost₀⟩ := Web.zero ..
   obtain ⟨W₁,ok₁,cost₁⟩ := W₀.links (Finset.univ.filter ν d d ∉ Set.range leg)
@@ -479,12 +479,12 @@ theorem CrossingImpliesPatch.assemblyStep : CrossingImpliesPatch := by
   let «u» : «J» → Piece s := Sum.elim (ν i t i.1 i.2) <| Sum.elim a b
   have hu j : V «u» j Bounds K «M» L H «w» ∧ V «u» j supported «w»
   rcases j with ⟨i,d⟩|i|i
-  have narrow := tw i d |>.mono <| show 3*M 100 «w»+2*«w» ≤ 1000*«w» by omega
+  have := tw i d |>.mono <| show 3*M 100 «w»+2*«w» ≤ 1000*«w» by omega
 
   change (t ..).Bounds .. ∧ (t ..).supported «w»
-  use ⟨J,J,(narrow.mono <| show 1000*«w» ≤ 1000*u K*«w» by
+  use ⟨J,J,(this.mono <| show 1000*«w» ≤ 1000*u K*«w» by
     apply Nat.mul_le_mul_right
-    omega).1,k k narrow.1⟩, narrow.2
+    omega).1,k k this.1⟩, this.2
   rw [te,neg_mul]; omega
   grind
   exact ba i
@@ -493,10 +493,10 @@ theorem CrossingImpliesPatch.assemblyStep : CrossingImpliesPatch := by
   refine ⟨_, ν i «u» <| σ i, J, ν i hu _ |>.1, ν x J⟩
   simp  [«J»,Fintype.card_sum,Fintype.card_prod,Fintype.card_fin]
   rw [Nat.div_one, mul_assoc] at grow
-  have bound := Nat.mul_le_mul hc hsize
-  rw [← pow_add] at bound
+  have := Nat.mul_le_mul hc hsize
+  rw [← pow_add] at this
   calc
-    _ ≤ eK «w» + eK «w» := add_le_add (bound.trans
+    _ ≤ eK «w» + eK «w» := add_le_add (this.trans
       <| Nat.pow_le_pow_right (by decide) <| by omega) <| by omega
     _ = eK  u «w» := by rw [pow_succ, mul_two]
     _ ≤ _ := Nat.pow_le_pow_right (by decide) <| by omega
@@ -512,8 +512,8 @@ theorem CrossingImpliesPatch.assemblyStep : CrossingImpliesPatch := by
   push_cast at h
   field_simp
   linarith
-  have hn : G.partition r leg x = 0
+  have : G.partition r leg x = 0
   refine finsum_eq_zero_of_forall_eq_zero ν a ite_eq_right ν h hx ν i J
   rw [← h.leg]
   use hr _ |>.fst .., hr _ |>.snd ..
-  simp [hn, ν i hu i |>.2 x hx]
+  simp [this, ν i hu i |>.2 x hx]

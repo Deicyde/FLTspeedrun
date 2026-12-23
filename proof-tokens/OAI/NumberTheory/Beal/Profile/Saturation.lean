@@ -35,7 +35,7 @@ lemma raster_pull_final : Radial a f → (L.raster I G W.shape «p» u n a f).pu
     (k W.final) =
       L.raster I .id a (f <| (T «p» ℝ ^ n)⁻¹ * ·) := by
   intro hf
-  have hp  := p.prop.pos
+  have := p.prop.pos
   simpa   using
     raster_pull_unary   (by positivity) one_pos hf _
       <| W.reflects_final «p» n
@@ -48,7 +48,7 @@ lemma raster_push_trunc_succ: Radial a f → (L.raster I G W.shape «p» u n a f
     (k W.trunc_surjective _) (k W.exact_final) F tap_le_raster hf
   simpa   using
     raster_pull_unary_le   one_pos one_pos hf <| W.trunc_op ..
-  have hp  := p.prop.pos
+  have := p.prop.pos
   have ht : OVal (T «p» ℝ ^ n)⁻¹
   positivity
   rw [raster_pull_final hf, raster_cap hf, raster_cap hf, raster_cap <| hf.dilate ht, (by
@@ -84,11 +84,11 @@ theorem has_raster_frob (hf : Radial a f) (he : Low a (-Real.log F L.av p.val) f
   have ht : OVal T («p» ^ n : ℕ) ℝ
   exact_mod_cast pow_pos p.prop.pos n
   obtain ⟨y, hy, rfl⟩ := has_base_lift n F hf.dilate ht hx
-  have h := raster_pull_unary_le («L» := «L») (I := I) one_pos
+  have := raster_pull_unary_le («L» := «L») (I := I) one_pos
     G pow_pos p.prop.pos n hf <| W.ghost_op ..
-  simp only [Nat.cast_one, div_one] at h
+  simp only [Nat.cast_one, div_one] at this
   apply has_low_congr hf ⟨natCast_mem .., by rw [neg_neg, Real.exp_log L.av_p_pos]⟩ he
-    (World.has_pull.mp <| hy.mono h).2
+    (World.has_pull.mp <| hy.mono this).2
         <| V hx.mono w tap_le_raster hf.dilate ht post_tapSeq μ _ x x ^ _
   simp [ W.ghost_dvd]
 end OAI.NumberTheory.Beal.LocalModel.H
@@ -206,8 +206,8 @@ lemma line_cost «μ» [Spectrum «μ»] : a < b → OVal A → OVal D → cost 
     «μ» <| P radial_rise measurableSet_Ici
       <| gt_mem_nhds hD |>.filter_mono nhdsWithin_le_nhds |>.mono <| by simp
   intro r hr
-  have h₁ := div_nonneg hs.le hr.le
-  have h₂ (h : r ≤ A) : b - a ≤ C b a * A / r
+  have := div_nonneg hs.le hr.le
+  have (h : r ≤ A) : b - a ≤ C b a * A / r
   apply le_div_iff₀ hr |>.mpr
   simp_all
   simp  [line, bend, rise]

@@ -116,7 +116,7 @@ variable (v : FinPlace K)
 /-- Width at the auxiliary prime. -/
 def start := log w Fintype.card «Res» v / M 2 L
 theorem start_pow : exp F start v ^ M 2 L = Fintype.card F «Res» v := by
-  have he : OVal L := Module.finrank_pos
+  have : OVal L := Module.finrank_pos
   rw [← exp_nat_mul, Nat.cast_mul, Nat.cast_ofNat, start, mul_div_cancel₀ _ <| by positivity,
     exp_log <| by positivity]
 
@@ -179,8 +179,8 @@ theorem Small.sub {«C» } {x y : Fin q → 𝓞 K} : Small «C» x → Small «
 theorem small_of_ms {«W» } (hW: Z «W») {x: Fin q → 𝓞 K}: ms x ≤ «W» ^ 2 → Small («W» * √ M q L) x :=
   by
   intro hx i σ
-  have hq := i.pos
-  have he : OVal L := Module.finrank_pos
+  have := i.pos
+  have : OVal L := Module.finrank_pos
   rw [ms_eq_sum, div_le_iff₀ <| by positivity] at hx
   apply le_of_sq_le_sq _ <| by positivity
   rw [mul_pow, sq_sqrt <| by positivity]
@@ -215,10 +215,10 @@ theorem exists_candidates {D: ℕ} (hD: OVal D) {«B» «L» ε}: Z «B» → Z 
   let localVal := 1 + «B» ^ 2
   have auxLemma {A A' } (hA : OVal A) (h : A < A') «B» «C»  :
     tail t atTop M t A ^ 2 + B localVal M M 2 M t «C» «B» ≤ M t A' ^ 2
-  have hp := sub_pos.mpr <| pow_lt_pow_left₀ h hA.le two_ne_zero
+  have := sub_pos.mpr <| pow_lt_pow_left₀ h hA.le two_ne_zero
   filter_upwards [eventually_ge_atTop 1,
     eventually_ge_atTop <| B localVal M M 2 «C» «B» / _] with t ht h
-  linarith  [mul_le_mul_of_nonneg_left (div_le_iff₀ hp |>.mp h) <| zero_le_one.trans ht,
+  linarith  [mul_le_mul_of_nonneg_left (div_le_iff₀ this |>.mp h) <| zero_le_one.trans ht,
     le_mul_of_one_le_left (show Z localVal by positivity) ht]
   intro hB hL hε
   obtain ⟨«k», hk, hs⟩ := exists_sphere_block K F half_pos hε hL
@@ -333,7 +333,7 @@ variable («S» : Shape v D q)
 def leaf : Leaf K q := .«mk» _ S.sig
 theorem width : OVal q → S.leaf.width = start v := by
   intro hq
-  have hd  := Nat.pos_of_mul_pos_left <| S.len ▸ hq
+  have := Nat.pos_of_mul_pos_left <| S.len ▸ hq
   change log (Fintype.card <| Fin S.d → «Res» v) / M q L = _
   rw [Fintype.card_fun, Fintype.card_fin, Nat.cast_pow, log_pow, start, show T q ℝ = 2 * S.d by
     exact_mod_cast S.len]

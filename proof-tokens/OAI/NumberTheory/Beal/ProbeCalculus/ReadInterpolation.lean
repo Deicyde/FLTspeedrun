@@ -116,10 +116,10 @@ theorem Realizes.of_frame (he: Q ε OVal ε → tail i «u» V b i FrameLE F c i
   intro D _ _ Γ x hx
   rw [h hx]
   have p : FLE .. := μ ε he' he ε he' |>.mono k And.left
-  have q : FLE .. := μ ε he' he ε he' |>.mono k And.right
+  have : FLE .. := μ ε he' he ε he' |>.mono k And.right
   exact congrArg (· - Γ.price) <| le_antisymm
     (price_le_of_fle rfl <| p.comap x |>.add_left Γ.b)
-    <| price_le_of_fle rfl <| q.comap x |>.add_left Γ.b
+    <| price_le_of_fle rfl <| this.comap x |>.add_left Γ.b
 
 theorem Realizes.ub («k» : S.Realizes c) {d }
     (he : tail i «u» V b i FrameLE F c i <| d i) : R.UB «S» <| Asymptotic.mk «u» d := by
@@ -300,9 +300,9 @@ theorem eval_move_tap_le (hx : Γ.Assigns A x) a b {f }
   filter_upwards [Γ.sep, hx.typed hf, hc] with i hg hi hc
   simp
   classical
-  let g := f i ∘ x i
-  have h := Costs.cost_taps_le F hg.add_right W Body.tap _ b g hi
-    F Finset.singleton_nonempty b (by simp [add_assoc, g, Function.comp_def]) {a} _
+  let := f i ∘ x i
+  have h := Costs.cost_taps_le F hg.add_right W Body.tap _ b this hi
+    F Finset.singleton_nonempty b (by simp [add_assoc, this, Function.comp_def]) {a} _
     μ s hs hc s <| hs.trans <| Set.range_comp_subset_range ..
   rw [ Finset.union_comm, Finset.singleton_union,
       Sector.w_singleton, Sector.w_pair_sub, Sector.w_pair] at h
@@ -323,10 +323,10 @@ theorem tap_ub a b {f : Q i «X» i → Y i} (hf : tail i «u» V A i Typed I <|
     simpa only [mean] using eval_move_tap_le hx a b hf
       (μ i _ Real.log V Set.range F f i ncard) hc
   refine .of_forall names i s hs J
-  have hp : T 0 ℝ < V Set.range F f i ncard
+  have : T 0 ℝ < V Set.range F f i ncard
   exact_mod_cast Set.ncard_pos .. |>.mpr <| Set.range_nonempty _
-  rw [Finset.sum_const, nsmul_eq_mul, Real.exp_neg, Real.exp_log hp,
-    ← div_eq_mul_inv, div_le_one hp]
+  rw [Finset.sum_const, nsmul_eq_mul, Real.exp_neg, Real.exp_log this,
+    ← div_eq_mul_inv, div_le_one this]
   exact_mod_cast Set.ncard_le_ncard hs ..
 
 theorem tap_bound a b {f } (hf : tail i «u» V A i Typed I <| f i)
@@ -337,11 +337,11 @@ theorem tap_bound a b {f } (hf : tail i «u» V A i Typed I <| f i)
       <| Asymptotic.mk «u» ν i I.width (ν r max (temp r a - temp r b) 0) *
           cap (∑' x, c i G f i x) w Nat.card «X» i := by
   intro «T»
-  have hx := Ctx.assigns_base L A
-  rw [sup_comm .., sup_comm _ «T», cost, cost, Ctx.eval_sup hx, Ctx.eval_sup hx, add_assoc]
+  have := Ctx.assigns_base L A
+  rw [sup_comm .., sup_comm _ «T», cost, cost, Ctx.eval_sup this, Ctx.eval_sup this, add_assoc]
   apply add_le_add le_rfl
   simpa only [id_eq, mean_prod (c _ <| f _ ·)] using
-    eval_move_tap_le F hx.ext W Ctx.request_ext _ T.rep _ a b hf c hc
+    eval_move_tap_le F this.ext W Ctx.request_ext _ T.rep _ a b hf c hc
 end Read
 end
 
@@ -408,13 +408,13 @@ theorem Interp.eval : Interp t R₀ R₁ Rm → t ∈ Set.Icc 0 1 → Γ.Assigns
   intro ε hε
   obtain ⟨S₀,S₁,Sm,⟨«k»⟩,h₀,h₁,hm⟩ := h _ <| half_pos hε
   apply hm hx |>.trans
-  have hLocal : Γ.eval Sm x ≤ C 1 t • Γ.eval S₀ x + t • Γ.eval S₁ x
+  have : Γ.eval Sm x ≤ C 1 t • Γ.eval S₀ x + t • Γ.eval S₁ x
   simp  [k.e₀, k.e₁, k.em]
   simp only [Ctx.eval_mk hx,  Ctx.inc, smul_sub, sub_add_sub_comm, mix_eq, k.fee]
   refine sub_le_sub G sub_le_sub J le_rfl le_rfl
   exact Ctx.price_slide ht rfl rfl <| k.slide.mono μ _ hi Body.Slide.refl _ |>.add
       <| hi.comap _
-  have hk := hLocal.trans <| add_le_add
+  have hk := this.trans <| add_le_add
     G smul_le_smul_of_nonneg_left F h₀ hx F sub_nonneg.mpr ht.2
     <| smul_le_smul_of_nonneg_left F h₁ hx ht.1
   rw [smul_add, smul_add, add_add_add_comm, mix_eq] at hk

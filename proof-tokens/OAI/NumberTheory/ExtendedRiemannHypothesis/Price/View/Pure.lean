@@ -22,11 +22,11 @@ theorem Has.exists_extend {A } [Nonempty A] {s f } {g : «X» → A} : V W.comap
   by
   intro h
   let e y := W.encode y s
-  have hg : Function.FactorsThrough g _ :=
+  have : Function.FactorsThrough g _ :=
     names _ _ h' h <| W.rel_layout_encode .. |>.mp h'
   let «k» := Function.extend (e ∘ f) g k Classical.ofNonempty
   use «k» ∘ e,names _ _ h congrArg «k»
-      <| W.rel_layout_encode .. |>.mpr h,hg.extend_apply k Classical.ofNonempty
+      <| W.rel_layout_encode .. |>.mpr h,this.extend_apply k Classical.ofNonempty
 
 /-! ## Closure operations -/
 

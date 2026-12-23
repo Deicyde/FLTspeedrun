@@ -135,7 +135,7 @@ theorem Local.rel_iff (h : L.Local «M» f) (hf : Function.Injective f) s x y :
   intro e
   classical
   obtain ⟨z,hz⟩ := L.glue x (if · = s then x else y)
-  have he : f z = f y
+  have : f z = f y
   apply M.separate
   intro t
   by_cases et : t = s
@@ -399,9 +399,9 @@ theorem Res.trans [Finite «X»] [Finite Y] : L.Res «T» «M» U → M.Res U N 
   rw [res_iff] at h «k» ⊢
   obtain ⟨f,hf,e⟩ := h
   obtain ⟨g,hg,e'⟩ := «k»
-  let localVal := («X» × «Z») × Y
-  let a (p : localVal) := (p.1.1, p.2)
-  let b (p : localVal) := (p.2, p.1.2)
+  let := («X» × «Z») × Y
+  let a (p : this) := (p.1.1, p.2)
+  let b (p : this) := (p.2, p.1.2)
   refine receipt _ V V hf.pull (fun _ _ _ h => ⟨h.1.1,h.2⟩ : L.prod N |>.prod «M» |>.«Local»
       F L.prod «M» a) mul F hg.pull (fun _ _ _ h => ⟨h.2,h.1.2⟩: L.prod N |>.prod «M» |>.«Local» F
           M.prod N b) contract ν z J
@@ -418,13 +418,13 @@ theorem res_pull_mul [Finite «X»] «T» {f} {g: Y → K}: M.Local L f → M.Pu
     classical
     let := Fintype.ofFinite «X»
     rw [res_iff]
-    let localVal := («X» × Y) × Unit
-    let a (p : localVal) := p.1.1
-    let b (p : localVal) := (p.1.2, p.2)
-    have hb : L.prod «M» |>.prod localVal' |>.«Local» F M.prod localVal' b :=
+    let := («X» × Y) × Unit
+    let a (p : this) := p.1.1
+    let b (p : this) := (p.1.2, p.2)
+    have : L.prod «M» |>.prod localVal' |>.«Local» F M.prod localVal' b :=
         fun _ _ _ h => mk h.1.2 h.2
-    refine receipt _ (hg.pull h |>.pull hb |>.mul <| pure_eq (fun _ _ _ h => h.1.1) <|
-        hf.comp h |>.comp hb).contract ν y J
+    refine receipt _ (hg.pull h |>.pull this |>.mul <| pure_eq (fun _ _ _ h => h.1.1) <|
+        hf.comp h |>.comp this).contract ν y J
     simp only [ b, Finset.mul_sum]
     rw [Finset.sum_comm ]
     simp
@@ -454,9 +454,9 @@ theorem Res.tmul [Finite «X»] [Finite X']
   obtain ⟨f,hf,e⟩ := h
   obtain ⟨g,hg,e'⟩ := h'
   let D := L.prod L' |>.prod <| M.prod M'
-  let localVal := («X» × X') × Y × Y'
-  let a (p : localVal) := (p.1.1, p.2.1)
-  let b (p : localVal) := (p.1.2, p.2.2)
+  let := («X» × X') × Y × Y'
+  let a (p : this) := (p.1.1, p.2.1)
+  let b (p : this) := (p.1.2, p.2.2)
   refine receipt _ w V hf.pull (fun _ _ _ h => ⟨h.1.1,h.2.1⟩: D.Local F L.prod «M» a) mul hg.pull
       (fun _ _
     _ h => ⟨h.1.2,h.2.2⟩ : D.Local F L'.prod M' b) ν y J

@@ -55,9 +55,9 @@ def assemble (hC : Placed «Z» b «C») : Frame Z.series «P» b where
   ghost_killed {s} hs I g := by
     rw [ghost, dite_eq_left hs, BProbe.pull_pull]
     let τ := reindex v |>.symm s.2
-    have he : emb v τ = s.2 := reindex v |>.apply_symm_apply _
+    have : emb v τ = s.2 := reindex v |>.apply_symm_apply _
     have h := hC.eta s.1 τ
-    rw [he] at h
+    rw [this] at h
     refine BProbe.pull_congr _ (h.mono names j hj x J) |>.trans F BProbe.pull_zero _
     change listen «Z» b s.1 τ j M G C.rep _ j x = 0
     rw [map_mul, hj, zero_mul]
@@ -78,8 +78,8 @@ lemma realized (hC : Placed «Z» b «C») : Realized <| assemble hκ hC := by
   change W.Has (L _ .. |>.raw.focus ..) (μ j ω l ..) ↔ _
   have ty : W.Typed c.I y := ht.map k (τ⁻¹ • ·)
   have ay  := ha.map k (τ⁻¹ • ·)
-  have em : V reindex v symm Res emb = τ := reindex v |>.symm_apply_apply τ
-  rw [ghost, dite_eq_left <| by omega, em, BProbe.raw_pull,
+  have : V reindex v symm Res emb = τ := reindex v |>.symm_apply_apply τ
+  rw [ghost, dite_eq_left <| by omega, this, BProbe.raw_pull,
       ← P Probe.pull_focus _ c.le, World.has_pull,
       and_iff_right <| World.has_tap.mpr mk F ht.map l ha.map l]
   have hp := high «Z» hκ b hn |>.has_focus c g z

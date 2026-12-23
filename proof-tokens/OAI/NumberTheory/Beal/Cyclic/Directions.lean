@@ -30,7 +30,7 @@ lemma conj_ne : conj «w» ≠ «w» := by
   intro he
   obtain ⟨x, rfl⟩ := Complex.conj_eq_iff_real.mp he
   unfold Root at h
-  have hx : x^2 = -1
+  have : x^2 = -1
   exact_mod_cast h
   nlinarith
 
@@ -132,9 +132,9 @@ theorem corr_eq {t b} {«F»: Flag}: VExact p z t → W VExact p F F.pivot G row
     simp
     apply mul_le_of_le_one_right <| norm_nonneg _
     simpa [VBound] using JBound.intCast (p:=p) i |>.val
-    let localVal := row «w» z
-    have hh i : ‖localVal i‖ ≤ ‖F.pivot localVal‖
-    exact F.coords localVal i ▸ IsUltrametricDist.norm_add_le_max .. |>.trans <| max_le Res aux
+    let := row «w» z
+    have hh i : ‖this i‖ ≤ ‖F.pivot this‖
+    exact F.coords this i ▸ IsUltrametricDist.norm_add_le_max .. |>.trans <| max_le Res aux
         <| aux
       .. |>.trans <| hc.trans hp.ge
     apply le_antisymm <| max_le F hh 0 <| hh 1
@@ -157,17 +157,17 @@ theorem Witness.zero (hq : 1 < q) (hg : g = -wild p) (hcorr : corr «w» z = a *
         Witness hq «w» z g :=
   by
   intro hp hd hs
-  have hl := prime_log_pos p
+  have := prime_log_pos p
   let F'  := { bare F.mat F.det with
     d := C g M 2 a * log p
-    d_le := mul_nonpos_of_nonpos_of_nonneg hd hl.le }
+    d_le := mul_nonpos_of_nonpos_of_nonneg hd this.le }
   refine ⟨by rw [hcorr]; gcongr, F', mk hp J, J, (lt_irrefl 0 · |>.elim), J⟩
   change JBound _ cap 0 _ _
-  rwa [zero_div, mul_div_cancel_right₀ _ hl.ne']
+  rwa [zero_div, mul_div_cancel_right₀ _ this.ne']
   apply Credible.zero hq _ rfl F'.d_le
   rw [hcorr]; exact le_of_eq <| by ring
   intro hn _ _
-  have h : wild p = 0
+  have : wild p = 0
   simp [wild, hn]
   constructor
   linarith

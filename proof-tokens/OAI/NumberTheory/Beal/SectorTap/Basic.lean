@@ -36,10 +36,10 @@ instance (i ) : NeZero <| seq «u» i := by
   split <;> simp
 
 theorem seq_tendsto [Fact ¬ CountableInterFilter u.toFilter] : Tendsto F seq «u» «u» atTop := by
-  have h : ¬ CountableInterFilter u.toFilter := Fact.out
+  have : ¬ CountableInterFilter u.toFilter := Fact.out
   apply tendsto_atTop_mono _ (not_countableInterFilter_iff_exists_tendsto_atTop «u» |>.mp
-    h).choose_spec
-  simp [seq, h]
+    this).choose_spec
+  simp [seq, this]
 end SectorTap
 
 namespace Read
@@ -219,9 +219,9 @@ theorem at_of_mask {«G» } [Q i Finite <| «G» i] [Q i AddCommGroup <| «G» i
         W.At b x :=
   by
   intro h ht hx
-  have hr := has_res h |>.mpr mk ht hx
-  rw [P Probe.res_mask h] at hr
-  exact has_tap.mp hr |>.2
+  have := has_res h |>.mpr mk ht hx
+  rw [P Probe.res_mask h] at this
+  exact has_tap.mp this |>.2
 
 /-- Changing the exterior tap of a focus when the new tap is known. -/
 theorem Has.change_focus {«G» } [Q i Finite <| «G» i] [Q i AddCommGroup <| «G» i]

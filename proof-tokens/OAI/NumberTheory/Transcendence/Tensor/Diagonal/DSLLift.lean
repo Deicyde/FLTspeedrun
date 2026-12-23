@@ -225,7 +225,7 @@ theorem realize (hn : width c .. ≤ n) (hq : max 4 «w» ≤ q) (hk : OVal «k�
   obtain ⟨i, hi⟩ := pair .. |>.surjective (j, l)
   obtain ⟨t, i', ht, he⟩ := of_decide_eq_true <| ha i
   unfold request at he
-  have hp := patch_injective _ he
+  have := patch_injective _ he
   use t
   grind
   obtain ⟨he, hs⟩ := hH «E» hE x (by

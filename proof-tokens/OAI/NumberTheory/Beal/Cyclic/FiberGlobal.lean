@@ -23,23 +23,23 @@ inductive Input («X» Y : PadicAlgCl p) g : Prop
 
 lemma Input.primitive : Input «X» Y g → max ‖«X»‖ ‖Y‖ = 1 := by
   rintro ⟨hx,hy,cop,-,-,-⟩
-  have hm : Antitone fun x : ℝ => T p ℝ ^(-x) :=
+  have : Antitone fun x : ℝ => T p ℝ ^(-x) :=
     names _ _ le rpow_le_rpow_of_exponent_le (by exact_mod_cast (Fact.out : p.Prime).one_le)
       <| neg_le_neg le
-  rw [hx.one.val, hy.one.val, ← hm.map_min, cop, neg_zero, rpow_zero]
+  rw [hx.one.val, hy.one.val, ← this.map_min, cop, neg_zero, rpow_zero]
 end
 
 variable {p «X» Y r x y t}
 lemma inactive: Pays «X» x → Pays Y y → min x y = 0 → r ^ 2 = «X» / Y → «Local» p q r
     (-wild p.val):= by
   intro hx hy cop hr
-  have vx := hx.nonneg
-  have vy := hy.nonneg
-  have h := (by
+  have := hx.nonneg
+  have := hy.nonneg
+  have := (by
     simpa [hr] using JExact.div_loss (hx.rebate.mono <| by linarith) <| hy.rebate.mono <| by
       linarith : JExact (r ^ 2) _ <| x-y - B x y/4).of_sq (b := wild p.val) VExact.two
-  rw [sub_sub ..] at h
-  refine .inactive h rfl J
+  rw [sub_sub ..] at this
+  refine .inactive this rfl J
   grind
 
 /-- Mean local gain on the two roots. -/

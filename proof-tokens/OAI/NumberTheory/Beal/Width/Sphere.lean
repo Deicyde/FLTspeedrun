@@ -19,10 +19,10 @@ theorem count_convex {s } (hk : IsCompact s) (hc : Convex ℝ s)
     hk.measurableSet
     F hc.addHaar_frontier _ <| by
     rintro x y hx hxy _ ⟨«u», hu, rfl⟩
-    have hy := hx.trans_le hxy
-    refine receipt _ (hc.smul_mem_of_zero_mem hz hu mk G div_nonneg hx.le hy.le div_le_one hy
+    have := hx.trans_le hxy
+    refine receipt _ (hc.smul_mem_of_zero_mem hz hu mk G div_nonneg hx.le this.le div_le_one this
         |>.mpr hxy) J
-    simp  [smul_smul, mul_div_cancel₀ _ hy.ne']).eventually <| lt_mem_nhds hv] with t ht h
+    simp  [smul_smul, mul_div_cancel₀ _ this.ne']).eventually <| lt_mem_nhds hv] with t ht h
   let A := s ∩ t⁻¹ • Submodule.span ℤ F Set.range G Pi.basisFun ℝ ι
   have ha  := V lt_div_iff₀ G pow_pos ht _ mp h
   have haf := (Nat.card_pos_iff.mp
@@ -90,11 +90,11 @@ theorem sum_fold x y :
       ∑ σ : ΣK, conj F σ x * σ y := by
   let e := ComplexEmbedding.involutive_conjugate K |>.toPerm
   let f (σ : ΣK) := T (fold F σ x * fold F σ y : ) ℂ
-  let g (σ : ΣK) := conj F σ x * σ y
+  let (σ : ΣK) := conj F σ x * σ y
   rw [Complex.ofReal_sum]
-  have h : S σ B F f σ w f e σ = S σ B F g σ w g e σ :=
+  have h : S σ B F f σ w f e σ = S σ B F this σ w this e σ :=
     Finset.sum_congr rfl μ σ _ by
-      apply Complex.ext <;> simp [e, f, g, fold] <;> ring
+      apply Complex.ext <;> simp [e, f, this, fold] <;> ring
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib, Equiv.sum_comp e, Equiv.sum_comp e,
     ← two_mul, ← two_mul] at h
   exact mul_left_cancel₀ two_ne_zero h
@@ -113,7 +113,7 @@ theorem basis_apply i σ : basisMatrix K i σ = σ G base K i := by
 def Rmat : Matrix ΣK ΣK ℝ := of μ σ i fold <| σ <| base K i
 
 theorem Rmat_det [DecidableEq ΣK] : |V Rmat K det| ^ 2 = |T F discr K ℝ| := by
-  have h := congrArg (‖det ·‖) <| (by
+  have := congrArg (‖det ·‖) <| (by
     ext1 i j
     simp only [ mul_apply,
       conjTranspose_apply, transpose_apply, basis_apply]
@@ -121,14 +121,14 @@ theorem Rmat_det [DecidableEq ΣK] : |V Rmat K det| ^ 2 = |T F discr K ℝ| := b
       (basisMatrix K)ᵀᴴ * (basisMatrix K)ᵀ)
   simp only [← RingHom.map_det, det_mul, det_conjTranspose, det_transpose,
     Complex.ofRealHom_eq_coe, Complex.norm_real, norm_mul, Real.norm_eq_abs,
-    norm_star, ← pow_two] at h
-  rw [← abs_pow, h, ← norm_pow, ← discr_eq_basisMatrix_det_sq, Complex.norm_intCast]
+    norm_star, ← pow_two] at this
+  rw [← abs_pow, this, ← norm_pow, ← discr_eq_basisMatrix_det_sq, Complex.norm_intCast]
 
 theorem Rmat_mulVec a σ :
     (Rmat K *ᵥ (a ·)) σ = fold (σ <| base K |>.equivFun.symm a) := by
-  let f := Complex.reAddGroupHom + Complex.imAddGroupHom |>.comp
+  let := Complex.reAddGroupHom + Complex.imAddGroupHom |>.comp
     V σ.comp G algebraMap F 𝓞 K K toAddMonoidHom
-  change S i f _ * a i = f _
+  change S i this _ * a i = this _
   rw [Basis.equivFun_symm_apply, map_sum]
   apply Finset.sum_congr rfl
   intro i _

@@ -104,8 +104,8 @@ variable {L «X» Y}
 straight towards (1,0), then continuing vertically. We cut it off at
 the ray of temperature zero for slope `s`, and use the vertices. -/
 def Sector.rearSide (sign s : ℝ) : Finset Plane :=
-  let x := (1 + max s 0)⁻¹
-  { !₂[sign * x, x - 1], !₂[sign * x, -s * x] }
+  let := (1 + max s 0)⁻¹
+  { !₂[sign * this, this - 1], !₂[sign * this, -s * this] }
 
 def Sector.rear (I : Sector)  :=
   insert (up <| -1) <| Sector.rearSide 1 I.hi ∪ Sector.rearSide (-1) (-I.lo)
@@ -228,9 +228,9 @@ theorem Fam.Sim.tpi [Fintype I] [CommRing K] {«R» } {t «u» : I → Fam K «X
   let (i : I) := Fintype.ofFinite V t i idx
   simp only [sim_iff] at h ⊢
   obtain ⟨f,hf⟩ := Classical.axiomOfChoice h
-  let localVal := Fam.tpi «u»
-  let a i (p : V Fam.tpi t idx × localVal.idx) := (p.1 i, p.2 i)
-  have ha i : Fam.tpi t |>.lay.prod localVal.lay |>.«Local»
+  let := Fam.tpi «u»
+  let a i (p : V Fam.tpi t idx × this.idx) := (p.1 i, p.2 i)
+  have ha i : Fam.tpi t |>.lay.prod this.lay |>.«Local»
       (t i |>.lay.prod _) <| a i := fun _ _ _ h => mk F h.1 i h.2 i
   use ν p ∏ i, f i G a i p, Layout.pure_prod μ i _ (hf i).1.pull <| ha i
   intro x y
@@ -253,8 +253,8 @@ theorem Body.gen_sum {L } [Fintype I] {b : I → Body L «X»} {t }
       rw [Fintype.sum_eq_add_sum_subtype_ne ..]
       let localVal' := {j // j ≠ i}
       let t' := t i |>.tmul <| Fam.tpi fun j : localVal' => t j
-      let localVal := Fam.tpi t
-      have hs : localVal.Sim L.int t' ∧ t'.Sim L.int localVal
+      let := Fam.tpi t
+      have hs : this.Sim L.int t' ∧ t'.Sim L.int this
       apply Fam.sim_equiv <| Equiv.piSplitAt ..
       intro a p q
       use ν h ⟨h i, (h ·)⟩
@@ -342,13 +342,13 @@ theorem antitone_of_convex_bdd {f : ℝ → ℝ} : ConvexOn ℝ Set.univ f → a
   rcases hxy.eq_or_lt with rfl | h
   rfl
   obtain ⟨«M»,hM⟩ := hb
-  have hq  := by
+  have := by
     apply ge_of_tendsto <| tendsto_const_nhds (x := «M» - f y).div_atTop <|
       P tendsto_atTop_add_const_right tendsto_id
     filter_upwards [hM, eventually_gt_atTop y] with z hz hyz
     exact hf.slope_mono_adjacent trivial trivial h hyz |>.trans <|
       div_le_div_of_nonneg_right G sub_le_sub_right hz _ <| sub_nonneg.mpr hyz.le
-  rwa [div_le_iff₀ <| sub_pos.mpr h, zero_mul, sub_nonpos] at hq
+  rwa [div_le_iff₀ <| sub_pos.mpr h, zero_mul, sub_nonpos] at this
 
 variable {«X» Y} [Finite «X»]
 theorem Body.taps_eq_sum L s (f : «X» → Y) :
@@ -373,7 +373,7 @@ theorem Body.stage_convex [Costs] (b : Body L «X») «R» :
     ConvexOn ℝ Set.univ ν r X b.backed «R» r ord - r * R.base := by
   use convex_univ
   intro x _ y _ s t hs ht he
-  have hst : s = 1-t
+  have : s = 1-t
   linarith
   subst s
   apply sub_le_sub_right (Costs.ord_slide (by

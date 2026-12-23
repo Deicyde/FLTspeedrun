@@ -49,10 +49,10 @@ lemma fresh
     World.sees_read <| .of_forall k Env.typed_atom,
     World.has_res h]
   have hy := World.assigns_prod.mp hz.assigns |>.2
-  let localVal := World.sees_sup.mp hz
+  let := World.sees_sup.mp hz
   use hz.assigns, hy, World.assigns_atom.mp hy |>.1, (World.sees_read hg |>.mp (World.sees_sup.mp
-    localVal.1).2).2.sub (World.sees_read hf' |>.mp
-    (World.sees_comap hfst |>.mp localVal.2).2).2 |>.congr <| .of_forall k by
+    this.1).2).2.sub (World.sees_read hf' |>.mp
+    (World.sees_comap hfst |>.mp this.2).2).2 |>.congr <| .of_forall k by
       ext; simp [g]
 
 /-- Growing the mask from `J` to `J'` while adding independent noise. -/
@@ -74,13 +74,13 @@ lemma grow_mask (hs : J'.Bisect «J» «T») (hi : J' ≤ I) {t } : Z t → (R.l
       V m U len = const «u» M M U.mass t w Real.log Nat.card «G»
   simpa [Probe.len_tap, mk_const, m, Probe.mask] using Probe.cap_focus
     (Probe.tap <| up t : Probe L U k «G») 0 hu
-  have cost : localVal.defect F m «J» = const «u» M M T.mass t w Real.log Nat.card «G»
+  have : localVal.defect F m «J» = const «u» M M T.mass t w Real.log Nat.card «G»
   rw [Probe.defect_of_ge hle, len hi, len hl, hs.elim (·.mass) ν h h.mass.trans <|
     add_comm .., ← map_sub]
   ring
-  rw [← cost]
+  rw [← this]
   apply fresh «R» hf hr hle <| P Probe.res_mask_apart hl hr hs.apart
-  rw [cost, hon hs.right_le, Probe.defect_of_ge <| Probe.tap_mono <| by simp [ht]]
+  rw [this, hon hs.right_le, Probe.defect_of_ge <| Probe.tap_mono <| by simp [ht]]
   simp [Probe.len_tap, mk_const]
 end
 
@@ -128,7 +128,7 @@ lemma discount_pull d :
 variable [Finite «X»] [Finite Y] [Nonempty Y]
 
 lemma fee_left : (t.pull <| Env.local_fst («B» := «E»)).«fee» = t.fee := by
-  have auxLemma («w» : Win K A) : (w.pull <| Env.local_fst («B» := «E»)).rms = w.rms
+  have («w» : Win K A) : (w.pull <| Env.local_fst («B» := «E»)).rms = w.rms
   let := Fintype.ofFinite «X»
   let := Fintype.ofFinite Y
   simp only [Win.rms, (by ext; simp : @Finset.univ _ F Fintype.ofFinite _ =
@@ -170,7 +170,7 @@ lemma ok_grow h [NeZero a.m]
   refine .of_forall k J
   simp  [map_add, Test.discount_run, Cmd.discount, Test.scale_run, discount_pull, ← Test.pull_scale]
   rw [auxLemma hb]
-  have e : g * max h 0 = max M g h 0
+  have : g * max h 0 = max M g h 0
   rw [P mul_max_of_nonneg hg.le, mul_zero]
   grind
 
@@ -186,11 +186,11 @@ lemma ok_exact h (ha : a.m = 0)
   simp
   refine tendsto_order.2 ⟨μ x hx J, μ x hx J⟩
   obtain ⟨y, hxy, hy⟩ := exists_between hx
-  let localVal := g * h
+  let := g * h
   filter_upwards [tendsto_add_atTop_nat 1 |>.eventually
-    <| Read.tapMod_ub a.typed localVal _ <| sub_pos.mpr hy] with n hn
+    <| Read.tapMod_ub a.typed this _ <| sub_pos.mpr hy] with n hn
   refine hxy.trans_le <| sub_le_sub_iff_left F b.cost B w F Test.scale g F Test.discount d t G
-      Test.tap a localVal |>.mp J
+      Test.tap a this |>.mp J
   refine sub_le_iff_le_add'.mpr <| hb.le F .cost _ G .add F .cost _ F .const _
     ν L L.testPrice_le_of_ub J
   simpa  [ Tap.read, ha] using hn L.series |>.sup_left _

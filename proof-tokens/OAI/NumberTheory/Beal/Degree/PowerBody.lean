@@ -157,13 +157,13 @@ theorem gen_series : (Q x L.av F f x ≤ 1) → pen 0 = 0 → Monotone pen →
     (series L f pen).Gen ν i L.scl F pen i • f ^ i :=
   by
   intro hf h hm
-  have H := gen_series_card L f h
+  have := gen_series_card L f h
   apply le_antisymm
   rw [Submodule.span_le, Set.range_subset_iff]
   intro i
   apply L.pow_mem hf
-  exact names j hji hj L.shrink_scl F hm hji <| H.mem mk j hj
-  exact H ▸ Submodule.span_mono (Set.range_subset_iff.mpr ν i .intro i.val rfl)
+  exact names j hji hj L.shrink_scl F hm hji <| this.mem mk j hj
+  exact this ▸ Submodule.span_mono (Set.range_subset_iff.mpr ν i .intro i.val rfl)
 
 theorem comap_series [Finite Y] (hf : Q x L.av F f x ≤ 1) (h : pen 0 = 0)
     (hm : Monotone pen) (p : Y → «X») : (series L f pen).comap p = series L (f ∘ p) pen :=
@@ -197,11 +197,11 @@ theorem comap_power [Finite Y] (hf : Q x L.av F f x ≤ 1) (p : Y → «X») :
 
 @[simp] theorem closed_power L (f : «X» → L.K) : power L f |>.Closed := by
   by_cases hf : Q x L.av F f x ≤ 1
-  have h := gen_power hf
+  have := gen_power hf
   apply Closed.of_le
-  apply h.add h |>.le
+  apply this.add this |>.le
   intro ij
-  simpa  [pow_add] using h.mem <| ij.1+ij.2
+  simpa  [pow_add] using this.mem <| ij.1+ij.2
   rw [power, ite_eq_right hf]; exact closed_zero
 
 theorem Closed.power_le (h : M.Closed) (hf : f ∈ M.space) : power L f ≤ «M» := by
@@ -242,13 +242,13 @@ theorem slide_power_scl {s₀ s₁ sm t a₀ a₁ am } : sm = C 1 t*s₀ + t*s�
     ≤ exp sm) → Slide t F (Leg.power L <| L.scl s₀ • f).atSite a₀
       F (Leg.power L <| L.scl s₁ • f).atSite a₁ F (Leg.power L <| L.scl sm • f).atSite am := by
   intro hs ha h₀ h₁ hm
-  have int {s } (h : Q x L.av F f x ≤ exp s) x : L.av (L.scl s * f x) ≤ 1
+  have {s } (h : Q x L.av F f x ≤ exp s) x : L.av (L.scl s * f x) ≤ 1
   simpa [exp_neg] using V inv_mul_le_one₀ F exp_pos _ mpr <| h x
   subst am
   let c s (i : Fin <| Nat.card «X») := L.scl s ^ i.val
   have ne s i : c s i ≠ 0 := pow_ne_zero _ <| L.scl_ne_zero s
-  apply P P Slide.leg _ _ F ne _ F ne _ F ne _ w Leg.gen_power_smul_card int h₀
-    w Leg.gen_power_smul_card int h₁ <| Leg.gen_power_smul_card <| int hm
+  apply P P Slide.leg _ _ F ne _ F ne _ F ne _ w Leg.gen_power_smul_card this h₀
+    w Leg.gen_power_smul_card this h₁ <| Leg.gen_power_smul_card <| this hm
   intro
   simp  [c,  hs]
   ring

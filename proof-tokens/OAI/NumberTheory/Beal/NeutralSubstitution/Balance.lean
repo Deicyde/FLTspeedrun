@@ -80,8 +80,8 @@ lemma cooling_budget (hδ: OVal δ) (hp : p ∈ denominators I D) {«u» } : «u
     ≤ cooling I δ p * δ :=
   by
   intro hu
-  have hlo := I.pos
-  have hpp := prime_pos p
+  have := I.pos
+  have := prime_pos p
   calc
     _ ≤ 2 * log p.val / M p.val I.lo :=
       div_le_div_of_nonneg_left (by positivity)
@@ -105,8 +105,8 @@ lemma cooling_plan (hpnt : PrimeEstimate.Result) I (hδ : OVal δ)
       ∑ v ∈ «V», v.place.weight *
         (if v.resPrime ∈ denominators I D then cooling I δ v.resPrime else 0) ≤ «C»
   obtain ⟨«C», hC, «B», h⟩ := denominators_sum_bound hpnt I
-  have ha  := div_pos zero_lt_two <| mul_pos I.pos hδ
-  refine ⟨_, mul_pos ha hC, «B», names D hD «V» J⟩
+  have := div_pos zero_lt_two <| mul_pos I.pos hδ
+  refine ⟨_, mul_pos this hC, «B», names D hD «V» J⟩
   refine finitePart_mean .. |>.le W primePart_mean K G denominators I D G cooling I δ J |>.trans J
   rintro (v | v)
   rfl
@@ -133,10 +133,10 @@ lemma cooling_plan (hpnt : PrimeEstimate.Result) I (hδ : OVal δ)
   apply ite_eq_left
   grind
   intro «V»
-  have e := Finset.sum_le_sum μ i (_ : i ∈ Finset.univ) 
+  have := Finset.sum_le_sum μ i (_ : i ∈ Finset.univ)
     hB F D i (by grind) «V»
-  rw [Finset.sum_comm, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at e
-  refine le_trans (Finset.sum_le_sum μ v _ J) e
+  rw [Finset.sum_comm, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at this
+  refine le_trans (Finset.sum_le_sum μ v _ J) this
   rw [← Finset.mul_sum]
   apply mul_le_mul_of_nonneg_left _ v.place.weight_pos.le
   split
@@ -205,9 +205,9 @@ lemma star_fee [Finite «X»] [Nonempty «X»] (hκ: OVal κ) z {ε}: OVal ε �
   obtain ⟨«C», hC⟩ : E «C» ∀ j σ χ τ hτ,
     (∀ (v : InfinitePlace K) i, v F χ i ≤ exp (-τ)) →
     (Y.rowWin j σ χ τ hτ).rms ≤ «C»
-  let f (p : «J» × «X» × Gal(K/ℚ) × (K →+* ℂ))  :=
+  let (p : «J» × «X» × Gal(K/ℚ) × (K →+* ℂ))  :=
     S i ‖p.2.2.2 <| p.2.2.1 • Y.y p.1 p.2.1 i‖
-  obtain ⟨«C», hC⟩ := Set.finite_range f |>.bddAbove
+  obtain ⟨«C», hC⟩ := Set.finite_range this |>.bddAbove
   use (3 + «C»^2) / 2
   intro j σ χ τ hτ hχ
   let := Fintype.ofFinite «X»
@@ -245,7 +245,7 @@ lemma star_fee [Finite «X»] [Nonempty «X»] (hκ: OVal κ) z {ε}: OVal ε �
       Finset.sum_le_sum μ σ _ J
   rw [Band.width_scale, Band.lo_scale, Band.hi_scale, P mul_div_mul_left hκ.ne', hz]
   have hmass := Y.cut.I.mass_pos.le
-  have hrms : (Y.auxWin a hd i «k» j σ).rms ≤ «C»
+  have : (Y.auxWin a hd i «k» j σ).rms ≤ «C»
   apply hC
   simpa   using a.admits .. |>.small
   calc
@@ -316,7 +316,7 @@ lemma balance {«S» H «V» }
       cdisc - c0 + «fee» + ε * charge n «S» H «C» := by
   intro hε hL hgap hpf hS hH hr hC hout
   have hδ := V le_div_iff₀ F zero_lt_one.trans_le hL mpr hgap
-  have hδ' := hδ.trans <| div_le_self hε.le hL
+  have := hδ.trans <| div_le_self hε.le hL
   let g v := n v * C c F «w» v
   have inside A (f : ι → ℝ) (hf : Local v A «w» v ≤ f v) :
       fee v  A n v * C c0 F f v ≤ fee v  A g v + (fee v  A n v) * ε
@@ -325,12 +325,12 @@ lemma balance {«S» H «V» }
   intro v hv
   simpa  [g, ← mul_add] using mul_le_mul_of_nonneg_left (by grind) <| hn _
   let «W» := «V» \ («S» ∪ H)
-  have outside : -∑ v ∈ «W», g v ≤ «C» * ε := calc
+  have : -∑ v ∈ «W», g v ≤ «C» * ε := calc
     _ ≤ _ * cap ε L := by
       rw [← Finset.sum_neg_distrib, Finset.sum_mul]
       apply Finset.sum_le_sum
       intro v hv
-      have hout' := hout v (by grind) <| by grind
+      have := hout v (by grind) <| by grind
       rw [← mul_neg, mul_assoc]
       apply mul_le_mul_of_nonneg_left _ <| hn _
       linarith [mul_le_mul_of_nonneg_left hδ <| hr v]

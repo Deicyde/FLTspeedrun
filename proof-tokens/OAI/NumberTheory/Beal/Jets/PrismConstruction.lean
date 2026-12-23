@@ -22,12 +22,12 @@ lemma kernel x : F.ev s σ x = 0 ↔ F.eta s σ ∣ x := by
   classical
   constructor
   intro
-  let c := ∏ τ ∈ Finset.univ.erase σ, F.eta s τ
-  have hc : F.xi K s = F.eta s σ * c
+  let := ∏ τ ∈ Finset.univ.erase σ, F.eta s τ
+  have hc : F.xi K s = F.eta s σ * this
   simpa  [F.xi_eq] using (P Finset.mul_prod_erase <| Finset.mem_univ σ).symm
   have reg := F.xi_regular K s
   rw [hc, mul_mem_nonZeroDivisors] at reg
-  have h τ : F.ev s τ M x c = 0
+  have h τ : F.ev s τ M x this = 0
   simp
   by_cases h : τ = σ
   apply Or.inl
@@ -81,8 +81,8 @@ lemma dualEv_incl x :
 lemma dualEv_const x :
     F.dualEv s σ G F.const K x = mk F σ x 0 := Over.pair_r ..
 lemma fst_dualEv s (σ : Branch p K) x : fst W F.dualEv s σ x = F.ev s σ x := by
-  let localVal := ℂ_[p]
-  let r := fstHom localVal localVal localVal |>.toRingHom
+  let := ℂ_[p]
+  let r := fstHom this this this |>.toRingHom
   exact RingHom.congr_fun (by
     apply F.pair_ext <;> intro
     rw [RingHom.comp_apply, dualEv_incl, ev_incl]

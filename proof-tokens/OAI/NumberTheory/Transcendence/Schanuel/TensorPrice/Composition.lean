@@ -30,19 +30,19 @@ lemma Elastic.union : Elastic A «B» r → Elastic A «C» r → C.Finite → E
   intro h g hf
   obtain ⟨a,ha,light⟩ := words_light hf
   intro c hc ε he
-  let localVal := ε/2
-  obtain ⟨D,fd,sd,t⟩ := h B c a (by positivity) localVal <| by positivity
+  let := ε/2
+  obtain ⟨D,fd,sd,t⟩ := h B c a (by positivity) this <| by positivity
   obtain ⟨b,hb,l⟩ := words_light fd
-  obtain ⟨«E»,fe,se,«u»⟩ := g B c b (by positivity) localVal <| by positivity
+  obtain ⟨«E»,fe,se,«u»⟩ := g B c b (by positivity) this <| by positivity
   use D ∪ «E», fd.union fe, Set.union_subset sd se
   filter_upwards [t,«u»] with N t «u»
   intro n hn x hx
   obtain ⟨i,j,rfl,y,hy,z,hz,rfl⟩ := word_union hx
-  have hi : i ≤ N
+  have : i ≤ N
   omega
   have hj : j ≤ N
   omega
-  specialize t i hi y hy
+  specialize t i this y hy
   specialize «u» j hj z hz
   rw [add_mul] at t «u»
   refine (t.mul «u» (P light hz |>.mono <| by gcongr)
@@ -60,10 +60,10 @@ lemma elastic_of : Complete A → Z r → B.Finite → (R m x (m,x) ∈ «B» �
   induction «B»,hf using Set.Finite.induction_on with
   | empty => intro c _ ε he
              use ∅, Set.finite_empty, Set.empty_subset _, Eventually.of_forall fun N n _ x h => J
-             have eq  := by
+             have := by
                change (Multiplicative.ofAdd n,x) ∈ Submonoid.closure _ at h
                simpa [Alpha.generators] using h
-             rw [eq.1,eq.2]
+             rw [this.1,this.2]
              apply DualBound.refl word_one _ |>.mono Set.Subset.rfl le_rfl
              positivity
   | @insert p «B» _ hf ih =>
@@ -140,7 +140,7 @@ lemma rate_multiples (h : Q c OVal c → Q ε OVal ε →
   rw [Nat.mul_add]
   rintro _ ⟨_,g,_,«k»,rfl⟩
   exact word_mul G words_mono Set.subset_union_left g <| words_mono Set.subset_union_right «k»
-  have h₁ := Nat.mul_le_mul_left m <| Nat.le_add_right M «J» n i
+  have := Nat.mul_le_mul_left m <| Nat.le_add_right M «J» n i
   linarith  [(by gcongr : ε/2 * (m * M «J» n : ) ≤ ε/2 * L), mul_le_mul_of_nonneg_left
     F Nat.cast_le.mpr hi.le hp |>.trans
       <| hM.trans <| mul_le_mul_of_nonneg_left F Nat.cast_le.mpr G Nat.le_mul_of_pos_left _ hm <|
@@ -155,9 +155,9 @@ lemma rate_splice (h : Q c OVal c → Q ε OVal ε →
     Rate A m x 0 := by
   apply rate_multiples hc hm
   intro c hpos ε he
-  let localVal := ε/3
-  obtain ⟨«J»,hJ,«B»,fb,g,t⟩ := h c hpos localVal <| by positivity
-  obtain ⟨D,fd,sd,«u»⟩ := elastic_of hc (by positivity) fb g c hpos localVal <| by positivity
+  let := ε/3
+  obtain ⟨«J»,hJ,«B»,fb,g,t⟩ := h c hpos this <| by positivity
+  obtain ⟨D,fd,sd,«u»⟩ := elastic_of hc (by positivity) fb g c hpos this <| by positivity
   use «J», hJ, D, fd, sd
   filter_upwards [t,tendsto_atTop_mono (ν n Nat.le_mul_of_pos_left n hJ |>.trans
       <| Nat.le_mul_of_pos_left _ hm) tendsto_id |>.eventually «u»] with n tn un
@@ -293,11 +293,11 @@ lemma Dominated.pow (h : Dominated U «V») (n : ℕ) : Dominated (U^n) <| «V»
 
 lemma Dominated.tx : Dominated U «V» → AsymptoticOrder U «V» := by
   intro h _ _ _ f m x hx s z g
-  have hLocal : Dominated (Obj.map f '' U) <| Obj.map f '' «V»
+  have : Dominated (Obj.map f '' U) <| Obj.map f '' «V»
   rintro _ ⟨x,hx,rfl⟩
   obtain ⟨y,hy,g⟩ := h hx
   exact ⟨_,receipt _ hy rfl,g.map _⟩
-  obtain ⟨y,hy,r⟩ := hLocal.pow m hx
+  obtain ⟨y,hy,r⟩ := this.pow m hx
   exact AsymptoticSpan.res receipt _ G Set.mul_mem_mul F Set.mem_singleton _ hy Obj.Res.refl _
       |>.mul r |>.trans g
 
@@ -478,11 +478,11 @@ lemma tx_of_exact {x } : Live «V» → (Q ε OVal ε → ∃ n : ℕ, OVal n �
     ⟨_,congrArg F Obj.map f e,I,i,n,b,t,d,ν j let receipt _ m z:= g j; ⟨_,receipt _ m rfl,z.map
         f⟩⟩: Supplied G Obj.map f _ (Obj.map f '' _) _).pow m
   rw [Set.image_pow,map_pow,pow_right_comm ..,pow_right_comm _ n m] at b
-  have c := (Supplied.of_mem <| Set.pow_mem_pow (n := n) <| show s ∈ {s} from rfl).mul b
-  rw [← mul_pow, ← mul_pow,zero_add] at c
+  have := (Supplied.of_mem <| Set.pow_mem_pow (n := n) <| show s ∈ {s} from rfl).mul b
+  rw [← mul_pow, ← mul_pow,zero_add] at this
   use n, hn
   rw [one_mul]
-  apply V c.res F r.pow n single hn |>.mono Set.Subset.rfl
+  apply V this.res F r.pow n single hn |>.mono Set.Subset.rfl
   rw [mul_right_comm]
   have : ε / u m * m ≤ ε
   field_simp
@@ -532,9 +532,9 @@ lemma AsymptoticOrder.of_iterates {g } : Live «V» → (Q d OVal d → ∃ j : 
   obtain ⟨«u»,hu,ru⟩ := sd hv
   rw [mul_pow, ← pow_mul, ← pow_mul, Set.singleton_pow] at hu
   obtain ⟨x,hx,_,rfl,rfl⟩ := hu
-  have b := V V Supplied.of_mem hx mul F hr.pow _ res ru
-  simp at b
-  refine Single.rate <| b.single hn |>.mono Set.Subset.rfl J
+  have := V V Supplied.of_mem hx mul F hr.pow _ res ru
+  simp at this
+  refine Single.rate <| this.single hn |>.mono Set.Subset.rfl J
   unfold «k»
   push_cast
   calc

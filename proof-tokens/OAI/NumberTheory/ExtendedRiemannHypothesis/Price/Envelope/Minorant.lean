@@ -87,9 +87,9 @@ lemma rate_smul L c («T» : «X» → K) :
   by_cases hc : c = 0
   simp [hc, rate_zero, expW_bot]
   apply le_antisymm <| h ..
-  have hh := mul_le_mul_of_nonneg_left (h c⁻¹ <| c • «T») <| expW_nonneg «w» <| logBot <| v c
+  have := mul_le_mul_of_nonneg_left (h c⁻¹ <| c • «T») <| expW_nonneg «w» <| logBot <| v c
   rwa [inv_smul_smul₀ hc, ← mul_assoc, ← expW_add, ← logBot_mul, ← map_mul,
-    mul_inv_cancel₀ hc, map_one, logBot_one, expW_zero, one_mul] at hh
+    mul_inv_cancel₀ hc, map_one, logBot_one, expW_zero, one_mul] at this
 end
 
 lemma rate_le_rel {r s : Raw ..} : r.Rel s → rate p «w» r.lay r.val ≤ rate p «w» s.lay s.val := by
@@ -170,15 +170,15 @@ lemma q_mono [Fintype «X»] [Finite Y] {L «M» «T» U}
   obtain ⟨@⟨«Z», _, N, «V»⟩, rfl⟩ := t.exists_rep
   change rate p «w» _ G tmul U «V» ≤ rate ..
   -- Tensor the contraction with the identity.
-  let e : («X» × «Z» → K) →+ Y × «Z» → K := {
+  let : («X» × «Z» → K) →+ Y × «Z» → K := {
     toFun A yz := S x A (x, yz.2) * f (x, yz.1)
     map_zero' := by ext; simp
     map_add' := by intros; ext; simp [add_mul, Finset.sum_add_distrib]
   }
-  rw [show tmul U «V» = e G tmul «T» «V» from funext fun (y, z) => by
+  rw [show tmul U «V» = this G tmul «T» «V» from funext fun (y, z) => by
     rw [tmul_apply, h, Finset.sum_mul]
     exact Finset.sum_congr rfl k k mul_right_comm ..]
-  apply rate_map p hw e
+  apply rate_map p hw this
   intro
   exact p.val_le_of_pull_contract L (ν t (t.2, t.1.2)) _
     (fun _ _ _ h => mk h.2 h.1.2) F hf.pull (fun _ _ _ h => ⟨h.2, h.1.1⟩ :
@@ -226,12 +226,12 @@ theorem exists_minorant [Finite «X»] L «T» :
     -- In any decomposition of the unit, at least one term has large enough entry.
     apply hull_glb (k expW_nonneg ..) _ |>.2
     rintro _ ⟨I, _, U, h, rfl⟩
-    have he := congrFun h ()
-    simp at he
+    have := congrFun h ()
+    simp at this
     rcases isEmpty_or_nonempty I
-    simp  at he
+    simp  at this
     obtain ⟨i, -, hi⟩ := p.ultra.finset_image_add_of_nonempty (U · _) Finset.univ_nonempty
-    rw [he, map_one] at hi
+    rw [this, map_one] at hi
     apply le_trans _ <| Finset.single_le_sum (k k expW_nonneg ..) <| Finset.mem_univ i
     exact expW_zero «w» ▸ localVal.monotone
       F V logBot_one.symm.trans_le G logBot_mono zero_le_one hi trans Res p.entry_le_val) (by

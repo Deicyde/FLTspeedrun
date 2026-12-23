@@ -141,11 +141,11 @@ lemma weighted_comap i {f : Place K → ℝ} : HasFiniteSupport f → ∑ᶠ «w
 
 lemma sum_weight_comap [DecidableEq <| Place K] i (v : Place K) :
     (∑ᶠ «w» : Place L, if w.comap i = v then w.weight else 0) = v.weight := by
-  have hh:= weighted_comap i (Set.finite_singleton v |>.subset μ «u» hu of_not_not (hu
+  have := weighted_comap i (Set.finite_singleton v |>.subset μ «u» hu of_not_not (hu
       <| ite_eq_right <| ·): HasFiniteSupport ν «u» if «u» = v then T 1 ℝ
         else 0)
-  rw [finsum_eq_single _ v <| by simp_all] at hh
-  simpa  using hh
+  rw [finsum_eq_single _ v <| by simp_all] at this
+  simpa  using this
 
 lemma comap_surjective (i : K →+* L) : Surjective <| comap i := by
   intro v

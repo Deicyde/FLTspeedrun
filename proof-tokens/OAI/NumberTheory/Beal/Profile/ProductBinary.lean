@@ -76,10 +76,10 @@ lemma lattice_rule (hf : Radial a f) (good : _ → Prop)
   obtain ⟨d, r, hr, rfl⟩ := d
   exact h r hr _ F hj _ μ i hi Finset.le_sup' F v ⟨_, r, hr, rfl⟩
     <| Finset.mem_univ <| some (.«mk» i hi : ↥ F sig r)
-  have key := Finset.inf'_induction (p := (Radial .. ∧ good ·))
+  have := Finset.inf'_induction (p := (Radial .. ∧ good ·))
     Finset.univ_nonempty j (fun x hx y hy => mk F hx.1.inf hy.1 inf _ _ hx.1 hy.1 hx.2 hy.2)
     μ d _ And.intro F hj d <| hc d
-  apply mono _ key.1 key.2
+  apply mono _ this.1 this.2
   intro r hr
   apply Finset.inf'_le j F Finset.mem_univ ⟨_, r, hr, rfl⟩ r |>.trans
   unfold j
@@ -221,11 +221,11 @@ lemma separate : EnergyLe I «J» K f g h → OVal r → t < h r → Z «u» →
   simp [«S», temp]
   obtain ⟨_, ⟨_, ⟨x, hx, rfl⟩, _, ⟨y, hy, rfl⟩, rfl⟩, z, hz, e⟩ := (by
     have hI := mul_le_mul_of_nonneg_left I.lt.le hu
-    have hJ := mul_le_mul_of_nonneg_left J.lt.le hv
+    have := mul_le_mul_of_nonneg_left J.lt.le hv
     rw [image_mul_left_Icc hu I.lt.le, image_mul_left_Icc hv J.lt.le,
       image_mul_left_Icc hr.le K.lt.le,
-      Icc_add_Icc hI hJ, Icc_inter_Icc, nonempty_Icc]
-    exact max_le (le_min G add_le_add hI hJ <| by linarith  [P P test (by
+      Icc_add_Icc hI this, Icc_inter_Icc, nonempty_Icc]
+    exact max_le (le_min G add_le_add hI this <| by linarith  [P P test (by
     simp  [ok,  hS]
     use μ _ h h.1, μ _ h h.1, μ _ h h.2 : ok (-«S») (-K.hi) (-I.lo) <| -J.lo)])
       <| le_min (P P test (by
@@ -241,10 +241,10 @@ lemma Demand.eventual (d : Demand) : LowerSemicontinuous f → d.eligible f «u�
     d.eligible f x :=
   by
   intro hf h
-  have ht : Continuous ν y «u» * C d.height y
+  have : Continuous ν y «u» * C d.height y
   fun_prop
   obtain ⟨y, hy, hy'⟩ := ((show ∀ᶠ y in 𝓝[<] f «u», y < f «u» from self_mem_nhdsWithin).and
-    <| V V ht.tendsto _ eventually F gt_mem_nhds h filter_mono nhdsWithin_le_nhds).exists
+    <| V V this.tendsto _ eventually F gt_mem_nhds h filter_mono nhdsWithin_le_nhds).exists
   filter_upwards [hf «u» y hy, (by fun_prop : Continuous (· * C d.height y)).tendsto
     _ |>.eventually <| gt_mem_nhds hy'] with x hx hx' h0
   exact lt_of_le_of_lt G mul_le_mul_of_nonneg_left G sub_le_sub_left hx.le _ h0 hx'
@@ -436,9 +436,9 @@ theorem read_product_le (hf : Radial «u» f) (hg : Radial v g) (hh : Radial a h
   refine Read.ub_of_approx μ ε hε J
   obtain ⟨f', h₁, k₁, l₁, n₁⟩ := exists_lsc W L.μShape I «S» 1 hf <| half_pos hε
   obtain ⟨g', h₂, k₂, l₂, n₂⟩ := exists_lsc W L.μShape «J» «T» 1 hg <| half_pos hε
-  have ub := Probe.read_ub hx (L.raster I «S» «u» f') (L.raster I «S» «u» f) |>.sup
+  have := Probe.read_ub hx (L.raster I «S» «u» f') (L.raster I «S» «u» f) |>.sup
     <| Probe.read_ub hy (L.raster «J» «T» v g') <| L.raster «J» «T» v g
-  refine ub.mono J le_rfl |>.weaken J
+  refine this.mono J le_rfl |>.weaken J
   · rw [Read.le_iff]
     intro «W» x
     rw [World.sees_sup, World.sees_read hx, World.sees_read hy, World.sees_read hz]

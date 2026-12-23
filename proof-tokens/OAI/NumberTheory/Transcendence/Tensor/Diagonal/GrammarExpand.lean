@@ -260,7 +260,7 @@ theorem mild {e } : p.low «w» e + p.high «w» e = 0 → (-p.L+p.M) * patchBit
   by
   intro h
   simp [low, high] at h
-  have hL  := by
+  have := by
     exact_mod_cast Nat.mul_le_mul_right F patchBits «w» p.ML.le
   simp_all [H]
   linarith
@@ -280,8 +280,8 @@ theorem fresh_bounds : p.AltBounds «w» <| fresh p d hd t ht where
     change Nat.card _ ≤ eK  M M 1000 u (if _ then _ else _) F patchBits «w»
     split
     rename_i h
-    let localVal := p.mild h
-    exact ht.narrow localVal.1 localVal.2 v |>.card
+    let := p.mild h
+    exact ht.narrow this.1 this.2 v |>.card
     exact ht.wide v |>.card
   shrink := by
     unfold allowance Alt.mass
@@ -355,8 +355,8 @@ theorem full_records {«E» } {L : Deck b «E»} {t m «k» } : Nat.card L.R ≤
   let localVal := (r : {r // L.heat r ≤ t}) × V L.rule r.1 state
   let f (r : {r // L.full.heat r ≤ t}) :
       localVal := ⟨mk r.1.1 r.2,r.1.2⟩
-  let g (s : localVal) : L.full.R := mk s.1.1 s.2
-  apply (Nat.card_le_card_of_injective f names _ _ h Subtype.ext <| congrArg g h).trans
+  let (s : localVal) : L.full.R := mk s.1.1 s.2
+  apply (Nat.card_le_card_of_injective f names _ _ h Subtype.ext <| congrArg this h).trans
   exact card_semidirect
     (Nat.card_le_card_of_injective _ Subtype.val_injective |>.trans hc)
     ν r hs _ r.2
@@ -374,7 +374,7 @@ theorem charge_bound (hz : p.buffer «w» ≤ «Z») d (i : A.J d) f :
       exact_mod_cast Nat.mul_le_mul_right «Z» d.small
   unfold buffer at hz
   rw [h.charge, add_mul]
-  have hn : Z p.K * «Z»
+  have : Z p.K * «Z»
   positivity
   apply four_bound ν f by
     apply auxLemma .. |>.trans

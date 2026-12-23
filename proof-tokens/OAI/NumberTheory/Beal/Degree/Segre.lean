@@ -26,9 +26,9 @@ theorem deviation («μ» v : I → ℝ) (f : Q i «X» i → ℝ) (h : Q i 𝔼
     𝔼 x : Q j «X» j, |S i f i F x i| ≤
       √((S i «μ» i)^2 + S i v i) := by
   apply le_sqrt_of_sq_le
-  have cs := expect_mul_sq_le_sq_mul_sq univ (fun x : Q j «X» j => |S i f i F x i|) k 1
-  simp at cs
-  apply cs.trans
+  have := expect_mul_sq_le_sq_mul_sq univ (fun x : Q j «X» j => |S i f i F x i|) k 1
+  simp at this
+  apply this.trans
   rw [← sub_le_iff_le_add']
   simp  [sq, sum_mul_sum, expect_sum_comm, ← sum_sub_distrib]
   apply sum_le_sum
@@ -56,10 +56,10 @@ theorem count_lip {«k» k' : Inputs K → ℕ} : «k» ≤ k' → segreCount k'
 
 theorem count_ge («k» : Inputs K → ℕ) :
     S i T F «k» i ℝ - |∑ i, sign i * «k» i| - 2*segreLoss K ≤ 2*segreCount «k» := by
-  have h' := Nat.cast_le (α := ℝ).mpr (by
+  have := Nat.cast_le (α := ℝ).mpr (by
     unfold segreCount
     omega : min (S i «k» (false,i)) (S i «k» (true,i)) ≤ segreCount «k» + segreLoss K)
-  simp [Fintype.sum_prod_type, sign] at h' ⊢
+  simp [Fintype.sum_prod_type, sign] at this ⊢
   grind
 
 def bound e  (x : ℝ × (Inputs K → ℝ))  :=
@@ -124,7 +124,7 @@ theorem segreTheory [Costs] : SegreTheory where
     refine mk J names d n _ bound_le_mean F he j hb ..
     intro «k» l hkl
     simp only [net,  Trial.scores, «T», ← Finset.sum_mul]
-    have he0 := he j
+    have := he j
     linear_combination e j / b ω * count_lip hkl +
       mul_le_mul_of_nonneg_left G div_le_div_of_nonneg_right F hes j hb.le (sub_nonneg.mpr <|
         Finset.sum_le_sum μ i _ Nat.cast_le.mpr <| hkl i)

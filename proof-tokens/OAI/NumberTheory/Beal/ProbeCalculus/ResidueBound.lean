@@ -21,11 +21,11 @@ lemma Probe.mask_upgrade (h : «J» ≤ I) (hg : tail i «u» V A i Typed I <| g
       ((mask (I := I) «J» 0 a).read g ⊔
        X Q.focus I 0 read μ i z f i <| g i z) ((tap b : Probe L «J» «X»).«cap» a - Q.cap a) := by
   intro h₀ h₁
-  have hu := read_ub hg W mask «J» 0 b <| Q.pull a f |>.focus I 0
+  have := read_ub hg W mask «J» 0 b <| Q.pull a f |>.focus I 0
   rw [← cap_pull_of_surjective f «Q» h₀ hf, «cap», «cap», sub_sub_sub_cancel_right]
   rw [mask, P defect_focus _ h, defect_of_ge <| pull_mono _ h₁ |>.trans <| sup_le_iff.mp (by rw [←
-    P pull_raise hab, pull_tap]) |>.1] at hu
-  refine hu.mono le_rfl <| Read.le_iff.mpr μ «W» z J
+    P pull_raise hab, pull_tap]) |>.1] at this
+  refine this.mono le_rfl <| Read.le_iff.mpr μ «W» z J
   rw [World.sees_sup, World.sees_read hg, World.sees_read hg,
     World.sees_read <| by exact hg.mono μ i hi hi.post _]
   rintro ⟨⟨ha, hx⟩, -, hy⟩
@@ -61,11 +61,11 @@ lemma Read.tapMod_upgrade_probe (hg : A.Typed c.I g) (hab : a ≤ b)
   by
   intro h₀ h₁
   let : NeZero «M» := .«mk» hM
-  have hk (y : ModO K m) : «M» • y = 0
+  have (y : ModO K m) : «M» • y = 0
   obtain ⟨⟩ := hm
   simp_all
-  let f := ModO.liftAdd V modO m toAddMonoidHom hk
-  have hs : Function.Surjective f
+  let f := ModO.liftAdd V modO m toAddMonoidHom this
+  have : Function.Surjective f
   intro y
   obtain ⟨x, rfl⟩ := modO_surjective y
   use modO «M» x, ModO.liftAdd_modO ..
@@ -92,8 +92,8 @@ lemma tapMod_grow : A.Typed c.I g → a ≤ b → «M» ≠ 0 → (tapMod c b «
       (tapMod c a «M» g) G Asymptotic.const «u» M M c.J.mass C b a (finrank ℚ K * log «M») := by
   intro hg hab hM
   let : NeZero «M» := .«mk» hM
-  have h := tapMod_upgrade_probe (L := L) hg hab hM dvd_rfl le_rfl <| Probe.tap_mono <| by simp
+  have := tapMod_upgrade_probe (L := L) hg hab hM dvd_rfl le_rfl <| Probe.tap_mono <| by simp
     [hab]
   rw [cap_modO, sub_self, mul_zero, zero_mul, map_zero, sub_zero,
-      ← mask, ← tapMod_ne_zero, sup_idem] at h
+      ← mask, ← tapMod_ne_zero, sup_idem] at this
   assumption

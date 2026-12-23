@@ -31,13 +31,13 @@ theorem Slices.charge p
     (x : Q z D z → «X» ..) :
     Γ.charge G ProbeRequest.pack «u» p x =
       Asymptotic.pack «u» v ν i Δ i |>.charge F p i ν j x _ := by
-  have hs : ProbeRequest.pack «u» p |>.P.seed.Slices (p · |>.P.seed) :=
+  have : ProbeRequest.pack «u» p |>.P.seed.Slices (p · |>.P.seed) :=
     .of_forall k k .intro rfl rfl
   simp  [ inc, Asymptotic.pack_sub]
   exact congrArg₂ _ W congrArg₂ _ (by
     filter_upwards [h]
     simp_all  : Γ.request Res ProbeRequest.pack x |>.Slices
-      _).price h.price hs.price
+      _).price h.price this.price
 
 theorem Slices.more b :
     Γ.more b |>.Slices ν i Δ i |>.more ν j b (i,j) := by
@@ -107,9 +107,9 @@ theorem pack_eq_mk {«u» : Ultrafilter ι} «R»
 
 theorem cost_pack : X pack «u» «R» cost = Asymptotic.pack «u» v («R» · |>.cost) := by
   rw [cost, pack, Ctx.eval_mk <| Ctx.assigns_base ..]
-  have hs : (Ctx.base G Series.pack «u» L ν z A z.1 z.2).Slices
+  have : (Ctx.base G Series.pack «u» L ν z A z.1 z.2).Slices
       ν i Ctx.base .. := .of_forall k k .intro rfl rfl
-  rw [hs.charge]
+  rw [this.charge]
   rfl
 
 theorem pack_sup : pack «u» (ν i «R» i ⊔ «S» i) = pack «u» «R» ⊔ pack «u» «S» := by
@@ -153,11 +153,11 @@ theorem interp_pack {Rm t }
         <| pack «u» Rm :=
       by
   intro ε hε
-  let localVal := Asymptotic.const v ε
+  let := Asymptotic.const v ε
   have pick i :
       ∃ a b c, Nonempty (Blend t a b c) ∧ (Interp t F «R» i F «S» i F Rm i →
-        a.UB F «R» i localVal ∧ b.UB F «S» i localVal ∧
-        V Rm i UB c localVal)
+        a.UB F «R» i this ∧ b.UB F «S» i this ∧
+        V Rm i UB c this)
   by_cases «k» : Interp t F «R» i F «S» i <| Rm i
   obtain ⟨_,_,_,h1,h2⟩ := «k» ε hε
   exact ⟨_,_,_,h1,Function.const _ h2⟩

@@ -155,11 +155,11 @@ theorem laurentCrossingIdentity : LaurentCrossingIdentity := by
   intro h
   rw [fieldWord, fieldWord, auxLemma .., auxLemma ..,
     List.map_ofFn, List.map_ofFn, fullContractions_eq_det]
-  let A  :=
+  let :=
     Matrix.of μ i j (I.orderEmbOfFin rfl i + J.orderEmbOfFin h j |>.choose
       <| I.orderEmbOfFin rfl i : ℤ)
   let v i  := (-1) ^ I.orderEmbOfFin rfl i
-  change _ * (Matrix.of μ i j v i * A ..).det = _
+  change _ * (Matrix.of μ i j v i * this ..).det = _
   rw [Matrix.det_mul_column, pairing, stateMinor, dite_eq_left h, pairingSign, pow_add,
     Finset.prod_pow_eq_pow_sum, (by
     conv_rhs => rw [← I.map_orderEmbOfFin_univ rfl]

@@ -57,19 +57,19 @@ theorem exists_box [IsAlgClosed A]
     d x : E c Q t OVal t → t ≤ d → ∀ p : H.Sample i t v, p.av x ≤ c
   obtain ⟨z,hz,h⟩ := (IsFractionRing.isAlgebraic_iff ℤ .. |>.mpr
     <| Algebra.IsAlgebraic.isAlgebraic («R» := ℚ) x).exists_integral_multiple
-  have hpos := v.abv.pos <| show T z K ≠ 0 by exact_mod_cast hz
-  use 1 / v.abv z ^ d, fun t _ htd p => V le_div_iff₀' G Real.rpow_pos_of_pos hpos _ mpr J
+  have := v.abv.pos <| show T z K ≠ 0 by exact_mod_cast hz
+  use 1 / v.abv z ^ d, fun t _ htd p => V le_div_iff₀' G Real.rpow_pos_of_pos this _ mpr J
   simp at h
   have hb := abv_le_one_of_isIntegral p.price.ultra h
   rw [map_mul, ← map_intCast i z, p.av_map] at hb
-  exact X mul_le_mul_of_nonneg_right W Real.rpow_le_rpow_of_exponent_ge hpos (by
+  exact X mul_le_mul_of_nonneg_right W Real.rpow_le_rpow_of_exponent_ge this (by
     simpa using v.abv_le_one z) htd F p.av.nonneg _ trans hb
   choose f hf using auxLemma H i v d
   obtain ⟨g,hg⟩ := he f
   obtain ⟨b,hb⟩ : ∃ b : Box H a, Q p Valid H a g p → E s code F b.lab s = code p
   let «S» := code '' {p | Valid H a g p}
   choose lab h he using fun c : «S» => c.property
-  have cpt : CompactSpace «S»
+  have : CompactSpace «S»
   constructor
   rw [isCompact_iff_ultrafilter_le_nhds]
   intro «u» _
@@ -95,13 +95,13 @@ theorem exists_box [IsAlgClosed A]
   apply Tendsto.prodMk_nhds
   exact tendsto_pi_nhds.mpr hv
   exact tendsto_pi_nhds.mpr k tendsto_pi_nhds.mpr (tendsto_pi_nhds.mpr <| hQ.real m ·)
-  have ccode : Continuous (code <| lab ·)
+  have : Continuous (code <| lab ·)
   simp_rw [he]; fun_prop
   refine ⟨⟨«S»,lab, (h · |>.good), (Valid.upper <| h ·),
-    ν y continuous_apply y |>.comp ccode.fst, J⟩, J⟩
+    ν y continuous_apply y |>.comp this.fst, J⟩, J⟩
   intro «X» _ L «T»
   simp_rw [← rd_code]
-  exact show Continuous <| rd L «T» by unfold rd; fun_prop |>.comp ccode
+  exact show Continuous <| rd L «T» by unfold rd; fun_prop |>.comp this
   exact μ p hp mk ⟨_,p,hp,rfl⟩ he _
   use b
   intro t ht htd p
@@ -110,9 +110,9 @@ theorem exists_box [IsAlgClosed A]
     let a := i y
     have ha : 1 < p.av a
     rw [p.av_map]; exact Real.one_lt_rpow hy ht
-    have sur: Function.Surjective (· * Real.log _):= ν x mk _ div_mul_cancel₀ x V Real.log_pos ha
+    have : Function.Surjective (· * Real.log _):= ν x mk _ div_mul_cancel₀ x V Real.log_pos ha
         ne'
-    apply X sur.denseRange.comp Rat.denseRange_cast F continuous_id'.mul continuous_const mono
+    apply X this.denseRange.comp Rat.denseRange_cast F continuous_id'.mul continuous_const mono
     rintro _ ⟨q,rfl⟩
     obtain ⟨z,hz⟩ := IsAlgClosed.exists_pow_nat_eq a q.den_pos
     use Units.mk0 (z ^ q.num) <| zpow_ne_zero _ <| by

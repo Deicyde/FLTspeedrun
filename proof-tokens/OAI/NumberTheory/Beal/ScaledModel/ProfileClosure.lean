@@ -86,10 +86,10 @@ theorem smul_iff (hf : Radial 0 f) {a : 𝓞 K} (ha : a ≠ 0) :
       L.RealizesProfile «W» c (ν r max 0 <| f r - κ * -Real.log F v.abv a / r) x := by
   constructor
   rintro ⟨tx, fx, px⟩
-  have e : tail j L.U R i «k» a • x j i = a • x j «k» → x j i = x j «k»
+  have : tail j L.U R i «k» a • x j i = a • x j «k» → x j i = x j «k»
   simp_all
-  have t := tx.of_factors e
-  have «u» := fx.of_factors e
+  have t := tx.of_factors this
+  have «u» := fx.of_factors this
   use t
   rw [← view_pull_scale hf <| L.val_glob ha, up_zero, World.has_pull, World.has_tap]
   simp at px
@@ -106,8 +106,8 @@ theorem smul_boost (hg : Radial 0 g)
   by_cases ha : a = 0
   simp_all
   rw [smul_iff hg ha]
-  have hd := L.val_glob ha |>.nonneg
-  refine hx.mono hf F hg.tilt hd μ r hr max_le F hf.le hr <| sub_le_iff_le_add.mpr J
+  have := L.val_glob ha |>.nonneg
+  refine hx.mono hf F hg.tilt this μ r hr max_le F hf.le hr <| sub_le_iff_le_add.mpr J
   exact le_or_gt .. |>.elim (ν hn hn.trans <| add_nonneg F hf.le hr <| by positivity) <| h ha r hr
 
 /-- Boost over the existing profile, without introducing new positive support. -/

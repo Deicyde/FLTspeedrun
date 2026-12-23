@@ -70,10 +70,10 @@ lemma win_mono_ae (hg : Radial b g) (hab : a ≤ b) (h : ∀ᵐ r ∂logHaar, f 
     Z.win I «S» a f ≤ Z.win I «S» b g := by
   refine Probe.pack_mono <| .of_forall ν i raster_mono_ae W radial «Z» hf i W radial «Z» hg i hab
     J
-  have hi : ∀ᵐ r ∂«ν» «Z» i I «S», f r ≤ g r :=
+  have : ∀ᵐ r ∂«ν» «Z» i I «S», f r ≤ g r :=
     Measure.ae_sum_iff.mpr k ae_mono (Z.lab i |>.bose.μ_le_logHaar _ _) h
-  rw [← map] at hi
-  apply ae_of_ae_map _ hi
+  rw [← map] at this
+  apply ae_of_ae_map _ this
   fun_prop
 
 lemma win_sup (hg : Radial a g) :
@@ -118,9 +118,9 @@ lemma win_len_sub : Radial a f → Radial a g → Integrable (ν r f r - g r) lo
     (Z.win I «S» a f).len - (Z.win I «S» a g).len =
       Asymptotic.const Z.U (Nat.card S.D * I.mass * ∫ r, f r - g r ∂logHaar) := by
   intro hf hg hi
-  have eq : (Z.win ..).«cap» _ - (Z.win ..).«cap» F up a =
+  have : (Z.win ..).«cap» _ - (Z.win ..).«cap» F up a =
       (Z.win I «S» a f).len - (Z.win I «S» a g).len := sub_sub_sub_cancel_right ..
-  rw [← eq, win_cap_μ  hf, win_cap_μ  hg,
+  rw [← this, win_cap_μ  hf, win_cap_μ  hg,
     ← Asymptotic.mk_sub, Asymptotic.mk_eq_const]
   apply tendsto_ν «Z» I «S» hi |>.comp Z.tendsto_fst |>.congr
   simp [ ← integral_sub G integrable_base _ hf <| integrable_base _ hg]
@@ -194,10 +194,10 @@ lemma win_pull_scale (hf : Radial a f) {c d} : Z.Val c d → (Z.win I «S» a f)
   apply Asymptotic.pack_mono
   filter_upwards [hk, hl] with i hk hl
   have h₁ := radial_bend hf le_rfl hk
-  have h₂ := radial_bend hf le_rfl hl
+  have := radial_bend hf le_rfl hl
   unfold e
-  rw [defect «Z» i h₁ h₂, Asymptotic.const_le, ← integral_const_mul]
-  apply integral_le _ W cost_int _ h₁ h₂ <| (by
+  rw [defect «Z» i h₁ this, Asymptotic.const_le, ← integral_const_mul]
+  apply integral_le _ W cost_int _ h₁ this <| (by
     let := Fintype.ofFinite S.D
     rw [«ν», μShape, Measure.sum_fintype]
     exact integrable_finsetSum_measure.mpr k k hg.mono_measure
@@ -206,11 +206,11 @@ lemma win_pull_scale (hf : Radial a f) {c d} : Z.Val c d → (Z.win I «S» a f)
   unfold g bend
   by_cases h : r ∈ Ici m
   rw [indicator_of_mem h]
-  have nn : Z |l i - «k» i| / r
+  have : Z |l i - «k» i| / r
   positivity
-  apply max_le (max_sub_max_le_max .. |>.trans _) nn
+  apply max_le (max_sub_max_le_max .. |>.trans _) this
   rw [sub_self, sub_sub_sub_cancel_left, ← sub_div]
-  exact max_le nn <| div_le_div_of_nonneg_right F le_abs_self _ hr.le
+  exact max_le this <| div_le_div_of_nonneg_right F le_abs_self _ hr.le
   rw [indicator_of_notMem h, mul_zero, hfm r hr <| not_le.mp h,
     max_eq_left <| sub_le_self _ <| div_nonneg hk hr.le]
   exact max_le F sub_nonpos.mpr Res le_max_left le_rfl
@@ -301,7 +301,7 @@ lemma has_bilin (ha : Z a) {x y } : W.Has (Z.win I «S» «u» f) x → W.Has (Z
     Eventually.of_forall fun _ _ _ h => by dsimp ; rw [h.1 hI, h.2 hJ]
   have ht : W.Assigns A μ j ω (x .., y ..) :=
     World.assigns_prod.mpr ⟨assign «Z» hf F ha.trans hu hx, assign «Z» hg F ha.trans hv hy⟩
-  have hr := Read.le_iff.mp (by
+  have := Read.le_iff.mp (by
     rw [read_view «Z» h₃, read_win «Z» h₁, read_win «Z» h₂, ← Read.pack_sup]
     apply Read.pack_mono
     filter_upwards [eventually_tensor.mp h₁, eventually_tensor.mp h₂, eventually_tensor.mp h₃]
@@ -309,8 +309,8 @@ lemma has_bilin (ha : Z a) {x y } : W.Has (Z.win I «S» «u» f) x → W.Has (Z
     exact H.read_product_le β W radial «Z» hf i W radial «Z» hg i W radial «Z» hh i hu hv hI hJ
       w he.dilate Z.b_pos i hx hy hz : (Z.view ..).read _ ≤
       (Z.win ..).read _ ⊔ (Z.win ..).read k Prod.snd) «W» μ j ω (x j ω, y j ω)
-  rw [World.sees_sup, World.sees_read h₁, World.sees_read h₂, World.sees_read h₃] at hr
-  exact hr ⟨.intro ht hx, ht, hy⟩ |>.2
+  rw [World.sees_sup, World.sees_read h₁, World.sees_read h₂, World.sees_read h₃] at this
+  exact this ⟨.intro ht hx, ht, hy⟩ |>.2
 
 variable {«Z»}
 /-- Profile product rule. -/

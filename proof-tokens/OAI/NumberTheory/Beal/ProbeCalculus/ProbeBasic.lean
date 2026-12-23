@@ -23,9 +23,9 @@ namespace Probe
 /-- Project raw probe to probe on sector I. -/
 def «mk» I («P» : Raw L «X») : Probe L I «X» := receipt _ «P» rfl
 theorem ext (h : ∀ («W» : World L) x, W.Has «P» x ↔ W.Has «Q» x) : «P» = «Q» := by
-  have he : P.pred = Q.pred
+  have : P.pred = Q.pred
   funext «W» x; exact propext <| h ..
-  cases «Q»; cases he; rfl
+  cases «Q»; cases this; rfl
 
 instance : PartialOrder <| Probe L I «X» where
   le «P» «Q» := ∀ «W» (x : W.Val «X»), W.Has «Q» x → W.Has «P» x

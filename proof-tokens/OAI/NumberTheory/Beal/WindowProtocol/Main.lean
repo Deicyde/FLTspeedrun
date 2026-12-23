@@ -80,18 +80,18 @@ lemma melt v₀ v hk δ {ε } : OVal ε → tail «T» atTop ∀ z : Z.Z v κ,
         <| UnivBose.μ_eq hs F Z.t_pos «k» G div_pos hk F Z.b_pos_real «k»
           G Z.cold v₀ «k» G Z.pr z «k» F V Z.coldLab v₀ lab «k» F X Z.thermalLab hk z lab «k» rfl
               rfl
-  have hc : P.correction v κ 0 = P.dues κ v := by simp [Mux.correction, Mux.dues, Win.slope]
-  rw [← hc, hb]
+  have : P.correction v κ 0 = P.dues κ v := by simp [Mux.correction, Mux.dues, Win.slope]
+  rw [← this, hb]
   exact ht true G Z.thermalLab hk z (ν «k» Z.b «k»)
     ⟨1, one_pos, k V one_mul _ symm⟩ S.arena rfl (ν «k» S.generic_lab G Z.pr z «k»)
 
 lemma dominance v₀ (hd : Q i V P.win i d = 1)
     hk (z : Z.Z v κ) δ :
     P.cost G Z.thermalLab hk z δ ≤ P.cost F Z.coldLab v₀ δ := by
-  have ht : Tracks .. :=
+  have : Tracks .. :=
     μ _ hε melt «Z» «P» hs v₀ v hk δ hε |>.mono μ _ h h z
-  rw [show P.dues .. = 0 by simp [Mux.dues, hd], sub_zero] at ht
-  exact ht.le (ice₀ «Z» «P» hs v₀ δ) ν «T» sub_le_sub (PowerPrice.warm_le «Z» _ _ hs hk z) le_rfl
+  rw [show P.dues .. = 0 by simp [Mux.dues, hd], sub_zero] at this
+  exact this.le (ice₀ «Z» «P» hs v₀ δ) ν «T» sub_le_sub (PowerPrice.warm_le «Z» _ _ hs hk z) le_rfl
 
 variable [Degree.PenaltyTheory]
 theorem sheet v₀ {«V» } (hc : P.Covered «V») hk :

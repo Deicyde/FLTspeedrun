@@ -236,10 +236,10 @@ theorem diamond : c ≤ d → c ≤ e → E «k» d ≤ «k» ∧ e ≤ «k» :=
   use d, .refl, .«tail» w .single .iso ⟨_, h.ctx.symm,
     μ i ω h.e i |>.symm_apply_eq.mpr (h.map ..).symm, h.supp.symm⟩ hd
   rcases hd with h | f
-  let iso : Iso g.target V g.transport h target :=
+  let : Iso g.target V g.transport h target :=
     ⟨_, h.ctx.att ..,
       μ i ω Prod.ext Res h.map rfl, congrArg F insert g.addr h.supp⟩
-  exact receipt _ w .single .edge _ .single <| .iso iso
+  exact receipt _ w .single .edge _ .single <| .iso this
   by_cases h : f.addr = g.addr
   obtain rfl := Edge.addr_injective h
   exact receipt _ .refl .refl

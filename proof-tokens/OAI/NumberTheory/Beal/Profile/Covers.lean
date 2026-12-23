@@ -29,13 +29,13 @@ lemma logHaar_Icc (hb : OVal b) :
     volume_Icc]
 
 lemma logHaar_mul : MeasurePreserving (a * ·) logHaar logHaar := by
-  have m := measurePreserving_add_left volume <| log a
+  have := measurePreserving_add_left volume <| log a
   constructor
   fun_prop
   rw [logHaar, Measure.map_map (by fun_prop) continuous_exp.measurable,
     show _ ∘ exp = exp ∘ (log a + ·) from by
       ext ; simp  [ exp_add, exp_log ha],
-    ← Measure.map_map continuous_exp.measurable m.measurable, m.map_eq]
+    ← Measure.map_map continuous_exp.measurable this.measurable, this.map_eq]
 
 lemma mul_me : MeasurableEmbedding (a * ·) :=
   continuous_const.mul continuous_id' |>.measurableEmbedding
@@ -411,12 +411,12 @@ lemma _root_.OAI.NumberTheory.Beal.Band.covers (I : Band) : 1 < q → q * I.lo �
   by
   intro hq h r hr
   obtain ⟨«k», h₁, h₂⟩ := exists_mem_Ico_zpow G div_pos hr I.pos hq
-  have hq0 := zero_lt_one.trans hq
+  have := zero_lt_one.trans hq
   use -«k»
   rw [zpow_neg, ← div_eq_inv_mul]
   rw [le_div_iff₀ I.pos] at h₁
-  rw [div_lt_iff₀ I.pos, zpow_add_one₀ hq0.ne', mul_assoc] at h₂
-  use V le_div_iff₀' G zpow_pos hq0 _ mpr h₁, V div_lt_iff₀' G zpow_pos hq0 _ mpr h₂ |>.trans_le h
+  rw [div_lt_iff₀ I.pos, zpow_add_one₀ this.ne', mul_assoc] at h₂
+  use V le_div_iff₀' G zpow_pos this _ mpr h₁, V div_lt_iff₀' G zpow_pos this _ mpr h₂ |>.trans_le h
 
 lemma Covers.finite_tail : Covers q s → 1 < q → IsBand s →
     ∃ A > 0, Q D E N Local r G Icc A D ∃ n < N, r / q ^ n ∈ s :=

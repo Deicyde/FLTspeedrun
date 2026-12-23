@@ -98,10 +98,10 @@ lemma recover {t } (h : Q i W.HasTapMod r.c t 0 μ «k» «w» r.hybrid G x «k�
   apply r.basis_change r.fwd_unit ..
   rintro ((j | j) | j)
   exact h <| .inl <| .inl j
-  have hj := h <| .inl <| .inr j
-  simp only [hybrid, r.trans_eq] at hj
+  have := h <| .inl <| .inr j
+  simp only [hybrid, r.trans_eq] at this
   apply HasTapMod.of_mul (a := r.T.N) _ <| by exact_mod_cast r.T.pos.ne'
-  exact (hj.sub <| hasTapMod_pointwise_sum (s := Finset.univ)
+  exact (this.sub <| hasTapMod_pointwise_sum (s := Finset.univ)
     μ «k» _ V h w .inl .inl «k» mul_left <| r.T.A j «k»).congr
         <| .of_forall k funext k add_sub_cancel_right ..
   exact h <| .inr j
@@ -220,12 +220,12 @@ theorem polar :
                     grind [hi, lo]
                   have hd : r.m * r.mult i ∣ r.M := mul_dvd_mul_left _ (by
                     rcases i with ((i | i) | i) <;> simp [mult]) |>.trans r.hm
-                  have hd' : r.m ∣ r.M := dvd_mul_right .. |>.trans hd
+                  have : r.m ∣ r.M := dvd_mul_right .. |>.trans hd
                   have t := r.typed_ans r.bwd i
                   -- Raise from the recovered baseline in three intervals, using
                   -- precision m*mult, m, and finally no side precision.
                   have raise := Read.tapMod_grow (L := L) t hhi r.hM |>.trans
-                    (Read.tapMod_upgrade t hmid r.hM hd' |>.trans
+                    (Read.tapMod_upgrade t hmid r.hM this |>.trans
                         (Read.tapMod_upgrade t hlo r.hM hd |>.sup_right _))
                   refine raise.mono le_rfl J |>.weaken J
                   · have hmid := r.bundle_le_mid (L := L) i
@@ -268,9 +268,9 @@ lemma aggregate {ι } {«u» : Ultrafilter ι} {L «X» } [Finite «X»] [Nonemp
   rw [map_sum]
   apply (Read.ub_finset_sup μ j _ hU j).sup_left «B» |>.cost.trans
   apply add_le_add _ le_rfl
-  have hm := (Read.interp_refl _ «B» |>.sup <| Read.interp_finset_sup (d := Finset.univ)
+  have := (Read.interp_refl _ «B» |>.sup <| Read.interp_finset_sup (d := Finset.univ)
     μ j _ hI j).cost <| by norm_num
-  rwa [show T 1 ℝ - 1 / 2 = 1 / 2 by norm_num] at hm
+  rwa [show T 1 ℝ - 1 / 2 = 1 / 2 by norm_num] at this
 
 /-- Renormalizing the aggregate inequality. -/
 lemma normalize {x y z p q d b: ℝ}: OVal d → x ≤ 1 / 2 * y + 1 / 2 * z

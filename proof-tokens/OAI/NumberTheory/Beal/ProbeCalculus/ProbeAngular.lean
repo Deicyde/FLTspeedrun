@@ -96,9 +96,9 @@ theorem exists_pull_interval: «F» ≤ «G» → F.pull a f ≤ «P» → «P»
     ∧ H.pull a f = «P» :=
   by
   intro h hp hq
-  have ht := tap_le_pull f «F» a |>.trans hp
-  use G.transfer f «P», le_transfer_iff f «G» «F» ht |>.mpr mk h hp, transfer_le f «G» «P»
-  rw [pull_transfer f «G» ht, inf_eq_left.mpr hq]
+  have := tap_le_pull f «F» a |>.trans hp
+  use G.transfer f «P», le_transfer_iff f «G» «F» this |>.mpr mk h hp, transfer_le f «G» «P»
+  rw [pull_transfer f «G» this, inf_eq_left.mpr hq]
 
 theorem defect_pull_le a : X F.pull a f defect G G.pull a f ≤ F.defect «G» := by
   have ht := tap_le_pull f «G» a
@@ -120,9 +120,9 @@ theorem cap_pull_of_surjective (hf : tail i «u» Function.Surjective <| f i) :
     apply le_antisymm _ <| le_transfer_iff f «F» _ le_rfl |>.mpr mk h pull_tap .. |>.le
     intro «W» y hy
     rw [has_transfer]
-    let g := (Function.invFun <| f ·)
+    let := (Function.invFun <| f ·)
     obtain ⟨ht,ha⟩ := has_tap.mp hy
-    refine receipt _ (has_tap.mpr mk F ht.map g ha.map g) has_zero.congr J
+    refine receipt _ (has_tap.mpr mk F ht.map this ha.map this) has_zero.congr J
     filter_upwards [hf] with i hi
     funext
     rw [Function.rightInverse_invFun hi, sub_self]
@@ -137,9 +137,9 @@ theorem defect_pull_interval (h : X G.pull a f len - X F.pull a f len = G.len - 
   intro hu₀ hu₁ hv₀ hv₁
   have constant {«T»} (h₀ : «F» ≤ «T») h₁  :
       X T.pull a f len - T.len = X F.pull a f len - F.len
-  have lo := defect_pull_le f «T» «F» a
+  have := defect_pull_le f «T» «F» a
   have hi := defect_pull_le f «G» «T» a
-  rw [defect_of_ge <| pull_mono f h₀, defect_of_ge h₀] at lo
+  rw [defect_of_ge <| pull_mono f h₀, defect_of_ge h₀] at this
   rw [defect_of_ge <| pull_mono f h₁, defect_of_ge h₁] at hi
   grind
   rw [defect, ← pull_sup, defect]
@@ -290,10 +290,10 @@ theorem len_split («P»: Probe L I «X»): I.Split «J» K → P.len = V P.res 
   have hm : Monotone d
   intro «P» «Q» hle
   unfold d
-  have hadd := add_defect_le hle h
+  have := add_defect_le hle h
   rw [defect_of_ge hle, defect_of_ge <| res_mono h.left_le hle,
-    defect_of_ge <| res_mono h.right_le hle] at hadd
-  linear_combination (norm := (abel_nf; rfl)) hadd
+    defect_of_ge <| res_mono h.right_le hle] at this
+  linear_combination (norm := (abel_nf; rfl)) this
   have hz s : d F tapSeq s = 0
   rw [sub_eq_zero, res_tapSeq _ h.left_le, res_tapSeq _ h.right_le]
   simp only [len_tapSeq,  Asymptotic.mk_add, h.dot, add_mul]
@@ -306,13 +306,13 @@ def len_bisect («P» : Probe L I «X») (h : I.Bisect «J» K) :=
 
 theorem defect_partition («P» «Q» : Probe L I «X») {p } (h : I.Partition p) :
     P.defect «Q» = ∑ «J» ∈ p, V P.res «J» defect F Q.res «J» := by
-  have auxLemma («P» : Probe L I «X») {p } (h : I.Partition p) :
+  have («P» : Probe L I «X») {p } (h : I.Partition p) :
     P.len = ∑ «J» ∈ p, V P.res «J» len
   obtain ⟨«P»,rfl⟩ := mk_surjective «P»
   exact (h.sum («mk» · «P» |>.len)
     fun _ _ _ s => by rw [len_split _ s,  mk_res _ s.left_le,  mk_res _ s.right_le]).trans
       <| Finset.sum_congr rfl μ _ hj by rw [ mk_res _ <| h.le hj]
-  rw [defect, auxLemma _ h, auxLemma «Q» h, ← Finset.sum_sub_distrib]
+  rw [defect, this _ h, this «Q» h, ← Finset.sum_sub_distrib]
   apply Finset.sum_congr rfl
   intro _ hj
   rw [P res_sup <| h.le hj]
@@ -571,10 +571,10 @@ theorem has_mask_of_injective (h : «J» ≤ I) (f : Q i «X» i →+ Y i)
     (hf : tail i «u» Function.Injective <| f i)
     (hx : W.Has (Probe.mask «J» a b : Probe L I Y) μ i «w» f i <| x i «w») :
     W.Has (Probe.mask «J» a b : Probe L I «X») x := by
-  have ht  := hx.typed.of_factors <| hf.mono fun _ hi _ _ e => hi e
+  have := hx.typed.of_factors <| hf.mono fun _ hi _ _ e => hi e
   obtain ⟨«P»,hp⟩ : E «P» W.Has «P» x
-  obtain ⟨_,ha⟩ := ht.1.exists_at
-  exact mk _ has_tapSeq.mpr mk ht ha
+  obtain ⟨_,ha⟩ := this.1.exists_at
+  exact mk _ has_tapSeq.mpr mk this ha
   -- Now test by asking for P and also for the masked image.
   have key {K} («Q» : Probe L K «X») c : tap c ≤ Q.ask _ f
   intro «W» z hz
@@ -596,8 +596,8 @@ theorem has_mask_pi {κ } [Finite κ] {«X» : κ → ι → Type}
   · exact μ hx j hx.mask_map h k Pi.evalAddMonoidHom _ j
   · intro hx
     let := Fintype.ofFinite κ
-    have e : x = S j μ i «w» Pi.single j <| x i «w» j := by
+    have : x = S j μ i «w» Pi.single j <| x i «w» j := by
       funext i «w»
       rw [Finset.sum_apply, Finset.sum_apply, Finset.univ_sum_single]
-    rw [e]
+    rw [this]
     exact has_sum μ j _ hx j |>.mask_map h ν i AddMonoidHom.single («X» · i) j

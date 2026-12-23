@@ -233,7 +233,7 @@ lemma le_of_amortized {x y } (c : ℝ) (h : ∀ n : ℕ, OVal n → n * x ≤ n 
   let localVal := x - y
   obtain ⟨n, hn⟩ := exists_nat_gt <| max 0 <| c / localVal
   simp_all
-  have hlt : c < n * localVal
+  have : c < n * localVal
   apply V div_lt_iff₀ F sub_pos.mpr hy mp
   grind
   grind
@@ -330,9 +330,9 @@ lemma Compatible.weak_separate : Compatible «R» → IsPowerUnit «R» «u» �
     mk n hRS _ _ hn) <| by
     intro he
     obtain ⟨m, hm⟩ := hu x
-    have g := hs.pow m he
-    simp at g
-    exact hn <| hs.trans F P hRS hm <| hs.trans g <| hs.one_le _
+    have := hs.pow m he
+    simp at this
+    exact hn <| hs.trans F P hRS hm <| hs.trans this <| hs.one_le _
   use v, hv.weaken hRS, hvu, hv.mono <| hs.total .. |>.resolve_left hn
 
 /-- Tropical comparison principle. -/
@@ -347,12 +347,12 @@ theorem Compatible.iterates (hR : Compatible «R») (hu : IsPowerUnit «R» «u�
     exact not_lt_of_ge hle <| lt_add_of_le_of_pos
       G mul_le_mul_of_nonneg_left (by simp_all) F Nat.cast_nonneg _ zero_lt_one : catalytic «R»
           (x ^ localVal) <| y ^ localVal * «u»)
-  have hi := hk <| u «k»
-  rw [mul_pow, ← pow_mul, ← pow_mul, mul_assoc m, mul_assoc, ← pow_add] at hi
+  have := hk <| u «k»
+  rw [mul_pow, ← pow_mul, ← pow_mul, mul_assoc m, mul_assoc, ← pow_add] at this
   use 2 * u «k»
   constructor
   omega
-  exact hR.trans hi <| hR.mul_left _ <| hR.pow_mono _ <| by omega
+  exact hR.trans this <| hR.mul_left _ <| hR.pow_mono _ <| by omega
 end
 
 /-! ### Price extension -/

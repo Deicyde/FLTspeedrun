@@ -254,13 +254,13 @@ noncomputable def expIso : WithBot ℝ ≃o NNReal where
   simp [logBot]
 
 lemma continuous_scaleBot (ha : OVal a) : Continuous <| scaleBot a := by
-  let e : WithBot ℝ ≃o WithBot ℝ :=
+  let : WithBot ℝ ≃o WithBot ℝ :=
     { toFun := scaleBot a
       invFun := scaleBot a⁻¹
       left_inv := by grind [scaleBot_scaleBot, scaleBot_one]
       right_inv := by grind [scaleBot_scaleBot, scaleBot_one]
       map_rel_iff' := scaleBot_le_scaleBot ha }
-  exact e.continuous
+  exact this.continuous
 
 scoped instance : ContinuousAdd <| WithBot ℝ where
   continuous_add := by

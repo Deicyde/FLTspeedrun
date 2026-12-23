@@ -82,13 +82,13 @@ theorem blocks {a m n } f (hz : Q t t.val < a → f t = 0)
     obtain ⟨h₁,h₂⟩ := ih h.2
     simp [-List.sum_flatten, area_append, wedge, h.1, h₁, h₂]
   rw [List.ofFn_add, List.ofFn_mul]
-  have pre (h : a ≤ a + m*n) : (f <| Fin.castLE h ·) = k 0 :=
+  have (h : a ≤ a + m*n) : (f <| Fin.castLE h ·) = k 0 :=
     funext ν i hz _ i.isLt
   have pair i j (h : i.val*n+j.val < m*n) :
       .«mk» _ h = finProdFinEquiv (i,j)
   apply Fin.ext
   simp [Nat.add_comm, Nat.mul_comm]
-  simp  [pre, List.ofFn_const, pair]
+  simp  [this, List.ofFn_const, pair]
   rw [area_append, area_replicate_zero, List.sum_replicate,
     smul_zero, zero_wedge, zero_add, add_zero, auxLemma .. |>.2, List.map_ofFn, List.sum_ofFn]
   rfl
@@ -320,11 +320,11 @@ theorem records_inj x : Function.Injective <| B.records (x := x) := by
   apply s.query_inj x
   funext p
   have h₁ := t.2 p |>.valid
-  have h₂ := t'.2 p |>.valid
-  rw [← he] at h₂
+  have := t'.2 p |>.valid
+  rw [← he] at this
   exact (Knit.existsUnique_valid h₁.bal h₁.roots.le <| by
     intro h0
-    simpa [h0, Knit.roots] using h₁.roots).unique h₁ h₂
+    simpa [h0, Knit.roots] using h₁.roots).unique h₁ this
   rcases t with ⟨c,«u»⟩
   rcases t' with ⟨c',u'⟩
   change c = c' at hcall
@@ -338,19 +338,19 @@ theorem marks {A : Type} (f : s.Header → A) :
   apply Finset.sum_congr rfl
   intro p _
   rw [Multiset.filter_map]
-  have roots := t.2 p |>.valid.roots
-  rw [Knit.roots, Multiset.count_map] at roots
+  have := t.2 p |>.valid.roots
+  rw [Knit.roots, Multiset.count_map] at this
   simpa [B.marked_iff, Bus.root, eq_comm] using congrArg
-    (Multiset.replicate · _) roots
+    (Multiset.replicate · _) this
 
 theorem sum_bonus {A } [AddCommMonoid A] (f : s.Pin → A) :
     V V B.records t map F B.bonus f sum = f t.1.1 := by
-  let g (h : s.Header) := if h.1 = s.origin then f h.2.2 else 0
+  let (h : s.Header) := if h.1 = s.origin then f h.2.2 else 0
   rw [(by
     funext
-    simp [bonus, g, ite_and] : B.bonus f = ν r if B.marked r.2 then g r.1 else 0), ←
+    simp [bonus, this, ite_and] : B.bonus f = ν r if B.marked r.2 then this r.1 else 0), ←
       sum_filter_post, B.marks, Multiset.sum_tab]
-  simp [g, Scale.header]
+  simp [this, Scale.header]
 
 theorem sum_cost :
     (B.records t |>.map ν r B.kit.charge r.2).sum = B.cost t := by
@@ -409,12 +409,12 @@ theorem loom_val (hb : B.Bounded) (h : B.Correct) x :
       rw [← Finset.sum_filter]
       exact Finset.sum_subtype _ (by simp) (B.loom.term <| B.records ·) |>.symm
     _ = _ := by
-      have term (t : B.Deal x) : B.loom.term F B.records t =
+      have (t : B.Deal x) : B.loom.term F B.records t =
           2 ^ B.exponent t * ∏ p, B.kit.weight V t.2 p rows
       rw [Loom.term, B.sum_exp, records, mmap_sum]
       simp only [Multiset.prod_sum, Multiset.map_map]
       rfl
-      simp_rw [term]
+      simp_rw [this]
       rw [Fintype.sum_sigma]
       apply Finset.sum_congr rfl
       intro c _
@@ -481,9 +481,9 @@ theorem rooted :
   obtain ⟨e,he⟩ := Multiset.tab_eq_iff.mp he
   let «u» := e.symm p
   have hu  := e.apply_symm_apply p
-  have hu' := he «u»
-  rw [hu] at hu'
-  use mk «u» congrArg Prod.fst hu', B.marked_iff _ |>.mp u.property, congrArg Prod.snd hu'
+  have := he «u»
+  rw [hu] at this
+  use mk «u» congrArg Prod.fst this, B.marked_iff _ |>.mp u.property, congrArg Prod.snd this
   intro «w» hw
   exact Subtype.ext <| congrArg (·.val) <| e.injective <| (congrArg Prod.fst <| he
     mk «w» B.marked_iff _ |>.mpr hw).symm.trans w.property |>.trans hu.symm
@@ -524,7 +524,7 @@ theorem pair i j :
   obtain ⟨hq,hs,hpin,hbit⟩ := auxLemma G linked S.woven (v, 0) ⟨S.panel p |>.terminal_root _, rfl⟩
   rw [v.property] at hq
   let «w» : S.Local _ := .«mk» _ hq
-  have hw : «w» = V S.panel _ root _ := S.panel _ |>.eq_root hs.1
+  have : «w» = V S.panel _ root _ := S.panel _ |>.eq_root hs.1
   constructor
   unfold line
   grind
@@ -620,11 +620,11 @@ theorem neat [SparseGenus] : B.loom.Neat r.map r.f where
   unique H h := by
     apply Map.ext
     funext d
-    have hl := linked h d
+    have := linked h d
     generalize H.flip d = e at *
     rcases d with ⟨⟨p,v⟩,i⟩
     rcases e with ⟨⟨q,«w»⟩,j⟩
-    exact r.link_back p (d := (v,i)) q (d' := («w»,j)) hl
+    exact r.link_back p (d := (v,i)) q (d' := («w»,j)) this
   preconn := by
     let : Q p Nonempty _ := ν p ⟨s.cableStub F panel r p (.«mk» 0 s.L_pos,.«mk» 0 s.n_pos) |>.1⟩
     apply P P join_preconn_iff _ _ (F panel r · |>.preconn) |>.mpr
@@ -636,10 +636,10 @@ theorem correct [SparseGenus] («B» : Bus s) : B.Correct where
   neat x t := by
     choose «V» _ f hf using ν p Multiset.exists_tab _
     choose «G» hG using ν p t.2 p |>.valid.exists_match <| hf p
-    let r : Run t := .«mk» «V» f «G» hG hf
-    refine ⟨_, inferInstance, r.f, r.map, J, r.neat⟩
+    let : Run t := .«mk» «V» f «G» hG hf
+    refine ⟨_, inferInstance, this.f, this.map, J, this.neat⟩
     rw [Multiset.tab_sigma, Multiset.sum_tab, records]
-    simp_rw [← r.tab, Multiset.map_tab]
+    simp_rw [← this.tab, Multiset.map_tab]
     rfl
   extract x m hm := by
     obtain ⟨«V»,_,f,«G»,rfl,h⟩ := hm.weavable

@@ -46,8 +46,8 @@ lemma cyclic n [NeZero n] :
   have := b.val_lt
   have := c.val_lt
   omega
-  have h : S i q i * x i ^ j.val = if T j.val F ZMod n = 0 then 1 else 0 := congrFun hq j
-  simpa [j, pow_add, mul_assoc] using h.symm
+  have : S i q i * x i ^ j.val = if T j.val F ZMod n = 0 then 1 else 0 := congrFun hq j
+  simpa [j, pow_add, mul_assoc] using this.symm
 
 lemma bound_zero_sum {«X» } [Finite «X»] [Nonempty «X»] {«k» m } [NeZero m]
     {L a b c } {f g h : «X» → Group' «k» m} : L.At a f → L.At b g → L.At c h → ProfileBound (K :=
@@ -79,8 +79,8 @@ lemma bound_zero_sum {«X» } [Finite «X»] [Nonempty «X»] {«k» m } [NeZero
   have ht i : P.val «M» F t i ≤ 0
   have h₁ : M.At a ν x U i x.1 := names _ _ r congrArg _ <| r.1 rfl
   have h₂ : M.At b ν x «V» i x.2.1 := names _ _ r congrArg _ <| r.2.1 rfl
-  have h₃ : M.At c ν x «R» i x.2.2 := names _ _ r congrArg _ <| r.2.2 rfl
-  exact P.val_one «M» ▸ P.val_le_of_pull_mul M.local_id (h₁.pure.mul h₂.pure |>.mul h₃.pure)
+  have : M.At c ν x «R» i x.2.2 := names _ _ r congrArg _ <| r.2.2 rfl
+  exact P.val_one «M» ▸ P.val_le_of_pull_mul M.local_id (h₁.pure.mul h₂.pure |>.mul this.pure)
     (k trivAV_le_one _) k one_mul _ |>.symm
   have wt := P.val_sum_le (by simp) (by simpa using Layout.supp_prod .. |>.trans (Set.union_subset
       (Layout.supp_atom .. |>.trans <| by simp)
@@ -202,9 +202,9 @@ lemma Pays.insert_le (h : Pays I q) {z } : s.Nonempty → (Local v s ‖v‖ ≤
   refine chain (ν s q s - width s * bits I) hs hm fun _ _ a b c step =>
     le_of_forall_pos_le_add μ ε he J
   obtain ⟨n, hn, m⟩ := exists_mask a b c I he
-  have hb := h step m.some
-  rw [← add_mul, mul_le_mul_iff_left₀ <| Nat.cast_pos.mpr hn] at hb
-  linear_combination hb - bits I * step.exact_gain
+  have := h step m.some
+  rw [← add_mul, mul_le_mul_iff_left₀ <| Nat.cast_pos.mpr hn] at this
+  linear_combination this - bits I * step.exact_gain
 
 /-- Add distant antipodes, then delete the original sites. A surviving
 wire already costs nearly the full width. -/
@@ -223,10 +223,10 @@ lemma Pays.lower: Pays I q → (∀ ⦃«u» a b⦄,a ∈ «u» → b ∈ «u» 
   obtain ⟨z, hz, hw⟩ := far hs he
   let t := insert z s
   let «u» := insert (-z) t
-  let localVal := μ x hx hz x hx |>.le
-  linarith  [h.insert_le  hs localVal, h.insert_le (s := t) (z := -z)
+  let := μ x hx hz x hx |>.le
+  linarith  [h.insert_le  hs this, h.insert_le (s := t) (z := -z)
     Res Finset.insert_nonempty
-    <| by simp [t]; exact localVal, mul_le_mul_of_nonneg_right hw hb, (drop
+    <| by simp [t]; exact this, mul_le_mul_of_nonneg_right hw hb, (drop
         (by simp
  [«u»]) <| by simp [«u»,t]: dist (-z) z * bits I ≤ q «u»),he,(div_mul_cancel₀ _ <| by positivity :
         ε * localVal' = δ)]
@@ -292,9 +292,9 @@ include hp hw
 lemma pays : Pays I <| price I p := by
   intro s t a b c h n r m
   obtain ⟨d, «k», hd, hi, tp, e⟩ := h.attach (K := K) m
-  have pull := p.val_le_of_pull hd e
-  rw [p.val_tmul, p.val_tmul] at pull
-  have cmp := add_le_add_left G push_le p G Push.sh_drop h.sub h.ne _ |>.trans <| pull.trans <|
+  have := p.val_le_of_pull hd e
+  rw [p.val_tmul, p.val_tmul] at this
+  have cmp := add_le_add_left G push_le p G Push.sh_drop h.sub h.ne _ |>.trans <| this.trans <|
     add_le_add le_rfl <| hp hi tp
   rw [label_pow, label_pow .., edge_price _ hw, bits_fun, Nat.card_fin,
     ← WithBot.coe_add, ← WithBot.coe_add, WithBot.coe_le_coe] at cmp
@@ -308,8 +308,8 @@ theorem le_shared : s.Nonempty → ↑ M F width s w Real.log Fintype.card I ≤
   rw [price_val, ← bits_mul, ← mul_assoc, WithBot.coe_le_coe, mul_le_mul_iff_left₀ log_two]
   apply pays I hp hw |>.lower _ hs
   intro «u» a b ha hb
-  have g := push_le p <| Push.sh_wire (I := I) ha hb
-  rwa [edge_price _ hw, price_val, WithBot.coe_le_coe, mul_le_mul_iff_left₀ log_two] at g
+  have := push_le p <| Push.sh_wire (I := I) ha hb
+  rwa [edge_price _ hw, price_val, WithBot.coe_le_coe, mul_le_mul_iff_left₀ log_two] at this
 end Cap
 
 open Cap
@@ -323,11 +323,11 @@ theorem Tight.overhead {K } [Field K] [CharZero K] {«W» } (hw : Tight «W»)
   rw [P.val_wire, hw]
   have coeff t (ht : t.Nonempty) : price Bool P.toFlexPrice t = «W» t
   simp [price, FlexPrice.real, val_sh «P» ht, mul_div_cancel_right₀ _ log_two.ne']
-  have low := le_shared Bool hp hc hs
+  have := le_shared Bool hp hc hs
   rw [val_sh «P» hs, Nat.card_eq_fintype_card, Fintype.card_bool, Nat.cast_ofNat,
-    WithBot.coe_le_coe, mul_le_mul_iff_left₀ log_two] at low
-  apply le_antisymm _ low
-  clear low
+    WithBot.coe_le_coe, mul_le_mul_iff_left₀ log_two] at this
+  apply le_antisymm _ this
+  clear this
   induction s using Finset.strongInductionOn with
   | _ s ih =>
     obtain ⟨z, hz, hm⟩ := Finset.exists_max_image s norm hs
@@ -335,7 +335,7 @@ theorem Tight.overhead {K } [Field K] [CharZero K] {«W» } (hw : Tight «W»)
     rcases s.erase z |>.eq_empty_or_nonempty with he|hne
     rw [he]
     simpa [by simpa using width_pair z z] using P.width_singleton z |>.le
-    have hu := pays Bool hp hc |>.insert_le  hne
+    have := pays Bool hp hc |>.insert_le  hne
       μ x hx hm x <| Finset.mem_of_mem_erase hx
-    rw [coeff _ <| Finset.insert_nonempty .., coeff _ hne, bits_bool, mul_one, mul_one] at hu
-    exact sub_nonpos.mp <| hu.trans <| sub_nonpos.mpr <| ih _ F Finset.erase_ssubset hz hne
+    rw [coeff _ <| Finset.insert_nonempty .., coeff _ hne, bits_bool, mul_one, mul_one] at this
+    exact sub_nonpos.mp <| this.trans <| sub_nonpos.mpr <| ih _ F Finset.erase_ssubset hz hne

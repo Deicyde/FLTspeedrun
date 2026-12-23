@@ -113,11 +113,11 @@ theorem core_of_prices [CharZero «B»] (pf : H.ProductFormula)
     i,∅,funext ν s by simp [charge,unitTest]⟩ (by
     rintro _ ⟨r,«V»,rfl⟩ _ ⟨q,«W»,rfl⟩
     refine receipt _ ⟨r.prod q,«V» ∪ «W»,rfl⟩ ν s J
-    have mono (p : Test i) {U} h : charge «u» b p («V» ∪ «W») s ≤ charge «u» b p U s :=
+    have (p : Test i) {U} h : charge «u» b p («V» ∪ «W») s ≤ charge «u» b p U s :=
       sub_le_sub le_rfl <| Finset.sum_le_sum_of_subset_of_nonneg h
         names v _ _ mul_nonneg v.place.weight_pos.le <| b v |>.nonneg ..
-    refine le_trans F le_of_eq J <| add_le_add G mono r Finset.subset_union_left
-      <| mono q Finset.subset_union_right
+    refine le_trans F le_of_eq J <| add_le_add G this r Finset.subset_union_left
+      <| this q Finset.subset_union_right
     simp  [charge, Box.loss_prod, show V r.prod q «M» = r.M + q.M from rfl,
        Finset.expect_add_distrib, mul_add, Finset.sum_add_distrib]
     ring) (by

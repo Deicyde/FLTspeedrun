@@ -69,10 +69,10 @@ lemma kernel_cont : 1 < σ → Continuous (kernel ⟨σ,·⟩) := by
   intro h
   apply continuous_iff_continuousAt.mpr
   intro v
-  have hs : OVal (.«mk» σ v : ℂ).re := zero_lt_one.trans h
-  exact X (D_diff hs <|
+  have : OVal (.«mk» σ v : ℂ).re := zero_lt_one.trans h
+  exact X (D_diff this <|
       F_ne h).continuousAt.div F continuousAt_id.pow _ G pow_ne_zero _ F ne_zero_of_re_pos
-      hs comp
+      this comp
     V line_cont σ continuousAt
 
 include h h₂ in

@@ -253,9 +253,9 @@ theorem ker_factor : 2 ≤ n → i ≤ n → b*a = x → C.ker (a^i) «P» = C.s
   refine eq_of_cap_le (C.le_ker.mpr
     mk F X C.star_mono _ P C.ker_le trans G C.star_le h.stable _ J) J
   rw [← star_mul, ← mul_pow, he, kill_ker]
-  have loss := h.loss_mul_eq_of_dvd hn <| dvd_of_eq he
-  rw [he] at loss
-  rw [cap_ker, cap_star, cap_ker, le_sub_iff_add_le', h.loss_pow_eq hi, loss, mul_add]
+  have := h.loss_mul_eq_of_dvd hn <| dvd_of_eq he
+  rw [he] at this
+  rw [cap_ker, cap_star, cap_ker, le_sub_iff_add_le', h.loss_pow_eq hi, this, mul_add]
   exact add_le_add (X pull_loss_mono _ P C.ker_le trans <| C.loss_pow h.stable ..)
     <| C.loss_pow h.stable ..
 end Full
@@ -335,11 +335,11 @@ theorem cost_sat {«Z» : ι → Type} [Q i Finite <| «Z» i] [Q i Nonempty <| 
   obtain ⟨f, «k», t, _, ht, hc, hf, hl⟩ := Strip.reflect ho hE
   apply upper g |>.antisymm
   by_contra! lt
-  let localVal := 1-t
+  let := 1-t
   exact lt_irrefl _ <| calc
     scale «u» I _ ≤ («P» «k» |>.read y).cost := lower «k» hd hf hl
-    _ ≤ localVal • («P» f |>.read y).cost + t • («P» g |>.read y).cost := X h hc y cost hc.1
-    _ < localVal • scale «u» I _ + t • scale «u» I _ :=
+    _ ≤ this • («P» f |>.read y).cost + t • («P» g |>.read y).cost := X h hc y cost hc.1
+    _ < this • scale «u» I _ + t • scale «u» I _ :=
       add_lt_add_of_le_of_lt
         G smul_le_smul_of_nonneg_left F upper f F sub_nonneg.mpr hc.1.2
         <| smul_lt_smul_of_pos_left lt ht

@@ -55,12 +55,12 @@ lemma div_transfer' {a b c d : ℝ} : OVal d → a ≤ b + d * c → a / d - c �
 lemma idle_lower l : x.f.Sound → (Q i x.f.h i ≤ g.r 500000) → r.refPrice x - Fintype.card
     F Letter s.m * M 2 F g.r (-10000) ≤
       X r.snap l x resNet «C» .idle (D^2) F g.r 500000 := by
-  let localVal := -10000
+  let := -10000
   have auxLemma hx hh  (i : Letter s.m) :
-    r.price x + ((𝔼 a, x.f.h a) * finrank ℚ K * shift D i - 2 * g.r localVal) ≤
+    r.price x + ((𝔼 a, x.f.h a) * finrank ℚ K * shift D i - 2 * g.r this) ≤
       r.net x (x.ix · + inc i)
   have auxLemma «w» (hx : x.f.Sound) hh  :
-    r.basic x «w» + (𝔼 i, x.f.h i) * finrank ℚ K * M 2 F log D - g.r localVal ≤
+    r.basic x «w» + (𝔼 i, x.f.h i) * finrank ℚ K * M 2 F log D - g.r this ≤
       r.net x _
   rw [net, le_sub_iff_add_le, ← Finset.expect_mul, Finset.expect_sub_distrib, Fintype.expect_const]
   apply Eq.trans_le _ <| div_transfer F r.denom_pos A
@@ -74,7 +74,7 @@ lemma idle_lower l : x.f.Sound → (Q i x.f.h i ≤ g.r 500000) → r.refPrice x
     apply le_trans _ <| auxLemma _ hx hh
     simp  [shift, inc]
     linear_combination h₁.trans <| (by
-      have hD  := Nat.zero_lt_one.trans r.one |>.ne'
+      have := Nat.zero_lt_one.trans r.one |>.ne'
       apply div_transfer' <| r.denom_pos A
       rw [denom, mul_assoc .., Fintype.card_mul_expect]
       apply r.width.reserve <;> simp_all : r.net x _ ≤ r.basic x
@@ -84,12 +84,12 @@ lemma idle_lower l : x.f.Sound → (Q i x.f.h i ≤ g.r 500000) → r.refPrice x
     simp  [shift, inc]
     linear_combination g.r_pos _
   intro hx hh
-  have h := Finset.sum_le_sum (s := Finset.univ) μ i _ auxLemma hx hh i
+  have := Finset.sum_le_sum (s := Finset.univ) μ i _ auxLemma hx hh i
   simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib,
-    Finset.sum_const, nsmul_eq_mul] at h
-  rw [← Finset.mul_sum] at h
+    Finset.sum_const, nsmul_eq_mul] at this
+  rw [← Finset.mul_sum] at this
   rw [refPrice, add_sub_assoc]
-  refine h.trans <| le_of_eq J
+  refine this.trans <| le_of_eq J
   rw [State.resNet, State.cost, State.taps, State.oldMarks, State.reserve, State.resCost, Act.idle]
   simp only [add_zero]
   unfold State.oldSlots
@@ -175,7 +175,7 @@ theorem upper_exact : r.Chosen l x → G r.Valid u l W r.child l x a → (r.snap
   intro hx hy
   rw [price_child, ← pred_bridge a hx.toValid, ← mul_add]
   apply mul_le_mul_of_nonneg_left _ <| by positivity
-  have h := hx.next _ ⟨_,_, inferInstance, inferInstance, inferInstance, inferInstance, _, hy, rfl⟩
+  have := hx.next _ ⟨_,_, inferInstance, inferInstance, inferInstance, inferInstance, _, hy, rfl⟩
   grind [gap]
 
 theorem bare_exact : r.Chosen l x → a.mark = true → G r.Valid u l W r.child l x a → r.Valid

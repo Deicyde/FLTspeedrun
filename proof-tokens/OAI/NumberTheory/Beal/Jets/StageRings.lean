@@ -105,12 +105,12 @@ def evaluation := Matrix.of fun σ τ : Branch p K => σ <| arithBasis p K τ
 section
 variable [DecidableEq <| Branch p K]
 lemma branch_det : X evaluation p K det ^ 2 = discr K := by
-  have h := Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two ℚ _
+  have := Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two ℚ _
     (arithBasis .. |>.localizationLocalization ℚ F nonZeroDivisors ℤ K)
     <| RingHom.equivRatAlgHom K ℂ_[p]
   rw [Algebra.discr_localizationLocalization, discr_eq_discr,
-    eq_intCast _, map_intCast] at h
-  rw [← Matrix.det_transpose, h]
+    eq_intCast _, map_intCast] at this
+  rw [← Matrix.det_transpose, this]
   congr
   simp
   rfl
@@ -347,10 +347,10 @@ lemma separate s σ («T» : Finset <| Branch p K) (h : Local τ «T» ¬ Match 
     exact F.ev_test_self ..
     simp
     intro υ hu
-    have h' : ‖υ y‖ = radius σ
+    have : ‖υ y‖ = radius σ
     rwa [← v_abv, ← hu.place, v_abv]
-    rw [ev_succ_test, norm_sub_of_lt, h']
-    rw [norm_pow, hy, h']
+    rw [ev_succ_test, norm_sub_of_lt, this]
+    rw [norm_pow, hy, this]
     simpa using pow_lt_pow_right_of_lt_one₀ F rad_pos σ F rad_lt σ p.prop.one_lt
   | insert τ «T» _ ih =>
     obtain ⟨x,hx,hxT,hxm⟩ := ih μ υ hu h _ <| Finset.mem_insert_of_mem hu
@@ -373,8 +373,8 @@ lemma candidate s (σ : Branch p K) :
       σ ^ V v σ e = ‖_‖), ← Fintype.prod_subtype_mul_prod_subtype <| Match σ]
   let localVal' := {τ // Match σ τ}
   have h1 (τ : localVal') := hxm τ τ.property
-  have h2 (τ: {τ // ¬ Match σ τ}):= hxt τ <| Finset.mem_filter.mpr mk F Finset.mem_univ _ τ.property
-  simp  [h1,h2,one_pow]
+  have (τ: {τ // ¬ Match σ τ}):= hxt τ <| Finset.mem_filter.mpr mk F Finset.mem_univ _ τ.property
+  simp  [h1,this,one_pow]
   apply pow_le_pow_of_le_one V rad_pos σ le V rad_lt σ le
   simpa  using (by
     rcases isEmpty_or_nonempty localVal' with h|⟨⟨τ,ht⟩⟩

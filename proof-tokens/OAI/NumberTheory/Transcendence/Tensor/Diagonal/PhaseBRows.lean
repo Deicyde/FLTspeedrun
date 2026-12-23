@@ -89,8 +89,8 @@ theorem slabs :
         let localVal := s.B <| 10^980
         have hLocal : Test localVal'' localVal'.src localVal
           ν g A.Sorted <| A.job n g
-        let z : Signed <| amountFuel s := mk 0 Nat.zero_le _
-        refine ((Test.all ν i V (A.guess_packet n i).snd.eq_const z not).and
+        let : Signed <| amountFuel s := mk 0 Nat.zero_le _
+        refine ((Test.all ν i V (A.guess_packet n i).snd.eq_const this not).and
             <| Test.all ν i Test.all ν j (Test.const («k» := 0) <| i < j).imp
             <| A.guess_packet n i |>.fst.order_lt
                 X A.guess_packet n j fst).mono J |>.congr ν g J
@@ -126,13 +126,13 @@ theorem slabs :
             <| X A.guess_row n i order_le <| A.guess_row n j).mono
         simp
         diag_bound s [A.data.row_fast.len_le]
-        have hLocal'''' : A.publicCodec.Emits localVal'' localVal'.src localVal
+        have : A.publicCodec.Emits localVal'' localVal'.src localVal
           ν g A.summary <| A.job n g
         apply (Codec.Emits.sum ν i A.posting <| X A.guess_packet n i mono
             <| Nat.zero_le _).mono
         rw [← Nat.card_eq_fintype_card]
         diag_bound s [slots_card n]
-        apply V hLocal.and w hLocal'''.and hLocal'.and (((hLocal''.add hLocal''''.neg).mono
+        apply V hLocal.and w hLocal'''.and hLocal'.and (((hLocal''.add this.neg).mono
           (k' := s.B <| 10^990) <| by diag_bound s).test_zero.congr k sub_eq_zero) mono
         diag_bound s [A.public_fast.len_le] : Test localVal'' localVal'.src (s.B <| 10^1000)
           ν g A.Pass G A.job n g g.2)
@@ -286,8 +286,8 @@ def packet := r.val.2
 def tag : A.Worker := (E.key r, E.tile r |>.1)
 end
 def decorate (j : A.Job) (r : E.kit j.index |>.«R») : E.Row :=
-  let t  := .«mk» j.index r
-  ⟨((j.key, t), if E.Anchor t then j.packets <| E.slot t else A.blank), (ite_eq_right ·)⟩
+  let := .«mk» j.index r
+  ⟨((j.key, this), if E.Anchor this then j.packets <| E.slot this else A.blank), (ite_eq_right ·)⟩
 
 def emit j (v : E.State j)  := v.rows.map <| E.decorate j
 theorem emit_tagged j v : Local r G E.emit j v E.tag r = A.worker j := by
@@ -426,8 +426,8 @@ def tint n (o : Socket V E.kit n K) : Socket E.ColorSpace := (mk n o.1, mk n o.2
 
 /-- Only colors on actual tiles need a code. -/
 def paint (d : E.Tile × Port × Bool)  :=
-  let c := E.tint _ <| E.kit d.1.1 |>.sock d.1.2 d.2.1
-  if d.2.2 then c.1 else c.2
+  let := E.tint _ <| E.kit d.1.1 |>.sock d.1.2 d.2.1
+  if d.2.2 then this.1 else this.2
 
 abbrev Color := Set.range E.paint
 def socket : E.Tile → Port → Socket E.Color :=
@@ -498,7 +498,7 @@ theorem decode «w» m : m ≠ 0 → (Local r m E.tag r = «w») → E.roots m �
   have htag a := hp _ <| Multiset.mem_tab.mpr mk a rfl
   choose f hf using show Q a E r E.tile F g a = .«mk» n r from by
     intro a
-    have he : (E.tile _).1 = n := congrArg Prod.snd <| htag a
+    have : (E.tile _).1 = n := congrArg Prod.snd <| htag a
     subst n; exact .intro _ rfl
   rw [E.roots_eq g f hf] at hr
   obtain ⟨x, hx⟩ := (Knit.existsUnique_valid (E.bal_iff g f hf |>.mp hb)
@@ -515,6 +515,6 @@ theorem decode «w» m : m ≠ 0 → (Local r m E.tag r = «w») → E.roots m �
   refine g a |>.property J |>.symm
   change ¬ E.Anchor F E.tile _
   rwa [hf]
-  have bits := E.tokens_iff j hx |>.mp <| by rwa [decorated]
+  have := E.tokens_iff j hx |>.mp <| by rwa [decorated]
   subst x
   use j, rfl, .«mk» _ hx, decorated

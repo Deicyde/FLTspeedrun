@@ -125,7 +125,7 @@ theorem disk hb : grid n m |>.Disk <| List.ofFn fun «k» : Fin b => (start hb �
   apply P hu.zero <| by simp
   intro he
   obtain ⟨«k»,he⟩ := List.mem_ofFn.mp he
-  have hj' : Fin.castLE hb «k» = j := congrArg (·.1.2) he
+  have : Fin.castLE hb «k» = j := congrArg (·.1.2) he
   grind
 
 def terminal b (v : «V» n m) : Option <| Fin b :=
@@ -238,12 +238,12 @@ theorem small {«w» } (h : Nat.card L.Word ≤ eK «w») : slab L |>.Small M u 
     change Nat.card Res «V» ≤ _
     simp
   small (v : «V» ..) := by
-    have hl (s : State L v) p : label L s p < eK  B «w» «w»
+    have (s : State L v) p : label L s p < eK  B «w» «w»
     unfold label
     have lt x := Finite.equivFin _ x |>.isLt.trans_le
       <| h.trans <| Nat.pow_le_pow_right (by decide) <| Nat.le_add_right «w» «w»
     split <;> exact lt _
-    refine ⟨J, hl, hl, J⟩
+    refine ⟨J, this, this, J⟩
     apply Nat.card_le_card_of_injective _ Subtype.val_injective |>.trans
     rw [Nat.card_prod, pow_add]
     exact Nat.mul_le_mul h h

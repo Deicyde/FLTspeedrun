@@ -28,8 +28,8 @@ lemma win_mono (h : Q r OVal r → f r ≤ g r) :
     Z.win I «S» a f ≤ Z.win I «S» a g := win_mono₂ hf hg le_rfl h
 lemma win_congr (h : Q r OVal r → f r = g r) :
     Z.win I «S» a f = Z.win I «S» a g := by
-  have he : f =ᵐ[logHaar] g := logHaar_ae_pos.mono h
-  exact le_antisymm (win_mono_ae hf hg le_rfl he.le) <| win_mono_ae hg hf le_rfl he.ge
+  have : f =ᵐ[logHaar] g := logHaar_ae_pos.mono h
+  exact le_antisymm (win_mono_ae hf hg le_rfl this.le) <| win_mono_ae hg hf le_rfl this.ge
 end
 
 lemma tap_le_win_zero (hf : Radial 0 f) : Probe.tap 0 ≤ Z.win I «S» 0 f := up_zero ▸ tap_le_win hf
@@ -64,8 +64,8 @@ lemma view_mono (hg : Radial a g) (h : Q r OVal r → f r ≤ g r) :
     Z.view c «S» a f ≤ Z.view c «S» a g := view_mono_ae hf hg le_rfl <| logHaar_ae_pos.mono h
 lemma view_congr (hg : Radial a g) (h : Q r OVal r → f r = g r) :
     Z.view c «S» a f = Z.view c «S» a g := by
-  have he : f =ᵐ[logHaar] g := logHaar_ae_pos.mono h
-  exact le_antisymm (view_mono_ae hf hg le_rfl he.le) <| view_mono_ae hg hf le_rfl he.ge
+  have : f =ᵐ[logHaar] g := logHaar_ae_pos.mono h
+  exact le_antisymm (view_mono_ae hf hg le_rfl this.le) <| view_mono_ae hg hf le_rfl this.ge
 
 lemma view_sup (hg : Radial a g) :
     Z.view c «S» a f ⊔ Z.view c «S» a g = Z.view c «S» a ν r max F f r <| g r := by
@@ -103,9 +103,9 @@ lemma has_view_const_mul (x : Q j Z.R j) {y : W.Val Z.R} : W.Has
     (Z.view c .id a f) y → W.Has (Z.view c .id a f) μ j ω x j * y j ω :=
   by
   intro hy
-  have h := Probe.focus_mono (a := up a) c.le <| win_pull_bilin_le  hf Shape.mul x
-  rw [← P Probe.pull_focus _ c.le] at h
-  exact (World.has_pull.mp <| hy.mono h).2
+  have := Probe.focus_mono (a := up a) c.le <| win_pull_bilin_le  hf Shape.mul x
+  rw [← P Probe.pull_focus _ c.le] at this
+  exact (World.has_pull.mp <| hy.mono this).2
 
 lemma has_view_scale {x d} (hx : Z.Val x d) {y}
     (hy : W.Has (Z.view c «S» a ν r max a <| f r - d / r) y) :
@@ -129,12 +129,12 @@ lemma has_view_of_range {x d} (hx : Z.Val x d)
         (Z.view c «S» a f) y :=
   by
   intro hy hy' hr
-  let t := (Function.invFun <| S.scale <| x ·)
+  let := (Function.invFun <| S.scale <| x ·)
   refine has_view_scale hf hx  J |>.congr
     <| hr.mono μ _ hj funext k Function.invFun_eq <| hj _
   rw [view_congr F hf.tilt hx.nonneg F .const a μ r hr max_eq_left <| sub_le_comm.mpr
       <| le_div_iff₀' hr |>.mpr <| he r hr,view_const]
-  exact World.has_tap.mpr mk F hy.map t hy'.map t
+  exact World.has_tap.mpr mk F hy.map this hy'.map this
 
 lemma has_view_of_dvd {x d} (hx : Z.Val x d) (he : Q r OVal r → r * C F f r a ≤ d)
     {y } : W.Typed c.I y → W.At F up a y → (tail j Z.U Q ω x j ∣ y j ω) → W.Has

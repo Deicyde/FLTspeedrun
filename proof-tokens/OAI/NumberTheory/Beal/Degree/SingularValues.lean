@@ -105,11 +105,11 @@ theorem Size.det_le : Size v A a → IsNonarchimedean v → exp G lcd v A ≤ a 
 
 theorem Size.mul : Size v A a → IsNonarchimedean v → Size v «B» b → Size v M A «B» M a b := by
   intro hA hv hB i j
-  have ha := v.nonneg _ |>.trans <| hA i j
-  apply av_sum_le hv <| mul_nonneg ha <| v.nonneg _ |>.trans <| hB i j
+  have := v.nonneg _ |>.trans <| hA i j
+  apply av_sum_le hv <| mul_nonneg this <| v.nonneg _ |>.trans <| hB i j
   intro «k» _
   simp
-  exact mul_le_mul Res hA Res hB F v.nonneg _ ha
+  exact mul_le_mul Res hA Res hB F v.nonneg _ this
 
 theorem size_one : Size v T 1 G GL n K 1 := by
   intro i j
@@ -146,9 +146,9 @@ theorem Iso.mk : IsNonarchimedean v → Size v A 1 → v A.val.det = 1 → Iso v
   intro «k» l
   rw [updateCol_apply]
   split
-  have hone : (A * A⁻¹) «k» j = S i A⁻¹ i j • A «k» i
+  have : (A * A⁻¹) «k» j = S i A⁻¹ i j • A «k» i
   simp only [Units.val_mul, Matrix.mul_apply, smul_eq_mul, mul_comm]
-  simpa only [← hone, mul_inv_cancel] using size_one ..
+  simpa only [← this, mul_inv_cancel] using size_one ..
   exact hA ..
 
 /-- Triangular support, expressed without choosing an order. A permutation
@@ -174,10 +174,10 @@ theorem iso_rank_one x y : (Q i v F x i ≤ 1) → (Q i v F y i ≤ 1) → v
     (1 + y ⬝ᵥ x) = 1 → ∃ U : GL n K, Iso v U ∧ U.val = 1 + vecMulVec x y :=
   by
   intro hx hy hd
-  have h : v (1 + vecMulVec x y).det = 1
+  have : v (1 + vecMulVec x y).det = 1
   rw [vecMulVec_eq Unit, det_one_add_replicateCol_mul_replicateRow, hd]
-  refine ⟨GeneralLinearGroup.mkOfDetNeZero _ <| v.pos_iff.mp <| h.symm ▸ one_pos,Iso.mk hv
-      (μ i j hv .. |>.trans <| max_le Res size_one J) h,rfl⟩
+  refine ⟨GeneralLinearGroup.mkOfDetNeZero _ <| v.pos_iff.mp <| this.symm ▸ one_pos,Iso.mk hv
+      (μ i j hv .. |>.trans <| max_le Res size_one J) this,rfl⟩
   rw [vecMulVec_apply, map_mul]
   exact X mul_le_of_le_one_left F v.nonneg _ F hx i trans <| hy j
 
@@ -231,10 +231,10 @@ theorem echelon A
   have col «k» l : M A M «W» Y «k» l = «B» «k» l + «B» «k» i * x l
   rw [← mul_assoc]; exact Hy ..
   have hLocal : Iso v <| GeneralLinearGroup.swap K i j
-  have H : Size v W GeneralLinearGroup.swap K i j 1
+  have : Size v W GeneralLinearGroup.swap K i j 1
   intro «k» l
   exact size_one ..
-  use H, H
+  use this, this
   refine ⟨i, hi, «W»*Y, hLocal.mul hv iy, J, J, J, J⟩
   intro «k» l hl
   simp [col, x, hl, b, Equiv.swap_apply_def, ne_of_mem_of_not_mem hi hl |>.symm,
@@ -255,8 +255,8 @@ theorem echelon A
   refine ⟨names «k» l hl J, names «k» l hl J, fun σ hn l hl => J⟩
   grind
   grind
-  have fixed := zt σ μ «k» hk hn «k» <| Finset.mem_of_mem_erase hk
-  have inj := σ.injective
+  have := zt σ μ «k» hk hn «k» <| Finset.mem_of_mem_erase hk
+  have := σ.injective
   grind
 end -- echelon
 
@@ -275,9 +275,9 @@ theorem exists_sing_tri (hv : IsNonarchimedean v) (A : GL n K) : E d Sing v A d 
   let «B» := A*«Q»
   have t : Tri B.val := μ σ h Equiv.ext ν i ht σ (μ j _ h j) i <| Finset.mem_univ _
   have hb' i j  := hb i j <| Finset.mem_univ _
-  have nd : B.val.det ≠ 0 := GeneralLinearGroup.det «B» |>.ne_zero
-  rw [t.det, Finset.prod_ne_zero_iff] at nd
-  let d i := Units.mk0 _ <| nd i <| Finset.mem_univ _
+  have : B.val.det ≠ 0 := GeneralLinearGroup.det «B» |>.ne_zero
+  rw [t.det, Finset.prod_ne_zero_iff] at this
+  let d i := Units.mk0 _ <| this i <| Finset.mem_univ _
   refine ⟨d, J, «Q», iq, t, k rfl⟩
   let «P» := «B» * dia d⁻¹
   have bp : «P» * dia d = «B»

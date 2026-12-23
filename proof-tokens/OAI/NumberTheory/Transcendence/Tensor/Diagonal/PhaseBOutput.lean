@@ -319,11 +319,11 @@ theorem ballot_emits :
     tiny _ |>.Emits F «w» s E.rowCodec.src (s.B <| 10^250) E.ballot := by
   refine .dense J J <| by diag_bound s [query_card (s := s)]
   intro q
-  let f (p : E.Tile × Bool) :=
+  let (p : E.Tile × Bool) :=
     (if E.position p.1 = some q.1 then vote q.2 <| E.tileBit p.1 else 0)
       - if E.Anchor p.1 then vote q.2 p.2 else 0
   refine V E.tile_easy.prod F easy_bool_iff.mpr W A.word_easy E.key_easy E.packet_easy q.1
-      gate_digits J f |>.mono J
+      gate_digits J this |>.mono J
   rw [len_prod, len_bool]; diag_bound s [E.tile_fast.len_le]
   rw [Nat.mul_zero]; diag_bound s
   intro r q
@@ -364,10 +364,10 @@ theorem fast : E.output.FastB := by
       A.data.key,
       E.coordCodec,
       by
-        have h := Easy.id («w» := localVal') («k» := 0) E.rawCodec
+        have := Easy.id («w» := localVal') («k» := 0) E.rawCodec
         apply ((A.data.key_fast.widen widen |>.prod E.tile_fast |>.prod <| A.packet_fast.widen
-          widen).subtype <| h.fst.snd.gate_test E.tile_len E.Anchor |>.not.imp
-        <| h.snd.eq_const A.blank).mono
+          widen).subtype <| this.fst.snd.gate_test E.tile_len E.Anchor |>.not.imp
+        <| this.snd.eq_const A.blank).mono
         rw [Nat.mul_zero]; diag_bound s [A.packet_fast.len_le],
       A.data.key_fast.widen widen |>.mono <| by diag_bound s,
       by

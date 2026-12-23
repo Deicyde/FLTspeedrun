@@ -123,11 +123,11 @@ lemma exists_term_real {«T» : I → «X» → K} : S i «T» i ≠ 0 →
     simp
   obtain ⟨i, hi⟩ := P.exists_term hs hL «T»
   rw [P.val_eq_real _ hT] at hi
-  have hn : «T» i ≠ 0
+  have : «T» i ≠ 0
   intro h
   simp [h] at hi
-  use i, hn
-  rwa [P.val_eq_real _ hn, ← WithBot.coe_add, WithBot.coe_le_coe] at hi
+  use i, this
+  rwa [P.val_eq_real _ this, ← WithBot.coe_add, WithBot.coe_le_coe] at hi
 
 include hs hL in
 lemma val_add_le «T» U :
@@ -355,11 +355,11 @@ theorem price_limit_of_tendsto
   simp [s]
   obtain ⟨b, hb⟩ := (Set.finite_range ν x logBot <| u w v «T» x).bddAbove
   let g i := «P» i |>.val L <| φ i ∘ «T»
-  have he : tail i «u» g i ∈ Set.Icc ⊥ _
+  have : tail i «u» g i ∈ Set.Icc ⊥ _
   filter_upwards [eventually_all.mpr (hd <| «T» ·)] with i hi
   use bot_le,«P» i |>.val_le_of_entry_le hs hL ν x X logBot_mono
       («w» i |>.nonneg _) F hi x trans <| hb mk x rfl
-  obtain ⟨a, _, ha⟩ := isCompact_Icc.ultrafilter_le_nhds F u.map g <| le_principal_iff.mpr he
+  obtain ⟨a, _, ha⟩ := isCompact_Icc.ultrafilter_le_nhds F u.map g <| le_principal_iff.mpr this
   use a, ha
   obtain ⟨i₀, _⟩ := u.eventually_true.exists
   use ⟨m.flexPriceOfTendsto tr _ p hp,

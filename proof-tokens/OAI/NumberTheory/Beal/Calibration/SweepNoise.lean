@@ -33,11 +33,11 @@ theorem noiseBound (hs : s.Valid g) (hp : PrimeOK g v)
     obtain ⟨_, ha⟩ := World.sees_finset_sup.mp <| h.2 i <| Finset.mem_univ _
     exact (V World.sees_tapMod Res s.context_typed mp <| ha a <| Finset.mem_univ _).2
   bound := by
-    let e := d * g.r 12000 * «R» * exp (-d/4)
+    let := d * g.r 12000 * «R» * exp (-d/4)
     rw [(by
-      simp [entropy, mul_assoc] : s.entropy _ e =
+      simp [entropy, mul_assoc] : s.entropy _ this =
         ∑ _i : Fin q, (s.P.angle.ω *
-          S a C F s.depth a s.base * (s.vol a + d^2) + Fintype.card A * e)), map_sum]
+          S a C F s.depth a s.base * (s.vol a + d^2) + Fintype.card A * this)), map_sum]
     let «B» i: s.OnBoth _ L:= Finset.univ.sup ν a Read.tapMod s.P.angle.cut s.base 0
         (s.mix F tile v i · a)
     refine Read.bound_finset_sup («S» := «B») J |>.mono le_rfl

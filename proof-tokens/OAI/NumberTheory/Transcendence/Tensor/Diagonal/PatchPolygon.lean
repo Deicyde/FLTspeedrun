@@ -336,13 +336,13 @@ theorem change_effect {«V» : Web ..} (rest : ∀ p ≠ e , V.strand p = W.stra
 theorem add (t : Strand «X» e) :
     ∃ «V» : Web .., (Q x V.Ok x ↔ W.Ok x ∧ t.Ok x) ∧
       Q f V.cost f = W.cost f + t.d * f e := by
-  let s := W.strand e
+  let := W.strand e
   obtain ⟨«V»,h,rest⟩ := W.change_strand
-    ⟨_, _, _, s.la.pair t.la |>.post <| pack .., s.lb.pair t.lb |>.post <| pack ..⟩
+    ⟨_, _, _, this.la.pair t.la |>.post <| pack .., this.lb.pair t.lb |>.post <| pack ..⟩
   use «V»
   apply W.change_effect rest
   rw [h]
-  rw [h]; simp [Strand.Ok, s]
+  rw [h]; simp [Strand.Ok, this]
 
 theorem split {«k» } : «k» ≤ W.d e → ∃ (a b : X.el → Label «k») («V» : Web ..),
       «Local» e.src a ∧ «Local» e.tgt b ∧
@@ -393,9 +393,9 @@ theorem rect {t x y} : W.Ok x ∧ W.tag «S» x = t → W.Ok y ∧ W.tag «S» y
   rw [Strand.Ok, W.strand e |>.la, W.strand e |>.lb, ← hx.1 e, ← hy.1 e]
   by_cases h : «S» e.src = «S» e.tgt
   rw [h]
-  have eq : V W.strand e a x = V W.strand e a y := congrFun F hx.2.trans hy.2.symm mk e by simpa
+  have : V W.strand e a x = V W.strand e a y := congrFun F hx.2.trans hy.2.symm mk e by simpa
     [Edge.cuts]
-  simp [eq]
+  simp [this]
   funext p
   rw [tag, W.strand p |>.la]
   split <;> first | exact congrFun hx.2 p | exact congrFun hy.2 p

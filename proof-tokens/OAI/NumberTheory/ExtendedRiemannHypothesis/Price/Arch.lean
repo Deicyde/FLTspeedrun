@@ -180,12 +180,12 @@ lemma val_one [Nonempty «X»] : P.val L (k 1) = 0 := by
   let «T» : «X» → K := k 1
   change P.val L «T» = 0
   have hT : «T» ≠ 0 := one_ne_zero
-  have h : P.val _ G tmul «T» «T» = P.val .. :=
+  have : P.val _ G tmul «T» «T» = P.val .. :=
     le_antisymm
       (P.val_le_of_pull F L.local_fst L k mul_one _)
       <| P.val_le_of_pull F L.local_id.prod L.local_id k V mul_one _ symm
-  rw [P.val_tmul, P.val_eq_real L hT, ← WithBot.coe_add, WithBot.coe_eq_coe] at h
-  simp [P.val_eq_real L hT, add_eq_left.mp h]
+  rw [P.val_tmul, P.val_eq_real L hT, ← WithBot.coe_add, WithBot.coe_eq_coe] at this
+  simp [P.val_eq_real L hT, add_eq_left.mp this]
 
 lemma val_const c [Nonempty «X»] : P.val L (k c) = logBot F v c := by
   rw [show _ = c • k 1 from funext k mul_one _ |>.symm,

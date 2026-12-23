@@ -48,12 +48,12 @@ lemma AsymptoticOrder.retract {i A «Z» } {Y : Set <| Obj K S'}
   rw [mul_pow, Set.singleton_pow, ← pow_mul, ← Set.image_pow] at hw
   obtain ⟨_,rfl,_,⟨y,hy,rfl⟩,rfl⟩ := hw
   obtain ⟨j,hj⟩ := P g hy
-  have k' := k.map <| e j
+  have := k.map <| e j
   rw [map_mul,map_pow,(by
     rw [Obj.map_map,Obj.map_map]
     rfl : Obj.map _ G Obj.map b y = Obj.map r _),Obj.leftInverse_map <| hed j,Obj.leftInverse_map <|
-      hed j] at k'
-  refine receipt _ J k'
+      hed j] at this
+  refine receipt _ J this
   rw [mul_pow,Set.singleton_pow, ← pow_mul, ← Set.image_pow]
   grind [Set.mul_mem_mul]
 
@@ -77,10 +77,10 @@ lemma balance {«k» m} (hk: OVal «k») («w»: Fin M «k» m → ℝ) b «M»:
   change i.val + m*j.val ≤ i'.val + m*u j.val
   rw [Nat.mul_add];omega
   rw [← mul_le_mul_iff_right₀ <| Nat.cast_pos.mpr <| Nat.zero_lt_of_lt i.isLt]
-  have d := Finset.sum_le_sum (s := Finset.univ) μ i' _ dif i'
+  have := Finset.sum_le_sum (s := Finset.univ) μ i' _ dif i'
   simp only [Finset.sum_add_distrib, Fintype.sum_prod_type _ |>.symm.trans <| e.sum_comp _,
     Finset.sum_const, Finset.card_univ,
-    Fintype.card_fin] at d
+    Fintype.card_fin] at this
   grind
 
 section
@@ -96,10 +96,10 @@ lemma stretch_finite [Finite S'] :
   let r x := S j t j * p G Obj.map F f j x
   let L m b := E A Menu.map i A = m ∧ p.pay A = b
   let U (m : Menu ..) b := Local x m r x ≤ b
-  have up {x} h : U G Menu.single x h <| r x
+  have {x} h : U G Menu.single x h <| r x
   intro
   simp_all
-  obtain ⟨v,hv,he,hb⟩:= Menu.compatible.extend coin_unit F up coin_ne T ⟨receipt 1 F map_one _
+  obtain ⟨v,hv,he,hb⟩:= Menu.compatible.extend coin_unit F this coin_ne T ⟨receipt 1 F map_one _
       p.pay_one,
       by
         rintro _ _ ⟨A,rfl,rfl⟩ _ ⟨x,hx,rfl⟩

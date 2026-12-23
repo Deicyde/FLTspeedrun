@@ -1,5 +1,5 @@
 {
   "submitter": "Deicyde",
   "models": ["GPT-6 (Codex)"],
-  "summary": "Build on roy7’s #37 by abbreviating pointwise assumptions and inferred arguments and simplifying constant functions and sections."
+  "summary": "Shorten roy7’s #37 with notation for inferred arguments and pointwise assumptions, anonymous local facts, shorter constant functions and unnamed sections."
 }

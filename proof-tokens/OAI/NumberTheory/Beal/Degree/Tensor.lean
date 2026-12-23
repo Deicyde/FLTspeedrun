@@ -63,10 +63,10 @@ theorem mid_energy r m : Sing v M F dia r A d → (Q i sp v F m i = sp v F r i /
         M F dia m A e → energy v e + S i |sp v <| m i| ≤ energy v d :=
   by
   intro hr hm he
-  let a := m⁻¹ * e
+  let := m⁻¹ * e
   have ha := he.left m⁻¹
   simp at ha
-  let «F» «u» i := max G sp v F a i G sp v «u» + max G sp v F M r a i G sp v «u»
+  let «F» «u» i := max G sp v F this i G sp v «u» + max G sp v F M r this i G sp v «u»
   have low «u» i : 2 * max G sp v F e i G sp v «u» ≤ «F» «u» i ∧
       («u» = e i → «F» «u» i = 2 * max G sp v F e i G sp v «u» + |sp v <| m i|)
   grind [Pi.mul_apply, Pi.inv_apply, sp_mul, sp_inv]
@@ -124,9 +124,9 @@ theorem inv_of_span {n Γ } [Fintype n] [DecidableEq n] [Nonempty n]
   intro «k» l
   rw [exp_sub, le_div_iff₀' <| exp_pos _]
   apply X mul_le_mul_of_nonneg_right (by
-    have hn : Fintype.card n ≠ 0 := Fintype.card_ne_zero
-    apply le_of_pow_le_pow_left₀ hn <| v.nonneg _
-    rw [← exp_nat_mul, mul_div_cancel₀ _ <| Nat.cast_ne_zero.mpr hn]
+    have : Fintype.card n ≠ 0 := Fintype.card_ne_zero
+    apply le_of_pow_le_pow_left₀ this <| v.nonneg _
+    rw [← exp_nat_mul, mul_div_cancel₀ _ <| Nat.cast_ne_zero.mpr this]
     exact (by
     intro
     simp_all : Size v «B» <| v <| «B» j i).det_le hv) F v.nonneg _ trans
@@ -211,7 +211,7 @@ theorem det_bound [Q j Nonempty <| D j]
   rw [← hBl]
   apply inv_of_span hv <| hs j
   simp_all
-  have atZero  := ge_of_tendsto ((by fun_prop : Continuous bound).tendsto 0 |>.mono_left
+  have := ge_of_tendsto ((by fun_prop : Continuous bound).tendsto 0 |>.mono_left
     nhdsWithin_le_nhds : Tendsto bound (𝓝[>] 0) _) <| eventually_nhdsWithin_of_forall pos
   grind [ Finset.sum_neg_distrib,  zero_add]
 end
@@ -314,7 +314,7 @@ theorem proj {s : Finset Plane} (hs : s.Nonempty) (hc : S.c.lay.supp ⊆ s) (hh 
       S.val (names j x «k» if label j «k» = d j then f j x «k» else 0) +
       ↑ M F Flat.width s w log Nat.card («J» → A) := by
   classical
-  have hL : (S.fam f).lay.supp ⊆ s
+  have : (S.fam f).lay.supp ⊆ s
   refine Layout.supp_prod .. |>.trans <| Set.union_subset hc J
   refine Layout.supp_pi .. |>.trans <| Set.iUnion_subset ν j J
   apply Layout.supp_atom .. |>.trans
@@ -382,7 +382,7 @@ theorem val_mid f (r m : Q j D j → L.Kˣ)
     (hm : R j i sp L.av G m j i = sp L.av G r j i / 2) :
     S.val (f.act (dia <| m ·)) ≤
       max F S.val f (S.val <| f.act (dia <| r ·)) := by
-  have h := S.val_mid_aux (f.act (dia <| m ·)) m⁻¹ (r*m⁻¹) <| by
+  have := S.val_mid_aux (f.act (dia <| m ·)) m⁻¹ (r*m⁻¹) <| by
     intro j i
     simp  [ sp_inv, sp_mul, hm]
     ring
@@ -390,7 +390,7 @@ theorem val_mid f (r m : Q j D j → L.Kˣ)
         funext; simp,
       show  _ *  _ = (dia <| r ·) by
         funext; simp,
-      Lines.act_one] at h
+      Lines.act_one] at this
   assumption
 
 variable {«W» : Type} (f : «W» → Lines L «X» D)

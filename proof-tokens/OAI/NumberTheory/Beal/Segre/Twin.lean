@@ -107,9 +107,9 @@ lemma outputs_le : «P» ≤ «Q» → outputs g n «P» ≤ outputs g n «Q» :
 
 lemma outputs_cost_le («P» «Q» : Probe L g.all «R») :
     (outputs g n «P»).cost ≤ (outputs g n «Q»).cost + C M 2 n  1 • P.defect «Q» := by
-  have h : outputs .. |>.UB Res outputs <| ∑ _ : Fin <| 2*n-1, P.defect «Q» :=
+  have : outputs .. |>.UB Res outputs <| ∑ _ : Fin <| 2*n-1, P.defect «Q» :=
     Read.ub_finset_sup μ «k» _ Probe.read_ub F typed_output «k» ..
-  simpa using h.cost
+  simpa using this.cost
 
 lemma inputs_tap_zero g n :
     inputs g n (k Probe.tap 0 : Sides L g «R») = ⊥ := by
@@ -208,9 +208,9 @@ theorem compare : (outputs g n «P»).cost ≤ (outputs g n «Q»).cost := by
   apply World.Has.add _ <| h.descend «W» y «k» hy.assigns <| sees_outputs.mp hy |>.2 «k»
   apply has_coeff_diff ..
   intro i j
-  have hid (a b c d : W.Val «R») : a*b-c*d = C a c*b+C b d*c
+  have (a b c d : W.Val «R») : a*b-c*d = C a c*b+C b d*c
   ring
-  rw [hid]
+  rw [this]
   exact (h.mul «W» false _ _ F H (false,i) <| assigns_iff.mp hx (true,j)).add
     <| h.mul «W» true _ _ F H (true,j) <| by
       obtain ⟨ht,ha⟩ := World.has_tap.mp G assigns_iff.mp hy.assigns (false,i)
@@ -240,9 +240,9 @@ theorem compare : (outputs g n «P»).cost ≤ (outputs g n «Q»).cost := by
       sees_inputs.mp (World.sees_comap hf |>.mp (World.sees_sup.mp he).1 |>.2) |>.2 i :
           (inputs ..).right «X» ≤ D ⊔ Q' ⊔ (inputs
         ..).left Y) |>.trans <| (by
-    have hLocal : localVal |>.UB ⊥ localVal.cost
+    have : localVal |>.UB ⊥ localVal.cost
     rw [inputs_cost, ← inputs_tap_zero ..]
     exact Read.ub_finset_sup μ i _ Probe.read_ub F typed_input i ..
-    simpa  [Read.comap_bot hf] using hLocal.comap hf : D.UB ..).bound Q' |>.trans J
+    simpa  [Read.comap_bot hf] using this.comap hf : D.UB ..).bound Q' |>.trans J
   rw [bot_sup_eq, Read.cost_right .., inputs_cost, inputs_cost]
   exact add_le_add le_rfl <| Finset.sum_le_sum k k h.match_cap _

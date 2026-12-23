@@ -38,11 +38,11 @@ theorem Map.Match.transfer [Finite «V»] [Finite «W»] {«G» : Map «V»} {H 
   obtain ⟨e, he⟩ := Multiset.tab_eq_iff.mp he.symm
   replace he := funext he
   subst g
-  have hi' : Injective <| onPorts sock f ∘ onDart e
+  have : Injective <| onPorts sock f ∘ onDart e
   apply hi.comp
   rintro ⟨⟩ ⟨⟩ h
   simpa  using h
-  exact hg.unique F hf.rename e.symm hi' ▸ mk hi' hp.rename e.symm
+  exact hg.unique F hf.rename e.symm this ▸ mk this hp.rename e.symm
 
 /-- A socket contributed by just one kind of record at just one port
 measures how many times that record occurs. -/
@@ -113,10 +113,10 @@ theorem inBal_boundary [Finite I] {s : Dart F Vert «w» → Socket K}
     (h : R i d p F s G embedDart i d ↔ d ∈ Set.range V «w» i stub) (hb : InBal <| Multiset.tab s) :
     InBal <| Multiset.tab <| s ∘ embedStub «w» := by
   classical
-  have bdy := hb.filter p hp
-  rw [Multiset.filter_tab] at bdy
+  have := hb.filter p hp
+  rw [Multiset.filter_tab] at this
   obtain ⟨e,he⟩ := stub_bijective «w» (p := p ∘ s) h
-  convert bdy
+  convert this
   exact Multiset.tab_eq_iff.mpr mk e ν i congrArg s V he i symm
 
 theorem match_glue_iff (φ : Stubs «k» → Stubs «k») (hinv : Involutive φ)
@@ -159,8 +159,8 @@ def socket t d   :=
 def sock (r : Vert «w») (p : Port)  := socket «w» edge r.1 (r.2,p)
 theorem socket_stub t i :
     socket «w» edge t («w» t |>.stub i) = external «w» G edge t i := by
-  have h : V «w» t stub i ∈ Set.range _ := .intro _ rfl
-  rw [socket, dite_eq_left h, «w» t |>.inj h.choose_spec]
+  have : V «w» t stub i ∈ Set.range _ := .intro _ rfl
+  rw [socket, dite_eq_left this, «w» t |>.inj this.choose_spec]
 
 theorem inside t : «w» t |>.Inside <| socket «w» edge t := by
   intro d hd
@@ -275,10 +275,10 @@ theorem injective_sock (hf : Injective f) (hs : Injective <| stubs edge f) :
   have auxLemma hf  : Injective <| present «w» f
   rintro ⟨⟩ ⟨⟩ h
   grind
-  let s := onPorts G sock «w» edge <| present «w» f
+  let := onPorts G sock «w» edge <| present «w» f
   have internal i d
       hd e
-      (he : s e = s W inc _ i d) : e = inc _ i d
+      (he : this e = this W inc _ i d) : e = inc _ i d
   obtain ⟨h₁,h₂⟩ := socket_unique «w» edge _ d hd _ _ he
   exact Prod.ext G auxLemma hf h₁ h₂
   refine Map.stub_cases _ J

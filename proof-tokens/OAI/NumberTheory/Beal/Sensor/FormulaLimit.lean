@@ -57,9 +57,9 @@ theorem eventually_ok [Finite D] : tail «T» atTop S.OK «T» := by
       (S.curve «T» i a).«cap» r ≤ X S.port «T» i line j r
   refine eventually_all.mpr ν i eventually_all.mpr ν j eventually_all.mpr ν a eventually_all.mpr ν
       ha J
-  have ho : X S.path i a off < P.start i
-  have hne : a.val ≠ (P.win i).cut.J := (ha <| Subtype.ext ·)
-  simpa [path, hne] using P.start_gt i
+  have : X S.path i a off < P.start i
+  have : a.val ≠ (P.win i).cut.J := (ha <| Subtype.ext ·)
+  simpa [path, this] using P.start_gt i
   simp_rw [S.path_curve]
   apply Trajectory.eventually_exterior <;> assumption
   filter_upwards [eventually_gt_atTop 0, P.eventually_floorScore_lt S.pos ..,

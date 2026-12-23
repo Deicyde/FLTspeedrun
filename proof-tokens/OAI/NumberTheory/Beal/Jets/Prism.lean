@@ -82,7 +82,7 @@ lemma teich_w {x} (hx : P.isTeich x) i j : P.w i x = P.w j x := by
   unfold «w»
   rw [← zero_add s, ← zero_add n, P.teich_consistent hx .., P.teich_consistent hx _ _ σ]
   simp
-  have hp  := by exact_mod_cast p.prop.ne_zero
+  have := by exact_mod_cast p.prop.ne_zero
   field_simp
 
 lemma eta_dvd_xi i : P.eta i ∣ P.xi i.1 := by

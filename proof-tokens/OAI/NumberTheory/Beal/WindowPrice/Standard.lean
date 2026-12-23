@@ -191,10 +191,10 @@ theorem read_ub_excess {a b } (h₀ : Local r D Z a + b/r)
   let f := D.lid 0 h s
   let g := D.lid 0 h' s'
   have hf : Window 0 f := D.window_lid ..
-  have hg : Window 0 g := D.window_lid ..
+  have : Window 0 g := D.window_lid ..
   have hi : Integrable (ν r max (f r - g r) 0) logHaar
-  simpa using! hf.logIntegrable.sub hg.logIntegrable |>.sup <| integrable_zero ..
-  rw [L.view_defect hf.toRadial hg.toRadial hi, Nat.card_unique, Nat.cast_one, one_mul,
+  simpa using! hf.logIntegrable.sub this.logIntegrable |>.sup <| integrable_zero ..
+  rw [L.view_defect hf.toRadial this.toRadial hi, Nat.card_unique, Nat.cast_one, one_mul,
     Asymptotic.const_le]
   apply mul_le_mul_of_nonneg_left _ measureReal_nonneg
   rw [show D.len * a + b * D.width = ∫ r, D.lid .. - 0 ∂logHaar by
@@ -232,7 +232,7 @@ theorem interp_read_top {t H «S» } (ht : t ∈ Set.Icc 0 1)
   intro r _
   by_cases hr : r ∈ D
   simp only [P D.lid_of_mem _ hr]
-  have ht' := sub_nonneg.mpr ht.2
+  have := sub_nonneg.mpr ht.2
   apply max_le _ <| hle r hr |>.trans ..
   have := ht.1; positivity
   have := ht.1

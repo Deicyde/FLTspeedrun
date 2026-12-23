@@ -60,9 +60,9 @@ theorem Valid.slot_injective : Function.Injective (s.reb · |>.slot) := by
   intro j «k» h
   change V s.reb j slot = V s.reb «k» slot at h
   by_contra hne
-  have hd := hs.slot_disjoint hne <| congrArg Slot.σ h
-  rw [h, Set.disjoint_left] at hd
-  exact hd F Band.lo_mem _ <| Band.lo_mem _
+  have := hs.slot_disjoint hne <| congrArg Slot.σ h
+  rw [h, Set.disjoint_left] at this
+  exact this F Band.lo_mem _ <| Band.lo_mem _
 
 theorem Valid.spacious : 4 * g.r 12000 ≤ s.top := by rates [hs.top]
 theorem Valid.base_le_top : s.base ≤ s.top := by

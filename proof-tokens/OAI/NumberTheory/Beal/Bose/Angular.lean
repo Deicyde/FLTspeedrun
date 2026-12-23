@@ -25,9 +25,9 @@ theorem angular_mass: Angular Sector.mass:= fun I «J» K h => le_antisymm G sup
 theorem eventually_split I :
     tail D T atTop F Filter Sector ∃ «J» K «E», D.Split «J» «E» ∧ E.Split I K := by
   filter_upwards [eventually_ge_atTop receipt C I.lo 1 u I.hi by linarith [I.lt]] with D h
-  let localVal := Sector.le_iff.mp h
-  have h₂  := lt_of_lt_of_le G lt_add_of_pos_right _ one_pos localVal.2
-  exact ⟨.«mk» _ _ <| lt_of_le_of_lt localVal.1 <| sub_lt_self _ one_pos, .«mk» _ _ h₂, .«mk»
+  let := Sector.le_iff.mp h
+  have h₂  := lt_of_lt_of_le G lt_add_of_pos_right _ one_pos this.2
+  exact ⟨.«mk» _ _ <| lt_of_le_of_lt this.1 <| sub_lt_self _ one_pos, .«mk» _ _ h₂, .«mk»
     _ _ <| I.lt.trans h₂, receipt rfl rfl rfl, rfl,rfl,rfl⟩
 
 theorem Angular.le_of_tendsto (hf : Angular f)

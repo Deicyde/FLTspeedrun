@@ -82,10 +82,10 @@ theorem slide_ord [Finite «X»] : Slide t b₀ b₁ bm → t ∈ Set.Icc 0 1 �
   let := Fintype.ofFinite «X»
   rw [ord_eq gm,ord_eq g₀,ord_eq g₁]
   let «T» («u» : «X» → I → L.K) i := ∑ᶠ x, «u» x i
-  have et {«u» d } (e : R x i «u» x i = um x i * d i) : «T» «u» = «T» um * d
+  have {«u» d } (e : R x i «u» x i = um x i * d i) : «T» «u» = «T» um * d
   funext ; simp  [«T»,e,Pi.mul_apply,finsum_eq_sum_of_fintype,Finset.sum_mul]
   change L.price.real .. ≤ localVal * L.price.real _ F «T» u₀ + t * L.price.real _ F «T» u₁
-  rw [et e₀, et e₁]
+  rw [this e₀, this e₁]
   exact L.core.diag D _ _ _ ht h₀ h₁ n₀ n₁ h
 end
 
@@ -162,10 +162,10 @@ theorem send [Fintype I] (hf : M.Gen f) (d : I → L.K)
     (Layout.supp_atom .. |>.trans <| by simp)
     <| Layout.supp_atom .. |>.trans <| by simp
   intro c hc i j v «w» h hv hw
-  have ev : v = (i,i) := Classical.byContradiction ν h by
+  have : v = (i,i) := Classical.byContradiction ν h by
     apply hv
     simp [h]
-  have ew : «w» = (j,j) := Classical.byContradiction ν h by
+  have : «w» = (j,j) := Classical.byContradiction ν h by
     apply hw
     simp [h]
   subst v «w»
@@ -297,12 +297,12 @@ can unravel the mixed price as an independent product. -/
 theorem anchor
     {p z } : a + z = p → (mixed b F c.shift z f p).ord = (b + tap L p f).ord + c.ord := by
   intro e
-  have h := hc.shift z
-  rw [shift_tap,e] at h
-  have «k» := h.comap Prod.snd |>.left <| b.comap Prod.fst
+  have := hc.shift z
+  rw [shift_tap,e] at this
+  have «k» := this.comap Prod.snd |>.left <| b.comap Prod.fst
   rw [comap_tap,Function.id_comp] at «k»
   rw [mixed,k.swap_tap (g' := f ∘ Prod.fst), add_right_comm, ← comap_tap, ← comap_add,
-    ord_prod F hb.add_right _ <| h.sep <| sep_tap _, ord_shift]
+    ord_prod F hb.add_right _ <| this.sep <| sep_tap _, ord_shift]
   intro x y he; simp [he]
 
 /-- With two anchors beyond the shifted coincidence along a line
@@ -314,12 +314,12 @@ theorem two_anchors
   intro hr hc'
   let t := r⁻¹
   have hr0  := one_pos.trans hr
-  have ht  := inv_lt_one_of_one_lt₀ hr
+  have := inv_lt_one_of_one_lt₀ hr
   have h := slide_ord (by
     have «k» := Slide.refl c (t := t).shift 0 <| r • C p a
     rw [shift_zero,smul_zero, inv_smul_smul₀ hr0.ne'] at «k»
     exact V V Slide.refl _ add F k.comap Prod.snd add <| .refl _ : Slide t _ _ <| mixed b _ f p)
-      mk V inv_pos.mpr hr0 le ht.le
+      mk V inv_pos.mpr hr0 le this.le
   rw [anchor hb hc f <| by abel, anchor hb hc' f <| sub_add_cancel ..] at h
   nlinarith
 
@@ -329,16 +329,16 @@ theorem one_anchor p :
   have kc := hc.sep <| sep_tap _
   let q (r : ℝ) := p - r • C p a
   let localVal := mixed b c f p
-  have ht' := (tendsto_const_nhds (x := a).dist <| by
+  have := (tendsto_const_nhds (x := a).dist <| by
     simpa [q] using (by fun_prop : Continuous q).continuousWithinAt (x := 1) (s := Set.Ioi 1)
       |>.tendsto).mul_const w Real.log Nat.card Y
     |>.const_add localVal.ord
-  rw [dist_self,zero_mul,add_zero] at ht'
-  apply ge_of_tendsto ht'
+  rw [dist_self,zero_mul,add_zero] at this
+  apply ge_of_tendsto this
   filter_upwards [self_mem_nhdsWithin] with r hr
-  let d := tap L F q r (id : Y → Y)
-  apply X add_le_add le_rfl G ord_mono kc F c.le_add d trans
-  apply (two_anchors hb F hc.right d f hr <| holds_tap.left _).trans
+  let := tap L F q r (id : Y → Y)
+  apply X add_le_add le_rfl G ord_mono kc F c.le_add this trans
+  apply (two_anchors hb F hc.right this f hr <| holds_tap.left _).trans
   have e v :
       localVal + v.comap Prod.snd = mixed b B c v f p
   unfold mixed
@@ -352,9 +352,9 @@ theorem mixing p :
     (b + tap L p f).ord + c.ord ≤
       (b.comap Prod.fst + c.comap (fun x : «X» × Y => f x.1 + x.2) + tap L p Prod.snd).ord := by
   let e  := Equiv.prodCongrRight (Equiv.addLeft <| f ·)
-  have h := one_anchor hb hc f p
-  rw [← ord_equiv _ e] at h
-  simpa [ e, Function.comp_def] using h
+  have := one_anchor hb hc f p
+  rw [← ord_equiv _ e] at this
+  simpa [ e, Function.comp_def] using this
 end
 
 theorem ord_tap_group {f : «X» → Y} {«S» } (hb : b.Sep)
@@ -365,11 +365,11 @@ theorem ord_tap_group {f : «X» → Y} {«S» } (hb : b.Sep)
   have h' := mixing hb F holds_taps.mono F P tap_le_taps ha f p
   have «k» := h.comap (Prod.fst : «X» × Y → «X»)
   simp at «k»
-  have hi := Finset.insert_nonempty p «S»
+  have := Finset.insert_nonempty p «S»
   rw [ord_taps L Y mk a ha, comap_taps, k.swap (g' := Prod.snd) <| by grind, add_assoc, add_comm <|
     taps .., ← taps_insert,
-    ← Function.id_comp <| @Prod.snd «X» Y, ← comap_taps, ord_prod hb <| sep_taps hi,
-    ord_taps L Y hi] at h'
+    ← Function.id_comp <| @Prod.snd «X» Y, ← comap_taps, ord_prod hb <| sep_taps this,
+    ord_taps L Y this] at h'
   linear_combination h'
 end
 
@@ -468,8 +468,8 @@ under arbitrary assignment change and additions. -/
 theorem free_rear {f } (hr : Z r) (hb : b.Sep) (h : Holds b <| X view L F R.backs r comap f)
     {I } {g : Y → «Z»} : R.env.Typed I g → (b + taps L G «tail» I r (g ∘ f)).ord ≤ b.ord := by
   intro hg
-  let v (i : {i // R.tag i ≤ I}) := coord «R» i ∘ f
-  apply X ord_mono F hb.add_right _ G add_le_add le_rfl W taps_le_sum v
+  let (i : {i // R.tag i ≤ I}) := coord «R» i ∘ f
+  apply X ord_mono F hb.add_right _ G add_le_add le_rfl W taps_le_sum this
       (names _ _ «k» hg μ i hi «k» mk i hi) _ trans
   apply price_free_sum ..
   intro i c
@@ -489,18 +489,18 @@ theorem le_iso : Z r → X b.backed R' r ord ≤
     (b.comap e |>.backed «R» r).ord :=
   by
   intro hr
-  let d := X view L F R'.backs r comap e
+  let := X view L F R'.backs r comap e
   rw [← ord_equiv _ e]
   apply ord_mono (sep_backed .. |>.comap e.injective) (by
     rw [backed,comap_add]; exact add_le_add Res le_add le_rfl: (b.backed ..).comap e
-        ≤ V b.comap e backed «R» r + d) |>.trans
-  simp only [d,back_sum,comap_sum]
+        ≤ V b.comap e backed «R» r + this) |>.trans
+  simp only [this,back_sum,comap_sum]
   apply price_free_sum ..
   intro i s
-  have hg : R.env.Typed _ <| coord R' i ∘ e := names _ _ «k» he.local «k» i le_rfl
+  have : R.env.Typed _ <| coord R' i ∘ e := names _ _ «k» he.local «k» i le_rfl
   simpa   using free_rear hr (sep_backed .. |>.add_right s) (by
     simp
-    exact holds_view.left _ |>.right s : Holds _ <| view .. |>.comap id) hg
+    exact holds_view.left _ |>.right s : Holds _ <| view .. |>.comap id) this
 
 /-- The stage at scale r. -/
 def stage (b : Body L «X») «R» r := X b.backed «R» r ord - r * R.base

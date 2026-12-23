@@ -67,10 +67,10 @@ def witt : WittVector p G GermRing «u» «X» →+* GermRing «u» ν i «W» p
     ⟨«mk» «u» |>.comp (RingHom.pi ν i W.map G Pi.evalRingHom «X» i |>.comp W.ofFull), by
       intro x hx
       rw [RingHom.mem_ker] at hx ⊢
-      have h : tail i «u» ∀ j : Fin n, x.coeff j i = 0 := by
+      have : tail i «u» ∀ j : Fin n, x.coeff j i = 0 := by
         refine eventually_all.mpr ν j eq_zero.mp J
         rw [← WittVector.map_coeff, hx, WittVector.zero_coeff]
-      exact eq_zero.mpr (h.mono μ i hi W.ext ν j hi j |>.trans V W.slot_zero _ symm)⟩
+      exact eq_zero.mpr (this.mono μ i hi W.ext ν j hi j |>.trans V W.slot_zero _ symm)⟩
 
 lemma witt_teich (x : Q i «X» i) :
     witt (n := n) G WittVector.teichmuller p G «mk» «u» x =

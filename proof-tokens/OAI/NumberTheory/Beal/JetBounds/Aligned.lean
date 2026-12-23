@@ -43,20 +43,20 @@ theorem tap_mul [NeZero m] [NeZero n] (ht : Z t) (hd : m ∣ n) c : n = c*m → 
       (tap t |>.pull k g )
   intro «W» x hx
   rw [has_pull, raw_tap ht] at hx ⊢
-  let r := Function.invFun g
-  have eq x : f w r g x = f x
+  let := Function.invFun g
+  have eq x : f w this g x = f x
   rw [← sub_eq_zero, ← map_sub]
   apply h
   rw [map_sub, sub_eq_zero]; exact Function.invFun_eq mk _ rfl
   use hx.1
-  simpa  [eq] using tap_map hx.2 μ _ y f <| r y
+  simpa  [eq] using tap_map hx.2 μ _ y f <| this y
   intro hc
-  have hk (x : ModO K n) : modO n c * x = 0 ↔ reduce hd x = 0
+  have (x : ModO K n) : modO n c * x = 0 ↔ reduce hd x = 0
   obtain ⟨y, rfl⟩ := modO_surjective x
   rw [← map_mul, reduce_modO, modO_eq_zero, modO_eq_zero, hc, Nat.cast_mul,
     mul_dvd_mul_iff_left <| by exact_mod_cast left_ne_zero_of_mul <| hc ▸ NeZero.ne n]
-  exact le_antisymm (auxLemma ht _ _ (hk · |>.mpr))
-    <| auxLemma ht _ _ (hk · |>.mp)
+  exact le_antisymm (auxLemma ht _ _ (this · |>.mpr))
+    <| auxLemma ht _ _ (this · |>.mp)
 end -- Reduction
 
 /-! ## Teichmüller term -/
@@ -138,9 +138,9 @@ theorem nilp (hm : m ≤ b.shifts) g : T.C.star (P.xi m ^ b.n) G T.F I g = ⊥ :
   rwa [map_natCast, Nat.cast_pow, map_natCast, ModO.cast_self, map_zero] at h
   rw [mul_assoc]
   apply dvd_mul_of_dvd_right
-  have hh := Nat.cast_dvd_cast (α := P.R) <| dvd_choose hi hd hdvd
-  simp at hh
-  apply dvd_trans _ <| mul_dvd_mul dvd_rfl hh
+  have := Nat.cast_dvd_cast (α := P.R) <| dvd_choose hi hd hdvd
+  simp at this
+  apply dvd_trans _ <| mul_dvd_mul dvd_rfl this
   rw [← pow_add, Nat.sub_add_cancel <| hi.le.trans hd]
 
 /-! ## Full rank -/
@@ -150,9 +150,9 @@ theorem lit_xi_pow (hd : Period p D) (hf : g.Flat D t) (hl : g.Low <| threshold 
     i j (h : b.n = i + j) :
     X T.C.star (P.xi m ^ i) G T.F I g pull T.lit =
       V tap t pull F down G pow_dvd_pow p.val (by omega : j ≤ b.n) := by
-  have he : (T.F ..).pull T.lit = tap t := T.saturate I _ hd hf
+  have : (T.F ..).pull T.lit = tap t := T.saturate I _ hd hf
   rw [← T.C.star_congr <| T.C.kill_dvd G T.kill_p_sub_xi I hl <| sub_dvd_pow_sub_pow .., ←
-    Nat.cast_pow, ← map_natCast P.of, T.lit_star, he]
+    Nat.cast_pow, ← map_natCast P.of, T.lit_star, this]
   apply tap_mul hf.1
   rw [h, pow_add]
 variable (hm : m ≤ b.shifts)
@@ -175,10 +175,10 @@ theorem loss_xi g :
   exact T.C.loss_pow G T.stable_F I g ..
   intro g D t hd hf hl
   have hb : 1 ≤ b.n := le_trans (by decide) b.big
-  have he := T.lit_xi_pow I hd hf hl 1 C b.n 1 <| by omega
-  rw [pow_one] at he
+  have := T.lit_xi_pow I hd hf hl 1 C b.n 1 <| by omega
+  rw [pow_one] at this
   apply le_trans _ <| cap_pull_le T.lit _
-  rw [he, P cap_pull <| surj_down _, cap_tap_prime K p _ hf.1, hf.area,
+  rw [this, P cap_pull <| surj_down _, cap_tap_prime K p _ hf.1, hf.area,
     hd.len, Nat.cast_sub hb, Nat.cast_one, mul_assoc]
   rw [Coeff.loss, cap_F, auxLemma hm, mul_assoc, sub_mul, one_mul, sub_sub_cancel]
 
@@ -249,9 +249,9 @@ theorem cost_tile (hm : m ≤ b.shifts) (hj : j ≤ b.n)
   intro ha
   rw [read_pull]
   apply cost_read_eq_of_le _ ha
-  have curved : Curved <| T.block I m j := Curved.pull F T.interp_F I _
+  have : Curved <| T.block I m j := Curved.pull F T.interp_F I _
   rw [T.cap_block I hm hj, ← mul_assoc]
-  apply P curved.cost_sat G threshold_pos p m _ _ hs
+  apply P this.cost_sat G threshold_pos p m _ _ hs
   intro
   simpa only [mul_assoc, ← T.cap_block I hm hj] using P cost_read_le
   intro f D t hd hf hl
@@ -265,9 +265,9 @@ read is just the identity on residues. -/
 theorem cap_lit {A } : g.Simple → A ≤ T.F I g → V A.pull T.lit «cap» = A.cap := by
   intro hs ha
   choose y hy using modO_surjective (K := K)
-  have he := T.cost_tile F Nat.zero_le _ le_rfl y hy hs  <| by simpa [block]
-  simp only [hy] at he
-  exact P scale_inj <| cost_read_id _ |>.symm.trans he
+  have := T.cost_tile F Nat.zero_le _ le_rfl y hy hs  <| by simpa [block]
+  simp only [hy] at this
+  exact P scale_inj <| cost_read_id _ |>.symm.trans this
 end
 
 /-! ## Jets -/
@@ -356,12 +356,12 @@ theorem cap_jet (hs : s.1 ≤ b.shifts) (hj : j ≤ 2) g :
 /-- First-layer pull sees the valuation of a coefficient. -/
 theorem one_scalar (hs : s.1 ≤ b.shifts) {a } (ha : P.ev s a ≠ 0) g :
     T.C.star a (T.jet I s 1 g) = T.jet I s 1 F g.tilt G P.w s a := by
-  let z := P.teich s.1 <| P.ev s a
-  have he : P.ev s z = P.ev s a := P.ev_teich _ s.2 _ <| P.norm_ev_le_one ..
+  let := P.teich s.1 <| P.ev s a
+  have he : P.ev s this = P.ev s a := P.ev_teich _ s.2 _ <| P.norm_ev_le_one ..
   rw [T.star_congr I hs (by decide) <| by rw [pow_one, ← P.ker, map_sub, he, sub_self], T.jet_teich
     I _ _ Res P.isTeich_teich (ν h by
     apply ha
-    rw [← he, h, map_zero] : z ≠ 0), (by rw [Prism.w, he, Prism.w] : P.w .. = P.w s a)]
+    rw [← he, h, map_zero] : this ≠ 0), (by rw [Prism.w, he, Prism.w] : P.w .. = P.w s a)]
 
 theorem le_cap_star_jet (hs : s.1 ≤ b.shifts) (hj : j ≤ 2)
     {a } (ha : P.ev s a ≠ 0) g :
@@ -396,8 +396,8 @@ theorem High.tilt {v } : G g.High D B v t → Z t → V g.tilt t High D v := by
   intro h ht
   use h.1.of_le <| g.tilt_le t
   intro r hr
-  have hp := D.mem_pos hr
-  rw [tilt_apply g ht hp, P mul_max_of_nonneg hp.le, mul_sub, mul_div_cancel₀ _ hp.ne']
+  have := D.mem_pos hr
+  rw [tilt_apply g ht this, P mul_max_of_nonneg this.le, mul_sub, mul_div_cancel₀ _ this.ne']
   exact le_max_of_le_right <| le_sub_iff_add_le.mpr <| h.2 r hr
 
 section
@@ -474,9 +474,9 @@ theorem loss_joint_le : (Local i «S» (σ i).1 ≤ b.shifts) → j ≤ 2 → (L
   rw [Prism.charge, Finset.mul_sum, Finset.mul_sum]
   refine T.C.loss_finset_sup «S» _ (k k T.stable_jet I _ _ _) a |>.trans
     <| Finset.sum_le_sum μ i hi J
-  let localVal := hs i hi
-  rw [Coeff.loss, T.cap_jet I localVal hj]
-  apply sub_le_sub_left (T.le_cap_star_jet I localVal hj G ha i hi g) _ |>.trans
+  let := hs i hi
+  rw [Coeff.loss, T.cap_jet I this hj]
+  apply sub_le_sub_left (T.le_cap_star_jet I this hj G ha i hi g) _ |>.trans
   rw [← mul_sub, mul_comm D.width, mul_assoc]
   exact mul_le_mul_of_nonneg_left G Strip.area_sub_tilt_le hg Res P.w_nonneg <| Nat.cast_nonneg _
 
@@ -538,18 +538,18 @@ theorem cap_joint : (Local i «S» (σ i).1 ≤ b.shifts) → Set.InjOn σ «S»
   induction «S» using Finset.induction_on_min generalizing g with
   | empty => simp [joint]
   | insert x «S» hx ih =>
-    have sub := Finset.subset_insert x «S»
+    have := Finset.subset_insert x «S»
     have mx := Finset.mem_insert_self x «S»
-    have shifts := μ i hi hs i <| sub hi
-    have ih' g := @ih g shifts <| inj.mono sub
+    have shifts := μ i hi hs i <| this hi
+    have ih' g := @ih g shifts <| inj.mono this
     have nz i hi  : P.ev F σ i _ ≠ 0
     rw [map_pow]
-    exact pow_ne_zero _ <| P.ev_eta_ne ν he hx i hi |>.ne <| inj mx F sub hi he.symm
+    exact pow_ne_zero _ <| P.ev_eta_ne ν he hx i hi |>.ne <| inj mx F this hi he.symm
     rw [P.contacts_charge σ hx j] at hg ⊢
-    have split : T.joint .. =
+    have : T.joint .. =
         T.jet I F σ x .. ⊔ T.joint I j «S» σ g := Finset.sup_insert
     let localVal := hs x mx
-    rw [split, T.C.cap_ker_sup (T.jet_eq_ker I localVal hj g) <| P P T.joint_le _,
+    rw [this, T.C.cap_ker_sup (T.jet_eq_ker I localVal hj g) <| P P T.joint_le _,
       T.cap_jet I localVal hj, Coeff.cap_star,
       T.loss_joint_of I shifts hj₀ hj G mul_nonneg F sq_nonneg _ Res P.contacts_nonneg ih' nz hg,
       ih' _ <| w hg.mono le_add_of_nonneg_right Res P.charge_nonneg,

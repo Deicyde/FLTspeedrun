@@ -86,14 +86,14 @@ theorem flip_right d :
 theorem left_mem d : left d ∈ J.legs ↔ d ∈ l ++ p::r ∧ d ≠ p := by
   have ne e  : right e ≠ left d
   simp
-  have hp := (List.nodup_cons.mp <| List.nodup_middle.mp J.first.nodup).1
+  have := (List.nodup_cons.mp <| List.nodup_middle.mp J.first.nodup).1
   simp [legs]
   grind
 
 theorem right_mem d : right d ∈ J.legs ↔ d ∈ q::t ∧ d ≠ q := by
   have ne e  : left e ≠ right d
   simp
-  have hq := List.nodup_cons.mp J.second.nodup |>.1
+  have := List.nodup_cons.mp J.second.nodup |>.1
   simp [legs]
   grind
 
@@ -106,7 +106,7 @@ theorem matches_iff {α : Type} (m : Dart _ → α) {op } (hi : Function.Involut
       m F left p = op w m right q := by
   rw [darts]
   simp only [J.left_mem, J.right_mem, J.flip_left, J.flip_right]
-  have hop := hi <| m <| right q
+  have := hi <| m <| right q
   grind
 
 theorem area_subst a b c {x y } : x = -y → (y::c).sum = 0 → Map.area (a ++ x::b) + Map.area
@@ -122,8 +122,8 @@ theorem good [Finite «V»] [Finite «W»] : J.graft.Good J.legs where
   stub := by
     rw [darts]
     simp only [J.left_mem, J.right_mem, J.flip_left, J.flip_right]
-    have hl := J.first.stub
-    have hr := J.second.stub
+    have := J.first.stub
+    have := J.second.stub
     grind
   disk := by
     intro «u» hu
@@ -148,9 +148,9 @@ theorem good [Finite «V»] [Finite «W»] : J.graft.Good J.legs where
       subst d; rw [J.first.stub p <| by simp]
       simpa  [J.flip_left, ite_eq_right hd] using J.graft.graph.reach_flip <| left d
     | inr «w» =>
-      have hp := J.graft.graph.reach_flip <| left p
-      rw [J.flip_left, ite_eq_left rfl] at hp
-      refine hp.trans <| J.second.preconn .. |>.map Sum.inr ν d J
+      have := J.graft.graph.reach_flip <| left p
+      rw [J.flip_left, ite_eq_left rfl] at this
+      refine this.trans <| J.second.preconn .. |>.map Sum.inr ν d J
       by_cases hd : d = q
       subst d; rw [J.second.stub q <| by simp]
       simpa  [J.flip_right, ite_eq_right hd] using J.graft.graph.reach_flip <| right d
@@ -391,10 +391,10 @@ theorem fork (hL : Decoder l L) (hR : Decoder r «R») (g : Label d → Label d 
   let «J» : (box f ν a g a.2.1 a.2.2 a.1).Joint «B» [port 0, port 1] .. := mk F P good 3 hb
   let r' := u.map (right («V» := Unit)) ++ []
   let I : J.graft.Joint A [left _] _ r' .. := .«mk» J.good ha
-  have legsEq : I.legs = left w left port 0 :: (t.map right ++ r'.map left)
+  have : I.legs = left w left port 0 :: (t.map right ++ r'.map left)
   simp [Network.Joint.legs]
   refine ⟨_, inferInstance, I.graft, _, _,
-    legsEq ▸ I.good, I.small G J.small (by
+    this ▸ I.good, I.small G J.small (by
     apply P P small k hg ..
     rw [Nat.card_prod, Nat.card_prod, Nat.card_fin, ← pow_add, ← pow_add]
     apply Nat.pow_le_pow_right
@@ -446,23 +446,23 @@ theorem finish (h : Decoder F List.ofFn id L) (g : Label d → ℤ) (hg : Q i |g
       Q x t.eval F encode x = S i g i * L x i := by
   obtain ⟨«V», _, A, p, t, ha, sa, ma, ba, ht, hn, hL⟩ := h
   simp at  hn hL
-  let f (i : Label d) := [diag i]
-  let «J» : box f g |>.Joint A [] .. := mk F P good 1 ha
+  let (i : Label d) := [diag i]
+  let «J» : box this g |>.Joint A [] .. := mk F P good 1 ha
   obtain ⟨«u»,hu,su, he⟩ := J.graft.to_piece J.good (by simp [Network.Joint.legs, ht]) G J.small (by
     apply P P small hg
     simpa   using Nat.pow_le_pow_right (by decide) <| by omega
     intro i b hb
-    simp [f] at hb; subst b
+    simp [this] at hb; subst b
     apply fits_diag _ |>.mono
     omega) sa (by simp ; omega : Nat.card _ ≤ 3*s) z
   refine ⟨«u»,hu,mk su J,ν x J⟩
   intro x hx
   rw [he]
   refine finsum_eq_zero_of_forall_eq_zero ν a ite_eq_right ν h hx ν i J
-  have hm : x i ∈ List.ofFn x := List.mem_ofFn.mpr mk i rfl
-  rw [← h.boundary] at hm
-  simp [Network.Joint.legs] at hm
-  obtain ⟨p,q,hp,e⟩ := hm
+  have : x i ∈ List.ofFn x := List.mem_ofFn.mpr mk i rfl
+  rw [← h.boundary] at this
+  simp [Network.Joint.legs] at this
+  obtain ⟨p,q,hp,e⟩ := this
   exact e ▸ ba (J.split a).2 _ hp
   rw [he, ← List.nil_append <| List.ofFn _, ← List.append_nil <| [] ++ _,
     J.eval_graft diag diag_inj ma rfl <| by simp [ht]]
@@ -563,11 +563,11 @@ theorem Thin.expand (h : Thin τ d <| List.ofFn id) e n (hb : Q x |τ x| ≤ eK 
   use t, st, ht
   intro x
   rw [(by
-    have eq' := eq x x
+    have := eq x x
     have sp y : splice F List.ofFn id y x = y
     funext; simp [splice]
-    simp  [sp, eg, Finset.sum_mul] at eq'
-    rw [eq', Finset.sum_comm]
+    simp  [sp, eg, Finset.sum_mul] at this
+    rw [this, Finset.sum_comm]
     simp  [et, Finset.mul_sum, mul_assoc] : τ x = S «k» eK k.val * V t «k» eval F encode x)]
   simp  [ Finset.mul_sum,
     Piece.term, ht, zpow_add₀ _,  mul_assoc]

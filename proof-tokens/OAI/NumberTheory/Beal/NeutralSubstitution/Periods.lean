@@ -40,11 +40,11 @@ include h
 lemma theta_limit :
     Tendsto (ν x (∑ p ∈ PrimeEstimate.primes <| log x, log p.val) / x) atTop <| 𝓝 1 := by
   obtain ⟨c, hc, hc'⟩ := h.theta
-  have hh : Tendsto (ν x exp _) .. :=
+  have : Tendsto (ν x exp _) .. :=
     tendsto_exp_neg_atTop_nhds_zero.comp <|
       Tendsto.const_mul_atTop hc <| tendsto_sqrt_atTop.comp tendsto_log_atTop
   rw [tendsto_iff_norm_sub_tendsto_zero]
-  apply squeeze_zero' (.of_forall k norm_nonneg _) _ hh
+  apply squeeze_zero' (.of_forall k norm_nonneg _) _ this
   filter_upwards [eventually_gt_atTop 0, tendsto_log_atTop.eventually hc'] with x hx h'
   rw [exp_sub, exp_log hx] at h'
   rwa [Real.norm_eq_abs, div_sub_one hx.ne', abs_div, abs_of_pos hx, exp_neg, div_le_iff₀ hx,
@@ -64,7 +64,7 @@ omit h in
 lemma scale_limit {a } (ha : OVal a) :
     Tendsto (ν t (∑ p ∈ PrimeEstimate.primes <| log <| a * exp t, log p.val) / exp t)
       atTop <| 𝓝 a := by
-  have hh := V V theta_limit h comp G Tendsto.const_mul_atTop ha tendsto_exp_atTop mul_const a
+  have := V V theta_limit h comp G Tendsto.const_mul_atTop ha tendsto_exp_atTop mul_const a
   grind
 
 lemma denLog_limit I {g } (hg : OVal g) (hg' : g < I.len) :
@@ -89,8 +89,8 @@ lemma denominators_sum_bound I :
     ∃ «C» > 0, E «B» Q D «B» ≤ D.lo →
       ∑ p ∈ denominators I D, log p.val / p.val ≤ «C» := by
   obtain ⟨«B», hB⟩ := eventually_atTop.1 <| theta_limit h |>.eventually_le_const one_lt_two
-  have hlo := I.pos
-  have hhi := I.hi_pos
+  have := I.pos
+  have := I.hi_pos
   refine ⟨2 * I.hi / I.lo, by positivity, «B» * I.lo, μ D hD J⟩
   apply le_of_mul_le_mul_right _ <| div_pos D.pos I.hi_pos
   calc
@@ -116,11 +116,11 @@ def Close (δ L x y : ℝ)  := ∃ n : ℤ, |x - y - n * L| ≤ δ
 
 lemma mesh {x d } : Z x → OVal d → ∃ n : ℕ, T n ℝ ≤ x/d ∧ |n*d - x| ≤ d := by
   intro hx hd
-  have hlo := Nat.floor_le <| div_nonneg hx hd.le
-  exact receipt _ hlo abs_le.mpr <| by
+  have := Nat.floor_le <| div_nonneg hx hd.le
+  exact receipt _ this abs_le.mpr <| by
     constructor
     linarith [w V div_lt_iff₀ hd mp Nat.lt_floor_add_one cap x d]
-    linarith [le_div_iff₀ hd |>.mp hlo]
+    linarith [le_div_iff₀ hd |>.mp this]
 
 lemma tune {d δ L y t x D } {n : ℕ} : (Close d L x <| y - t) → Close δ L D d → n * δ ≤ d →
     |n*d - x| ≤ d → Close M 3 d L B t M n D y :=
@@ -265,8 +265,8 @@ lemma covering (hpnt : PrimeEstimate.Result) {N } (f : Fin N → ℝ)
     <| div_le_div_of_nonneg_right hk.2.le hd.le
   obtain ⟨j, hj⟩ := ht' i
   use i, «k» + j
-  have hpos := mul_pos G zpow_pos F prime_pos p B «k» j hu
-  rw [Band.mem_iff, logBand_lo, logBand_hi, ← exp_add, ← le_log_iff_exp_le hpos,
-    ← log_lt_iff_lt_exp hpos, log_mul X zpow_pos F prime_pos p _ ne' hu.ne',
+  have := mul_pos G zpow_pos F prime_pos p B «k» j hu
+  rw [Band.mem_iff, logBand_lo, logBand_hi, ← exp_add, ← le_log_iff_exp_le this,
+    ← log_lt_iff_lt_exp this, log_mul X zpow_pos F prime_pos p _ ne' hu.ne',
     log_zpow]
   grind

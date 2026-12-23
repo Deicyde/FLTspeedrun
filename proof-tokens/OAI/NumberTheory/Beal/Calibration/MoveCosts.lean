@@ -372,12 +372,12 @@ lemma seg_det :
 lemma seg_len (O : Orth front <| basisA s v σ) :
     S i O.len F .inl i + O.len F .inr 0 =
       localJ s σ / 2 + V s.flag v «fee» F s.Xi σ := by
-  have hlen := O.initial seg seg_injective seg_lt
-  rw [Fintype.sum_sum_type, Fintype.sum_unique fun i : Unit => _, vol, seg_det] at hlen
+  have := O.initial seg seg_injective seg_lt
+  rw [Fintype.sum_sum_type, Fintype.sum_unique fun i : Unit => _, vol, seg_det] at this
   have ne : (gram <| basisA s v σ |>.submatrix seg id).det ≠ 0 :=
     O.pos.submatrix seg_injective |>.det_pos.ne'
   rw [seg_det, mul_ne_zero_iff] at ne
-  apply hlen.trans
+  apply this.trans
   rw [norm_mul, log_mul F norm_ne_zero_iff.mpr ne.1 <| norm_ne_zero_iff.mpr ne.2, localJ]
   unfold α
   grind [Flag.fee]
@@ -386,13 +386,13 @@ variable (U t)
 lemma pred_flag (O : Orth front <| basisA s v σ) :
     S i flagH s U t v i * O.len i =
       C U t * localJ s σ + V s.flag v «w» * V s.flag v «fee» F s.Xi σ := by
-  have h := O.total
-  rw [vol_zero <| basisA_det .., Fintype.sum_sum_type, Fin.sum_univ_two] at h
+  have := O.total
+  rw [vol_zero <| basisA_det .., Fintype.sum_sum_type, Fin.sum_univ_two] at this
   rw [Fintype.sum_sum_type, Fin.sum_univ_two]
   simp only [flagH, Sum.elim_inl, Sum.elim_inr, cons_val_zero, cons_val_one, ← Finset.mul_sum]
   let localVal := V s.flag v «w»
   linear_combination
-    C t cap localVal 2 * h +
+    C t cap localVal 2 * this +
     C C U t cap localVal 2 * head_len s σ O Res basisA_head +
     localVal * seg_len s ..
 
@@ -403,7 +403,7 @@ lemma flagH_front {U t } (h : t + V s.flag v «w» / 2 ≤ U)
   rfl
   exact front_lt ..|>.not_gt hij |>.elim
   fin_cases i <;> simp [flagH] <;> linarith [s.flag v |>.w_nonneg]
-  have hji : j < i := Nat.lt_of_add_lt_add_left hij
+  have : j < i := Nat.lt_of_add_lt_add_left hij
   rw [show i = 1 by omega, show j = 0 by omega]
   simp [flagH]
   linarith [s.flag v |>.w_nonneg]
@@ -412,9 +412,9 @@ lemma exists_mix (ht : Z t - V s.flag v «w» / 2) (hu : t + V s.flag v «w» / 
     ∃ «V» : Act.mix s U t v |>.Vol «w»,
       V.pred = C U t * finrank ℚ K * s.j + finrank ℚ K * V s.flag v «w» * s.S v +
         finrank ℚ K * (S i flagH s U t v i) * toll «w» 1 := by
-  let localVal := s.flag v
-  rw [mul_assoc _, mul_comm _ localVal.w, mul_assoc _, ← (by
-    rw [← Fintype.card_mul_expect, Embeddings.card]; rfl : S σ localVal.fee F s.Xi σ = finrank ..
+  let := s.flag v
+  rw [mul_assoc _, mul_comm _ this.w, mul_assoc _, ← (by
+    rw [← Fintype.card_mul_expect, Embeddings.card]; rfl : S σ this.fee F s.Xi σ = finrank ..
       * s.S v),
     ← sum_localJ, Finset.mul_sum, Finset.mul_sum ,
     ← Finset.sum_add_distrib]
@@ -488,21 +488,21 @@ lemma sent_pos : (gram <| sent s n «B» σ).PosDef := by
 
 lemma pred_negative U t (O : Orth back <| backward s n «B» |>.map <| emb σ) :
     S i pureH s (-U) (-t) i * O.len i = C U t * vol (sent s n «B» σ) := by
-  have h := O.total
-  rw [vol_zero <| det_map _ Res backward_det σ, Fintype.sum_sum_type] at h
+  have := O.total
+  rw [vol_zero <| det_map _ Res backward_det σ, Fintype.sum_sum_type] at this
   rw [sent, ← O.initial Sum.inr Sum.inr_injective, Fintype.sum_sum_type]
   simp only [pureH, Sum.elim_inl, Sum.elim_inr, ← Finset.mul_sum]
-  linear_combination -U * h
+  linear_combination -U * this
   rintro i (j | j) hj
   exact back_lt ..
   exact hj ⟨j, rfl⟩ |>.elim
 
 lemma H_star : H s F star σ = X H s σ map conj := by
   have hL : linear s F star σ = X linear s σ map conj := rfl
-  have hI («M» : Matrix F Fin 2 F Fin 2 ℂ) : «M»⁻¹.map conj = (M.map conj)⁻¹
+  have («M» : Matrix F Fin 2 F Fin 2 ℂ) : «M»⁻¹.map conj = (M.map conj)⁻¹
   change «M»⁻¹ᴴᵀ = «M»ᴴᵀ⁻¹
   rw [conjTranspose_nonsing_inv, transpose_nonsing_inv]
-  simp only [H, xi_eq, hL, Matrix.map_mul,  hI]
+  simp only [H, xi_eq, hL, Matrix.map_mul,  this]
   rw [Matrix.map_add _ <| by simp, Matrix.map_one _ (by simp) <| by simp,
     Matrix.map_mul, conjTranspose_map conj k rfl]
 

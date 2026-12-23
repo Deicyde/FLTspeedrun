@@ -116,10 +116,10 @@ lemma cut [Fintype «X»] [Fintype Y] [Fintype «R»] [Nonempty «R»]
   intro
   simp_all
   simp
-  have hX := Price.Joint.move_wire «P» localVal (f.eval ∘ Prod.swap) x y p p'
+  have := Price.Joint.move_wire «P» localVal (f.eval ∘ Prod.swap) x y p p'
   have hY := Price.Joint.move_wire «P» W wl x y «X» f.eval z «w» p p'
   rw [P.val_eq_real _ hf, P.val_wire, WithBot.coe_le_coe, ← Flat.bits_log] at col
-  rw [swap, swap, Finset.pair_comm p' y, ← Flat.bits_log] at hX
+  rw [swap, swap, Finset.pair_comm p' y, ← Flat.bits_log] at this
   rw [Finset.pair_comm p' «w», ← Flat.bits_log] at hY
   rw [P.val_eq_real _ hf, WithBot.coe_le_coe, cost]
   linarith
@@ -167,13 +167,13 @@ theorem price_laws : WireLaws μ a b Ω {a,b} where
     have := nonempty_of_bits_eq hn hc hR
     have := nonempty_of_bits_eq hn hd hR'
 
-    let s₀ : Finset «S» := {x,y,z,«w»}
-    have hq := P.val_add_le ⟨x,by simp [s₀]⟩ (by
+    let : Finset «S» := {x,y,z,«w»}
+    have hq := P.val_add_le ⟨x,by simp [this]⟩ (by
       refine Layout.supp_prod .. |>.trans <| Set.union_subset J J
       all_goals
         refine Layout.supp_prod .. |>.trans <| Set.union_subset J J <;>
-          exact Layout.supp_atom .. |>.trans <| Set.singleton_subset_iff.mpr <| by simp [s₀] : (wl
-            .. |>.prod <| wl z ..).supp ⊆ s₀) .. |>.trans
+          exact Layout.supp_atom .. |>.trans <| Set.singleton_subset_iff.mpr <| by simp [this] : (wl
+            .. |>.prod <| wl z ..).supp ⊆ this) .. |>.trans
       <| add_le_add_left (max_le_max (cut «P» f x y z «w» p p') <| (P.val_le_of_pull (f := rev)
           (fun _ _ _
         h => receipt h.1 h.2.2 h.2.1) <| by simp : P.val (wl .. |>.prod <| wl ..) (g.eval ∘ rev) ≤
@@ -183,8 +183,8 @@ theorem price_laws : WireLaws μ a b Ω {a,b} where
       ← Flat.bits_log, ← Flat.bits_log, ← mul_assoc, ← mul_assoc, ← add_mul, ← add_mul] at hq
     have hv := le_of_mul_le_mul_right hq Flat.log_two
     rw [hX,hY] at hv
-    have hnp : OVal T n ℝ
+    have : OVal T n ℝ
     positivity
-    apply le_of_mul_le_mul_right _ hnp
-    rw [add_mul <| max .., div_mul_cancel₀ _ hnp.ne', P max_mul_of_nonneg hnp.le]
+    apply le_of_mul_le_mul_right _ this
+    rw [add_mul <| max .., div_mul_cancel₀ _ this.ne', P max_mul_of_nonneg this.le]
     grind [cost]

@@ -17,13 +17,13 @@ variable {σ τ α β I : Type}
 theorem Makes.range [Finite I] {a : I → σ → Bool} (h : Q i Bit «w» «S» «k» <| a i) :
     Makes «w» «S» M F Nat.card I «k» <| Set.range a := by
   let := Fintype.ofFinite I
-  have aux (t : Finset I) : Makes «w» «S» M t.card «k» <| a '' t
+  have (t : Finset I) : Makes «w» «S» M t.card «k» <| a '' t
   induction t using Finset.induction_on with
   | empty => exact .stop <| by simp
   | insert i t hi ih =>
     rw [Finset.card_insert_of_notMem hi, Nat.add_mul, Nat.add_comm]
     simpa  using Makes.union F h i ih
-  simpa  using aux Finset.univ
+  simpa  using this Finset.univ
 
 theorem Codec.Easy.make {c : Codec α} {x } (h : c.Easy «w» «S» «k» x) :
     Makes «w» «S» M c.len «k» <| c.ofFn x := Makes.range h
@@ -155,9 +155,9 @@ variable {c : Codec τ} {y}
 /-- Composition. -/
 theorem Bit.comp {b } (h : Bit «w» c.src «k» b) (g : c.Easy «w» «S» l y) :
     Bit «w» «S» B M c.len l «k» (b <| y ·) := by
-  have a := h.pull y
-  rw [c.pull_src] at a
-  exact a.after g.make
+  have := h.pull y
+  rw [c.pull_src] at this
+  exact this.after g.make
 
 theorem Test.comp {«P» } (h : Test «w» c.src «k» «P») (g : c.Easy «w» «S» l y) :
     Test «w» «S» B M c.len l «k» («P» <| y ·) := Bit.comp h g
@@ -465,9 +465,9 @@ theorem Fast.option (h : c.Fast «w» «k») : c.option.Fast «w» <| u M 3 «k�
   constructor
   simp; have := h.len_le; omega
   let v («u» : c.option.idx → Bool) i := «u» <| .inr i
-  have hv : Q i Bit «w» _ 0 (v · i) := k Bit.coord _
-  refine Bit.ite (Bit.coord («k»:=0) <| .inl ()).test X h.check_input v hv bit
-      (Test.all ν i hv i |>.eq <| .const («k»:=0) false).bit |>.test.congr J |>.mono J
+  have : Q i Bit «w» _ 0 (v · i) := k Bit.coord _
+  refine Bit.ite (Bit.coord («k»:=0) <| .inl ()).test X h.check_input v this bit
+      (Test.all ν i this i |>.eq <| .const («k»:=0) false).bit |>.test.congr J |>.mono J
   intro «u»
   have eq z : c.option.val z = «u» ↔
   z.isSome = «u» F .inl () ∧ Q i z.elim G Function.const _ false c.val i = «u» F .inr i
@@ -512,6 +512,6 @@ theorem Fast.sum : c.Fast «w» «k» → d.Fast «w» l → V c.sum d Fast «w�
   intro h g
   apply h.option.prod g.option |>.restrict (l:=1) .. |>.mono
   omega
-  have hd := Easy.id («w»:=«w») («k»:=0) <| c.option.prod d.option
-  apply hd.fst.isSome.map₂ hd.snd.isSome (· != ·)|>.test.congr
+  have := Easy.id («w»:=«w») («k»:=0) <| c.option.prod d.option
+  apply this.fst.isSome.map₂ this.snd.isSome (· != ·)|>.test.congr
   rintro ⟨_|a,_|b⟩ <;> simp

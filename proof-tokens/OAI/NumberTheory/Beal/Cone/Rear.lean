@@ -82,13 +82,13 @@ theorem nested {«u» v } (h : «u» ≤ v) s :
   rw [show max .. = max «u» 0 - «u» by rw [← max_sub_sub_right]; simp]
   have «k» : B 1 Res max * x «u» = 1 := mul_inv_cancel₀ <| by positivity
   unfold high; linear_combination -«k»
-  have aux {a b c } hab  : a * x v + c ≤ max c B M b F x «u» c
+  have {a b c } hab  : a * x v + c ≤ max c B M b F x «u» c
   rcases le_total a 0 with t|t
   exact le_max_of_le_left <| add_le_of_nonpos_left <| mul_nonpos_of_nonpos_of_nonneg t V xpos v le
   exact le_max_of_le_right <| add_le_add (mul_le_mul hab G inv_anti₀
       (by positivity) G add_le_add le_rfl G max_le_max h le_rfl V xpos v le <| t.trans hab) le_rfl
   rw [e,e]
-  use aux <| by gcongr, aux le_rfl
+  use this <| by gcongr, this le_rfl
 
 theorem width_tail_union : Z r → I ≤ «J» → Flat.width («tail» I r ∪ «tail» «J» r) = Flat.width
     G «tail» I r :=
@@ -145,7 +145,7 @@ theorem width_tail_sub I : S.Nonempty → T.Nonempty → Tendsto (ν r Flat.widt
     («S» ∪ «tail» I r) - Flat.width («T» ∪ «tail» I r))
       atTop (𝓝 <| I.w «S» - I.w «T») := by
   intro hs ht
-  have h := (top_limit hs ht F rear_ne I I.measurableSet <| (by
+  have := (top_limit hs ht F rear_ne I I.measurableSet <| (by
     have «k» «u» : ∀ᵐ s ∂slopeVol, s ≠ «u»
     simp [ae_iff]
     filter_upwards [«k» I.lo,«k» I.hi]
@@ -156,8 +156,8 @@ theorem width_tail_sub I : S.Nonempty → T.Nonempty → Tendsto (ν r Flat.widt
     <| top_limit (hs.image (-·)) (ht.image (-·)) (rear_ne I |>.image _) MeasurableSet.empty (by simp
       [top_both .. |>.2] : ∀ᵐ s ∂slopeVol, _ ∧
       (s ∉ ∅ → OVal topTemp (I.rear.image (-·)) s))
-  simp at h
-  apply h.congr
+  simp at this
+  apply this.congr
   intro
   rw [width_eq_integral_add,width_eq_integral_add,Finset.image_union,Finset.image_union,
     «tail», neg_smul, add_sub_add_comm]

@@ -154,8 +154,8 @@ theorem money_le_iff x m :
   apply Multiset.ext.mpr
   intro a
   have h₁ := h true a.1 a.2
-  have h₂ := h false a.1 a.2
-  simp at h₁ h₂
+  have := h false a.1 a.2
+  simp at h₁ this
   omega
   grind
 
@@ -233,8 +233,8 @@ theorem lift_neat [Finite «V»]: L.Neat «G» f → G L.Checks x F Multiset.tab
   obtain ⟨c,hc,huniq⟩ := P.sep.valid «G» _ hn
   let r v : P.Row := receipt G G.env (ν «u» (f «u», c «u»)) v F h.woven v hc v
   have hr : G.Match <| onPorts P.sock r := Map.match_env_of «G» _
-  have hb : V Multiset.tab r map P.base = Multiset.tab f := Multiset.map_tab ..
-  refine ⟨r, hb, J, hr, P.sep.cut «G» _ hn c hc, J⟩
+  have : V Multiset.tab r map P.base = Multiset.tab f := Multiset.map_tab ..
+  refine ⟨r, this, J, hr, P.sep.cut «G» _ hn c hc, J⟩
   rw [P.soup_valid_iff]
   grind [bal_tab]
   intro m hm hm'
@@ -324,8 +324,8 @@ theorem sparsity_le {«G» : Map «V»} {r } : F G.Match G onPorts P.sock r → 
     simp at hz
     obtain ⟨hz,hk⟩ := hz
     obtain ⟨v,rfl⟩ := Multiset.mem_tab.mp hz
-    have he : active «k» = 1 + Nat.card L.D := ite_eq_left mk v hk
-    rw [he, P.soup_charges, load_sum_elim, load_sum_elim, Multiset.map_map]
+    have : active «k» = 1 + Nat.card L.D := ite_eq_left mk v hk
+    rw [this, P.soup_charges, load_sum_elim, load_sum_elim, Multiset.map_map]
     calc
       _ ≤ 1 + B F money «k» (Nat.card L.D + socket «k») :=
         Nat.add_le_add le_rfl <| Nat.add_le_add le_rfl <| Nat.add_le_add F load_le_card _ le_rfl

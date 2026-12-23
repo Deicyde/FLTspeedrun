@@ -81,13 +81,13 @@ lemma raster_cap :
   rw [raster_cap' hf, cost_base ΣK ν hf]
 
 lemma raster_sup (hg : Radial a g) : K a f ⊔ K a g = K a (f ⊔ g) := by
-  have hs : Radial a <| f ⊔ g := hf.sup hg
+  have : Radial a <| f ⊔ g := hf.sup hg
   apply Probe.eq_of_len <| sup_le
-    (raster_mono hf hs k k le_max_left ..)
-    <| raster_mono hg hs k k le_max_right ..
+    (raster_mono hf this k k le_max_left ..)
+    <| raster_mono hg this k k le_max_right ..
   apply sub_left_inj  |>.mp
   rw [← Probe.defect, raster_defect hf hg, cost_eq_sub ΣK ν hf hg,
-    map_sub, ← raster_cap' hs, ← raster_cap' hg, Probe.cap, Probe.cap, sub_sub_sub_cancel_right]
+    map_sub, ← raster_cap' this, ← raster_cap' hg, Probe.cap, Probe.cap, sub_sub_sub_cancel_right]
 
 lemma raster_inf (hg : Radial a g) : K a f ⊓ K a g = K a (f ⊓ g) := by
   have hs  := hf.inf hg
@@ -115,10 +115,10 @@ lemma layer_raise (hab : a ≤ b) :
 
 lemma layer_mono (hg : Radial b g) (h : Q r OVal r → f r ≤ g r) :
     p a f ≤ p b g := by
-  have hab := floor_le hf hg h
+  have := floor_le hf hg h
   apply le_sup_left (b := Probe.tap _).trans
-  rw [layer_raise hf hab]
-  exact Probe.focus_mono D.le <| raster_mono F hf.raise hab hg μ r hr max_le F hg.le hr <| h r
+  rw [layer_raise hf this]
+  exact Probe.focus_mono D.le <| raster_mono F hf.raise this hg μ r hr max_le F hg.le hr <| h r
     hr
 
 lemma layer_sup (hg : Radial a g) : p a f ⊔ p a g = p a (f ⊔ g) := by
@@ -176,8 +176,8 @@ lemma interp_layer {D a b m f g h t }
     k k min_le_right .. |>.trans <| min_le_right ..
   obtain ⟨r, ea, eb, em, hr⟩ :=
     (hf.near.and <| hg.near.and <| hh.near.and self_mem_nhdsWithin).exists
-  have hm := hle r hr
-  rw [ea, eb] at hm
+  have := hle r hr
+  rw [ea, eb] at this
   exact layer_const («L» := «L») .. ▸ fit F .const _ C b a μ r hr by linarith  [hf.le hr]
     μ r hr by linarith  [hg.le hr]
   -- Rationals suffice to cover the desired profile.
@@ -197,8 +197,8 @@ lemma interp_layer {D a b m f g h t }
       rw [← layer_sup hf hg]
       exact psup p₁ p₂)
     (fun d : ℚ => j' d) (hj ·) hcov hε
-  have he' : Z Asymptotic.const F U «B» ε := Asymptotic.const_nonneg.mpr hε.le
-  refine ⟨_, _, _, hp, Read.ub_refl _ |>.weaken he', Read.ub_refl _ |>.weaken he',
+  have : Z Asymptotic.const F U «B» ε := Asymptotic.const_nonneg.mpr hε.le
+  refine ⟨_, _, _, hp, Read.ub_refl _ |>.weaken this, Read.ub_refl _ |>.weaken this,
     Probe.read_ub hx .. |>.weaken J⟩
   rwa [layer_defect hh hj, Asymptotic.const_le]
 end
@@ -275,13 +275,13 @@ lemma eventual_transfer_lines (hc : Score «L» c «k») (hs : OVal s) (ht : OVa
         up a =
         K a (line a h s ⊓ line a j t) := by
   let f := (j - t / ·)
-  have he : Q b bend b «k» f = line b j B t «k»
+  have : Q b bend b «k» f = line b j B t «k»
   intro ; funext
   dsimp  [ bend, line]
   rw [sub_sub, add_div]
-  simpa only [he] using!
+  simpa only [this] using!
     eventual_transfer     (f := f) hc hs (by fun_prop)
-      ν b V he b symm ▸ radial_line ht
+      ν b V this b symm ▸ radial_line ht
 end OAI.NumberTheory.Beal.LocalModel
 
 namespace OAI.NumberTheory.Beal.LocalModel.H
@@ -366,15 +366,15 @@ lemma le : X L a f pull F up a φ ≤ K a G re d f := by
   rw [← Probe.defect_eq_zero]
   refine le_antisymm (Asymptotic.le_of_forall_le_add_const μ ε hε J) <| Probe.defect_nonneg _
     _
-  have hf' : Radial a <| re d f := hf.dilate law.pos
-  obtain ⟨g, hg, hg', hle, hc⟩ := exists_lsc Res L.μShape hf' hε
+  have : Radial a <| re d f := hf.dilate law.pos
+  obtain ⟨g, hg, hg', hle, hc⟩ := exists_lsc Res L.μShape this hε
   apply le_trans <| Probe.defect_mono  J le_rfl
-  rwa [raster_defect hg hf', zero_add, Asymptotic.const_le]
+  rwa [raster_defect hg this, zero_add, Asymptotic.const_le]
   have hd := inv_pos.mpr law.pos
   rw [← (funext k by unfold re; rw [inv_mul_cancel_left₀ law.pos.ne'] : re d G re _ g = g)]
-  have hg₂  := hg.dilate hd
-  refine X Probe.pull_mono φ W raster_mono hf hg₂ J trans
-    <| law.lsc_le hg₂ <| hg'.comp <| continuous_const.mul continuous_id'
+  have := hg.dilate hd
+  refine X Probe.pull_mono φ W raster_mono hf this J trans
+    <| law.lsc_le this <| hg'.comp <| continuous_const.mul continuous_id'
   intro r hr
   simpa  [re, mul_inv_cancel_left₀ law.pos.ne'] using hle _ <| mul_pos hd hr
 

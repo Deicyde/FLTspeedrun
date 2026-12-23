@@ -30,10 +30,10 @@ open ProbeCalculus.World
 theorem sees_encoded d (hz : W.Assigns (k s.noise n) z) :
     W.Sees G t.encoded n d z ↔ R i a Local j F s.labels a W.HasResidue G t.probe j G d a j μ «k»
         «w» (V s.reb j «C» *ᵥ n.vec i G z «k» «w») a:= by
-  have ht (f : _ → ModO K t.N) :
+  have (f : _ → ModO K t.N) :
       ∀ᶠ _k : ι in «u», V s.noise n Typed s.P.angle.mid f := .of_forall k s.noise_typed ..
   simp only [encoded, sees_finset_sup, hz, true_and, Finset.mem_univ,
-    forall_true_left, sees_read <| ht _, HasResidue]
+    forall_true_left, sees_read <| this _, HasResidue]
 
 section
 variable (hs : s.Valid g)
@@ -77,13 +77,13 @@ theorem padded_upper : s.Valid g → t.Valid n H → s.NoiseBound n L c e → g.
   intro hs ht hb hH «W» y hy
   refine sees_right.mpr mk hy.assigns J
   rw [initial, sees_sup, sees_prod, sees_sup] at hy
-  have hz := hy.2.2.assigns
-  apply sees_encoded s.level hz |>.mpr
+  have := hy.2.2.assigns
+  apply sees_encoded s.level this |>.mpr
   intro i a j ha
   have hd := level_mem hs hH a j ha
   have hp := tap_C hs hb hy.1 i a j ha |>.hasResidue_exact <| ht.ceil j hd
   simp  [mix, mulVec_add] at hp
-  apply (hasResidue_focus s.P.angle.mid_le <| hz.typed <| .of_forall k s.noise_typed n ν z
+  apply (hasResidue_focus s.P.angle.mid_le <| this.typed <| .of_forall k s.noise_typed n ν z
       (V s.reb j «C» *ᵥ n.vec i z) a).mp
   exact add_sub_cancel_left _
     (μ «k» «w» (V s.reb j «C» *ᵥ n.vec i _) a) ▸ hp.sub <| by
@@ -117,22 +117,22 @@ using the noisy estimate, less rebates (winnings net of padding). -/
 theorem dither : s.Valid g → t.Valid n H → s.NoiseBound n L c e → g.r 12000 ≤ H →
     (t.markers ⊔ s.raw L).cost + Asymptotic.const «u» F s.reward H ≤
       Asymptotic.const «u» (s.leafCost + s.markerCost + s.entropy c e + s.padding H) := by
-  let localVal := t.markers ⊔ s.raw L
+  let := t.markers ⊔ s.raw L
   have auxLemma : s.Valid g → t.Valid n H → s.NoiseBound n L c e → g.r 12000 ≤ H →
-    localVal.cost + X t.winnings n H cost ≤ X t.padded n H cost
+    this.cost + X t.winnings n H cost ≤ X t.padded n H cost
   intro hs ht hb hH
-  have hLocal : localVal.left _ ≤
+  have hLocal : this.left _ ≤
     t.initial n ⊔ (s.noiseTap n L H).right _
   refine Read.le_iff.mpr names «W» y hy sees_left.mpr mk hy.assigns J
   rw [initial, sees_sup, sees_sup, sees_prod, sees_sup, sees_right] at hy
   have hx := hy.1.2.1.1.assigns
   refine sees_sup.mpr mk hy.1.2.1.1 sees_finset_sup.mpr mk hx μ a _ sees_finset_sup.mpr mk hx μ i
       _ sees_tapMod_of F s.P.typed _ hx J
-  have hp := hb.taps hy.1.1 i a |>.mono <| le_max_right ..
-  simp  [mix, mulVec_add] at hp
+  have := hb.taps hy.1.1 i a |>.mono <| le_max_right ..
+  simp  [mix, mulVec_add] at this
   let f z := (s.B *ᵥ n.vec i z) a
   obtain ⟨hz, hz'⟩ := sees_tap.mp hy.2.2
-  exact add_sub_cancel_right _ (μ «k» «w» f _) ▸ hp.sub <| hasTapMod_of_at
+  exact add_sub_cancel_right _ (μ «k» «w» f _) ▸ this.sub <| hasTapMod_of_at
     (hz.typed <| .of_forall k s.noise_typed .. |>.mono s.P.angle.mid_le)
     F hz.zero.map _ F hz'.map _ k k by simpa using hs.depth a |>.trans hH
   refine Read.cost_decouple J _
@@ -141,11 +141,11 @@ theorem dither : s.Valid g → t.Valid n H → s.NoiseBound n L c e → g.r 1200
   rw [padded, initial, sees_sup, sees_sup, sees_prod, sees_right] at hy
   exact sees_sup.mpr ⟨hy.1.2.2, hy.2.2⟩ |>.mono <| by
     intro «W» z hz
-    have ha := hz.assigns
-    rw [sees_sup, noiseTap, sees_tap, sees_encoded _ ha] at hz
+    have := hz.assigns
+    rw [sees_sup, noiseTap, sees_tap, sees_encoded _ this] at hz
     rw [winnings, sees_pi]
     rintro ⟨i, a⟩
-    have hia := assigns_pi.mp ha (i, a)
+    have hia := assigns_pi.mp this (i, a)
     refine sees_sup.mpr ⟨sees_tap.mpr mk hia hz.1.2.map μ _ z z _,
       sees_finset_sup.mpr mk hia μ j hj J⟩
     refine (sees_read <| by simp).mpr mk hia J

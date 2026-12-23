@@ -80,10 +80,10 @@ lemma exists_dual :
     simp [F.bracket_spec hx]
     have hn : x ≠ 0
     rintro rfl; simp at hx
-    have he  :=
+    have :=
       F.bracket_spec <| by rw [norm_inv]; exact inv_le_one_of_one_le₀ V not_le.mp hx le
-    use (1, mk _ he.symm ▸ inv_ne_zero hn)
-    simp [he,hn]) hk <| X map_ne_zero_iff _ G IsLocalization.injective _
+    use (1, mk _ this.symm ▸ inv_ne_zero hn)
+    simp [this,hn]) hk <| X map_ne_zero_iff _ G IsLocalization.injective _
         P.primeCompl_le_nonZeroDivisors mpr F.param_ne
   use g.comp i, ν x hg _ |>.trans <| hf x, hgu
 
@@ -116,11 +116,11 @@ lemma jet_spec x : fst F F.jet x = x ∧ F.Fraction F F.jet x := by
     rw [F.fst_dual, F.bracket_spec h]
     exact ⟨rfl, _, F.bracket_mem x, _, F.T.one_mem, by simp, by simp⟩
   next h =>
-    have hs  :=
+    have :=
       F.bracket_spec <| by rw [norm_inv]; exact inv_le_one_of_one_le₀ V not_le.mp h le
-    rw [fst_inv, F.fst_dual, hs, inv_inv]
+    rw [fst_inv, F.fst_dual, this, inv_inv]
     have hne : F.θ _ ≠ 0
-    apply hs ▸ inv_ne_zero
+    apply this ▸ inv_ne_zero
     rintro rfl; simp at h
     refine ⟨rfl, _, F.T.one_mem, _, F.bracket_mem _, hne, J⟩
     simp_all [ TrivSqZeroExt.inv_mul_cancel]
@@ -173,11 +173,11 @@ lemma D_mul x y : ‖F.D M x y - x * F.D y - y * F.D x‖ ≤ ‖x‖ * ‖y‖ 
   simp [hx]
   by_cases hy : y = 0
   simp [hy]
-  have h : ‖snd <| F.jet M x y - F.jet x * F.jet y‖ ≤ ‖x*y‖
+  have : ‖snd <| F.jet M x y - F.jet x * F.jet y‖ ≤ ‖x*y‖
   apply F.scale_bound <| mul_ne_zero hx hy
   simp
   rw [mul_sub]
   exact sub_mem (F.scale_mem _ (F.jet_spec _).2 <| by simp)
     <| F.scale_mem _ G F.frac_mul (F.jet_spec _).2 (F.jet_spec _).2 <| by simp
-  simp at h
+  simp at this
   rwa [sub_sub, mul_comm y]

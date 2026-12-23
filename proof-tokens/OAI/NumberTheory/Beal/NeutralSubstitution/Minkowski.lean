@@ -128,10 +128,10 @@ lemma triangle (hd: B.UnitDet v) {«E»}: «E» = log v.step ∨ «E» = 0 ∧ B
     constructor
     rwa [e, h', map_neg_eq_map] : ∃ l t z , v.abv _ = v.abv D ∧
       Q x v.abv _ ≤ v.abv l → v.abv _ ≤ v.abv t → B.Contains ..)
-  have hlt := exp_pos _ |>.trans_le <| hD'.trans_eq e.symm
-  simp at hlt
-  have hp := pos_of_mul_pos_left hlt <| v.abv.nonneg _
-  have hq := pos_of_mul_pos_right hlt <| v.abv.nonneg _
+  have := exp_pos _ |>.trans_le <| hD'.trans_eq e.symm
+  simp at this
+  have hp := pos_of_mul_pos_left this <| v.abv.nonneg _
+  have hq := pos_of_mul_pos_right this <| v.abv.nonneg _
   refine ⟨_, _, z, μ h h' hs ⟨h,h'⟩ |>.elim, J,
     mk l exp_log hp |>.symm, mk t exp_log hq |>.symm, by rwa [exp_log hp, exp_log hq]⟩
   rwa [← sub_le_iff_le_add, ← exp_le_exp, exp_add, exp_log hp, exp_log hq, ← map_mul, e]
@@ -167,7 +167,7 @@ lemma minkowski (A : Set _) : A.Finite → E «C» ∀ «F» : FinPlace K → Bo
   have h0 := hE.and hc |>.mono μ v h hs v h.1 h.2
   have hl0 := h0.mono μ _ h h.1
   have ht0 := h0.mono μ _ h h.2.1
-  have hm'  := by
+  have := by
     apply hm.le <| light_away hl0 |>.hasMean.add V light_away ht0 hasMean |>.add
       <| light_away hE |>.hasMean.const_mul 2
     rintro (v|v)
@@ -198,9 +198,9 @@ lemma minkowski (A : Set _) : A.Finite → E «C» ∀ «F» : FinPlace K → Bo
   apply hbox
   simp
   exact mul_le_of_le_one_right F v.abv.nonneg _ hx |>.trans <| ha v
-  let localVal := b*localVal' - z v*M a x
-  change v.abv localVal ≤ _
-  rw [show localVal = b*C M C c  cap  M  F z v  a  b x  y by field_simp; ring, map_mul]
+  let := b*localVal' - z v*M a x
+  change v.abv this ≤ _
+  rw [show this = b*C M C c  cap  M  F z v  a  b x  y by field_simp; ring, map_mul]
   refine mul_le_of_le_one_right F v.abv.nonneg _ J |>.trans <| hb v
   rw [sub_eq_add_neg]
   refine v.isNonarchimedean .. |>.trans <| max_le J J

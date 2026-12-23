@@ -67,9 +67,9 @@ theorem Sim.trans : t.Sim «R» «u» → u.Sim «R» v → t.Sim «R» v := by
   rw [sim_iff] at h «k» ⊢
   obtain ⟨f, hf, e⟩ := h
   obtain ⟨g, hg, e'⟩ := «k»
-  let localVal := (t.idx × v.idx) × u.idx
-  let a (p : localVal) := (p.1.1, p.2)
-  let b (p : localVal) := (p.2, p.1.2)
+  let := (t.idx × v.idx) × u.idx
+  let a (p : this) := (p.1.1, p.2)
+  let b (p : this) := (p.2, p.1.2)
   refine receipt _ V V hf.pull (fun _ _ _ h => ⟨h.1.1,h.2⟩: t.lay.prod v.lay |>.prod u.lay
       |>.«Local»
     F t.lay.prod u.lay a) mul F hg.pull (fun _ _ _ h => ⟨h.2, h.1.2⟩ : t.lay.prod v.lay |>.prod
@@ -96,8 +96,8 @@ theorem Sim.comap (f : Y → «X») : t.comap f |>.Sim «R» <| u.comap f := by
 
 theorem Sim.map f : t.map f |>.Sim «R» <| u.map f := by
   obtain ⟨«k»,hk,e⟩ := h
-  have hk' := hk.map f
-  simp at hk'
+  have := hk.map f
+  simp at this
   use «k»
 end
 
@@ -108,9 +108,9 @@ theorem Sim.tmul {v «w» } : t.Sim «R» «u» → v.Sim «R» «w» → V t.tm
   rw [sim_iff] at h «k» ⊢
   obtain ⟨f,hf,e⟩ := h
   obtain ⟨g,hg,d⟩ := «k»
-  let D := t.tmul v |>.lay.prod V u.tmul «w» lay
-  refine receipt _ w V hf.pull (fun _ _ _ h => ⟨h.1.1,h.2.1⟩: D.Local F t.lay.prod u.lay ν x
-      (x.1.1,x.2.1)) mul hg.pull (fun _ _ _ h => ⟨h.1.2,h.2.2⟩: D.Local
+  let := t.tmul v |>.lay.prod V u.tmul «w» lay
+  refine receipt _ w V hf.pull (fun _ _ _ h => ⟨h.1.1,h.2.1⟩: this.Local F t.lay.prod u.lay ν x
+      (x.1.1,x.2.1)) mul hg.pull (fun _ _ _ h => ⟨h.1.2,h.2.2⟩: this.Local
         F v.lay.prod w.lay ν x (x.1.2,x.2.2)) μ x j J
   simp only [ Fintype.sum_prod_type, e, d, Finset.sum_mul_sum, Subring.coe_mul]
   grind

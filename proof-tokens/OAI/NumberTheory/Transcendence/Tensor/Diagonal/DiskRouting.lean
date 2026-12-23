@@ -109,8 +109,8 @@ theorem tour [Fintype «V»] : G.Preconn → Dart «V» → ∃ (n : ℕ) (e : F
   obtain ⟨n,hn⟩ := Nat.exists_eq_succ_of_ne_zero
     V Finset.Nonempty.card_pos F Finset.univ_nonempty_iff.mpr ⟨a⟩ ne'
   rw [Nat.succ_eq_add_one] at hn
-  let f (i : Fin <| u n) := (σ ^ i.val) a
-  refine ⟨n, ofBijective f <| Fintype.bijective_iff_surjective_and_card f |>.mpr
+  let (i : Fin <| u n) := (σ ^ i.val) a
+  refine ⟨n, ofBijective this <| Fintype.bijective_iff_surjective_and_card this |>.mpr
     ⟨by
     intro b
     obtain ⟨m, hm, h⟩ := cyc.exists_pow_eq F Finset.mem_univ a <| Finset.mem_univ b
@@ -179,12 +179,12 @@ theorem exists_routing [Finite «V»] (conn : G.Preconn)
       Q x V l.map x sum = 0 → «R» x d = c F G.flip d x - c d x ∧
         «R» x F G.flip d = c d x - c F G.flip d x
   have h := mt V mem d mpr hd
-  have h'  := ν ht by
+  have := ν ht by
     apply h
     rwa [← G.flip_flip d, fixed _ ht]
   rcases choice d with hσ|hσ
   left; intro x hx
-  simpa  [hσ.1,hσ.2,grad x hx,z,ite_eq_right h,ite_eq_right h'] using
+  simpa  [hσ.1,hσ.2,grad x hx,z,ite_eq_right h,ite_eq_right this] using
     And.intro W delta x hx d <| delta x hx <| G.flip d
   right; grind
   have flow x (hx ) : G.Flow l <| «R» x
@@ -287,9 +287,9 @@ theorem contraction [Finite «V»] [Fintype I] {«G» : Map «V»} {«k» } (hg 
   intro i
   apply nod i |>.map_on
   intro d hd e he' eq
-  have de := mem .. |>.mp hd
-  have same := (P he <| arc i d de).unique
-    ⟨de,src ..,rfl⟩
+  have := mem .. |>.mp hd
+  have same := (P he <| arc i d this).unique
+    ⟨this,src ..,rfl⟩
     <| receipt (mem .. |>.mp he') Res src eq.symm
   exact Prod.ext F Subtype.ext G congrArg Prod.fst same <| congrArg (·.2) same
   intro i j
@@ -387,17 +387,17 @@ theorem colors_count i a b : i ≠ a → i ≠ b → a ≠ b → Fintype.card (I
       27 * ∑ c : I → Fin 3, if c i = 0 ∧ c a = 1 ∧ c b = 2 then 1 else 0 := by
   intro ia ib ab
   let success (c : I → Fin 3) := c i = 0 ∧ c a = 1 ∧ c b = 2
-  let force (c : I → Fin 3) j :=
+  let (c : I → Fin 3) j :=
     if j = i then 0 else if j = a then 1 else if j = b then 2 else c j
-  have forced c : success <| force c
-  simp [success,force,ia.symm,ib.symm,ab.symm]
+  have forced c : success <| this c
+  simp [success,this,ia.symm,ib.symm,ab.symm]
   let f c : _ × Subtype success :=
     ((c i,c a,c b),mk _ forced c)
   simpa [Fintype.card_subtype] using Fintype.card_le_of_injective f <| by
     intro c d h
     simp [f] at h
     funext j
-    have e := congrFun h.2 j
+    have := congrFun h.2 j
     grind
 
 theorem slots_many i : Q l l.Nodup → i ∉ l →
@@ -407,7 +407,7 @@ theorem slots_many i : Q l l.Nodup → i ∉ l →
   | [_], _, _ => by simp
   | a :: b :: l, nod, hi => by
     simp at nod hi
-    have prev := slots_many i l nod.2.2 hi.2.2
+    have := slots_many i l nod.2.2 hi.2.2
     simp only [List.length_cons, slots, sum_add_distrib]
     linarith [colors_count i a b hi.1 hi.2.1 nod.1.1]
 end

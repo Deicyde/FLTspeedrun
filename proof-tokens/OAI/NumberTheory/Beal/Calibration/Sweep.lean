@@ -38,7 +38,7 @@ theorem sweepUpper K [Field K] [NumberField K] [IsGalois ℚ K]
   intro D
   apply s.P.angle.leaf_len_le D |>.trans
   linarith [s.P.angle.pos]
-  have hw := Tags.dither hs G tags_valid r hs (noiseBound L.series hs hp _ F g.r 510001 (by
+  have := Tags.dither hs G tags_valid r hs (noiseBound L.series hs hp _ F g.r 510001 (by
     rates) (by rates) (by rates) hent) le_rfl
   rwa [← Asymptotic.const_le , map_add, L.const_testPrice, test, Test.read_add, (by
     simp  [Packet.taps, Packet.tap, Test.read_sum]

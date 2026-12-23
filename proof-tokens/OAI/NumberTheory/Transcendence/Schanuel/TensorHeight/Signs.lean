@@ -35,8 +35,8 @@ theorem tintMask [DecidableEq «X»] (f : I → «X» → ℂ)
         S i ‖z i + e * f i x‖ ^ 2 ≤ S i ‖z i‖ ^ 2 + S i ‖f i x‖ ^ 2
     by_contra! bad
     have p := bad 1 <| Or.inl rfl
-    have m := bad _ <| Or.inr rfl
-    simp  [Int.cast_one, one_mul, Int.cast_neg, neg_mul, ← sub_eq_add_neg] at p m
+    have := bad _ <| Or.inr rfl
+    simp  [Int.cast_one, one_mul, Int.cast_neg, neg_mul, ← sub_eq_add_neg] at p this
     have a := Finset.sum_congr (s₁ := Finset.univ) rfl
       μ i _ parallelogram_law_with_norm ℂ F z i <| f i x
     rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_add_distrib] at a
@@ -191,7 +191,7 @@ theorem mask_pow {m } (hm : L.Pure m) n :
   let gate s z : ℤ := if i.val s = g z s then 1 else 0
   refine ⟨Finset.univ, 1, gate, J, ν z J⟩
   intro s x y e
-  have hxy : g .. = g .. := Finset.prod_congr rfl μ j _ hf s _ _ <| e j
+  have : g .. = g .. := Finset.prod_congr rfl μ j _ hf s _ _ <| e j
   grind
   simp  [gate, Fintype.prod_boole, one_mul]
   exact if_congr F Subtype.ext_iff.trans funext_iff rfl rfl
@@ -244,9 +244,9 @@ theorem benign_power {m }
   have act i y x : f i x * D a (x, y) = d a.1 a.2 x * g a.1 (i, y) x
   grind
   simp_rw [act]
-  have cost := h a.1 a.2 |>.2
-  simp  [Fintype.sum_prod_type] at cost
-  apply cost.trans
+  have := h a.1 a.2 |>.2
+  simp  [Fintype.sum_prod_type] at this
+  apply this.trans
   rw [Finset.mul_sum]
   refine Finset.sum_le_sum μ i _ (Finset.sum_le_sum μ y _ show S x ‖g ..‖ ^ 2 ≤ S x ‖f i x‖ ^ 2 from
       Finset.sum_le_sum μ x _ J).trans <| by simp

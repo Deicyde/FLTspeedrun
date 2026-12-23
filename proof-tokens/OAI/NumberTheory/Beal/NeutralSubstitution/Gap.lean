@@ -72,19 +72,19 @@ lemma RealizesRow.of_flag {«F»} hk (σ: Gal(K/ℚ)): (Q i W.HasTapMod c (t + i
       (ν i D.scale .. |>.window_up ..) ν i ScaledModel.RealizesProfile.up_of_exact G tapped_conj σ
       F hy i _
   intro j ω
-  have e (z : ℤ) : σ • T z F 𝓞 K = z
+  have (z : ℤ) : σ • T z F 𝓞 K = z
   apply RingOfIntegers.ext
   change σ z = _; simp
-  simp [ e]
+  simp [ this]
   ring!
   intro i hai r hr
   rw [D.scale .. |>.up_of_mem _ _ hr]
   apply le_trans _ <| mul_le_mul_of_nonneg_right Res le_max_right
       <| D.scale .. |>.pos.le.trans hr.1
-  have hlog := mul_le_mul_of_nonneg_left w V log_le_iff_le_exp F v.abv.pos hai mpr ha i hk.le
-  simp  [flagBox, flagRate] at hlog
+  have := mul_le_mul_of_nonneg_left w V log_le_iff_le_exp F v.abv.pos hai mpr ha i hk.le
+  simp  [flagBox, flagRate] at this
   have hw := div_nonneg F.w_nonneg zero_le_two
-  split_ifs at hlog ⊢
+  split_ifs at this ⊢
   linarith [mul_le_mul_of_nonneg_right (show κ * D.lo ≤ r from hr.1) hw]
   linarith [mul_le_mul_of_nonneg_right (show r ≤ κ * D.hi from hr.2.le) hw]
 
@@ -105,14 +105,14 @@ lemma realizesProfile_of_basis (hk : κ = 0) (b : Module.Basis F Fin 2 K _)
     _ = S l S i a i * (b i l * y l j ω) := by
       apply Finset.sum_congr rfl
       intro l _
-      have ha : S i a i * b i l = (Pi.single «k» 1 : Row K) l
+      have : S i a i * b i l = (Pi.single «k» 1 : Row K) l
       simpa using congrFun F b.sum_repr _ l
       grind [Finset.sum_mul]
     _ = _ := by
       rw [Finset.sum_comm]
       apply Finset.sum_congr rfl
       intro i _
-      have hd : T V clearRow F b i d K ≠ 0
+      have : T V clearRow F b i d K ≠ 0
       exact_mod_cast V clearRow F b i ne
       rw [clear_eq, ← Finset.mul_sum]
       field_simp
@@ -132,11 +132,11 @@ lemma two_layer hk (hu : v.abv F discr K = 1)
         (frob v • τ⁻¹ • x) :=
   by
   intro hx hb
-  have ha0  := ha ▸ cooling_pos hδ
-  have ht0 := mul_nonneg ha0.le ht
+  have := ha ▸ cooling_pos hδ
+  have ht0 := mul_nonneg this.le ht
   have hlow := mul_pos hk <| mul_pos zero_lt_two <| prime_log_pos v.resPrime
   apply JetAPI.feeds_frob hk hu (D.scale .. |>.window_lid ..) ht0 G mul_le_mul_of_nonneg_left F
-      le_add_of_nonneg_right hδ.le ha0.le _ _ hx hb
+      le_add_of_nonneg_right hδ.le this.le _ _ hx hb
   intro r hr
   by_cases h : r ∈ D.scale κ hk
   rw [P P Band.lid_of_mem h, max_eq_right <| add_nonneg ht0 <| div_nonneg hlow.le hr.le,
@@ -145,12 +145,12 @@ lemma two_layer hk (hu : v.abv F discr K = 1)
       trans hlow.le
   intro r hr
   by_cases h : v.resPrime.val * r ∈ D.scale κ hk
-  have hm := Band.mem_scale .. |>.mp h
+  have := Band.mem_scale .. |>.mp h
   rw [P P Band.lid_of_mem h, P Band.up_of_mem _ <| by
     rw [Band.mem_scale, ← Band.mul_mem_scale ..]
     exact denominators_band hp <| by rwa [← mul_div_assoc], mul_add]
   refine max_le_max ht0 <| add_le_add le_rfl J
-  simpa  [ha] using le_trans (by field_simp; rfl) <| cooling_budget hδ hp hm
+  simpa  [ha] using le_trans (by field_simp; rfl) <| cooling_budget hδ hp this
   simpa [P P Band.lid_of_notMem h] using ht0.trans <| I.scale .. |>.window_up .. |>.le hr
 
 lemma RealizesRow.of_loose [L.WindowLaws]
@@ -174,10 +174,10 @@ lemma RealizesRow.of_loose [L.WindowLaws]
   apply RingOfIntegers.ext
   change σ Res s.L = _
   simp_all [s.slot_eq, τ]
-  have hgot := two_layer hk hu hp hδ ht ha F hx τ
+  have := two_layer hk hu hp hδ ht ha F hx τ
     <| World.hasTapMod_pointwise_sum μ i _ hy i |>.mul_left _
-  rw [← mul_smul, (by simp [τ] : frob v * τ⁻¹ = σ)] at hgot
-  exact hgot.congr <| .of_forall ν j by
+  rw [← mul_smul, (by simp [τ] : frob v * τ⁻¹ = σ)] at this
+  exact this.congr <| .of_forall ν j by
     apply funext
     simp [x, el]
   exact ScaledModel.RealizesProfile.up_of_exact G tapped_conj σ F hy i _
@@ -185,11 +185,11 @@ lemma RealizesRow.of_loose [L.WindowLaws]
   simp [x, heq]
   ring!
   rintro (_ | i) hi r hr
-  have hr0 := D.scale .. |>.pos.trans_le hr.1
+  have := D.scale .. |>.pos.trans_le hr.1
   dsimp [g]
   rw [P P Band.lid_of_mem hr]
-  apply le_trans _ <| mul_le_mul_of_nonneg_right Res le_max_right hr0.le
-  rw [add_mul, div_mul_cancel₀ _ hr0.ne']
+  apply le_trans _ <| mul_le_mul_of_nonneg_right Res le_max_right this.le
+  rw [add_mul, div_mul_cancel₀ _ this.ne']
   exact add_le_add le_rfl <| mul_le_mul_of_nonneg_left
     F V log_le_iff_le_exp F v.abv.pos hi mpr hb hk.le
   simp  [ P Band.up_of_mem _ hr]
@@ -273,7 +273,7 @@ lemma increment [Profiles] [IsGalois ℚ K] [JetAPI K]
   use N, fun {v} hu hv {ι} _ {D} hc «T» hw => J
   let localVal := c.J.mass * t
   let «cap» := localVal * Module.finrank ℚ K * log v.resPrime.val
-  have lo : «cap» ≤ P.C.cost _ := (by
+  have : «cap» ≤ P.C.cost _ := (by
     obtain ⟨κ, hk, low⟩ : ∃ κ > 0, Q i t * V D i hi ≤ κ * log v.resPrime.val
     obtain ⟨«M», hM⟩ := (Set.finite_range ν i t * V D i hi / log v.resPrime.val).bddAbove
     use max 1 «M»,lt_max_of_lt_left zero_lt_one,ν i w V div_le_iff₀ F prime_log_pos _ mp V hM F
@@ -381,10 +381,10 @@ lemma plain: v ∉ «S» → (Q i v.resPrime ∉ denominators s.band F a.D i) �
   intro
   rw [Test.read_add, Test.read_add]
   refine sup_le_sup le_rfl <| Read.le_iff.mpr names «W» x hx J
-  have hy := sees_taps Y hx.assigns 0 |>.mp hx
-  simp only [sub_zero] at hy
+  have := sees_taps Y hx.assigns 0 |>.mp hx
+  simp only [sub_zero] at this
   exact sees_star Y a hd hk hx.assigns |>.mpr fun i «k» j σ =>
-    RealizesRow.of_taps σ F hy j <| .inr <| a.admits .. |>.fin v |>.integral hv <| hi i
+    RealizesRow.of_taps σ F this j <| .inr <| a.admits .. |>.fin v |>.integral hv <| hi i
 
 lemma cooled [IsGalois ℚ K] [JetAPI K] (hv : v ∉ «S») (ht : Q j Z Y.t j) (hT : T.Pure)
     {δ r } : OVal δ → r ∈ Set.Icc 0 1 → (Q i v.resPrime ∈ denominators s.band F a.D i →
@@ -399,9 +399,9 @@ lemma cooled [IsGalois ℚ K] [JetAPI K] (hv : v ∉ «S») (ht : Q j Z Y.t j) (
     simp
     use hT, Y.only_taps 0 |>.pure
   refine P.W_transfer v hk |>.cost_le ν L Read.le_iff.mpr names «W» x hx J
-  have h := hx
-  simp at h
-  obtain ⟨h₁, h₂⟩ := h
+  have := hx
+  simp at this
+  obtain ⟨h₁, h₂⟩ := this
   rw [map_add, Test.read_add]
   refine World.sees_sup.mpr mk h₁ J
   simp only [Signals.star, map_sum,  Test.scale_run]
@@ -470,7 +470,7 @@ lemma gap «T» (ht : Q j Z Y.t j) {ε } : OVal ε → E «R» Q p «R» ≤ log
   obtain ⟨R', hy⟩ := hy _ <| half_pos hε
   use max «R» R'
   intro p hp m a «T»
-  have h₂ := hy p G le_trans Res le_max_right hp a <| «T»+x
+  have := hy p G le_trans Res le_max_right hp a <| «T»+x
   grind
   intro hε
   obtain ⟨«R», hR⟩ := auxLemma ht ε hε

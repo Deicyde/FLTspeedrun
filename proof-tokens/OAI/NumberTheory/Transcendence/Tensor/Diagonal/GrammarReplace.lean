@@ -151,11 +151,11 @@ theorem id_injective :
     Injective (d · |>.layout.id) := by
   rw [← tab_present] at hv
   obtain ⟨«G»,hm⟩ := hv.exists_match rfl
-  have hinj := L.guarantee hv hm |>.1
+  have := L.guarantee hv hm |>.1
   intro i j he
   obtain ⟨«u»,hu⟩ := d i |>.layout.leader
   obtain ⟨v,hv⟩ := d j |>.layout.leader
-  exact congrArg Sigma.fst (hinj <| hu.trans he |>.trans hv.symm : T Res .«mk» w Vert windows d
+  exact congrArg Sigma.fst (this <| hu.trans he |>.trans hv.symm : T Res .«mk» w Vert windows d
       = .«mk»
     ..)
 
@@ -401,9 +401,9 @@ theorem sound {«V»} [Finite «V»] (hne: Nonempty «V») («G»: Map «V») (g
     Injective G onPorts C.sock g ∧ G.Panel (C.terminal ∘ g) :=
   by
   intro hm hr
-  have hb := bal_tab.mpr mk _ hm
-  obtain ⟨p,hp⟩ : E p C.after p = Multiset.tab g := mk _ C.after_pack hb
-  obtain ⟨x,hv,_⟩ := Knit.existsUnique_valid (C.bal_after p |>.mp <| hp.symm ▸ hb) (by rwa [←
+  have := bal_tab.mpr mk _ hm
+  obtain ⟨p,hp⟩ : E p C.after p = Multiset.tab g := mk _ C.after_pack this
+  obtain ⟨x,hv,_⟩ := Knit.existsUnique_valid (C.bal_after p |>.mp <| hp.symm ▸ this) (by rwa [←
     C.roots_after p, hp]) <| by
     obtain ⟨v⟩ := hne
     obtain ⟨t,ht,_⟩ := Multiset.mem_bind.mp (hp.symm ▸ Multiset.mem_tab.mpr ⟨_,rfl⟩ : g v ∈ C.after
@@ -441,13 +441,13 @@ def output : Deck b «E» where
 
 theorem valid_after p :
     C.output.Valid x F C.after p ↔ L.Valid x F C.before p := by
-  have he : C.output.Exposes x F C.after p ↔ L.Exposes x F C.before p
+  have : C.output.Exposes x F C.after p ↔ L.Exposes x F C.before p
   erw [before, flat, Multiset.bind_map, Knit.exposes_bind, Knit.exposes_bind]
   refine forall_congr' ν t forall_congr' k J
   erw [Knit.exposes_tab]
   exact C.alt .. |>.exposes _
-  use ν h ⟨C.bal_after p |>.mp h.1,C.roots_after p |>.symm.trans h.2,he.mp h.3⟩,ν h ⟨C.bal_after p
-      |>.mpr h.1,C.roots_after p |>.trans h.2,he.mpr h.3⟩
+  use ν h ⟨C.bal_after p |>.mp h.1,C.roots_after p |>.symm.trans h.2,this.mp h.3⟩,ν h ⟨C.bal_after p
+      |>.mpr h.1,C.roots_after p |>.trans h.2,this.mpr h.3⟩
 
 /-- Send a new configuration to the old. -/
 def back («u» : C.output.Cfg x) : L.Cfg x :=

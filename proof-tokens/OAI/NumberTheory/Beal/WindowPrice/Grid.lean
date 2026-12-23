@@ -78,23 +78,23 @@ theorem exists_match t : t.Literal → ∃ (D : Type) (_ : Fintype D) («P» :
     rw [Fintype.sum_sum_type, map_add, ← hP.fee, ← hQ.fee]
     rfl
     intro v κ L g d
-    have e : R.windows .. = P.windows .. + Q.windows g d := Fintype.sum_sum_type _
-    rw [map_add, map_add, Test.read_add, hP.read, hQ.read, e, Test.read_add,
+    have : R.windows .. = P.windows .. + Q.windows g d := Fintype.sum_sum_type _
+    rw [map_add, map_add, Test.read_add, hP.read, hQ.read, this, Test.read_add,
       show R.tap _ = _ + _ from rfl, map_add, TapList.read_add]
     exact sup_sup_sup_comm ..
 
 omit [Finite «X»] [Nonempty «X»] [NumberField K] in
 theorem solo_scale_one : P.scale 1 1 one_pos = «P» := by
-  have tx (t : TapList «X») : t.scale 1 = t
+  have (t : TapList «X») : t.scale 1 = t
   induction t using TapList.induct <;> simp_all
-  simp [scale, tx]
+  simp [scale, this]
 
 omit [Finite «X»] [Nonempty «X»] [NumberField K] in
 theorem solo_scale_comm g h d hd :
     (P.scale h 1 one_pos).scale g d hd = (P.scale g d hd).scale h 1 one_pos := by
-  have tx (t : TapList «X») : (t.scale h).scale g = (t.scale g).scale h
+  have (t : TapList «X») : (t.scale h).scale g = (t.scale g).scale h
   induction t using TapList.induct <;> simp_all [mul_left_comm]
-  simp [scale, tx, mul_left_comm]
+  simp [scale, this, mul_left_comm]
 
 omit [Finite «X»] [Nonempty «X»] [NumberField K] in
 theorem solo_scale_empty (he : D → False) g d hd :
@@ -116,11 +116,11 @@ namespace Match
 variable {«P» t} (h : P.Match t)
 include h
 lemma scaled g : (P.scale g 1 one_pos).cost L 0 = L.testPrice.cost F t.scale g := by
-  have e : t.discount 0 = t
+  have : t.discount 0 = t
   clear h
   induction t using Test.induct <;> simp_all
   have hm := h.read L g 0
-  rw [e] at hm
+  rw [this] at hm
   simp [solo_cost, ScaledModel.testPrice, hm, solo_read, windows]
 
 lemma cost₀ : P.cost L 0 = L.testPrice.cost t := by
@@ -261,12 +261,12 @@ lemma Match.limit_gridFee [Nonempty «X»] {t } (hm : P.Match t) :
   intro i _
   let localVal := P.base i
   let q := ratio <| localVal
-  let localVal' := 1-q
+  let := 1-q
   exact show X Cmd.win _ localVal «fee» =
-      P.weight i * B F psi q V P.win i rms / localVal'⁻¹ by
+      P.weight i * B F psi q V P.win i rms / this⁻¹ by
         simp  [ (by
     rw [Band.width, sub_div, show q = _ / _ from rfl,
-      div_right_comm _, div_self localVal.pos.ne'] : localVal.width = localVal' / localVal.lo),
+      div_right_comm _, div_self localVal.pos.ne'] : localVal.width = this / localVal.lo),
         weight, q, ratio]; ring ▸ tendsto_const_nhds.div (by
     simp  [Fin.sum_univ_eq_sum_range _]
     exact (hasSum_geometric_of_lt_one V ratio_pos _ le

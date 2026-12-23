@@ -44,8 +44,8 @@ theorem trial_bounds (L : LocalModel «B» p) {«P» } (e : L.toPriceAt = «P»)
     <| L.av_le_one <| hc x
   have lo := ask_seed L I a.emb h b one_pos
   rw [eq, ← map_add, ← zero_add <| up h, cap_ask_eq L I 0 h one_pos, Asymptotic.const_le] at lo
-  have hi := cost_request_le L I localVal h one_pos
-  rw [eq, Asymptotic.const_le] at hi
+  have := cost_request_le L I localVal h one_pos
+  rw [eq, Asymptotic.const_le] at this
   use sub_le_iff_le_add.mpr lo
 
 section
@@ -63,13 +63,13 @@ theorem cold_bounds I h :
       Q j a j ≤ (colder «Q» v j).pot I h 1 := by
   let «T» (n : ℕ) := sensor A I n h |>.trial
   let «w» (n : ℕ) := extend F Seed n (1 : Unit → Unit → ℝ) 0
-  have lim := tendsto_const_nhds (x := L.pot I h 1).sub <| (tends_seed_loss p h (s :=
+  have := tendsto_const_nhds (x := L.pot I h 1).sub <| (tends_seed_loss p h (s :=
       Function.const _ 1)
     Q.tendsto_b_real one_pos
     <| by simpa using Q.tendsto_b_real.eventually <| eventually_ge_atTop 1).add <| Q.loss_cold hv v
       «T» «w»
-  rw [add_zero, sub_zero] at lim
-  refine receipt _ lim ν j J
+  rw [add_zero, sub_zero] at this
+  refine receipt _ this ν j J
   rw [← sub_sub]
   apply le_trans _ (trial_bounds _ Res Q.coldLab_price
     F S.generic_lab _ I F Q.b j h).2
@@ -82,15 +82,15 @@ its complement by the total cold potential. -/
 theorem compare {v'' t' } (ht' : OVal t')
     (z' : S.Ω v'' t') {p'} (L' : LocalModel S.B p') (e' : L'.toPriceAt = S.lab z')
     I h : L.pot I h 1 ≤ L'.pot I h 1 := by
-  have hlim := tendsto_const_nhds (x := boseCost h 1).sub <| tends_pot L' h one_pos
-  simp at hlim
-  refine sub_nonpos.mp <| ge_of_tendsto hlim J
+  have := tendsto_const_nhds (x := boseCost h 1).sub <| tends_pot L' h one_pos
+  simp at this
+  refine sub_nonpos.mp <| ge_of_tendsto this J
   filter_upwards [eventually_split I] with D hD
   obtain ⟨«J»,K,«E»,h₁,h₂⟩ := hD
   obtain ⟨a,ta,ha⟩ := cold_bounds «Q» v hv ht z L e I h
   obtain ⟨b,tb,hb⟩ := cold_bounds «Q» v hv ht' z' L' e' «J» h
   obtain ⟨c,tc,hc⟩ := cold_bounds «Q» v hv ht' z' L' e' K h
-  have ub := le_of_tendsto' w tb.add ta.add tc  ν j by
+  have := le_of_tendsto' w tb.add ta.add tc  ν j by
     apply X add_le_add F hb j G add_le_add F ha j F hc j trans
     simpa [← P angular_pot one_pos h₂, ← P angular_pot one_pos h₁] using P pot_le _ one_pos
   linarith [angular_pot L' h one_pos h₁, angular_pot L' h one_pos h₂]

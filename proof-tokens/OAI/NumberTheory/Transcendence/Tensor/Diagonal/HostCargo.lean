@@ -123,7 +123,7 @@ theorem total_at_cut {i} (hc : Cut i F a i <| a <| prev i) :
   split at hj
   omega
   next hi =>
-    have hp : V prev i val = i.val - 1 := ite_eq_right hi
+    have : V prev i val = i.val - 1 := ite_eq_right hi
     exact hc.resolve_left hi (Letter.addr_middle (ha <| show V prev i val ≤ i.val by omega)
       (ha <| show i.val ≤ j.val by omega) e).symm
 
@@ -162,9 +162,9 @@ theorem steps_iff (z : Block ..) :
     rfl
     next hn =>
       have hi : i.val ≠ 0 := (hn <| Or.inl ·)
-      let localVal := prev i
-      have hp : localVal.val = i.val - 1 := ite_eq_right hi
-      rw [ih _ <| show localVal.val < i.val by omega]
+      let := prev i
+      have hp : this.val = i.val - 1 := ite_eq_right hi
+      rw [ih _ <| show this.val < i.val by omega]
   use e
   subst z
   intro d
@@ -201,10 +201,10 @@ abbrev certCodec s : Codec <| Cert s :=
 def bundle : V sortNet s Trace → AccBlock s → Block F ch s F Bundle s :=
   names t z i (sortNet s |>.last t i, z i)
 def Check (p : s.pid) (x : CargoBlock s) (v : Dir s → Cert s)  :=
-  let y := bundle (v none).1 (v none).2.1
+  let := bundle (v none).1 (v none).2.1
   V sortNet s Check p x (v · |>.1) ∧
-  V shiftNet s Check p y (ν d (v d).2.2) ∧
-  Q i Step W slot s _ (p, i) F y i <| shiftNet s |>.last (v none).2.2 i
+  V shiftNet s Check p this (ν d (v d).2.2) ∧
+  Q i Step W slot s _ (p, i) F this i <| shiftNet s |>.last (v none).2.2 i
 variable (x : s.pid → CargoBlock s)
 def sorted := sortNet s |>.output <| flatten s _ x
 def totals := flatten .. |>.symm <| running <| sorted x
@@ -351,11 +351,11 @@ theorem test {x : σ → CargoBlock s} {v : σ → Dir s → Cert s} : s.pidCode
     F x a <| v a :=
   by
   intro hp hx hv
-  have hy  :=
+  have :=
     easy_pi_iff.mpr ν i (hv none |>.fst.apply <| Fin.last _).apply i |>.prod
         <| hv none |>.snd.fst.apply i
-  have hstep i := test_step hp F hy.apply i F (hv none |>.snd.snd.apply <| Fin.last _).apply i i
+  have hstep i := test_step hp F this.apply i F (hv none |>.snd.snd.apply <| Fin.last _).apply i i
   apply (sortNet s |>.test
     (sorter_quick hp k k test_letter_le) hx (hv · |>.fst) |>.and <| shiftNet s |>.test
-    G shift_quick hp F bundleCodec s hy (hv · |>.snd.snd) |>.and <| test_all_fin hstep).mono
+    G shift_quick hp F bundleCodec s this (hv · |>.snd.snd) |>.and <| test_all_fin hstep).mono
   diag_bound s [sort_depth s, sh_depth s, fast_letter s «w» |>.len_le, fast_bundle s «w» |>.len_le]

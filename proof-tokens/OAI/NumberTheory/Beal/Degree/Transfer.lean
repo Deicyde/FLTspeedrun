@@ -155,13 +155,13 @@ theorem Good.perturb [Costs] [NeZero n] {d ε t}: C.Good s ε n d → Z t → V 
   rw [← mul_le_mul_iff_right₀ pn, mul_add, Finset.mul_sum]
   simp_rw [logeq]
   rw [← WithBot.coe_le_coe, WithBot.coe_add]
-  let localVal := C.stage n
+  let := C.stage n
   apply le_trans _ <| (by
     rw [← C.ord_copies]
-    apply localVal |>.val_le_ord _ F C.stage_gen n <| C.copies_sep n
+    apply this |>.val_le_ord _ F C.stage_gen n <| C.copies_sep n
     exact μ j m C.gen_raw n j id (Leg.gen_power <| C.input_int ht j ·) |>.mem _ :
-        localVal.val W block t d localVal' ≤ ↑ M n V C.body F C.raw t ord)
-  exact P localVal.val_scale a na be ▸ add_le_add h le_rfl
+        this.val W block t d localVal' ≤ ↑ M n V C.body F C.raw t ord)
+  exact P this.val_scale a na be ▸ add_le_add h le_rfl
 end Scene
 end
 
@@ -209,10 +209,10 @@ theorem load_net «M» (z : I → «X» → L.K)
   intro «k»
   simp only [smul_pow]
   rw [Finset.prod_smul, smul_smul]
-  have h : L.av (L.scl <| net s g j «k») = L.av (L.scl (-g j «k») * ∏ i, L.scl G s i j ^ «k» i)
+  have : L.av (L.scl <| net s g j «k») = L.av (L.scl (-g j «k») * ∏ i, L.scl G s i j ^ «k» i)
   simp [net, sub_eq_add_neg,  ← Finset.sum_neg_distrib, exp_add, exp_sum,
     ← exp_nat_mul]
-  use L.shrink h.ge, L.shrink h.le
+  use L.shrink this.ge, L.shrink this.le
 end
 
 theorem tap_pi L {Y : I → Type} [Fintype I] [Q i Finite <| Y i] d :
@@ -380,9 +380,9 @@ theorem Good.gain {q ε a t } (h : C.Good s ε n d) (hq : OVal q) {«S» } (hs :
     simpa  using exp_pos _ |>.le⟩ h
     ν «w» Near.val_bound «w».2 hq «M» load hm d
   simp_rw [auxLemma] at b
-  have pn : OVal T n ℝ := Nat.cast_pos.mpr <| NeZero.pos _
-  rw [← mul_le_mul_iff_right₀ pn, mul_add, Finset.mul_sum]
-  simpa only [mul_sub .., loss, mul_div_cancel₀ _ pn.ne'] using b
+  have : OVal T n ℝ := Nat.cast_pos.mpr <| NeZero.pos _
+  rw [← mul_le_mul_iff_right₀ this, mul_add, Finset.mul_sum]
+  simpa only [mul_sub .., loss, mul_div_cancel₀ _ this.ne'] using b
 end Scene
 end OAI.NumberTheory.Beal.Degree
 end
@@ -406,9 +406,9 @@ theorem latch {z y } (hz : Integral z) (hy : Integral y)
     have h := Leg.closed_power L «w» |>.add hc
     exact h.add_le F h.power_le W Submodule.sub_mem _ F P Leg.le_add_right he W Leg.le_add_left
         _ _ F Leg.mem_power hw <| Leg.le_add_right ..
-  have hi : Integral <| y-z := ν x L.int.sub_mem F hy x <| hz x
+  have : Integral <| y-z := ν x L.int.sub_mem F hy x <| hz x
   apply le_antisymm <| le hz
-  simpa using le hi
+  simpa using le this
 
 /-- Transfer from model `y` to target `z`. The translate `y-z` must be
 realized up to high precision by a permutation of `y` (depending on `z`).
@@ -441,7 +441,7 @@ theorem transfer [Costs] [Nonempty «X»] [Nonempty Y]
     up_add, ← shift_tap, comap_shift, add_right_comm, ← add_shift, eq, add_shift,
     add_right_comm]
   let t := min C d h 0
-  have slide := Costs.cost_slide F A.prod «B»
+  have := Costs.cost_slide F A.prod «B»
     w (Slide.refl r |>.shift 0 <| up <| t+t).add .refl _
     (show 1/2 ∈ Set.Icc 0 1 by norm_num)
     F sep' _ F sep' _ <| sep' _
@@ -449,7 +449,7 @@ theorem transfer [Costs] [Nonempty «X»] [Nonempty Y]
     affine t <| min_le_left .., affine _ <| add_le_of_nonpos_of_le Res min_le_right
       <| min_le_left .., (by
     simpa  [up_add] using Costs.drift_mix A 1 1 .. : A.drift F up B t t = A.drift _ + A.drift _)]
-      at slide
+      at this
   linarith
   rw [Leg.series_zero_pen hz]
   let mix := y ∘ snd - z ∘ fst
@@ -462,13 +462,13 @@ theorem transfer [Costs] [Nonempty «X»] [Nonempty Y]
     add_assoc, add_assoc, ← Leg.tap_atSite, ← Leg.atSite_add, ← Leg.atSite_add,
     latch iz iy F Leg.closed_tap _ mk iy k k congrArg y]
   let e := Equiv.prodCongrRight (σ <| z ·)
-  let A' := A.prod <| .atom «S» Y
+  let := A.prod <| .atom «S» Y
   rw [← P Costs.cost_prod (hc.add_right _ |>.add_right _) <| sep_tap _ |>.add_right _,
     ← Costs.cost_iso (by
     rintro I ⟨⟩ ⟨⟩
     simp  [ e, Equiv.prodCongrRight_apply]
     exact and_congr_right ν h imp_congr_right ν hl by rw
-        [ht.mono hl h,EmbeddingLike.apply_eq_iff_eq]: A'.IsIso A' e)
+        [ht.mono hl h,EmbeddingLike.apply_eq_iff_eq]: this.IsIso this e)
         <| hc.add_right _ |>.add_right _ |>.prod <| sep_tap _ |>.add_right _]
   apply P FrameLE.cost (sep hr <| sep_tap _ |>.add_right _) <|
       (hc.add_right _ |>.add_right _ |>.prod

@@ -79,7 +79,7 @@ lemma integrable s : Integrable F support s «μ» := by
     exact integ x |>.sup ih
 
 lemma width_triangle a b c : width {a, b, c} = perim3 a b c := by
-  have auxLemma (a b c : ℝ) :
+  have (a b c : ℝ) :
     max a G max b c + max (-a) (max (-b) <| -c) =
       (|a-b|+|b-c|+|c-a|) / 2
   grind
@@ -87,19 +87,19 @@ lemma width_triangle a b c : width {a, b, c} = perim3 a b c := by
   have eq g : support s g + support s (-g) =
       (|⟪a-b, g⟫| + |⟪b-c, g⟫| + |⟪c-a, g⟫|) / 2
   simp [s, ins _,
-    support_one, inner_sub_left, auxLemma]
+    support_one, inner_sub_left, this]
   have hμ : MeasurePreserving (-·) «μ» «μ»
   constructor
   fun_prop
   exact stdGaussian_map <| LinearIsometryEquiv.neg ℝ
-  have hi := integrable s |>.aestronglyMeasurable
-  have hn : Integrable (ν g support ..) «μ» := hμ.integrable_comp hi |>.mpr <| integrable s
+  have := integrable s |>.aestronglyMeasurable
+  have hn : Integrable (ν g support ..) «μ» := hμ.integrable_comp this |>.mpr <| integrable s
   have heq := integral_congr_ae («μ» := «μ») <| .of_forall eq
-  have hab : Integrable (ν g |⟪a-b, g⟫| + |⟪b-c, g⟫|) «μ» := integ _ |>.abs.add V integ _ abs
+  have : Integrable (ν g |⟪a-b, g⟫| + |⟪b-c, g⟫|) «μ» := integ _ |>.abs.add V integ _ abs
   rw [integral_add F integrable _ hn, (by
     rw [← integral_map hμ.measurable.aemeasurable  <| by rwa [hμ.map_eq], hμ.map_eq] : ∫ g, support
       s (-g) ∂«μ» = ∫ g, support s g ∂«μ»), integral_div,
-    integral_add hab V integ _ abs,
+    integral_add this V integ _ abs,
     integral_add V integ _ abs V integ _ abs] at heq
 
   rw [width_eq, perim3, dist_eq_norm, dist_eq_norm, dist_eq_norm]

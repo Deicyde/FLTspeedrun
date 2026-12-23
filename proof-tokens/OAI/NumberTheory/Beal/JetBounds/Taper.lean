@@ -22,10 +22,10 @@ theorem exists_descend {«P» } (hp : P.Ceil t)
     let g := (Function.invFun <| d ·)
     exact (has_pull.mp (by simpa [kill] using tap_map hx g : W.Has _ μ i «w» g ..)).2.congr <|
       Eventually.of_forall ν i funext ν «w» Function.invFun_eq <| hk i _ <| hz ..
-  have eq := Probe.cap_pull_of_surjective f _ hF <| Eventually.of_forall hf
-  rw [Probe.cap_zero, Probe.cap_zero, he] at eq
+  have := Probe.cap_pull_of_surjective f _ hF <| Eventually.of_forall hf
+  rw [Probe.cap_zero, Probe.cap_zero, he] at this
   obtain ⟨r, hr⟩ := P.bd
-  use ⟨_, hF, r, eq.symm.trans_le hr⟩, raw_injective he, Probe.le_iff.mpr names «W» y hy J
+  use ⟨_, hF, r, this.symm.trans_le hr⟩, raw_injective he, Probe.le_iff.mpr names «W» y hy J
   exact World.has_push hf |>.mpr ⟨_, hy.post_tapSeq (Function.surjInv <| hf ·) |>.mono hp,
     funext k funext k Function.surjInv_eq ..⟩
 end ProbeCalculus.BProbe
@@ -71,12 +71,12 @@ theorem raise_cool («P» : BProbe L I «X») : Z t → (P.cool t |>.read g).rai
   intro ht
   apply Read.ext
   intro «W» y hy
-  have yt := World.assigns_atom.mp hy |>.1
+  have := World.assigns_atom.mp hy |>.1
   rw [World.sees_sup, World.sees_tap, sees_read, and_iff_right hy, and_iff_right hy,
     World.sees_raise ht, sees_read, World.assigns_atom, World.shift_typed,
-    and_iff_right yt, World.shift_at,  raw_cool «P» ht, World.has_sup,
+    and_iff_right this, World.shift_at,  raw_cool «P» ht, World.has_sup,
     World.has_shift, World.has_tap, World.shift_at, zero_sub, neg_neg]
-  use ν h mk h.1 h.2.1, ν h ⟨h.1, h.2, yt.map g, h.1.map g⟩
+  use ν h mk h.1 h.2.1, ν h ⟨h.1, h.2, this.map g, h.1.map g⟩
 end ProbeCalculus.BProbe
 end OAI.NumberTheory.Beal
 
@@ -175,10 +175,10 @@ variable (hu : v.abv F discr K = 1)
 include hu inB apart hd hd'
 
 theorem joint (y : ScaledModel.sweepTile v → 𝓞 K) (hy : Q z modO _ F y z = z) :
-    let tap  :=
+    let :=
       Read.tap F up d k id
-    (tap ⊔ s.sup ν i probe «T» «C» c i H |>.read μ _ z modO _ <| y z).cost =
-      tap.cost + Asymptotic.const L.U M M M c.J.mass 2 (fee i  s i.band.len) C H d := by
+    (this ⊔ s.sup ν i probe «T» «C» c i H |>.read μ _ z modO _ <| y z).cost =
+      this.cost + Asymptotic.const L.U M M M c.J.mass 2 (fee i  s i.band.len) C H d := by
   dsimp
   rw [← read_finset_sup, ← P raise_cool hd, Read.cost_raise _ hd, (by
     simp  [probe, cooled, cool_finset_sup, cool_pull, pull_finset_sup] : (s.sup ν i probe
@@ -270,9 +270,9 @@ theorem mixed_le (fit : Fits H t «u») : S.mixed τ t «u» ≤ S.layer τ 2 H 
 
 theorem unit c  (hc : v.abv (τ⁻¹ c) = 1) t «u» :
     T.C.star F P.of c W S.mixed τ t «u» = S.mixed τ t «u» := by
-  have he : ‖P.ev (0,emb v τ) <| P.of c‖ = 1
+  have : ‖P.ev (0,emb v τ) <| P.of c‖ = 1
   simpa  [P.ev_of] using emb_norm .. |>.trans hc
-  rw [mixed, layer, layer, Coeff.star_sup, P T.jet_unit _ he, P T.jet_unit _ he]
+  rw [mixed, layer, layer, Coeff.star_sup, P T.jet_unit _ this, P T.jet_unit _ this]
   all_goals first | exact Nat.zero_le _ | decide
 
 /-! ## Literal probes -/
@@ -291,11 +291,11 @@ theorem supply [Profiles] {l r } c
       T v.resPrime.val F 𝓞 K ∣ c ∧ «u» ≤ C 1 a.η/2 * B l r) :
     W.SuppliesAtCut a.cut W S.probe τ t «u» μ i «w» modO N <| (c • M x y) i «w» := by
   have ht := V V hx.untwist.1.mono a.left_le mul F hy.untwist.1.mono a.right_le map μ _ z c*z
-  have hf := hx.untwist.2.mul hy.untwist.2 |>.map μ _ z c*z
+  have := hx.untwist.2.mul hy.untwist.2 |>.map μ _ z c*z
   refine World.supplies_pull.mpr
-    mk w World.supplies_bot.mpr World.has_tap.mpr ⟨ht.map _, hf.map _⟩ J
+    mk w World.supplies_bot.mpr World.has_tap.mpr ⟨ht.map _, this.map _⟩ J
   simp
-  refine Frame.supply_lit  ht hf J
+  refine Frame.supply_lit  ht this J
   have hw s (hs ) :
       S.C.rect D s |>.Wants W freq v κ 0 D s
   rw [freq_zero]; exact S.C.wants hs

@@ -124,8 +124,8 @@ theorem totalArea_eq [Fintype «V»] («u»: Dart «V» → Plane) : totalArea �
   finsum_eq_sum_of_fintype _
 theorem Disk.rename : G.Disk b → V G.rename e Disk w b.map onDart e := by
   intro h «u» hu
-  have eq : totalArea («u» ∘ onDart e) = totalArea «u» := finsum_comp_equiv e (f := vertexArea «u»)
-  rw [← eq, List.map_map]
+  have : totalArea («u» ∘ onDart e) = totalArea «u» := finsum_comp_equiv e (f := vertexArea «u»)
+  rw [← this, List.map_map]
   refine h _ ⟨ν v hu.sum _, μ d hd J⟩
   rw [Function.comp_apply, ← rename_flip_apply]
   exact hu.neg _ <| mt (List.mem_map_of_injective names _ _ h by
@@ -164,13 +164,13 @@ include hinj in
 theorem joinFlip_stub s :
     joinFlip «G» stub φ G embedStub stub s = embedStub stub F φ s := by
   classical
-  have h := Set.mem_range_self (f := stub s.1) s.2
+  have := Set.mem_range_self (f := stub s.1) s.2
   unfold joinFlip
   split
-  change embedStub stub (φ mk s.1 h.choose) = _
-  rw [hinj _ h.choose_spec]
+  change embedStub stub (φ mk s.1 this.choose) = _
+  rw [hinj _ this.choose_spec]
   apply False.elim
-  rename_i he; exact he h
+  rename_i he; exact he this
 
 theorem joinFlip_other i d (hd : d ∉ Set.range F stub i) :
     joinFlip «G» stub φ G embedDart i d = embedDart i («G» i |>.flip d) := dite_eq_right hd

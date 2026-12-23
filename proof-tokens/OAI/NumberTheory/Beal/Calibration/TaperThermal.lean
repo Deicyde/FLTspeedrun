@@ -54,10 +54,10 @@ theorem exists_aux (s : Input K) : ∃ v y, Aux s v y := by
   obtain ⟨v,hv⟩ := T Classical.ofNonempty G PPlace K p
   have h := hN.trans_le <| show T N ℝ ≤ v.resPrime.val by simp_all
   rw [max_lt_iff, max_lt_iff] at h
-  have hg  :=
+  have :=
     of_not_not (h.1.not_ge <| hb ⟨v,·,rfl⟩)
-  use v,y,hg.1,div_le_iff₀ s.band.pos |>.mp h.2.1.le,V Real.le_log_iff_exp_le G lt_trans F
-      Real.exp_pos _ h.2.2 mpr h.2.2.le,hg.2
+  use v,y,this.1,div_le_iff₀ s.band.pos |>.mp h.2.1.le,V Real.le_log_iff_exp_le G lt_trans F
+      Real.exp_pos _ h.2.2 mpr h.2.2.le,this.2
 
 section
 open ProbeCalculus Cone
@@ -90,8 +90,8 @@ theorem rebate_le [IsGalois ℚ K] (h : OVal H) (i : Fin q) : Z d → Asymptotic
     IsGalois.card_aut_eq_finrank, nsmul_eq_mul, rebate,
     show top₁ .. + top₂ .. - 2 * d = top₁ .. - d + C Res top₂ d by ring,
     mul_comm _ D.len, mul_assoc D.len,  mul_assoc a.ω]
-  have hω := a.omega_pos
-  have hD := D.len_pos
+  have := a.omega_pos
+  have := D.len_pos
   gcongr <;> exact le_max_left ..
 
 variable {x}
@@ -131,8 +131,8 @@ def packet (s : Input K) : A → Gal(K/ℚ) → A × Letter s.m := μ x τ (x, .
 variable (j : A × Fin q) (τ b )
 /-- Signal after transformation at the gate input. -/
 def signal (z : S.P.Assign)  :=
-  let i := packet s j.1 τ
-  (S.P.stage.M *ᵥ V S.P.leaf i sig G z i b) j.2
+  let := packet s j.1 τ
+  (S.P.stage.M *ᵥ V S.P.leaf this sig G z this b) j.2
 
 def tintWin :=
   Win.marker _ (ν z τ⁻¹ • signal ..)
@@ -208,9 +208,9 @@ theorem harvest j {y } (hv : Aux s v y) {d }
   let x i n «w» := S.X j G z n «w» i
   have hLocal: W.HasTapMod S.P.angle.cut H N μ n «w» S.X j G z n «w» F .inl localVal - s.L
       localVal y * S.X j G z n «w» F .inr y
-  have ck := reserve w .inl .inl localVal <| by simp [endpoint]
-  simp  [S.resp_pure,  cipherVal] at ck
-  refine ck.add (by
+  have := reserve w .inl .inl localVal <| by simp [endpoint]
+  simp  [S.resp_pure,  cipherVal] at this
+  refine this.add (by
     apply World.hasTapMod_pointwise_sum
     intro l hl
     have rl := reserve w .inl .inr l <| by simpa [endpoint] using by grind
@@ -219,8 +219,8 @@ theorem harvest j {y } (hv : Aux s v y) {d }
         localVal l * S.X ..) |>.congr
           <| .of_forall ν n funext ν «w» J
   simp
-  let localVal' := piece «J» j.2 τ
-  have hx : W.HasResidue (localVal' |>.focus ..)
+  let := piece «J» j.2 τ
+  have hx : W.HasResidue (this |>.focus ..)
       <| x _ - s.L .. • x _ :=
     hLocal.hasResidue dvd_rfl <| piece_le «J» h _ _
   have hp : W.HasResidue _ <| x _ :=
@@ -269,12 +269,12 @@ theorem thermal (L : ScaledModel v <| H * S.κ) [L.WindowLaws]
     ∑ j : A × Fin q, S.P.angle.ω *
       rebate S.P.angle S.band G Module.finrank ℚ K H B F S.d j.1 t j.2
     ≤ S.denom * - gain «S» H t
-  let e  := Module.finrank ℚ K
+  let := Module.finrank ℚ K
   rw [(by
     rw [gain, Finset.expect_sub_distrib, ← Finset.mul_expect, Finset.expect_sub_distrib,
       Finset.expect_add_distrib]
-    simp_all [waste, State.band,  e, sub_sub] : - gain .. = 𝔼 x,
-      (waste S.P.angle S.band e H S.top q - 2 * e * S.band.len * C S.top B F S.d x t)), ←
+    simp_all [waste, State.band,  this, sub_sub] : - gain .. = 𝔼 x,
+      (waste S.P.angle S.band this H S.top q - 2 * this * S.band.len * C S.top B F S.d x t)), ←
         S.sum_eq_denom, ← Finset.sum_sub_distrib, Fintype.sum_prod_type]
   apply Finset.sum_le_sum
   intro x _
@@ -286,11 +286,11 @@ theorem thermal (L : ScaledModel v <| H * S.κ) [L.WindowLaws]
   intro hN hd
   apply L.testPrice_le_of_ub
   obtain ⟨«J»⟩ := by
-    have hk := mul_pos h S.κ_pos
-    apply JetAPI.taper L hk hv.unram S.P.angle S.band _ H h _ N hN
+    have := mul_pos h S.κ_pos
+    apply JetAPI.taper L this hv.unram S.P.angle S.band _ H h _ N hN
     rw [State.band, Band.lo_scale, mul_left_comm _]
     exact mul_le_mul_of_nonneg_left hv.simple S.κ_pos.le
-    simpa [State.band,  mul_assoc] using mul_le_mul_of_nonneg_left hv.large hk.le
+    simpa [State.band,  mul_assoc] using mul_le_mul_of_nonneg_left hv.large this.le
   rw [Test.read_add]
   refine (Read.UB.trans (by
     intro a

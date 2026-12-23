@@ -42,9 +42,9 @@ theorem expansion m :
   apply Eq.mp <| congrArg _ m.property
   apply IsHomogeneous.prod ..
   intro i _
-  have hi : lin A i |>.IsHomogeneous 1 :=
+  have : lin A i |>.IsHomogeneous 1 :=
     P IsHomogeneous.sum _ k k isHomogeneous_C_mul_X ..
-  simpa   using hi.pow _ : mon d F lin A m |>.IsHomogeneous d).coeff_eq_zero e]
+  simpa   using this.pow _ : mon d F lin A m |>.IsHomogeneous d).coeff_eq_zero e]
 variable (φ : «R» →+* «S»)
 theorem eval_mat x m :
     mon d (A.map φ *ᵥ x) m = S l φ (mat d A m l) * mon d x l := by
@@ -210,7 +210,7 @@ variable {p : ℕ}
 def defect (p m : ℕ)  := T m ℝ / C p 1 - padicValNat p m.factorial
 
 theorem defect_le_nat (hp : p.Prime) (m s : ℕ) : defect p m ≤ s + m/u s := by
-  have h : T 2 ℝ ≤ p
+  have : T 2 ℝ ≤ p
   exact_mod_cast hp.two_le
   induction s generalizing m with
   | zero =>
@@ -221,7 +221,7 @@ theorem defect_le_nat (hp : p.Prime) (m s : ℕ) : defect p m ≤ s + m/u s := b
     let localVal := m/p
     have hLocal : defect p m ≤ defect p localVal + 1
     have : Fact p.Prime := .«mk» hp
-    have hm : u m ≤ p * T u (localVal:) ℝ
+    have : u m ≤ p * T u (localVal:) ℝ
     exact_mod_cast V Nat.div_lt_iff_lt_mul hp.pos mp F Nat.lt_succ_self _ |>.trans_eq
         <| Nat.mul_comm
       ..
@@ -308,11 +308,11 @@ theorem mat_mem A (ha : R a b A a b ∈ «S»)
 
 theorem rep_iso [Fintype I] [DecidableEq I] (O : Subring K) (ho : Q x x ∈ O ↔ v x ≤ 1)
     d («G» : I → GL F Fin n K) (hg : Q i Iso v <| «G» i) : Iso v <| rep d «G» := by
-  have h (H : I → GL F Fin n K) (hh : Q i Size v F H i 1) : Size v G rep d H 1
+  have (H : I → GL F Fin n K) (hh : Q i Size v F H i 1) : Size v G rep d H 1
   intro a b
   rw [← ho]
   exact O.prod_mem μ i _ mat_mem _ (μ p q ho _ |>.mpr <| hh ..) ..
-  use h «G» (hg · |>.1), h _ (hg · |>.2)
+  use this «G» (hg · |>.1), this _ (hg · |>.2)
 
 /-! ## Rank-one perturbations and matrix units -/
 open Finset MvPolynomial

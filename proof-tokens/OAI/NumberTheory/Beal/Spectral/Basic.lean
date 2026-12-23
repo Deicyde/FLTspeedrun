@@ -21,14 +21,14 @@ theorem map_slope [Field «R»] [Field «S»] (f : «R» →+* «S») z :
 end -- Map
 variable {«R»} [CommRing «R»] (a : «R»)
 theorem det_cast : T F F.α 0 «R» * F.β 1 - F.α 1 * F.β 0 = 1 := by
-  have h := F.det
-  rw [Matrix.det_fin_two] at h
-  simpa using congrArg (fun z : ℤ ↦ T z «R») h
+  have := F.det
+  rw [Matrix.det_fin_two] at this
+  simpa using congrArg (fun z : ℤ ↦ T z «R») this
 
 theorem α_ne_zero [Nontrivial «R»] : (ν i T F F.α i «R») ≠ 0 := by
   intro h
-  have hd := F.det_cast («R» := «R»)
-  simp [congrFun h] at hd
+  have := F.det_cast («R» := «R»)
+  simp [congrFun h] at this
 
 theorem coords (z : Fin 2 → «R») i : z i = F.pivot z * F.α i + F.cross z * F.β i := by
   rw [pivot, cross]
@@ -64,12 +64,12 @@ theorem delta_smul v {z } (hz : z ≠ 0) {a : K} : a ≠ 0 → delta v (a • z)
   by
   intro ha
   simp only [delta, Pi.smul_apply, smul_eq_mul, map_mul]
-  have hLocal : OVal max w v.abv z 0 w v.abv z 1
+  have : OVal max w v.abv z 0 w v.abv z 1
   obtain ⟨i, hi⟩ := Function.ne_iff.mp hz
   rcases show i = 0 ∨ i = 1 by omega with rfl | rfl
   exact v.abv.pos hi |>.trans_le <| le_max_left ..
   exact v.abv.pos hi |>.trans_le <| le_max_right ..
-  rw [← P mul_max_of_nonneg <| v.abv.nonneg _, log_mul V v.abv.pos ha ne' hLocal.ne']
+  rw [← P mul_max_of_nonneg <| v.abv.nonneg _, log_mul V v.abv.pos ha ne' this.ne']
   ring
 
 theorem finite_delta (z : Fin 2 → K) : HasFiniteSupport (delta · z) :=
@@ -104,10 +104,10 @@ theorem abv_cross_le z :
 variable {«F» : Flag} {v : FinPlace K} {z}
 theorem vBound_iff {p : Nat.Primes} {«E» } [Norm «E»] {x : «E»} {e } :
     VBound p.val x cap e F log p.val ↔ ‖x‖ ≤ exp (-e) := by
-  have hp : 1 < T p.val ℝ
+  have : 1 < T p.val ℝ
   exact_mod_cast p.property.one_lt
-  rw [VBound, Real.rpow_def_of_pos <| zero_lt_one.trans hp, mul_neg,
-    mul_div_cancel₀ _ V log_pos hp ne']
+  rw [VBound, Real.rpow_def_of_pos <| zero_lt_one.trans this, mul_neg,
+    mul_div_cancel₀ _ V log_pos this ne']
 
 section
 variable (h : F.Fits v z)

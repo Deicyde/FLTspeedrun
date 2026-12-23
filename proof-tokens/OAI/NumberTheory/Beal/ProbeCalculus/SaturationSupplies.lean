@@ -349,15 +349,15 @@ theorem supplies_iff :
   intro h
   obtain ⟨c,hc,r⟩ := W.eventually_root_le.and h.1 |>.exists
   -- Attach in the original coordinate frame.
-  let P' := P.shift <| -W.offset
-  obtain ⟨p,hp,hmap⟩ := exists_att  P' _ <| ctx_supplies.mp <| h.eval hc r
-  let d : Chart L := .«mk» _ G c.ctx.att P' F c.eval x p
-  have hd : W.root ≤ d := hc.trans hp
+  let := P.shift <| -W.offset
+  obtain ⟨p,hp,hmap⟩ := exists_att  this _ <| ctx_supplies.mp <| h.eval hc r
+  let d : Chart L := .«mk» _ G c.ctx.att this F c.eval x p
+  have : W.root ≤ d := hc.trans hp
   let x' : Q i d.C i → «X» i := μ i t c.eval x i t.1
   obtain ⟨y,hy,hf⟩ := (by
     rw [← Ctx.occurs_shift , ctx, Ctx.shift_shift, add_neg_cancel, Ctx.shift_zero]
     exact c.ctx.occurs_att .. : W.ctx d |>.Occurs «P» x')
-  use d.lift y, lift_local hd hy, h.1.pair <| lift_adm hd y, eventually_ge hd |>.mono μ z hz J
+  use d.lift y, lift_local this hy, h.1.pair <| lift_adm this y, eventually_ge this |>.mono μ z hz J
   obtain ⟨g⟩ := transition hz
   apply V hf.ext F g.ext.shift W.offset congr
   filter_upwards [(r.mono μ _ hi funext (X congrArg _ Res hmap trans
@@ -379,5 +379,5 @@ theorem supplies_pi {κ } [Fintype κ] {«X» : κ → ι → Type}
   intro h
   choose y hy hf using h
   have had := adm_pi (x := x).mpr ν j (hf j).1.map k Prod.fst
-  have hloc  := local_pi.mpr hy
-  exact ⟨_, hloc, free_sum.mpr ⟨had.pair hloc.1, (free_comap.mpr ⟨had.pair hloc.1, hf ·⟩)⟩⟩
+  have := local_pi.mpr hy
+  exact ⟨_, this, free_sum.mpr ⟨had.pair this.1, (free_comap.mpr ⟨had.pair this.1, hf ·⟩)⟩⟩

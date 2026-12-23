@@ -108,7 +108,7 @@ def option : Codec <| Option α where
   val x := Sum.elim (k x.isSome) <| Option.elim x (k false) c.val
   inj := by
     intro x y h
-    have he  := congrFun h <| .inl ()
+    have := congrFun h <| .inl ()
     cases x <;> cases y <;> try contradiction
     rfl
     exact congrArg some <| c.inj <| funext (congrFun h <| .inr ·)
@@ -137,9 +137,9 @@ def Codec.tiny α [Finite α]  := Codec.fin _ |>.equiv <| Finite.equivFin α
 abbrev Signed n := {z : ℤ // z.natAbs ≤ eK n}
 theorem testBit_hi {x : ℤ} {n i } : x.natAbs ≤ eK n → n < i → x.testBit i = decide (x < 0) := by
   intro hx hi
-  have h := hx.trans_lt <| Nat.pow_lt_pow_right (by decide) hi
+  have := hx.trans_lt <| Nat.pow_lt_pow_right (by decide) hi
   cases x with
-  | ofNat x => exact Nat.testBit_lt_two_pow <| h
+  | ofNat x => exact Nat.testBit_lt_two_pow <| this
   | negSucc x =>
     simp [Int.testBit, Nat.testBit_lt_two_pow (by omega : x < eK i)]
 
@@ -153,13 +153,13 @@ def Codec.signed n : Codec <| Signed n where
     have left (x : Signed n) : decode (x.val.testBit ·) = x.val := by
       obtain ⟨x|x,hx⟩ := x
       all_goals
-        have pos : OVal eK n
+        have : OVal eK n
         apply Nat.pow_pos
         decide
-        have h₁ : x < eK  u n
+        have : x < eK  u n
         simp at hx; omega
-        simp [decode, Int.testBit, Nat.testBit_lt_two_pow h₁, Nat.ofBits_testBit,
-          w Nat.mod_eq_of_lt h₁.trans Res Nat.pow_lt_pow_right]
+        simp [decode, Int.testBit, Nat.testBit_lt_two_pow this, Nat.ofBits_testBit,
+          w Nat.mod_eq_of_lt this.trans Res Nat.pow_lt_pow_right]
     exact names x y h Subtype.ext <| left x |>.symm.trans <| congrArg decode h |>.trans <| left y
 
 theorem Codec.finite_dom (c : Codec α) : Finite α := Finite.of_injective c.val c.inj

@@ -9,8 +9,8 @@ theorem weight_lb (g : Angle) {x y r } : x ∈ g.left → y ∈ g.right → r �
     C y r/C y x ∧ C 1 g.η / 2 ≤ C r x/C y x :=
   by
   intro hx hy hr
-  have hxy  := sub_pos.mpr <| hx.2.trans_lt <| g.left_lt_right.trans_le hy.1
-  have e := g.radii (r₁ := C y r/C y x) (r₂ := C r x/C y x)
+  have := sub_pos.mpr <| hx.2.trans_lt <| g.left_lt_right.trans_le hy.1
+  have := g.radii (r₁ := C y r/C y x) (r₂ := C r x/C y x)
     hx hy hr zero_le_one (by field_simp; ring) <| by field_simp; ring
   grind
 
@@ -24,13 +24,13 @@ theorem exists_site g {s t h}: Z s → Z t → 2 * h ≤ s + t → E a (Local r 
   have hx  := sub_pos.mpr <| g.left.lt.trans g.left_lt_right
   have hy  := sub_pos.mpr <| g.left_lt_right.trans g.right.lt
   let «u»  := WithLp.toLp 2 ![-1/«X», g.right.lo/«X»]
-  let v  := WithLp.toLp 2 ![1/Y, -g.left.hi/Y]
-  let a := widen g s • «u» + widen g t • v
+  let := WithLp.toLp 2 ![1/Y, -g.left.hi/Y]
+  let a := widen g s • «u» + widen g t • this
   have hws := hs.trans <| le_widen g hs
   have hwt := ht.trans <| le_widen g ht
   have e r : temp r a =
       widen g s * cap C g.right.lo r «X» + widen g t * cap C r g.left.hi Y
-  simp [a, temp, «u», v]
+  simp [a, temp, «u», this]
   ring
   refine ⟨a, μ r hr J, μ r hr J, μ r hr J⟩
   rw [e]
@@ -131,12 +131,12 @@ variable (L g n «F»)
 theorem cost_digits (hh : Q i Z h i) :
     (digits L g n «F» h).cost =
       Asymptotic.const «u» (∑ i : Bool × Fin n, h i.2 * g.ω * Real.log F Nat.card «F») := by
-  let A (i : Bool × Fin n) (_ : ι) := Env.atom F g.side i.1 «F»
-  let d i : Read L <| A i := Read.tap w up h i.2 k id
+  let (i : Bool × Fin n) (_ : ι) := Env.atom F g.side i.1 «F»
+  let d i : Read L <| this i := Read.tap w up h i.2 k id
   rw [(by
     apply Read.ext
     intro «W» x hx
-    simp only [sees_digits hx, World.sees_pi, d, World.sees_tap, A, World.assigns_pi.mp hx,
+    simp only [sees_digits hx, World.sees_pi, d, World.sees_tap, this, World.assigns_pi.mp hx,
       true_and, id_eq] : digits .. = Read.pi d), Read.pi_cost, map_sum]
   apply Finset.sum_congr rfl
   intro i _
@@ -166,23 +166,23 @@ theorem val_le (sat : Segre.Saturated L) {H } : Z H → Asymptotic.const «u» (
     rw [World.sees_raise hc, Segre.taps, Segre.sees_outputs]
     use hs
     intro r
-    have hr := World.has_shift (a := -up c).mpr <| ho r
-    rw [P Probe.shift_mask _ g.mid_le, up_add, add_comm <| up c, add_neg_cancel_right] at hr
-    exact hr.change_focus g.mid_le <| hs.zero.map μ _ y Segre.coeff y r :
+    have := World.has_shift (a := -up c).mpr <| ho r
+    rw [P Probe.shift_mask _ g.mid_le, up_add, add_comm <| up c, add_neg_cancel_right] at this
+    exact this.change_focus g.mid_le <| hs.zero.map μ _ y Segre.coeff y r :
         (Segre.taps L g n «F» H).raise c ≤ pair L g n «F» (k c) k c + H) trans <| by
     simpa  [hi, plus, p, t, ← add_smul] using interp.cost ⟨by norm_num, by norm_num⟩ |>.trans <|
       add_le_add le_rfl
       <| smul_le_smul_of_nonneg_left (by
         let f : (Bool × Fin n → «F») → Bool × Fin n → «F» := μ x i x (i.1, i.2.rev)
         have inv : Function.Involutive f := ν x funext ν i by simp [f]
-        let A (_ : ι) := Segre.env g n «F»
-        have he j : A j |>.«Local» F A j f := fun _ _ _ p i => p (i.1, i.2.rev)
-        have hi j : A j |>.IsIso _ inv.toPerm := Env.isIso_iff.mpr mk F he j he j
+        let (_ : ι) := Segre.env g n «F»
+        have he j : this j |>.«Local» F this j f := fun _ _ _ p i => p (i.1, i.2.rev)
+        have hi j : this j |>.IsIso _ inv.toPerm := Env.isIso_iff.mpr mk F he j he j
         refine le_trans F Read.cost_mono J
           X Read.cost_comap F Eventually.of_forall hi _ le
         refine Read.le_iff.mpr names «W» x hx sees_pair hx.assigns |>.mpr J
-        have hx' := V World.sees_comap F Eventually.of_forall he mp hx |>.2
-        obtain ⟨hi, ho⟩ := sees_pair hx'.assigns |>.mp hx'
+        have := V World.sees_comap F Eventually.of_forall he mp hx |>.2
+        obtain ⟨hi, ho⟩ := sees_pair this.assigns |>.mp this
         constructor
         intro i
         simpa [f] using hi (i.1, i.2.rev)
@@ -404,13 +404,13 @@ theorem core_iff :
   have hs : L.RealizesProfile «W» c f <| new - y
   rw [(by
   funext z «w»
-  let o := r.old.sig a b j <| r.ori <| x z «w»
-  change σ • B M D o _ - D * σ • o = _
+  let := r.old.sig a b j <| r.ori <| x z «w»
+  change σ • B M D this _ - D * σ • this = _
   rw [← nsmul_eq_mul,← nsmul_eq_mul,smul_add,smul_comm ..,add_sub_cancel_left]: new - y
       = μ z «w» σ • P.L.signal ..)]
-  have hl := h.low a b (σ • P.L.signal · j)
+  have := h.low a b (σ • P.L.signal · j)
   apply ScaledModel.RealizesProfile.up_of_exact ..
-  apply World.hasTapMod_of_at  (c := c)  hl.typed hl.floor hl.high
+  apply World.hasTapMod_of_at  (c := c)  this.typed this.floor this.high
   intro _ _
   simp
   exact (r.top_le.trans <| by linarith [r.nonneg]).trans
@@ -426,14 +426,14 @@ theorem core_iff :
   split <;> simp
   have hr : Profile.Radial 0 f := I.window_up .. |>.toRadial
   simp [y, ScaledModel.RealizesProfile.smul_iff hr <| D_ne («P» := «P»), nn]
-  have hx : W.Assigns (k r.old.env) μ z «w» r.ori _ :=
+  have : W.Assigns (k r.old.env) μ z «w» r.ori _ :=
     h.ax.map <| .of_forall fun _ _ _ _ e a b hr => congrArg Prod.fst <| e a b hr
   rw [base, core, Test.read_add, Test.read_add, World.sees_sup, World.sees_sup]
   apply and_congr
-  rw [Packet.sees_markers, Packet.sees_markers, and_iff_right h.ax, and_iff_right hx]
+  rw [Packet.sees_markers, Packet.sees_markers, and_iff_right h.ax, and_iff_right this]
   exact forall_congr' ν a forall_congr' k forall_congr' k forall_congr' ν b forall_congr' ν j
       auxLemma ..
-  rw [Packet.sees_taps, Packet.sees_taps, and_iff_right h.ax, and_iff_right hx]
+  rw [Packet.sees_taps, Packet.sees_taps, and_iff_right h.ax, and_iff_right this]
   exact forall_congr' ν a forall_congr' ν j auxLemma' F r.depth_le a ..
 end Loaded
 end

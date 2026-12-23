@@ -49,9 +49,9 @@ theorem hasResidue_mulVec {A «B» } [Fintype «B»] (hp : P.ScalarStable)
 
 theorem hasResidue_focus {«P» : p «J»} (hle : «J» ≤ I) (ht : W.Typed «J» x) :
     W.HasResidue G P.focus I 0 x ↔ W.HasResidue «P» x := by
-  have h := has_res (x := μ i «w» modO N <| x i «w») («P» := P.focus I 0) hle
-  rw [P Probe.res_focus hle, and_iff_right <| ht.map _] at h
-  exact h.symm
+  have := has_res (x := μ i «w» modO N <| x i «w») («P» := P.focus I 0) hle
+  rw [P Probe.res_focus hle, and_iff_right <| ht.map _] at this
+  exact this.symm
 
 variable {c d }
 theorem HasTapMod.hasResidue {m } {«P» : p c.J}

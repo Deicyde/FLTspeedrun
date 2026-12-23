@@ -20,16 +20,16 @@ The cap argument recovers its label widths over the number field itself. -/
 theorem exists_of_heightObstruction (hp : TensorHeight.HeightObstruction)
     K [Field K] [NumberField K] : ∃ H : ColdPrice K, H.height := by
   obtain ⟨«P», metric, hom, fence⟩ := hp K
-  have widths (s : Finset Plane) (hs : s.Nonempty) := (by
+  have (s : Finset Plane) (hs : s.Nonempty) := (by
     intro a b
     apply P.overhead_pair .. |>.trans
     rw [metric] : Flat.Tight P.overhead).overhead P.asPrice hs
   let H : ColdPrice K := {
     toFlexPrice := P.flex
-    width_nonneg s hs := widths s hs ▸ P.asPrice.width_nonneg _ hs
+    width_nonneg s hs := this s hs ▸ P.asPrice.width_nonneg _ hs
     width_singleton a := by
-      simpa  [← widths ..] using P.asPrice.width_singleton _
-    direct hs hL h := widths _ hs ▸ P.asPrice.direct hs hL h
+      simpa  [← this ..] using P.asPrice.width_singleton _
+    direct hs hL h := this _ hs ▸ P.asPrice.direct hs hL h
     hom := by
       intro «X» _ L «T» a ha
       rcases eq_or_ne «T» 0 with rfl | hT

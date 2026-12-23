@@ -28,7 +28,7 @@ theorem gate_mix x y z «w» «k» :
 theorem launch_red x «k» :
     Res.red P.aux W P.stage.gate (P.S.sig ν i x (false,i)) (P.S.sig ν i x (true,i)) «k»
         = Segre.coeff x «k»:= by
-  have h := P.S.len
+  have := P.S.len
   have hd : P.S.d ≤ P.q
   omega
   have miss i (hi : i ∉ Set.range F Fin.castLE hd) :
@@ -39,9 +39,9 @@ theorem launch_red x «k» :
   simp [miss i hi]
   refine Fintype.sum_of_injective _ F Fin.castLE_injective hd _ _ (μ j hj J) ν j J
   simp [miss j hj]
-  have e : i.val + j.val ≠ k.val + P.q
+  have : i.val + j.val ≠ k.val + P.q
   omega
-  simp [twist, e]
+  simp [twist, this]
 
 /-! ### Carry expansion of pre-gate inputs -/
 
@@ -51,7 +51,7 @@ theorem twist_slot r a b :
       twist P.stage F P.slot r F P.slot a F P.slot b =
         if B a b % P.q = r % P.q then P.L.δ ^ c else 0 := by
   refine receipt _ F Nat.add_div P.pos J
-  have hr := Nat.mod_lt r P.pos
+  have := Nat.mod_lt r P.pos
   simp  [twist, slot, stage, Nat.add_mod_eq_sub]
   by_cases hc : a % P.q + b % P.q < P.q
   simp [hc, not_le.mpr hc, show a % P.q + b % P.q ≠ r % P.q + P.q by omega]
@@ -325,7 +325,7 @@ theorem gain_le_seg n {H h } : Z H → Z h → gain g n H h ≤ seg g n H h := b
   intro hH hh
   rw [gain_eq, mul_comm _ H, ← mul_sub, ← mul_assoc, mul_comm _ H, ← mul_assoc]
   apply mul_le_mul_of_nonneg_left
-  have hp := g.pos
+  have := g.pos
   unfold loss
   linarith  [show Z B M 12 g.η M M M 4 g.η 2 n * 2 * n + √ M 2 n
     by positivity]

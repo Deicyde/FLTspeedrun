@@ -57,20 +57,20 @@ theorem exit_zero «u» (x : K) : IsIntegral ℤ x → tax «u» < 0 → (Q t V 
   intro v hv e
   apply hv
   simp [g, e]
-  have neg:= mul_neg_of_neg_of_pos (tax_neg_iff «u» |>.mp hu) <| Real.log_pos
+  have := mul_neg_of_neg_of_pos (tax_neg_iff «u» |>.mp hu) <| Real.log_pos
       (by norm_num: T 1 ℝ <2)
-  rw [Finset.sum_mul] at neg
-  refine neg.not_ge <| (by
-    have eq  := Place.product_formula x
-    rw [Place.finsum_split hg, add_comm] at eq
-    rw [← eq, Fintype.sum_sum_type]
+  rw [Finset.sum_mul] at this
+  refine this.not_ge <| (by
+    have := Place.product_formula x
+    rw [Place.finsum_split hg, add_comm] at this
+    rw [← this, Fintype.sum_sum_type]
     apply add_le_add_left
     rw [finsum_eq_sum_of_support_subset _
       μ v hv Finset.mem_union.mpr <| .inr <| hg.fun_comp_of_injective
         Place.fin_injective |>.mem_toFinset.mpr hv]
-    let localVal := ∑ v : p.selected, g v.val.place
-    change _ ≤ localVal
-    have e : localVal = fee v  p.selected g _ :=
+    let := ∑ v : p.selected, g v.val.place
+    change _ ≤ this
+    have e : this = fee v  p.selected g _ :=
       Finset.sum_attach p.selected ν v g _
     rw [e]
     apply Finset.sum_le_sum_of_subset_of_nonpos Finset.subset_union_left
@@ -78,10 +78,10 @@ theorem exit_zero «u» (x : K) : IsIntegral ℤ x → tax «u» < 0 → (Q t V 
     exact mul_nonpos_of_nonneg_of_nonpos V Place.weight_pos _ le
       <| Real.log_nonpos F v.abv.nonneg _ <| v.abv_le_one ⟨x,hi⟩ : Z S t g F place t).trans <|
         Finset.sum_le_sum μ t _ J
-  have b := Real.log_le_log (place t |>.abv.pos hx) <| h t
-  rw [Real.log_rpow <| by norm_num] at b
+  have := Real.log_le_log (place t |>.abv.pos hx) <| h t
+  rw [Real.log_rpow <| by norm_num] at this
   rw [mul_assoc]
-  exact mul_le_mul_of_nonneg_left b (place t).weight_pos.le
+  exact mul_le_mul_of_nonneg_left this (place t).weight_pos.le
 
 variable {«X» Y : Type} [Fintype «X»] [Fintype Y]
 theorem two_add (a b : ℝ) : T 2 ℝ ^ B a b = eK a * eK b := Real.rpow_add (by norm_num) ..

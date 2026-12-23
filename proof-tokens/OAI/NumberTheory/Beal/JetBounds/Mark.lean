@@ -186,13 +186,13 @@ theorem eventually_active s «P» j x hx :
     tail t atTop tail b F ample v.resPrime Active s «P» j W Strip.rect b G s.band.scale x hx t t x
         hx:= by
   let D := s.band.scale x hx
-  have h : tail t atTop Q i j^2 * collisions s «P» i / D.lo ≤ t :=
+  have : tail t atTop Q i j^2 * collisions s «P» i / D.lo ≤ t :=
     eventually_all.mpr k eventually_ge_atTop _
-  filter_upwards [eventually_ge_atTop 0, h] with t ht h
+  filter_upwards [eventually_ge_atTop 0, this] with t ht this
   filter_upwards [ample_rect v.resPrime D ht] with b hf
   use hf, ν i mk hf.onBand μ r hr J
   rw [hf.of_mem hr]
-  exact V V div_le_iff₀' D.pos mp F h i trans <| mul_le_mul_of_nonneg_right hr.1 ht
+  exact V V div_le_iff₀' D.pos mp F this i trans <| mul_le_mul_of_nonneg_right hr.1 ht
 end Marker
 
 namespace Frame
@@ -218,9 +218,9 @@ theorem cap_mark [IsGalois ℚ K] {j g t x hx }
       j * Module.finrank ℚ K * s.band.len * t - j^2 / x * loss s «P» := by
   intro hj₀ hj
   let : LinearOrder Gal(K/ℚ) := IsWellOrder.linearOrder WellOrderingRel
-  have inj : Function.Injective <| branch v 0 := names _ _ h emb_inj v <| congrArg Prod.snd h
+  have : Function.Injective <| branch v 0 := names _ _ h emb_inj v <| congrArg Prod.snd h
   have «cap» i := T.cap_joint I
-    (k k Nat.zero_le _) inj.injOn hj₀ hj <| a.high i
+    (k k Nat.zero_le _) this.injOn hj₀ hj <| a.high i
   rw [regroup, cap_tuple]
   simp_rw [T.cap_lit (by
     apply a.flat.onBand.simple

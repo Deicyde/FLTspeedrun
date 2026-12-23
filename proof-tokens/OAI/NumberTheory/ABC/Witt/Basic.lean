@@ -106,7 +106,7 @@ theorem slot_teich_mul r (x : «W» p s «R») j :
     (teich r * x).slot j = r^ p^j.val * x.slot j := by
   have auxLemma r (x : WittVector p «R») :
     teichmuller p r * x = _
-  have e := IsPoly₂.comp  (hf := (by
+  have := IsPoly₂.comp  (hf := (by
     use (if · = 0 then «X» 0 else 0)
     intro A _ y
     funext j

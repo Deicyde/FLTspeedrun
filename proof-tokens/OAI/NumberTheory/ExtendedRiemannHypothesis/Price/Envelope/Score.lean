@@ -163,8 +163,8 @@ lemma admissible_of_crude {H } : BelowCost H p → (Q s s.Nonempty → p.Crude s
 lemma cold_fold : s.Nonempty → width s ≤ «w» → H.Fold s «w» := by
   intro hs hw
   have h : H.Fold .. := H.val_sum_le_soft hs
-  have hn := H.width_nonneg s hs
-  apply h.crude hn |>.fold_of_shared hs <| hn.trans hw
+  have := H.width_nonneg s hs
+  apply h.crude this |>.fold_of_shared hs <| this.trans hw
   intro I _ _
   rw [cold_shared H hs I]
   exact WithBot.coe_le_coe.mpr <| mul_le_mul_of_nonneg_right hw
@@ -219,8 +219,8 @@ theorem exists_approx L {«T» : «X» → K} (hT : «T» ≠ 0) :
   use mk p by
     apply admissible_of_crude hp
     intro s' _
-    have hfold : p.Fold s' «w» := k hf _
-    exact hfold.crude hpos.le
+    have : p.Fold s' «w» := k hf _
+    exact this.crude hpos.le
   intro δ hδ
   filter_upwards [hg _ <| by
     rw [p.val_eq_real L hT, WithBot.coe_lt_coe]
@@ -354,8 +354,8 @@ theorem win {f } : f ∈ C.scores → E p Z f p := by
   rintro ⟨«X», _, L, «T», hT, ht, rfl⟩
   choose p hp using ν v exists_approx C.H F C.ultra v L hT
   use p
-  let g := C.gap L «T»
-  let a δ v := B G g v p M 2 δ / C.t
+  let := C.gap L «T»
+  let a δ v := B G this v p M 2 δ / C.t
   let b δ := S v v.val.place.weight * a δ v + Price.arch «T»
   rw [(by
     unfold score

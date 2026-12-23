@@ -32,17 +32,17 @@ theorem place_exists (K : Type) [Field K] [NumberField K] {x : ℝ} : 1 ≤ x �
   obtain ⟨v, hv⟩ : PPlace K p := Classical.ofNonempty
   use v
   rw [hv]
-  have h0 := zero_le_one.trans hx
-  use Nat.floor_lt h0 |>.mp p₁, le_trans (by exact_mod_cast p₂)
-    <| mul_le_mul_of_nonneg_left F Nat.floor_le h0 <| by norm_num
+  have := zero_le_one.trans hx
+  use Nat.floor_lt this |>.mp p₁, le_trans (by exact_mod_cast p₂)
+    <| mul_le_mul_of_nonneg_left F Nat.floor_le this <| by norm_num
 
 theorem prime_exists K [Field K] [NumberField K] N :
     tail g atTop ∃ v : FinPlace K, N < v.resPrime.val ∧ PrimeOK g v := by
   let «C» := ModO.repConstant <| RingOfIntegers.basis K
-  have ht : Tendsto (fun g : Rate => exp <| 2 * g.r 70000) .. :=
+  have : Tendsto (fun g : Rate => exp <| 2 * g.r 70000) .. :=
     tendsto_exp_atTop.comp <| (Rate.tendsto_atTop <| by norm_num).const_mul_atTop <| by norm_num
-  filter_upwards [ht.eventually <| eventually_ge_atTop _,
-    w ht.eventually eventually_ge_atTop M 4 «C»] with g hg hc
+  filter_upwards [this.eventually <| eventually_ge_atTop _,
+    w this.eventually eventually_ge_atTop M 4 «C»] with g hg hc
   obtain ⟨v, hv, hv'⟩ := place_exists K
     <| show 1 ≤ exp M 2 F g.r _ from one_le_exp_iff.mpr <| by positivity
   use v, Nat.cast_lt.mp <| hg.trans_lt hv, hv.le

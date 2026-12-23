@@ -86,11 +86,11 @@ theorem tap_floor_bound {ι «u» } L
   have hb n : bin n ≤ |(n : ℝ)|
   cases n <;> simp [bin]
   grind
-  have he  := exp_le_one_iff.mpr <| neg_nonpos.mpr hs
+  have := exp_le_one_iff.mpr <| neg_nonpos.mpr hs
   unfold charge
   grw [hb, (by
-    have hr := abs_le.mp <| Complex.abs_re_le_norm z
-    have hi := abs_le.mp <| Complex.abs_im_le_norm z
+    have := abs_le.mp <| Complex.abs_re_le_norm z
+    have := abs_le.mp <| Complex.abs_im_le_norm z
     exact abs_le.mpr ⟨by linarith [Int.lt_floor_add_one <| z.re + z.im],
       by linarith [Int.floor_le <| z.re + z.im]⟩ : |(⌊z.re + z.im⌋ : ℝ)| ≤ 2 * ‖z‖ + 1), (by
         linarith [log_le_sub_one_of_pos two_pos] : log 2 ≤ 1)]
@@ -136,7 +136,7 @@ theorem flip_sum (f : «X» → A → ℂ) (hf : Q a ∃ e : «X» ≃ «X», (Q
   refine Finset.sum_congr rfl μ a ha Finset.sum_eq_single_of_mem a ha names b _ hba J
   obtain ⟨e, he, h⟩ := hf a
   let g x := ⟪f x a, f x b⟫
-  have hz : 𝔼 x, g x = -𝔼 x, g x
+  have : 𝔼 x, g x = -𝔼 x, g x
   rw [← Finset.expect_neg_distrib]
   apply Fintype.expect_equiv e
   intro x
@@ -273,10 +273,10 @@ theorem transfer {f : A → «X» → 𝓞 K} {proj } {y : Y → A → 𝓞 K}
     <| Read.le_iff.mpr μ «W» z J
   rw [World.sees_sup, k.sees, World.sees_finset_sup, World.sees_finset_sup]
   rintro ⟨⟨hz,hr⟩,he⟩
-  have hp := hz.map k.loc_ev
-  use hz, hp
+  have := hz.map k.loc_ev
+  use hz, this
   intro a ha
-  apply World.sees_tapMod_of (names _ _ hx Finset.sum_congr rfl μ b _ by rw [hf b hx]) hp
+  apply World.sees_tapMod_of (names _ _ hx Finset.sum_congr rfl μ b _ by rw [hf b hx]) this
   refine V (World.hasTapMod_pointwise_sum (s:= Finset.univ) μ b _ (hs «W» z he b |>.mono
       <| hh a).mul_left <| «B» a b).add F X World.hasTapMod_iff_at (hz.typed
       <| .of_forall k hy.post ν v («B» *ᵥ v) a) F hz.zero.map _ mpr (World.sees_tap.mp
@@ -295,7 +295,7 @@ theorem fee_small {d «R» H n m}: 50 ≤ d → 8 * m ≤ d → d ≤ «R» → 
     * «fee» M n m H 2 M 3 «R» d ≤ n * M M M d H «R» F exp (-d/4) :=
   by
   intro hd hm hR hH hn hm0
-  have hR0 : Z «R»
+  have : Z «R»
   linarith
   unfold «fee»
   linear_combination 2 * H * n * m * exp _ * (by linarith: 3*«R» + 14 + 4*2 ≤ 4*«R») + n * H
@@ -314,7 +314,7 @@ theorem sweep_entropy K [Field K] [NumberField K] : tail d atTop SweepEntropy K 
   have hd0 : Z d := le_trans (by norm_num) hd
   intro ι «u» _ L A _ «B» h «w» len r c t H «R» hc ht htH hh hR hw «X» _ _ «E» f hf hn
   have hH := ht.trans htH
-  have hR0 := hd0.trans hR
+  have := hd0.trans hR
   -- Cast shadows: two expansions of log-radius by d.
   let rad a := «w» a + d + d
   have hr a  := add_nonneg G add_nonneg (hw a).1 hd0 hd0

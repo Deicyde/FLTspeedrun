@@ -23,8 +23,8 @@ theorem read_shift_focus a b (h : Local r I temp r B b a ≤ 0) :
   intro «W» x hx
   rw [World.sees_read hf, World.sees_read hf]
   have h0 := hx.zero.map f
-  have h1 := World.At.cool_on h0 F hx.typed hf (b := b+a) <| by simpa using h
-  use fun mk _ h => mk hx h.change_focus hle h0, fun mk _ h => mk hx h.change_focus hle h1
+  have := World.At.cool_on h0 F hx.typed hf (b := b+a) <| by simpa using h
+  use fun mk _ h => mk hx h.change_focus hle h0, fun mk _ h => mk hx h.change_focus hle this
 
 theorem interp_read_focus_shift {a b c } (h : c = C 1 t • a + t • b) :
     Interp t (P.shift a |>.focus I 0 |>.read f : Read L A)

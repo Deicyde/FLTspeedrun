@@ -186,12 +186,12 @@ lemma reduction (win : ∀ {ι } [Fintype ι] [Nonempty ι] (c : Challenge K ι)
       (v : ι → Plane) («k» : «S» → ι),
     v ∘ «k» = s ∧ ∃ L η, OVal η ∧ η ≤ 1/4 ∧ Certified H v G Obj.map «k» «T» L η
   obtain ⟨A, «B», η, hη, le, g⟩ := compactness h _
-  let D := insert 0 <| range s ∪ A ∪ ⋃ x ∈ «B», x.supp
-  let v : D → Plane := Subtype.val
+  let := insert 0 <| range s ∪ A ∪ ⋃ x ∈ «B», x.supp
+  let v : this → Plane := Subtype.val
   let f := Function.invFun v
   have e {a} ha : v _ = a := Function.invFun_eq mk G .«mk» _ ha rfl
   have vk : v ∘ f ∘ s = s := funext (e <| .inr <| .inl <| .inl <| mem_range_self ·)
-  use D, (finite_range s |>.union A.finite_toSet |>.union <| B.finite_toSet.biUnion
+  use this, (finite_range s |>.union A.finite_toSet |>.union <| B.finite_toSet.biUnion
       μ x _ x.finite_supp).insert _ |>.fintype, .intro mk 0 mem_insert .., v, f ∘ s, vk,
           B.image
         <| Obj.map f, η, hη, le
@@ -204,8 +204,8 @@ lemma reduction (win : ∀ {ι } [Fintype ι] [Nonempty ι] (c : Challenge K ι)
   rwa [Price.d_pull]
   intro x hx
   specialize test _ <| Finset.mem_image_of_mem _ hx
-  have eq : EqOn (v ∘ f) id x.supp := μ _ hi e <| .inr <| .inr <| mem_iUnion₂_of_mem hx hi
-  simpa  [Obj.map_map, Obj.map_congr eq, Obj.map_id] using test
+  have : EqOn (v ∘ f) id x.supp := μ _ hi e <| .inr <| .inr <| mem_iUnion₂_of_mem hx hi
+  simpa  [Obj.map_map, Obj.map_congr this, Obj.map_id] using test
   obtain ⟨«w», p⟩ := win ⟨H, h, v, _, _, Finset.mem_insert_self .., η, pos, le,
       names q g e cert q g μ x hx e x
         <| Finset.mem_insert_of_mem <| Finset.mem_union_left _ hx⟩
@@ -379,9 +379,9 @@ abbrev outline (r : Batch) : Outline c.H := ⟨_,
             continuous_baseline (ε := 1/8) <| by norm_num, (by
         apply eventually_all_finset _ |>.mpr
         intro «W» _
-        have cont : Continuous fun p : Price .. => r.h * p.pull F far r «W» :=
+        have : Continuous fun p : Price .. => r.h * p.pull F far r «W» :=
           continuous_const.mul <| Price.continuous_eval _
-        exact cont.tendsto _ |>.eventually
+        exact this.tendsto _ |>.eventually
           <| ge_mem_nhds <| by rw [auxLemma]; exact lt_add_of_pos_right _ c.pos: tail p F 𝓝 _
               Local «W» c.L r.h * p.pull F far r «W» ≤ c.price «W» + c.η)]
         with p hp' hb h'

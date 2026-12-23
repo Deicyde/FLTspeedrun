@@ -75,13 +75,13 @@ abbrev packetCodec : Codec <| Packet s := payloadCodec s |>.prod <| scriptCodec 
 instance : Finite <| Packet s := packetCodec s |>.finite_dom
 instance : LinearOrder <| Packet s := packetCodec s |>.order
 theorem fast_payload «w» : payloadCodec s |>.Fast «w» <| s.B <| 10^615 :=
-  let hn := fast_pi_fin _ <| fast_box .. |>.prod <| fast_amt ..
-  let hh := fast_label .. |>.prod <| fast_signed 0 |>.prod hn
+  let := fast_pi_fin _ <| fast_box .. |>.prod <| fast_amt ..
+  let hh := fast_label .. |>.prod <| fast_signed 0 |>.prod this
   hh.mono <| by diag_bound s
 
 theorem fast_packet «w» : packetCodec s |>.Fast «w» <| s.B <| 10^710 :=
-  let hs := fast_pi_fin _ <| fast_word_fin ..
-  fast_payload .. |>.prod hs |>.mono <| by diag_bound s
+  let := fast_pi_fin _ <| fast_word_fin ..
+  fast_payload .. |>.prod this |>.mono <| by diag_bound s
 
 theorem fast_data «w» : dataCodec s |>.Fast «w» <| s.B <| 10^620 :=
   by
@@ -221,7 +221,7 @@ theorem permitted_iff : Permitted x i v ↔ Q q balance x i v F .inr q ≤ 0 := 
   rw [balance_pid]
   by_cases hx : x q = true
   simp only [hx, ite_true, implies_true, iff_true]
-  have h : (hits x i v q).card ≤ 2 ^ span s
+  have : (hits x i v q).card ≤ 2 ^ span s
   apply hits .. |>.card_le_univ.trans
   rw [Fintype.card_prod, Fintype.card_prod, seat_card, Fintype.card_fin]
   diag_bound s [requests_le s, show Fintype.card s.pid ≤ s.N by simp [Scale.pid, Scale.N]]
@@ -258,8 +258,8 @@ theorem easy_letters: s.headerCodec.Easy «w» «S» «k» h → V planCodec s E
   apply Easy.mono _ <| Nat.le_succ «k»
   rw [easy_letter_iff]
   rcases j with j|j
-  have e := hu.apply a |>.fst.snd.snd.apply j
-  use e.fst.inl, e.snd
+  have := hu.apply a |>.fst.snd.snd.apply j
+  use this.fst.inl, this.snd
   use JointPairs.easy_request _ F (by
   cases a
   exact hh.some

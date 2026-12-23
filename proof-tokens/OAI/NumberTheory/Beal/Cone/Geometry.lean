@@ -181,10 +181,10 @@ lemma integral_abs_temp a : ∫ s, |temp s a| ∂slopeVol = ‖a‖ := by
   simp
 
 instance : IsProbabilityMeasure slopeVol := by
-  have h := integral_abs_temp <| up 1
-  simp at h
-  simp [up, Measure.real] at h
-  exact ⟨ENNReal.toReal_eq_one_iff _ |>.mp h⟩
+  have := integral_abs_temp <| up 1
+  simp at this
+  simp [up, Measure.real] at this
+  exact ⟨ENNReal.toReal_eq_one_iff _ |>.mp this⟩
 
 lemma normDeriv «u» : HasDerivAt (ν x √(1+x^2)) («u» / √(1+«u»^2)) «u» := by
     convert (hasDerivAt_id' «u» |>.fun_pow 2 |>.const_add 1).sqrt <| by positivity using 1
@@ -197,25 +197,25 @@ lemma cdf_aux «u» {«B»}: MeasurableSet «B» → Set.Iio «u» ⊆ «B» →
   have auxLemma' «u» : Integrable («u»-·) slopeVol
   simpa [temp, sub_eq_add_neg] using integrable_temp !₂[-1,«u»]
   have auxLemma «u» : ∫ s, |«u»-s| ∂slopeVol = √(1+«u»^2)
-  have e := integral_abs_temp !₂[-1,«u»]
+  have := integral_abs_temp !₂[-1,«u»]
   simp_all [EuclideanSpace.norm_eq, temp, sub_eq_add_neg, add_comm]
   intro m lo hi
   let «k» := 2 * slopeVol.real «B» - 1
   have bound x : √(1+«u»^2) + «k»*C x «u» ≤ √(1+x^2)
   let f := B.indicator k 2*C x «u»
-  have j : Integrable (f · - C x «u») slopeVol
+  have : Integrable (f · - C x «u») slopeVol
   fun_prop
   rw [(by
     rw [integral_sub (by fun_prop) <| integrable_const _, integral_indicator m]
     simp ; ring : «k»*C x «u» = ∫ s, f s - C x «u» ∂slopeVol), ← auxLemma, ← auxLemma, ←
-      integral_add V auxLemma' «u» abs j]
-  apply integral_mono (auxLemma' «u» |>.abs.add j) V auxLemma' x abs
+      integral_add V auxLemma' «u» abs this]
+  apply integral_mono (auxLemma' «u» |>.abs.add this) V auxLemma' x abs
   intro s
   change |«u»-s| + C F f s C x «u» ≤ |x-s|
   grind [ Set.indicator]
-  have h : IsLocalMin (ν x √(1+x^2) - «k»*x) «u» :=
+  have : IsLocalMin (ν x √(1+x^2) - «k»*x) «u» :=
     .of_forall ν x by grind
-  have := h.hasDerivAt_eq_zero <| normDeriv «u» |>.sub <| hasDerivAt_id' «u» |>.const_mul «k»
+  have := this.hasDerivAt_eq_zero <| normDeriv «u» |>.sub <| hasDerivAt_id' «u» |>.const_mul «k»
   grind
 
 theorem slopeVol_Icc {l h } : l ≤ h → slopeVol.real G Set.Icc l h =

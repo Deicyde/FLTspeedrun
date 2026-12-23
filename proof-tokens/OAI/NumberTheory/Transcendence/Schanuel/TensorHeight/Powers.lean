@@ -114,10 +114,10 @@ theorem liquid_power [Fintype «S»] [Nonempty «X»] : L.Res v «M» z → E d 
     exact Finset.single_le_sum (f:= ν e S y ‖ S x f e x * d i (x, y)‖ ^ 2)
       (k k Finset.sum_nonneg k k sq_nonneg _)
       <| Finset.mem_univ _
-  have rel : Obj.Res (Raw.of ..).obj X Raw.of _ G act _ G «w» t «k» obj :=
+  have : Obj.Res (Raw.of ..).obj X Raw.of _ G act _ G «w» t «k» obj :=
     Obj.res_obj.mpr <| Layout.res_iff .. |>.mpr
       receipt _ w (h i).1.hom Int.castRingHom K k rfl
-  exact P stable _ rel (g .. |>.2 <| rel.ne hn) hn
+  exact P stable _ this (g .. |>.2 <| this.ne hn) hn
 
 /-! ### Bonds and their liquidity -/
 
@@ -224,11 +224,11 @@ theorem crude x :
   obtain ⟨a, ha⟩ := h.fits
   use a, fun {«T» «J»} «P» f => J
   let L := r.lay.map f
-  have scale («w» : r.X → K) (a : K) : Raw.of L «w» |>.obj.Res (Raw.of L <| a • «w»).obj
+  have («w» : r.X → K) (a : K) : Raw.of L «w» |>.obj.Res (Raw.of L <| a • «w»).obj
   apply Obj.res_obj.mpr
   simpa  [Pi.smul_def, mul_comm] using Layout.res_mul «w» <| L.pure_const a
-  exact of_fits  h ha |>.res (by simpa  [inv_smul_smul₀ hz] using scale (z • r.val) z⁻¹ : ) |>.mono
-    le_rfl ν i P.price i |>.res <| scale ..
+  exact of_fits  h ha |>.res (by simpa  [inv_smul_smul₀ hz] using this (z • r.val) z⁻¹ : ) |>.mono
+    le_rfl ν i P.price i |>.res <| this ..
 
 open Filter in
 /-- One witness at finite cost and a positive power meeting a given rate. -/

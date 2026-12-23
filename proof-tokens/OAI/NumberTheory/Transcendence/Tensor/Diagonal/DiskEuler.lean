@@ -38,9 +38,9 @@ theorem linear_potential [NeZero n] {«X» : Type} [AddCommMonoid «X»] [Module
   let c : Fin _ → «X» →ₗ[ℚ] ℚ := Fin.induction 0 μ i r r + z i.castSucc
   use c
   intro x h
-  have aux (i : Fin n) : c u i.castSucc x - c i.castSucc x = z i.castSucc x
+  have (i : Fin n) : c u i.castSucc x - c i.castSucc x = z i.castSucc x
   simp [c]
-  refine Fin.lastCases J aux
+  refine Fin.lastCases J this
   have : S i (c u i x - c i x) = S i z i x
   rw [Finset.sum_sub_distrib, h]
   exact sub_eq_zero.mpr <| Equiv.sum_comp F Equiv.addRight 1 (c · x)
@@ -61,8 +61,8 @@ theorem area_aux (x y c : Fin _ → ℚ)
   induction n with
   | zero => simp
   | succ n ih =>
-    have ht := ih (x ∘ Fin.succ) (y ∘ Fin.succ) (c ∘ Fin.succ) ν i hc i.succ
-    have hs : c _ - c 0 = x 0 := hc 0
+    have := ih (x ∘ Fin.succ) (y ∘ Fin.succ) (c ∘ Fin.succ) ν i hc i.succ
+    have : c _ - c 0 = x 0 := hc 0
     rw [List.ofFn_succ, area_cons, List.sum_ofFn,
       Fin.sum_univ_succ x, Fin.sum_univ_succ y,
       Fin.sum_univ_succ ν i _*y i]
@@ -144,8 +144,8 @@ def D [NeZero b] : n.C →ₗ[ℚ] LinearMap.ker n.B × ℚ where
     simp
     exact sub_eq_zero.mpr <| Equiv.sum_comp _ ν p c.val _
     intro d hd
-    have h : c.val w rot n.g.flip d = c.val d := c.property d hd
-    simp [deriv, h, n.cross c hd] : n.g.Flow n.boundary <| deriv c.val), c.val <| n.t 0)
+    have : c.val w rot n.g.flip d = c.val d := c.property d hd
+    simp [deriv, this, n.cross c hd] : n.g.Flow n.boundary <| deriv c.val), c.val <| n.t 0)
   map_add' x y:= Prod.ext w Subtype.ext Subtype.ext (funext ν d show deriv .. = deriv ..
       + deriv .. by
       simp [deriv, add_sub_add_comm]) rfl
@@ -181,10 +181,10 @@ def endSpike : Fin b → n.A := by
   intro i
   use single <| n.t i
   intro d hd
-  have h : d ≠ n.t i
+  have : d ≠ n.t i
   rintro rfl; exact hd <| n.mem i
   have «k» : n.g.flip d ≠ n.t i := ν e n.other hd <| e.symm ▸ n.mem i
-  simp [single,h,«k»]
+  simp [single,this,«k»]
 
 theorem B_endSpike i :
     n.B F n.endSpike i = single (n.t i).1 := funext <| sum_single_port _
@@ -286,8 +286,8 @@ theorem disk_iff : n.g.Disk n.boundary ↔ Surjective n.D ∧ ∀ c : n.C, n.Fol
   have mem : c' ∈ n.C
   intro d hnot
   rw [face_apply]
-  have hr (d : Dart «V») : (rot d).1 = d.1 := rfl
-  simp  [c', hr]
+  have (d : Dart «V») : (rot d).1 = d.1 := rfl
+  simp  [c', this]
   linear_combination hc' F n.g.flip d - he d / 2 + hx.neg d hnot / 2
   have trace i : c' F n.t i = z i + r-z 0
   linear_combination hs i / 2
@@ -313,8 +313,8 @@ theorem disk_iff : n.g.Disk n.boundary ↔ Surjective n.D ∧ ∀ c : n.C, n.Fol
     intro v
     rw [← Prod.fst_sum,hu.sum]; rfl, μ d hd congrArg
     Prod.fst <| hu.neg d hd⟩ : n.g.Flow n.boundary («u» · |>.1)),0)
-  have e : deriv c.val = («u» · |>.1) := congrArg (·.1.val.val) hc
-  simpa  [e] using auxLemma' c F hf c ⟨by
+  have : deriv c.val = («u» · |>.1) := congrArg (·.1.val.val) hc
+  simpa  [this] using auxLemma' c F hf c ⟨by
     intro v
     rw [← Prod.snd_sum,hu.sum]; rfl, μ d hd congrArg Prod.snd <| hu.neg d hd⟩
 end -- Area
@@ -331,8 +331,8 @@ theorem criterion [NeZero b] [Fintype «V»] :
       finrank ℚ n.C + Nat.card «V» = finrank ℚ n.A + 1 ∧ ∀ c : n.C, n.Follows c.val := by
   rw [disk_iff]
   apply and_congr_left'
-  have hh := surj_iff  («W» := LinearMap.ker n.B) n.D n.D_injective
-  rw [hh, ← n.B.finrank_range_add_finrank_ker,
+  have := surj_iff  («W» := LinearMap.ker n.B) n.D n.D_injective
+  rw [this, ← n.B.finrank_range_add_finrank_ker,
     LinearMap.range_eq_top.mpr <| by
       choose z hz using n.range_single
       intro f
@@ -482,11 +482,11 @@ theorem unique l (h : Q d Check F r.key d F r.mark d F l d <| l <| r.perm d) :
     obtain ⟨k',f'⟩ := hs d |>.here <| he.symm.trans e
     exact Prod.ext he <| Prod.ext w Fin.ext k.trans k'.symm <| f.trans f'.symm
     obtain ⟨m,«k»⟩ := h d |>.there e
-    have eq := ih _ <| show (l <| r.perm d).2.1.val < (l d).2.1.val by omega
+    have := ih _ <| show (l <| r.perm d).2.1.val < (l d).2.1.val by omega
     have he : (l d).1 = (r.label d).1
-    rw [← h d |>.carry m |>.1, ← hs d |>.carry m |>.1,eq]
-    exact Prod.ext he <| Prod.ext (Fin.ext <| by rw [«k»,(hs d |>.there <| by rwa [← he]).2,eq])
-      <| by rw [← h d |>.carry m |>.2, ← hs d |>.carry m |>.2,eq]
+    rw [← h d |>.carry m |>.1, ← hs d |>.carry m |>.1,this]
+    exact Prod.ext he <| Prod.ext (Fin.ext <| by rw [«k»,(hs d |>.there <| by rwa [← he]).2,this])
+      <| by rw [← h d |>.carry m |>.2, ← hs d |>.carry m |>.2,this]
 
 theorem at_root : (r.label d).1 = r.key d ↔ r.root d = d := r.inj.eq_iff
 
@@ -506,8 +506,8 @@ theorem Ordered.each {r : Runs D «M» b} (h : r.Ordered) (h₀ : ∃! d, r.mark
   cases e : r.mark d with
   | none => simp [g,«w»,e,r.root_next ..]
   | some «k» =>
-    have next : r.mark _ = some _ := h d «k» e
-    simp [g,«w»,e,r.root_stop ..,next,add_comm]
+    have : r.mark _ = some _ := h d «k» e
+    simp [g,«w»,e,r.root_stop ..,this,add_comm]
   rw [hs] at hj ⊢
   simpa [Finset.sum_add_distrib, Equiv.sum_comp r.perm, hj] using Finset.sum_congr (s₁ :=
     Finset.univ) rfl μ d _ he d

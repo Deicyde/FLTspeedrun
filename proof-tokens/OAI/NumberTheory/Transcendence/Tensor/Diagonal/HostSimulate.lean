@@ -69,11 +69,11 @@ variable (s «w» )
 
 theorem fast_state : stateCodec s |>.Fast «w» <| s.B <| peak-gap/40 :=
   by
-  have auxLemma : V queueNet s depth ≤ B s.L F qh s^2 := sorter_depth ..
+  have : V queueNet s depth ≤ B s.L F qh s^2 := sorter_depth ..
   apply (fast_plan .. |>.prod <| V V queueNet s fast_trace Res fast_packet prod
     <| Cargo.fast_cert ..).mono
   rw [pow_qh]
-  diag_bound s [auxLemma]
+  diag_bound s [this]
 
 theorem length_ok : 2 * V stateCodec s len < s.n := by diag_bound s [fast_state s 0 |>.len_le]
 
@@ -83,11 +83,11 @@ theorem digits_sign : Digits «w» V siteCodec s src (s.B <| 10^1100) sign := by
   apply (Digits.ite (by
     have hu := Easy.id localVal («w» := «w») («k» := 0)
     have hp := hu.fst.fst
-    have hv := hu.snd.apply none |>.fst
+    have := hu.snd.apply none |>.fst
     apply (test_sorted
-      (sorter_quick (c := packetCodec s) hp k k Easy.order_le) F easy_ordinary hv
+      (sorter_quick (c := packetCodec s) hp k k Easy.order_le) F easy_ordinary this
       (hu.snd.apply · |>.snd.fst) |>.and <| Cargo.test
-      w hp.mono Nat.zero_le _ G easy_letters hu.fst hv
+      w hp.mono Nat.zero_le _ G easy_letters hu.fst this
       ν d hu.snd.apply d |>.snd.snd.mono <| Nat.zero_le _).mono
     diag_bound s [sorter_depth B s.L F qh s <| Packet s, fast_packet s «w» |>.len_le] : Test «w»
         localVal.src (s.B <| 10^1030) ν a Check a.1 a.2)
@@ -126,11 +126,11 @@ def pack : Star s → s.Cables := μ z d pair F z none <| z <| some d
 def encode (a : Site s) : s.Invoc := (a.1, pack a.2)
 
 theorem easy_decode s «w» : siteCodec s |>.Easy «w» F s.invocCodec.ofFn encode 0 id := by
-  have ha := Easy.from_input s.invocCodec encode («w» := «w») («k» := 0)
-  refine easy_prod_iff.mpr mk ha.fst easy_pi_iff.mpr J
+  have := Easy.from_input s.invocCodec encode («w» := «w») («k» := 0)
+  refine easy_prod_iff.mpr mk this.fst easy_pi_iff.mpr J
   rintro (_|d) «k»
-  exact ha.snd.apply ⟨0, s.L_pos⟩ _ |>.congr k pair_index ..
-  exact ha.snd.apply .. |>.congr k pair_rev_index ..
+  exact this.snd.apply ⟨0, s.L_pos⟩ _ |>.congr k pair_index ..
+  exact this.snd.apply .. |>.congr k pair_rev_index ..
 
 def emptyWire (s : Scale) : s.Wiring := ⟨k k k false, k k k rfl⟩
 def normal : s.Invoc → ℤ := Function.extend encode sign k 0
@@ -143,13 +143,13 @@ def verifier s : Host s :=
 
 theorem verifier_fast s : verifier s |>.Fast := by
   have auxLemma _ «w» : s.invocCodec.Easy «w» V siteCodec s src 0 encode
-  have ha := Easy.id F siteCodec s («w» := «w») («k» := 0)
-  refine easy_prod_iff.mpr mk ha.fst easy_pi_iff.mpr μ d j J
+  have := Easy.id F siteCodec s («w» := «w») («k» := 0)
+  refine easy_prod_iff.mpr mk this.fst easy_pi_iff.mpr μ d j J
   change P Bit _ fun a : Site s => pair ..
   unfold pair
   split_ifs
-  exact ha.snd.apply ..
-  exact ha.snd.apply ..
+  exact this.snd.apply ..
+  exact this.snd.apply ..
   exact .const _
   classical
   constructor
@@ -158,21 +158,21 @@ theorem verifier_fast s : verifier s |>.Fast := by
   unfold sign
   split_ifs <;> first | exact weight_abs _ | simp
   have h := Easy.id s.invocCodec («w» := s.B 50) («k» := 0)
-  have hp := h.fst.snd.snd
+  have := h.fst.snd.snd
   have hLocal : siteCodec s |>.Fast F s.B 50 <| s.B <| peak-gap/50
   apply (s.fast_headerCodec.prod <| Fast.pi k fast_state ..).mono
   simp
   diag_bound s
-  apply (Digits.ite F hp.snd.eq_const true
-    (Digits.ite w V hp.fst.eq_const 0 and h.snd.eq_const _ (.const («k» := 0) 1) <| .const («k» :=
+  apply (Digits.ite F this.snd.eq_const true
+    (Digits.ite w V this.fst.eq_const 0 and h.snd.eq_const _ (.const («k» := 0) 1) <| .const («k» :=
         0)
       0) <| hLocal.digits_extend G auxLemma s _ G easy_decode s _
     <| digits_sign s _).mono
   rw [Nat.mul_zero]
   simp only [len_bool]
-  have hlen := s.pin_len
-  rw [len_prod, len_bool, Nat.succ_le_succ_iff] at hlen
-  diag_bound s [hlen, s.cables_len.le, s.fast_invocCodec («w» := 0).len_le]
+  have := s.pin_len
+  rw [len_prod, len_bool, Nat.succ_le_succ_iff] at this
+  diag_bound s [this, s.cables_len.le, s.fast_invocCodec («w» := 0).len_le]
 
 /-! ## Global cable compatibility  -/
 
@@ -282,19 +282,19 @@ def notes : σ → Notes s := μ a j (S.box <| r.dst j a, mk _ r.small j a |>.tr
     <| Nat.pow_le_pow_right (by decide) <| by diag_bound s)
 
 theorem notes_box a c : notesAmt G S.notes r a F S.box c = q a c := by
-  have inj : Function.Injective S.box := names _ _ h patch_injective _ <| congrArg Prod.snd h
+  have : Function.Injective S.box := names _ _ h patch_injective _ <| congrArg Prod.snd h
   rw [r.apply]
   apply Finset.sum_congr rfl
   intro _ _
   exact @if_congr _ _ _ F Classical.propDecidable _ F Classical.propDecidable _ _ _ _ _
-    inj.eq_iff rfl rfl
+    this.eq_iff rfl rfl
 
 theorem easy_notes : notesCodec s |>.Easy F arityGate s D (s.B <| 10^615) <| S.notes r := by
   refine easy_pi_iff.mpr ν j easy_prod_iff.mpr mk J easy_signed_iff.mpr J
   refine easy_prod_iff.mpr mk F easy_bool_iff.mpr J J
-  have ht : Bit _ S.publicCodec.src .. :=
+  have : Bit _ S.publicCodec.src .. :=
     S.data.threshold_easy.sumElim  <| .const («k» := 0) false
-  apply V ht.comp F r.dst_easy j mono
+  apply V this.comp F r.dst_easy j mono
   diag_bound s [S.public_len]
   apply r.dst_easy j |>.patch _ |>.mono
   diag_bound s
@@ -302,23 +302,23 @@ theorem easy_notes : notesCodec s |>.Easy F arityGate s D (s.B <| 10^615) <| S.n
   diag_bound s
 
 def fromHeader (h : s.Header) : A.Public → ℤ :=
-  let i : ℤ := h.2.2.1.val
-  Sum.elim G A.extCharge h.1 h.2.1 <| once s (extra (-A.cap) i <| -i) h.1
+  let : ℤ := h.2.2.1.val
+  Sum.elim G A.extCharge h.1 h.2.1 <| once s (extra (-A.cap) this <| -this) h.1
 
 def rowEm : S.publicCodec.Emissions F arityGate s S.data.row.src F noteSlots s
     A.publicRow <| Fin <| noteSlots s := by
-  have e := emits_extra 1 Nat.one_le_two_pow S.data.exp_easy S.data.exp_small
-  exact Classical.choice (S.data.charge_emits.sumElim e |>.mono <| by diag_bound s).pad
+  have := emits_extra 1 Nat.one_le_two_pow S.data.exp_easy S.data.exp_small
+  exact Classical.choice (S.data.charge_emits.sumElim this |>.mono <| by diag_bound s).pad
 
 def extEm : S.publicCodec.Emissions F arityGate s s.headerCodec.src F noteSlots s
     fromHeader <| Fin <| noteSlots s := by
   have h := Easy.id s.headerCodec («w» := arityGate s) («k» := 0)
   have «u» : (- T A.cap ℤ).natAbs ≤ 2^arity s := by
     simpa   using S.small.trans <| by diag_bound s
-  have e:= emits_extra _ «u» w h.snd.snd.fst.fin_val.cast.mono Nat.zero_le _
+  have := emits_extra _ «u» w h.snd.snd.fst.fin_val.cast.mono Nat.zero_le _
       <| ν a a.2.2.1.isLt.le.trans <| by diag_bound s
   have ext := Emits.comp  S.data.ext_emits <| h.fst.prod h.snd.fst
-  have bonus := Emits.ite (h.fst.eq_const k false) e <| .zero («k» := 0)
+  have bonus := Emits.ite (h.fst.eq_const k false) this <| .zero («k» := 0)
   exact Classical.choice
     (ext.sumElim bonus |>.mono <| by simp; diag_bound s ).pad
 
@@ -523,10 +523,10 @@ theorem score_pinCounts : score J.input i = A.pinCounts J.input i.1.val := by
   exact contents_inj   a.property.1 b.property.1 <| congrArg Subtype.val e
   exact ν a ite_eq_left a.property.2.2
   rintro ⟨m, hm⟩ hn
-  have h : m.card ≤ Fintype.card F Pos B s.L F qh s
+  have : m.card ≤ Fintype.card F Pos B s.L F qh s
   rw [Fintype.card_fin, pow_add, pow_qh]
   exact hm.size.trans S.small
-  obtain ⟨a, ha, rfl⟩ := exists_contents_eq m h
+  obtain ⟨a, ha, rfl⟩ := exists_contents_eq m this
   exact .intro ⟨a, ha, hm, of_not_not (hn <| ite_eq_right ·)⟩ rfl
 end Session
 end Sim

@@ -51,7 +51,7 @@ lemma defect (hg : Completion a g «R») : P.defect «R» = p W cost K f g := by
   let d := ε / 4
   have hd : OVal d
   positivity
-  have he : d + d + d + d = ε
+  have : d + d + d + d = ε
   grind
   obtain ⟨f', P', cf, ff, ff', pf, pf'⟩ := hf.step d hd
   obtain ⟨g', R', cg, gg, gg', pg, pg'⟩ := hg.step d hd
@@ -61,9 +61,9 @@ lemma defect (hg : Completion a g «R») : P.defect «R» = p W cost K f g := by
   rw [← map_add, ← map_add, Asymptotic.const_le]
   exact cost_triangle K hx hx' hy |>.trans <| add_le_add h₁
     <| cost_triangle K hx' hy' hy |>.trans <| by simp_all
-  have hm := cf.defect cg
-  have lo := cc hf.radial hg.radial cf.radial cg.radial ff gg'
-  have hi := cc cf.radial cg.radial hf.radial hg.radial ff' gg
+  have := cf.defect cg
+  have := cc hf.radial hg.radial cf.radial cg.radial ff gg'
+  have := cc cf.radial cg.radial hf.radial hg.radial ff' gg
   have pc (x y z «w» : L.Screen I «S») := Probe.defect_triangle x y «w» |>.trans
     <| add_le_add le_rfl <| Probe.defect_triangle y z «w»
   have := pc «P» P' R' «R»

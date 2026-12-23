@@ -54,8 +54,8 @@ theorem row_mod {x y x' y' a } : C.star a «Q» = ⊥ → a ∣ x-x' → a ∣ y
     ≤ Q.pull (C.row f g x' y') :=
   by
   intro h hx hy
-  have hb := C.row_le f g «Q» C x x' <| y-y'
-  rw [C.kill_dvd h hx, C.kill_dvd h hy] at hb
+  have := C.row_le f g «Q» C x x' <| y-y'
+  rw [C.kill_dvd h hx, C.kill_dvd h hy] at this
   have h : Q.pull (C.row f g x y) ≤ Q.pull (C.row f g C x x' <| y-y') ⊔
       Q.pull (C.row f g x' y')
   refine pull_congr _ J |>.trans_le <| P pull_add_le _
@@ -271,14 +271,14 @@ theorem defect_marker : V s.flag v «w» /2 ≤ A → Z U → Priced s v «P» b
     intro τ _
     let j := s.slot τ
     let f := lit «T» <| cipher j
-    let g := T.C.row G lit «T» Res alpha G lit «T» G beta s b F P.of W hot s v τ <| P.of
+    let := T.C.row G lit «T» Res alpha G lit «T» G beta s b F P.of W hot s v τ <| P.of
         <| cold s v τ
     refine pull_congr _ (by
       filter_upwards [T.compatible <| hot s v τ, T.compatible <| cold s v τ] with i h1 h2 x
       have lp a : lit «T» a i x = T.literal i _ := rfl
-      simp  [f, g, lp, j,  Coeff.row_apply,
+      simp  [f, this, lp, j,  Coeff.row_apply,
         auxLemma, h1, h2] : tail i «u» Q x lit «T» _ i x =
-            B f g i x) |>.trans_le <|
+            B f this i x) |>.trans_le <|
           P pull_add_le _ |>.trans <| sup_le_sup J J
     apply covers «T» _ hu
     exact le_sup_of_le_left <| Finset.le_sup_of_le F Finset.mem_univ j le_rfl
@@ -322,7 +322,7 @@ theorem eventually_gain [IsGalois ℚ K] «P» : V s.flag v «w» /2 ≤ A →
     (fun _ _ _ _ => congrArg Prod.snd) (by decide) le_rfl (k k c.a_ne _) hg]
   simp  [Prism.charge, c.a_w, Finset.sum_const, Finset.card_univ, Embeddings.card,
     nsmul_eq_mul, Nat.cast_ofNat]
-  have he : -Real.log w v.abv discr K ≤
+  have : -Real.log w v.abv discr K ≤
       2 * P.contacts Finset.univ ν σ (0,σ)
   rw [← discr_norm v, Prism.contacts]
   simp only [Prism.w, pow_zero, div_one, Finset.sum_neg_distrib]

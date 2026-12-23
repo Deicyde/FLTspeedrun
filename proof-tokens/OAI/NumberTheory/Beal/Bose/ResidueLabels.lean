@@ -41,9 +41,9 @@ theorem sep : Pairwise μ i j L.av (x i - x j) = 1 := by
 theorem close {z } : L.av F P.eval z < 1 → E i L.av C z F x i = L.av F P.eval z := by
   intro hz
   classical
-  have eq : L.av F P.eval z = ∏ i, L.av C z F x i
+  have : L.av F P.eval z = ∏ i, L.av C z F x i
   rw [h.split]; simp [eval_prod]
-  rw [eq] at hz ⊢
+  rw [this] at hz ⊢
   obtain ⟨i, hi⟩ : E i L.av _ < 1
   by_contra! hn
   exact hz.not_ge <| one_le_prod₀ μ i _ hn i
@@ -90,8 +90,8 @@ theorem teich_sep :
   L.teich_good .. |>.sep
 
 theorem teich_add_aux (i j : Fin <| q p n) :
-    let z := emb G teich A i + emb G teich A j
-    L.av (eval z <| «X» ^ q p n - «X») ≤ L.av p.val := by
+    let := emb G teich A i + emb G teich A j
+    L.av (eval this <| «X» ^ q p n - «X») ≤ L.av p.val := by
   let x : L.O := mk _ L.teich_mem emb n i
   let y : L.O := mk _ L.teich_mem emb n j
   have hx : x ^ q .. = x := Subtype.ext <| teich_pow' ..
@@ -169,8 +169,8 @@ theorem sep_lift_red {i x y} : x ∈ L.S i → y ∈ L.S i → L.av C x y = 1 �
   by
   intro hx hy h
   let a := L.lift i <| L.red i x
-  let b := L.lift i <| L.red i y
-  rw [show a-b = x-y + C C a x C b y by ring,
+  let := L.lift i <| L.red i y
+  rw [show a-this = x-y + C C a x C this y by ring,
     L.ultra.add_eq_left_of_lt F AbsoluteValue.map_neg _ <| by
     rw [h, sub_eq_add_neg _]
     apply L.ultra .. |>.trans_lt
@@ -214,15 +214,15 @@ theorem teich_extn {A } [Field A] [CharZero A] [IsAlgClosed A] (emb : A →+* «
   rfl
   exact names j l h by
     rintro ⟨z,hz⟩
-    have hmul := L.red_mul G natCast_mem _ p.val <| L.lift_mem z
-    simp at hmul
+    have := L.red_mul G natCast_mem _ p.val <| L.lift_mem z
+    simp at this
     have eq := (L.red_eq_iff (L.S i |>.sub_mem F hc j F hc l)
       <| L.S i |>.mul_mem Res natCast_mem <| L.lift_mem z).mp
-        <| by rw [L.red_sub F hc j F hc l, hmul]; exact hz.symm
-    let localVal' := L.teich_sep emb n h
+        <| by rw [L.red_sub F hc j F hc l, this]; exact hz.symm
+    let := L.teich_sep emb n h
     rw [sub_eq_add_neg ..,
       L.ultra.add_eq_left_of_lt F AbsoluteValue.map_neg _ <| by
-      rw [L.av.map_neg, map_mul, localVal']
+      rw [L.av.map_neg, map_mul, this]
       exact X mul_le_of_le_one_right F L.av.nonneg _ F L.lift_av z trans_lt L.av_p_lt,
-          localVal'] at eq
+          this] at eq
     exact L.threshold_lt i |>.not_ge eq

@@ -374,9 +374,9 @@ theorem free_sum {κ p } {b : κ → Q i Body ..} :
 
 theorem free_shift_imp (h : Γ.shift s |>.Free ν i b i |>.shift <| s i) : Γ.Free b := by
   intro D _ _ Δ f e
-  have eq := h <| e.shift s
-  simp only [Body.comap_shift, ← shift_more, price_shift] at eq
-  exact add_right_cancel eq
+  have := h <| e.shift s
+  simp only [Body.comap_shift, ← shift_more, price_shift] at this
+  exact add_right_cancel this
 
 theorem free_shift : V Γ.shift s Free (ν i b i |>.shift <| s i) ↔ Γ.Free b := by
   use free_shift_imp, ν h free_shift_imp (s := -s) J

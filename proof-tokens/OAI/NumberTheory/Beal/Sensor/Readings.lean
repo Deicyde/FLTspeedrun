@@ -244,9 +244,9 @@ theorem sIn_tap (hx : W.Sees R.pageBase x) i j :
     W.Typed (P.win i).cut.I (R.sIn «W» x i j) ∧
     W.At (up <| S.port «T» i |>.level j) (R.sIn «W» x i j) := by
   use assigns_pi.mp hx.assigns _ |>.typed <| R.sig_typed i
-  have h : W.shift _ |>.At .. :=
+  have : W.shift _ |>.At .. :=
     (R.sees_pageBase.mp hx <| P.page i j).assigns.zero.map <| R.sig i
-  rwa [shift_at, sub_neg_eq_add, zero_add, at_slot] at h
+  rwa [shift_at, sub_neg_eq_add, zero_add, at_slot] at this
 
 variable [Profiles]
 def channel : S.Run «T» L → Bool → D → Fin N → ℝ → ℝ :=
@@ -307,8 +307,8 @@ include hx
 theorem nIn_tap «u» :
     W.Typed «u».2.2.val W R.nIn «W» x «u» ∧ W.At F up W P.level S.h «T» «u» W R.nIn «W» x «u» := by
   use assigns_pi.mp hx.assigns «u» |>.typed <| etype
-  have h : W.shift _ |>.At .. := R.sees_noiseBase.mp hx «u» |>.zero.map R.noise
-  rwa [shift_at, sub_neg_eq_add, zero_add] at h
+  have : W.shift _ |>.At .. := R.sees_noiseBase.mp hx «u» |>.zero.map R.noise
+  rwa [shift_at, sub_neg_eq_add, zero_add] at this
 
 /-- Other pieces are invisible. -/
 theorem apart_block i
@@ -369,10 +369,10 @@ theorem noise_recover : W.Sees F R.noises R.extraMode x → (R i a W.Has (L.view
 
   let c := S.curve «T» i a
   -- Hear through full = pay ∪ comp.
-  have e : R.winMode ⟨i,j,a⟩ = ν r max G c.pay j r <| c.comp j r :=
+  have : R.winMode ⟨i,j,a⟩ = ν r max G c.pay j r <| c.comp j r :=
     funext k c.max_pay_comp .. |>.symm
   let localVal := hc.radial_pay j
-  rw [e, ← L.view_sup localVal <| hc.radial_comp j, has_sup]
+  rw [this, ← L.view_sup localVal <| hc.radial_comp j, has_sup]
   refine mk J h i a j
   -- Through pay, isolate this term of the sum, since the others are
   -- available from their complementary readings.
@@ -429,13 +429,13 @@ theorem pages_lower : V R.pages true left R.seedEnv ≤ R.transcript R.full := b
   obtain ⟨hb, hy, h⟩ := R.sees_transcript _ |>.mp hz
   refine R.sees_pages true |>.mpr mk hb μ i j J
   have hc := R.ok.curve i <| P.core i
-  have hs := (has_add_right <| R.auto_cap hy ..).mp
+  have := (has_add_right <| R.auto_cap hy ..).mp
     <| h .. |>.mono <| L.view_mono hc.radial_cap hc.radial_full
       μ r _ S.curve .. |>.cap_le_full r
-  rw [sMix_eq] at hs
+  rw [sMix_eq] at this
   have hrad := S.port «T» i |>.radial_channel true j hc
   -- At the lower channel profile all but one summand are automatic.
-  refine has_of_sum j F hs.mono J J
+  refine has_of_sum j F this.mono J J
   exact L.view_mono hrad hc.radial_cap k S.port .. |>.channel_le true j hc
   exact μ «k» hne has_mul_auto hrad (R.ok.port i |>.level «k»)
     Res R.val_sigCoeff (R.sIn_tap hb ..).1 (R.sIn_tap hb ..).2
@@ -445,7 +445,7 @@ theorem padded_lower : V R.pages true cost + V R.noises R.winMode cost ≤ R.pad
   Read.cost_decouple' F R.pages_lower.trans le_sup_left R.side (by
   refine Read.le_iff.mpr names «W» z hz sees_right.mpr mk hz.assigns J
   rw [padded, sees_sup, sees_sup, R.sees_transcript, sees_right, sees_left] at hz
-  have hs := hz.2.2
-  simp only [side, sees_finset_sup, sees_read <| R.sigMix_typed _, hs.assigns, true_and,
-    Finset.mem_univ, forall_true_left] at hs
-  exact R.noise_recover hz.1.2.2 μ i a V has_add_left Res hs mp <| hz.1.1.2.2 .. )
+  have := hz.2.2
+  simp only [side, sees_finset_sup, sees_read <| R.sigMix_typed _, this.assigns, true_and,
+    Finset.mem_univ, forall_true_left] at this
+  exact R.noise_recover hz.1.2.2 μ i a V has_add_left Res this mp <| hz.1.1.2.2 .. )

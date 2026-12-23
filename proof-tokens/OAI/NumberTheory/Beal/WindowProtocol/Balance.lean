@@ -35,12 +35,12 @@ lemma mean_mass : 𝔼 σ, mass «w» σ = 1 := by
   simp_rw [div_eq_mul_inv]
   rw [← expect_mul, expect_add_distrib, Fintype.expect_const, ← mul_expect]
   let «E» := partsBound w.cut + exp M 2 w.tau * 𝔼 σ, moment «w» σ
-  have h : OVal «E» := add_pos_of_pos_of_nonneg
+  have : OVal «E» := add_pos_of_pos_of_nonneg
     (by grind [partsBound])
     <| mul_nonneg (by positivity)
       <| expect_nonneg k k expect_nonneg k k sq_nonneg _
   change «E» * (exp <| 2 * cap F log «E» 2)⁻¹ = 1
-  rw [mul_div_cancel₀ _ <| by norm_num, exp_log h, mul_inv_cancel₀ h.ne']
+  rw [mul_div_cancel₀ _ <| by norm_num, exp_log this, mul_inv_cancel₀ this.ne']
 
 variable [Nonempty «X»] [Fintype «J»] [Fintype D] {b} [idx : Fintype F P.Assign b]
   {«F»} [Field «F»] [CharZero «F»] [IsAlgClosed «F»]
@@ -59,10 +59,10 @@ lemma rms_rig h «T» : P.rig e h «T» true b |>.RMS e P.radius := by
     have auxLemma' σ i j :
       exp M 2  W P.rad σ i j * ‖σ V P.win i d‖^2 =
         prob F P.base i j / exp M 2  V P.win i rms
-    have hd : OVal ‖σ V P.win i d‖
+    have : OVal ‖σ V P.win i d‖
     simp [P.win i |>.ne]
     rw [rad, mul_sub, mul_sub, mul_div_cancel₀ _ <| by norm_num,
-      exp_sub, exp_sub, exp_log <| prob_pos .., two_mul <| log _, exp_add,  sq, exp_log hd,
+      exp_sub, exp_sub, exp_log <| prob_pos .., two_mul <| log _, exp_add,  sq, exp_log this,
       div_mul_cancel₀ _ <| by positivity]
     have auxLemma σ i j :
       𝔼 x : P.Assign b, ‖σ <| P.carrier true i j x.1‖^2 ≤
@@ -160,12 +160,12 @@ lemma payable {«V» } (hc : P.Covered «V»)
     linear_combination (by
       have hq  := ratio_pos «B»
       have hq'  := ratio_lt «B»
-      have hp := sub_pos.mpr hq'
+      have := sub_pos.mpr hq'
       induction N with
       | zero =>
-        simpa [prob] using add_nonpos (log_nonpos hp.le <| by linarith)
+        simpa [prob] using add_nonpos (log_nonpos this.le <| by linarith)
           <| div_nonpos_of_nonpos_of_nonneg
-            G mul_nonpos_of_nonneg_of_nonpos hq.le G log_nonpos hq.le hq'.le hp.le
+            G mul_nonpos_of_nonneg_of_nonpos hq.le G log_nonpos hq.le hq'.le this.le
       | succ N ih =>
         rw [Fin.sum_univ_succ, prob_zero]
         simp_rw [prob_succ, log_mul V ratio_pos _ ne' (prob_pos ..).ne', mul_assoc, ← mul_sum,

@@ -79,7 +79,7 @@ lemma cap_push : (Q i Function.Surjective <| f i) → (Q i Function.Exact
       refine ⟨_, V hx.sub F hb.mono hp post_tapSeq (Function.invFun <| g ·), J⟩
       apply hb.congr
       refine Eventually.of_forall ν i funext ν ω J
-      have hr : x .. - b .. ∈ Set.range _ :=
+      have : x .. - b .. ∈ Set.range _ :=
         h .. |>.mp <| by rw [map_sub, sub_eq_zero]; exact congrFun G congrFun hbe.symm i ω
       simp_all [ Function.invFun_eq] : V P.push f pull a f
           = P.transfer g F tap a),

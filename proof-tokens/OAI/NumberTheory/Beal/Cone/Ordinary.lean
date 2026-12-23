@@ -90,8 +90,8 @@ theorem ord_taps L «X» [Finite «X»] [Nonempty «X»]
   intro hs
   let := Fintype.ofFinite «X»
   let «V» : View Plane «X» := .copies «S» id
-  have hg : taps .. |>.Gen <| Fam.view L.K «V» := view_gen ..
-  rw [← WithBot.coe_eq_coe, ← val_ord hg <| sep_taps hs, (by
+  have : taps .. |>.Gen <| Fam.view L.K «V» := view_gen ..
+  rw [← WithBot.coe_eq_coe, ← val_ord this <| sep_taps hs, (by
     funext
     rw [Fam.total_apply, Finset.sum_apply]
     exact Finset.sum_congr rfl k k if_congr eq_comm rfl rfl: (Fam.view ..).total = S x (if ·

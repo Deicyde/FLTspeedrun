@@ -120,16 +120,16 @@ lemma cost_sup_add_inf :
     cost «μ» (f ⊔ g) (k a) + cost «μ» (f ⊓ g) (k a) =
       cost «μ» f (k a) + cost «μ» g k a := by
   have hs : Radial a <| f ⊔ g := hf.sup hg
-  have hi : Radial a <| f ⊓ g := hf.inf hg
-  rw [cost_base «μ» hs, cost_base «μ» hi, cost_base «μ» hf, cost_base «μ» hg,
-    ← integral_add G integrable_base «μ» hs <| integrable_base «μ» hi,
+  have : Radial a <| f ⊓ g := hf.inf hg
+  rw [cost_base «μ» hs, cost_base «μ» this, cost_base «μ» hf, cost_base «μ» hg,
+    ← integral_add G integrable_base «μ» hs <| integrable_base «μ» this,
     ← integral_add G integrable_base «μ» hf <| integrable_base «μ» hg]
   grind [ Pi.sup_apply, Pi.inf_apply]
 
 lemma cost_eq_sub :
     cost «μ» f g = cost «μ» (f ⊔ g) (k a) - cost «μ» g k a := by
-  have hs : Radial a <| f ⊔ g := hf.sup hg
-  rw [cost_base «μ» hs,cost_base «μ» hg,← integral_sub G integrable_base «μ» hs
+  have : Radial a <| f ⊔ g := hf.sup hg
+  rw [cost_base «μ» this,cost_base «μ» hg,← integral_sub G integrable_base «μ» this
       <| integrable_base «μ» hg]
   apply integral_congr «μ»
   grind [Pi.sup_apply]
@@ -235,10 +235,10 @@ lemma pull_comp («P» : Probe s I «Z») a g
   rw [World.has_pull, World.has_pull, World.has_pull, and_congr_right_iff]
   intro hx
   rw [and_iff_right]
-  have he : tail i «u» (g i <| f i <| x i ·) = (j i <| x i ·)
+  have : tail i «u» (g i <| f i <| x i ·) = (j i <| x i ·)
   apply h.mono
   grind
-  use ν hx hx.congr he, by
+  use ν hx hx.congr this, by
     intro hx
     apply hx.congr
     grind

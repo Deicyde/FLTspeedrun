@@ -45,8 +45,8 @@ theorem port_swap «P» «Q» {Γ : Ctx L «C»} {x : Q i «C» i → «X» i} (
     rintro «J» _ _ ⟨⟨hc,hy,hv⟩,hu⟩
     use receipt hc (additiveEnv_atom I |>.add G Env.local_atom.mpr hi hc hy) hu, hv
     rintro «J» _ _ ⟨⟨hc,hy,hu⟩,hv⟩
-    have ha := additiveEnv_atom («X» := «X» i) I
-    use receipt hc G ha.add F ha.neg G Env.local_atom.mpr hi hc hy hv, hu
+    have := additiveEnv_atom («X» := «X» i) I
+    use receipt hc G this.add F this.neg G Env.local_atom.mpr hi hc hy hv, hu
   body := .of_forall ν i by
     simp  [
       Function.comp_def, portSwap]
@@ -58,11 +58,11 @@ theorem port_mixed : Γ.Typed I x → Γ.Supplies «Q» x → V Γ.prod F Q.port
     (μ i z x i z.1 + z.2.1) + Q.len I =
       V P.port I inc «Q» (k Prod.fst) + P.len I := by
   intro hx hq
-  have h : V Γ.prod F P.port I inc «Q» (μ i z -x .. + z.2.1) =
+  have : V Γ.prod F P.port I inc «Q» (μ i z -x .. + z.2.1) =
       (P.port I).inc .. :=
     V hq.neg.ext w Γ.prod_ext_left P.port I inc_add _ |>.trans
       <| inc_prod_right ..
-  rw [← h, inc, inc, port_swap «P» «Q» hx |>.price, price_prod, price_prod]
+  rw [← this, inc, inc, port_swap «P» «Q» hx |>.price, price_prod, price_prod]
   unfold Raw.len
   abel
 
@@ -94,18 +94,18 @@ theorem port_inc_eq_zero {«P» «Q» : Raw L «X»} :
   exact ν h (P h _ F Q.typed_port I <| Q.supplies_port I).inc
 
 theorem len_mk I («P» : Raw L «X») : X «mk» I «P» len = P.len I := by
-  have h := Ctx.port_reciprocity «P» X «mk» I «P» rep I
+  have := Ctx.port_reciprocity «P» X «mk» I «P» rep I
   rwa [port_inc_eq_zero.mpr <| by simp, port_inc_eq_zero.mpr <| by simp,
-    zero_add, zero_add] at h
+    zero_add, zero_add] at this
 
 variable {«P» «Q» : Probe L I «X»}
 theorem len_strictMono : StrictMono (len : Probe L I «X» → Asymptotic «u») := by
   intro «P» «Q» h
   obtain ⟨«P»,rfl⟩ := mk_surjective «P»
   obtain ⟨«Q»,rfl⟩ := mk_surjective «Q»
-  have e := Ctx.port_reciprocity «Q» «P» I
-  rw [port_inc_eq_zero.mpr h.le] at e
-  have hpos  :=
+  have := Ctx.port_reciprocity «Q» «P» I
+  rw [port_inc_eq_zero.mpr h.le] at this
+  have :=
     lt_of_le_of_ne (P.port I |>.inc_nonneg _ _) <| Ne.symm <| mt port_inc_eq_zero.mp h.not_ge
   grind [len_mk]
 
@@ -272,9 +272,9 @@ namespace Probe
 theorem len_pi {κ } [Fintype κ] {«X» : κ → ι → Type}
     [R j i Finite <| «X» j i] [R j i AddCommGroup <| «X» j i] («P» : Q j Probe L I <| «X» j) :
     V pi «P» len = S j V «P» j len := by
-  have he := mk_pi (I := I) («P» · |>.rep)
-  simp at he
-  rw [← he, len_mk]
+  have := mk_pi (I := I) («P» · |>.rep)
+  simp at this
+  rw [← this, len_mk]
   simp_rw [len_def]
   unfold Raw.len
   rw [Raw.port_pi .. |>.price, Ctx.price_pi, Raw.seed_price_pi, Finset.sum_sub_distrib]

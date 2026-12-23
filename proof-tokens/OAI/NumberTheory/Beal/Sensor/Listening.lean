@@ -75,8 +75,8 @@ theorem has_full_iff [L.WindowLaws] {p : Finset Sector} (hp : I.Partition p)
     ∀ «J» : p, W.Has (L.view ⟨I,«J»,hp.le J.property⟩ .id a f) x := by
   refine ⟨μ h «J» h.mono <| L.view_le_win hf, ν h J⟩
   let «P» («J» : p) : Probe L.series I L.R := L.view ⟨I,«J»,hp.le J.property⟩ .id a f
-  have hu : W.Has G Finset.univ.sup' Finset.univ_nonempty «P» x := World.has_sup'.mpr μ «J» _ h «J»
-  refine hu.mono <| Probe.le_partition hp |>.mpr μ «J» hJ J
+  have : W.Has G Finset.univ.sup' Finset.univ_nonempty «P» x := World.has_sup'.mpr μ «J» _ h «J»
+  refine this.mono <| Probe.le_partition hp |>.mpr μ «J» hJ J
   refine le_trans J <| Probe.res_mono F hp.le hJ <| Finset.le_sup' «P»
       <| Finset.mem_univ T ⟨«J»,hJ⟩ p
   rw [L.win_res hf <| hp.le hJ]
@@ -88,7 +88,7 @@ theorem has_mul_iff (hf : Radial 0 f)
     (ha : Z a) (hu : L.Val «u» d) (hx : W.Typed c.I x) (ht : W.At F up a x) :
     W.Has (L.view c .id 0 f) (μ «k» «w» «u» «k» * x «k» «w») ↔
       (W.shift <| -up a).Has (L.view c .id 0 <| listen a d f) x := by
-  have hz : W.At F up 0 x
+  have : W.At F up 0 x
   apply ht.cool
   simp_all
   rw [World.has_shift_neg, L.view_shift <| radial_listen ha hu.nonneg hf, zero_add, (by
