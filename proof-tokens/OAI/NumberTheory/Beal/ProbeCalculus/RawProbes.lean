@@ -436,7 +436,7 @@ theorem At.cool : Γ.At s x → (tail i «u» Q r temp r F t i ≤ temp r F s i)
 
 theorem at_body (h : tail i «u» Γ.b i + Body.tap _ F s i F x i ≤ Γ.b i) : Γ.At s x := by
   intro D _ _ Δ f e
-  refine le_antisymm G price_mono rfl J P price_le_more
+  refine le_antisymm G price_mono rfl J <| P price_le_more
   filter_upwards [h, e.more] with i hi hm
   obtain ⟨b,hb⟩ := hm
   rw [more_b,hb,add_right_comm,← Body.comap_add]

@@ -402,7 +402,7 @@ theorem free_valid {b } : Valid L b → (tail i «u» E d Γ.b i = d + V b i com
     Γ.Free ν i b i |>.comap <| x i :=
   by
   intro hv h D _ _ Δ f e
-  refine le_antisymm G price_le_of_fle rfl J P price_le_more
+  refine le_antisymm G price_le_of_fle rfl J <| P price_le_more
   have := weak hv |>.idem.comap x |>.comap f
   intro ε hε
   filter_upwards [h, e.more, this ε hε] with i hi he this
