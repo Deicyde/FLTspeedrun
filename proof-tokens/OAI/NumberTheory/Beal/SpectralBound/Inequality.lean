@@ -25,7 +25,7 @@ theorem slot_request {L : ScaledModel v S.κ} {«W» x r } (hr0 : OVal r)
     World.sees_sup] at hx
   obtain ⟨⟨-,hn⟩,hc,-⟩ := hx
   refine receipt _ (Eval.feeds_scaled hn j J τ) J
-  simpa [mul_left_comm] using mul_le_mul_of_nonneg_left F hr.top _ hr0.le
+  simpa [mul_left_comm] using mul_le_mul_of_nonneg_left eK hr.top hr0.le
   simp only [map_sum, State.scale_ask, Test.read_sum, World.sees_finset_sup,
     State.sees_ask, Finset.mem_univ, forall_true_left] at hc
   exact hc.2 j |>.2 _ |>.2
@@ -48,7 +48,7 @@ theorem record [Nonempty A] «P» (hz : Prepared z) (hr : Ready z «S» m H)
     simp only [State.cost, ← sub_div, ← mul_div_assoc, ← Finset.sum_div, ← add_div]
     apply div_le_div_of_nonneg_right _ hr.denom_pos.le
     simpa only [State.neutralTest_add, sub_zero, State.fee_neutralTest, State.flagTest]
-      using rule _ _ ⟨ν j z.width_lt.le.trans <| le_add_of_nonneg_left <| hr.basal j.1,
+      using rule _ _ ⟨ν j z.width_lt.le.trans w le_add_of_nonneg_left hr.basal j.1,
        μ j v z.flag_lt v |>.le.trans <| le_add_of_nonneg_left <| hr.basal j.1⟩
          F S.neutralTest_pure z.U S.κ_pos F sub_pos.mpr z.t_lt
         w .of_forall supply hr z.small «F»
@@ -65,14 +65,14 @@ theorem record [Nonempty A] «P» (hz : Prepared z) (hr : Ready z «S» m H)
         div_le_one
       hr.top_pos |>.mpr hl⟩ ht.pure S.marks) hr.denom_pos.le
   near v hv := by
-    apply P.W_transfer v S.κ_pos |>.le G .div_const F .cost _ _ <| .const _
+    apply P.W_transfer v S.κ_pos |>.le G .div_const eK .cost _ <| .const _
     exact (near_lab · hz hv hr)
   far v hv := by
-    apply P.W_transfer v S.κ_pos |>.le G .div_const F .cost _ _ <| .const _
+    apply P.W_transfer v S.κ_pos |>.le G .div_const eK .cost _ <| .const _
     exact (far_lab · hv hr)
   exchange v hv := by
-    apply P.W_transfer v S.κ_pos |>.le G .add G .sub G .add G .div_const F .cost _ _ G .div_const
-        F .cost _ _ F .const _ F .const _ <| .add G .div_const F .cost _ _ <| .div_const F .cost _ _
+    apply P.W_transfer v S.κ_pos |>.le G .add G .sub G .add G .div_const eK .cost _ G .div_const
+        eK .cost _ eK .const eK .const <| .add G .div_const eK .cost _ <| .div_const eK .cost _
     exact (exchange_lab · hz hv hr)
 
 theorem source «P» (s : Input K) : NeutralSubstitution.Rule «P» s → Source s P.C := by
@@ -101,8 +101,8 @@ theorem inequality : OAI.NumberTheory.Transcendence.Tensor.Diagonal.NoCrossing �
             Segre.saturated «P» Res sweepUpper
           (by
             intro q hq A _ _ «S» U t «T» m «M» H ht hU hH hM hm
-            apply «P».C_transfer.le G .add G .const_mul 2 G .sub G .div_const F .cost _ _ F .const
+            apply «P».C_transfer.le G .add G .const_mul 2 G .sub G .div_const eK .cost _ F .const
                 _ F
-                .const _ <| .add G .sub G .div_const F .cost _ _ F .const _ <| .div_const F .cost _
+                .const _ <| .add G .sub G .div_const eK .cost _ eK .const <| .div_const eK .cost
                     _
-            exact (polar_lab s · «S» U t «T» m «M» H ht hU hH hM hm)) <| taper ..
+            exact (polar_lab s · «S» U t «T» m «M» H ht hU hH hM hm)) Res taper
