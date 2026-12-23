@@ -80,13 +80,13 @@ lemma realized (hC : Placed «Z» b «C») : Realized <| assemble hκ hC := by
   have ay  := ha.map k (τ⁻¹ • ·)
   have em : V reindex v symm Res emb = τ := reindex v |>.symm_apply_apply τ
   rw [ghost, dite_eq_left <| by omega, em, BProbe.raw_pull,
-      ← Probe.pull_focus _ _ _ c.le, World.has_pull,
+      ← P Probe.pull_focus _ c.le, World.has_pull,
       and_iff_right <| World.has_tap.mpr mk F ht.map l ha.map l]
   have hp := high «Z» hκ b hn |>.has_focus c g z
   rw [and_iff_right <| World.has_tap.mpr mk F ty.map _ ay.map _] at hp
   rw [(by
     funext
-    change listen _ _ _ _ _ (lit _ _ _ _) = _
+    change P P listen _ (P P lit) = _
     rw [lit_modO, listen_r]
     rfl : μ j ω listen .. |>.toAddMonoidHom _ =
       μ j ω Red.mk _ |>.toAddMonoidHom <| z ..), ← hp]

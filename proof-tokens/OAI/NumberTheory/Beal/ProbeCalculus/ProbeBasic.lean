@@ -88,7 +88,7 @@ theorem Probe.mk_le_mk {«P» «Q» } :
   constructor
   intro h «C» _ _ Γ x hx hq
   exact World.generic_supplies.mp
-    (h _ _ mk F World.generic_typed hx World.generic_supplies.mpr hq).2
+    (P h mk F World.generic_typed hx World.generic_supplies.mpr hq).2
   exact fun h «W» x mk hx hq => receipt hx hx.1 hx.2.and hq.2 |>.mono μ _ hc h _ _ _ hc.1 hc.2
 
 /-! ### Taps, restrictions, products and shifts -/

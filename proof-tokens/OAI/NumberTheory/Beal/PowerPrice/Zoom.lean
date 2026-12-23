@@ -72,7 +72,7 @@ lemma price_eq {f } (hf : Q s f s 0 = 0) :
   exact sum_congr rfl μ s _ congrArg (Leg.atSite · _) <| by
     apply R.trial.gen_leg .. |>.unique
     erw [funext ν «k» funext ν x R.trial_eval ..]
-    exact Leg.gen_series_card _ _ F hf s |>.rescale ν «k» av_mark ha «w» f s F hf s «k» |>.trans V
+    exact P Leg.gen_series_card F hf s |>.rescale ν «k» av_mark ha «w» f s F hf s «k» |>.trans V
         p.lab.av_scl _ symm
 
 lemma bid_eq : R.bid a p «w» = R.cost p a.emb W vars «X» a «w» := R.price_eq ha «w» k rfl
@@ -85,7 +85,7 @@ lemma price_le [Costs] {f } (hf : Q s f s 0 = 0) (hm : Q s Monotone <| f s) :
   apply (Leg.gen_series_card p.lab _ <| hf s).le
   intro «k»
   exact p.lab.shrink_scl (hf s |>.ge.trans <| hm s <| Nat.zero_le _)
-    <| Leg.gen_series_card _ _  rfl |>.mem «k»
+    <| P Leg.gen_series_card  rfl |>.mem «k»
 end -- Finite
 
 variable [Field K] [NumberField K] {e : K →+* A} {«P» : System e}
@@ -96,7 +96,7 @@ lemma cold_scale (h: P.Valid) «w» {g}: OVal g → V R.scale g cold «P» (g �
     * R.cold «P» «w»:= by
   intro hg
   rw [cold, bid, trial_scale, ← smul_extend]
-  exact h.hom _ _ hg
+  exact P h.hom hg
 
 variable («P» : System e)
 def drop «w» f :=
@@ -142,7 +142,7 @@ lemma empirical [Costs] [Fintype «X»] [Nonempty «X»] (h : P.Valid)
       rw [← mul_add]
       apply mul_le_mul_of_nonneg_left _ v.place.weight_pos.le
       rw [add_comm, ← sub_le_iff_le_add, ← map_sub]
-      apply P.mean .. |>.le_const <| h.bdd _ _ _ ht |>.sub <| h.bdd _ _ _ ht
+      apply P.mean .. |>.le_const <| P h.bdd _ ht |>.sub <| P h.bdd _ ht
       intro s
       rw [Pi.sub_apply, System.loss, System.loss, sub_sub_sub_comm]
       exact sub_le_self _ <| sub_nonneg.mpr <| R.price_le F P.generic_lab s localVal
@@ -257,7 +257,7 @@ theorem pf [Costs] (h : P.Valid) {m } (hm : Q s OVal m s) (hp : Payable «Z» «
   apply smul_le_smul_of_nonneg_left _ v.place.weight_pos.le
   rw [← mk_const, mk_le]
   have ht j  := div_pos hk <| Nat.cast_pos.mpr <| Z.b_pos j
-  apply Z.fatou _ (h.bdd _ _ _ <| ht ·) (h.nonneg _ _ <| ht ·) <| hb v hv
+  apply Z.fatou _ (P h.bdd _ <| ht ·) (P h.nonneg <| ht ·) <| hb v hv
   intro z
   specialize hg v hv z
   exact mk_le.mp hg

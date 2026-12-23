@@ -88,8 +88,8 @@ theorem sound_tensor (hx : x.Sound) (hy : y.Sound) : x.tensor y |>.Sound where
   tri := by
     rintro σ ⟨⟩ ⟨⟩ h
     simp  [tensor, Matrix.kronecker_apply] at h ⊢
-    have := hx.tri _ _ _ h.1
-    have := hy.tri _ _ _ h.2
+    have := P hx.tri _ h.1
+    have := P hy.tri _ h.2
     grind
   total := by
     intro

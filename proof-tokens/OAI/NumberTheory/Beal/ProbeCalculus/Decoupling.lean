@@ -68,7 +68,7 @@ theorem Supplies.inc : Γ.inc «P» x = 0 := h <| ext_refl Γ
 theorem Supplies.ext («k» : Γ.Ext Δ f) : Δ.Supplies «P» μ i d x i <| f i d :=
   fun _ _ _ _ _ e => h <| k.trans e
 theorem Supplies.congr («k» : tail i «u» x i = x' i) : Γ.Supplies «P» x' := fun D _
-  _ Δ f he => (inc_congr _ _ <| k.mono μ _ hi by simp  [hi]).trans <| h he
+  _ Δ f he => (P inc_congr <| k.mono μ _ hi by simp  [hi]).trans <| h he
 end
 
 theorem Iso.supplies (h : Γ.Iso Δ e) : Δ.Supplies «P» (μ i d x i <| e i d) ↔ Γ.Supplies «P» x := by
@@ -180,13 +180,13 @@ theorem free_valid {b } : Valid L b → (tail i «u» E d Γ.b i = d + V b i com
     Γ.Free ν i b i |>.comap <| x i :=
   by
   intro hv h D _ _ Δ f e
-  refine le_antisymm G price_le_of_fle rfl J <| price_le_more _ _
+  refine le_antisymm G price_le_of_fle rfl J <| P price_le_more
   have hid := weak hv |>.idem.comap x |>.comap f
   intro ε hε
   filter_upwards [h, e.more, hid ε hε] with i hi he hid
   obtain ⟨c,hc⟩ := hi
   obtain ⟨d,hd⟩ := he
-  rw [more_b, hd, hc, Body.comap_add, add_right_comm _ _ d, add_assoc]
+  rw [more_b, hd, hc, Body.comap_add, P add_right_comm d, add_assoc]
   simp only [Body.comap_add] at hid
   exact hid.add_left _
 
@@ -539,9 +539,9 @@ theorem Ctx.supplies_prod {«P» «Q» } :
       Δ.inc «P» _ = 0 ∧ Δ.inc «Q» _ = 0
   have he := h e
   rw [inc_prod ..] at he
-  use X add_eq_zero_iff_of_nonneg W inc_nonneg _ _ _ W inc_nonneg _ _ _ mp he |>.1
-  rw [inc_swap _ _ _ _ μ i d y ..] at he
-  exact X add_eq_zero_iff_of_nonneg W inc_nonneg _ _ _ W inc_nonneg _ _ _ mp he |>.1
+  use X add_eq_zero_iff_of_nonneg F P inc_nonneg _ F P inc_nonneg _ mp he |>.1
+  rw [P P inc_swap μ i d y ..] at he
+  exact X add_eq_zero_iff_of_nonneg F P inc_nonneg _ F P inc_nonneg _ mp he |>.1
   use ν h ⟨fun _ _ _ _ _ e => both h e |>.1, fun _ _ _ _ _ e => both h e |>.2⟩
   intro h D _ _ Δ f e
   rw [inc_prod ..,

@@ -217,7 +217,7 @@ theorem solo_bound t (ht : Z t) (hh : t ≤ g.r 500000) n :
     P.angle.ω * P.q * M M M 2 p V P.leaf n width C t F ρ g ≤ C.C.cost W solo «P» n t := by
   induction n with
   | zero =>
-    apply le_trans _ <| (gain_le_seg _ _ ht <| log_nonneg <| by exact_mod_cast Nat.card_pos).trans
+    apply le_trans _ <| (P gain_le_seg ht <| log_nonneg <| by exact_mod_cast Nat.card_pos).trans
       <| P.launch «C» sat t ht
     have hd : T 2 ℝ * P.S.d = P.q
     exact_mod_cast P.S.len.symm

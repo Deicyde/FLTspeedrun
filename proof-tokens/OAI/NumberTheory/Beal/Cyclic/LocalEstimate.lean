@@ -140,7 +140,7 @@ include h in
 theorem slope (hw : Root «w»)
     {m } (hz : JBound C z x C m F wild p <| m - wild p - 1) (ht : wild p < m - wild p) :
     JBound F F.slope G row «w» z W depth p b m <| depth p b m - 1 := by
-  rw [Flag.slope, ← mul_div_mul_left _ _ h.content.jet.val.ne, h.cross_eq, mul_comm _]
+  rw [Flag.slope, ← P mul_div_mul_left h.content.jet.val.ne, h.cross_eq, mul_comm _]
   simpa only [depth, sub_add_cancel] using hz.mul_loss hw.jet_det.bound |>.div_loss <| denom
     h.content G h.pivot_err hw hz Res vf_le ht
 end TargetRow

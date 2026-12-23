@@ -74,7 +74,7 @@ theorem defect_tapSeq a b :
   simp  [ Raw.naked]
   have hp := Body.taps_union F L.lab i {a i} {b i} (id : «X» i → «X» i)
   simp at hp
-  rw [add_comm, ← hp, Costs.cost_atom _ _ _ <| Finset.insert_nonempty ..,
+  rw [add_comm, ← hp, P Costs.cost_atom _ <| Finset.insert_nonempty ..,
     Costs.drift_tap, drift_atom <| L.lab i, ← sub_mul, Sector.w_pair_sub,
     Sector.w_pair]
   simp
@@ -216,7 +216,7 @@ theorem displacement_le («P» «Q» : Probe L I «X») s :
   have h₀ : «F» 0 = 0
   simp [«F», v, ← Pi.zero_def]
   suffices «F» 1 ≤ «F» 0 by simpa [«F», v, ← Pi.zero_def]
-  apply ray_bound _ _ _ zero_le_one
+  apply P ray_bound _ zero_le_one
   unfold «F»
   obtain ⟨«P»,rfl⟩ := mk_surjective «P»
   obtain ⟨«Q»,rfl⟩ := mk_surjective «Q»
@@ -234,21 +234,21 @@ theorem displacement_le («P» «Q» : Probe L I «X») s :
     obtain ⟨«P»,rfl⟩ := mk_surjective «P»
     simp only [← mk_shift, defect_mk, Ctx.inc, Raw.seed_shift, sub_add_sub_comm]
     refine sub_le_sub G sub_le_sub J le_rfl (Ctx.price_shift_double ..).ge
-    refine Ctx.price_mid _ _ _ rfl rfl <| .of_forall ν i J
+    refine P Ctx.price_mid _ rfl rfl <| .of_forall ν i J
     exact Body.Slide.refl _ |>.add <| slide_mid_shift .. |>.comap _)
     <| defect_triangle _ w Q.shiftSeq v t _ |>.trans J
   rw [← shiftSeq_shiftSeq, defect_shiftSeq]
   use P.defect «Q» + Q.defect «P», .of_forall ν t J
   rw [sub_le_iff_le_add, add_right_comm, add_assoc]
-  refine defect_triangle _ _ _ |>.trans
-    <| add_le_add (defect_shiftSeq ..).le <| defect_triangle _ _ _
+  refine P defect_triangle _ |>.trans
+    <| add_le_add (defect_shiftSeq ..).le <| P defect_triangle _
 
 variable («P» )
 theorem shiftSeq_mono {a b }
     (h : tail i «u» Local r I temp r F a i ≤ temp r F b i) : P.shiftSeq a ≤ P.shiftSeq b := by
   have hd := displacement_le F P.shiftSeq b F tapSeq b <| a-b
   rw [shiftSeq_shiftSeq, shiftSeq_tapSeq, add_sub_cancel, defect_eq_zero.mpr <| tapSeq_mono h] at hd
-  exact defect_eq_zero.mp <| hd.antisymm <| defect_nonneg _ _
+  exact defect_eq_zero.mp <| hd.antisymm <| P defect_nonneg
 
 theorem shift_mono (h : Local r I temp r a ≤ temp r b) : P.shift a ≤ P.shift b :=
   P.shiftSeq_mono <| .of_forall k h

@@ -45,7 +45,7 @@ lemma sum_more («F» : WeakComposition .. → ℝ) :
     apply Subtype.ext
     exact add_right_cancel <| congrArg Subtype.val h : Function.Injective <| more (d := d) j)
   intro «k» hk
-  simp [not_ne_iff.mp (hk <| auxLemma _ _ ·)]
+  simp [not_ne_iff.mp (hk <| P auxLemma ·)]
   simp [more]
   simp only [h, sum_comm, ← sum_mul, sum_val, mul_sum, Nat.cast_add, Nat.cast_one]
 

@@ -19,7 +19,7 @@ def Gets.mono (hx : Gets «W» c d «P» x) (h : «Q» ≤ «P») :=
   World.Has.mono hx <| Probe.focus_mono c.le <| Probe.shift_le_shift_iff.mpr h
 theorem gets_sup : Gets «W» c d («P» ⊔ «Q») x ↔ Gets «W» c d «P» x ∧ Gets «W» c d «Q» x := by
   unfold Gets
-  rw [raw_sup, Probe.shift_sup, Probe.focus_sup _ _ _ c.le, World.has_sup]
+  rw [raw_sup, Probe.shift_sup, P Probe.focus_sup _ c.le, World.has_sup]
 
 theorem gets_bot : Gets «W» c d ⊥ x ↔ W.Has (Probe.mask c.J 0 <| up d : Probe L c.I «X») x := by
   rw [Gets, raw_bot, Probe.shift_tap, zero_add]; rfl
@@ -41,13 +41,13 @@ theorem gets_pull (hd : Z d) {f } (hx : Gets «W» c d ⊥ x) :
   simpa
   rw [gets_bot] at hx
   unfold Gets
-  rw [raw_pull, Probe.shift_pull, zero_add, Probe.pull_raise _ _ h, Probe.focus_sup _ _ _ c.le,
-    ← Probe.pull_focus _ _ _ c.le, World.has_sup, World.has_pull]
+  rw [raw_pull, Probe.shift_pull, zero_add, P Probe.pull_raise h, P Probe.focus_sup _ c.le,
+    ← P Probe.pull_focus _ c.le, World.has_sup, World.has_pull]
   use ν hh hh.1.2, (.intro ⟨hx.mono <| Probe.tap_le_mask c.le h, ·⟩ hx)
 
 theorem gets_cool: Z d → Gets «W» c d ⊥ x → W.SuppliesAtCut c «P» x → Gets «W» c d F P.cool d x:= by
   intro hd hx hp
-  rw [Gets, shift_cool «P» hd, Probe.focus_sup _ _ _ c.le, World.has_sup]
+  rw [Gets, shift_cool «P» hd, P Probe.focus_sup _ c.le, World.has_sup]
   use hp, gets_bot.mp hx
 
 variable {K} [Field K] [NumberField K]
@@ -116,9 +116,9 @@ theorem by_marker [Profiles] (h : Ready «T») : Z d → Z U → G (Strip.rect b
     h.feeds F Nat.zero_le _ F hf τ mk hs.ceil names r _ hr hs.onBand ν hmem by
     apply hr
     rwa [freq_zero, Band.mul_mem_scale]).mono
-  rw [T.jet_cool _ _ _ _ hd]
+  rw [P P T.jet_cool hd]
   obtain ⟨ho,hc⟩ := Strip.le_rect   hu |>.mp le_rfl
-  refine T.jet_mono _ _ _ <| ho.le μ r hr X hc r F s.band.mem_pos hr trans J
+  refine P T.jet_mono _ <| ho.le μ r hr X hc r F s.band.mem_pos hr trans J
   simp [Strip.cool_apply, hd, hs.of_mem, hr]
 end FlagOverlap
 
@@ -149,8 +149,8 @@ theorem Ready.leafPack [IsGalois ℚ K] {g : Strip b} {t }
   have := h.pos
   rw [show κ*r / cap κ 2 = r / cap 1 2 by field_simp]
   by_cases hm : κ*r ∈ D
-  rw [D.up_of_mem _ _ hm, Band.up_of_mem _ _ _ <| eq.mpr hm]
-  rw [D.up_of_notMem _ _ hm, Band.up_of_notMem _ _ _ <| mt eq.mp hm]
+  rw [P D.up_of_mem hm, P Band.up_of_mem _ <| eq.mpr hm]
+  rw [P D.up_of_notMem hm, P Band.up_of_notMem _ <| mt eq.mp hm]
   exact (has_pull.mp <| hp.mono <| raw_mono <| Finset.le_sup (f := ν σ T.jet .. |>.pull
     _) <| Finset.mem_univ τ).2
 end
@@ -187,7 +187,7 @@ theorem flagOverlap [IsGalois ℚ K] (lower : Lower K)
   obtain ⟨«Q», hq, ceil⟩ := descend  (I := c.J) «T» hu he.le bd
   let «R» := Q.pull <| FlagOverlap.lower dvd
   have hc : gain s v A G Marker.loss s «P» ≤ R.cap
-  rw [cap_pull _ _ <| surj_lower .., ← cap_pull F FlagOverlap.lower bd «Q» <| surj_lower .., hq]
+  rw [P cap_pull <| surj_lower .., ← cap_pull F FlagOverlap.lower bd «Q» <| surj_lower .., hq]
   exact price ..
   have via {«W» x }
       (hx : Q i W.HasTapMod c d 0 <| x i) :

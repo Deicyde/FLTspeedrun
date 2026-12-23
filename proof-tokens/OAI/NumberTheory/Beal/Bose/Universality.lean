@@ -74,7 +74,7 @@ theorem cold_bounds I h :
   apply le_trans _ (trial_bounds _ Res Q.coldLab_price
     F S.generic_lab _ I F Q.b j h).2
   erw [sub_le_iff_le_add, add_sub_cancel]
-  exact (trial_bounds L e F S.generic_lab z ..).1.trans <| hv.dominated _ _ ht z
+  exact (trial_bounds L e F S.generic_lab z ..).1.trans <| P hv.dominated ht z
 
 include «Q» v in
 /-- On a large sector, bound one laboratory's potential on I and another's on
@@ -92,7 +92,7 @@ theorem compare {v'' t' } (ht' : OVal t')
   obtain ⟨c,tc,hc⟩ := cold_bounds «Q» v hv ht' z' L' e' K h
   have ub := le_of_tendsto' w tb.add ta.add tc  ν j by
     apply X add_le_add F hb j G add_le_add F ha j F hc j trans
-    simpa [← angular_pot _ _ one_pos h₂, ← angular_pot _ _ one_pos h₁] using pot_le _ _ _ one_pos
+    simpa [← P angular_pot one_pos h₂, ← P angular_pot one_pos h₁] using P pot_le _ one_pos
   linarith [angular_pot L' h one_pos h₁, angular_pot L' h one_pos h₂]
 end
 

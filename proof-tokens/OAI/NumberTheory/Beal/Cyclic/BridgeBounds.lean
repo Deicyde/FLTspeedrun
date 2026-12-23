@@ -162,7 +162,7 @@ theorem stable_le band (narrow : band.hi ≤ 2 * band.lo) «F»
   rw [show 4 = 2*2 by decide, pow_mul, pow_mul, sq_eq_sq_iff_eq_or_eq_neg] at h
   obtain ⟨c,hc⟩ : E c (bif c then «w»*z else z)^2 = τ z^2 :=
     Bool.exists_bool.mpr <| h.imp Eq.symm ν he by simp [mul_pow, hw', he]
-  obtain ⟨d,hd⟩ := sign _ _ hc
+  obtain ⟨d,hd⟩ := P sign hc
   use (b,d,c)
   intro
   simp only [rows, hb, hd]; exact map_row τ.toRingHom .. |>.symm
@@ -337,7 +337,7 @@ theorem bound [IsGalois ℚ K] [IsTotallyComplex K]
   have := «F» v |>.c_nonneg
   gcongr
   exact hw' v hv
-  exact depth_ge _ _ localVal hz hw hv.1 v <| h.fits v
+  exact P depth_ge localVal hz hw hv.1 v <| h.fits v
   apply ho v hv |>.trans
   positivity
   rw [mul_assoc]
@@ -389,7 +389,7 @@ lemma finite_eq (hy : Y ≠ 0) (hz : z^4 * Y = «X»)
     have mono : MonotoneOn (fun x : ℝ ↦ x^4) <| Set.Ici 0 :=
       fun _ hx _ _ h ↦ pow_le_pow_left₀ hx h _
     rwa [mono.map_max (by simp) <| v.abv.nonneg _, one_pow, max_comm,
-      max_mul_of_nonneg _ _ <| v.abv.nonneg _, one_mul] : max 1 _^4 * v.abv Y = 1)
+      P max_mul_of_nonneg <| v.abv.nonneg _, one_mul] : max 1 _^4 * v.abv Y = 1)
   rw [log_mul (by positivity) (v.abv.pos <| by exact_mod_cast hy).ne', log_pow,
     log_one] at hl
   rw [corr, Shape.corr, ← map_row, ← map_row]

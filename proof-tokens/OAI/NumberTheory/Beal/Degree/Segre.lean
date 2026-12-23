@@ -118,7 +118,7 @@ theorem segreTheory [Costs] : SegreTheory where
       (k (by
         unfold bound
         fun_prop : Continuous <| bound (K := K) _).continuousAt) bonus J
-    exact Asymptotic.const_le.mpr <| Finset.sum_le_sum μ j _ (bound_zero _ _ <| ha j).ge
+    exact Asymptotic.const_le.mpr <| Finset.sum_le_sum μ j _ (P bound_zero <| ha j).ge
     filter_upwards [rate.1.eventually <| eventually_gt_atTop 0] with ω hb
     intro j
     refine mk J names d n _ bound_le_mean F he j hb ..

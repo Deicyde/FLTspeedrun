@@ -43,7 +43,7 @@ theorem sub (hy : L.RealizesProfile «W» c f y) :
 end
 theorem sum {ι s } {x : ι → W.Val _} : (Local i s L.RealizesProfile «W» c f <| x i) →
     L.RealizesProfile «W» c f fee i  s x i :=
-  Finset.sum_induction _ _ (k k RealizesProfile.add) zero
+  P Finset.sum_induction (k k RealizesProfile.add) zero
 
 variable [WindowLaws L]
 variable (hx : L.RealizesProfile «W» c f x) (hf : Radial 0 f)
@@ -71,8 +71,8 @@ theorem up_of_exact {d } (hx : W.HasTapMod c d 0 x) (D : Band) :
   apply of_exact hx (D.window_up ..).toRadial
   intro r _
   by_cases h : r ∈ D
-  rw [D.up_of_mem _ _ h]
-  exact D.up_of_notMem _ _ h |>.le.trans <| le_max_left ..
+  rw [P D.up_of_mem h]
+  exact P D.up_of_notMem h |>.le.trans <| le_max_left ..
 
 include hx hf in
 theorem smul (a : 𝓞 K) :

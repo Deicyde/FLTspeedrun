@@ -92,7 +92,7 @@ def equiv (e : β ≃ α)  := c.restrict _ e.injective
 def subtype (p : α → Prop) : Codec {a // p a} := c.restrict _ Subtype.val_injective
 def prod (d : Codec β) : Codec <| α × β where
   idx := c.idx ⊕ d.idx
-  val p := Sum.elim _ _
+  val p := P Sum.elim
   inj _ _ h :=
     Prod.ext
       (c.inj <| funext (congrFun h <| .inl ·))

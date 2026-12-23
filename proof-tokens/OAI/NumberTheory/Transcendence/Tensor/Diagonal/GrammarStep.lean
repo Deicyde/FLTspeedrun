@@ -86,7 +86,7 @@ theorem fiber [SparseGenus] : OVal «w» → GateOK «G» «S» → G G.Accept j
         ∏ i, (A i).output.weight («u» i).1) := by
   intro hw hg ha hv
   rw [← equiv A «P» |>.sum_comp]
-  change Near _ _
+  change P Near
     <| S z (p.gate ..).coeff j F bill W nextTuple A «P» z *
       ∏ i, (A i).output.weight Res nextTuple
   simp_rw [bill_next «P» h, ν i A i |>.weight _
@@ -330,7 +330,7 @@ theorem compress [HasPanelCert] [HasOpenLift] [SparseGenus]
       Nat.mul_pos (by decide) p.apos p.kpos trans ht u.ok <| hb.of_proj ν i refines
       _ |>.toProj) drop
   omega
-  exact Step.budgeted (ν i h _) hpos ht (p.quota_step _ _ hr).le <| π.depth_ok hr.le
+  exact Step.budgeted (ν i h _) hpos ht (P p.quota_step hr).le <| π.depth_ok hr.le
   suffices h : ∀ r ≤ s.T, Nonempty _ from
     π.finish <| Classical.choice <| h s.T le_rfl
   intro r hr
@@ -345,8 +345,8 @@ theorem compress [HasPanelCert] [HasOpenLift] [SparseGenus]
             simpa [width, area] using Init.well   _ _ _ π.initial
             intro I _ a ha x j hj
             constructor
-            simpa  [Init.bundle _ _ _ hj] using Near.refl _ |>.mono <| err_nonneg _
-            apply Init.budgeted _ _ _ <| Nat.mul_le_mul_right _ ha |>.trans ..
+            simpa  [P Init.bundle _ hj] using Near.refl _ |>.mono <| err_nonneg _
+            apply P Init.budgeted _ <| Nat.mul_le_mul_right _ ha |>.trans ..
             simp
             rw [quota, Nat.sub_zero, π.shrink, ← pow_mul, ← s.B_eq, mul_left_comm]
             apply Nat.mul_le_mul_left
@@ -404,7 +404,7 @@ theorem plan e : p.a = eK  u m → (tail «w» atTop Patch.CanExpand p.K p.M p.L
   exact Nat.add_le_add_right G Nat.le_mul_of_pos_left _ F s.B_pos _ _
   intro r hr
   rw [buffer, patchBits, ← mul_assoc]
-  exact slack _ _ (by omega) hr |>.trans <| (s.B_mono <| by omega).trans
+  exact P slack (by omega) hr |>.trans <| (s.B_mono <| by omega).trans
     <| Nat.le_mul_of_pos_left _ <| Nat.pow_pos <| by omega
   intro r hr
   rw [depth, width, quota, terminals, 

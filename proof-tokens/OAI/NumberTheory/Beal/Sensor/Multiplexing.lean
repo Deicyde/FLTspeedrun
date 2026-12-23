@@ -30,7 +30,7 @@ theorem bandAt_hi «B» j :
   simp [bandAt]
 
 @[simp] theorem ratio_scale «B» d hd : ratio G B.scale d hd = ratio «B» := by
-  simp [ratio, mul_div_mul_left _ _ hd.ne']
+  simp [ratio, P mul_div_mul_left hd.ne']
 
 @[simp] theorem bandAt_scale «B» d hd j :
     bandAt G B.scale d hd j = X bandAt «B» j scale d hd := by
@@ -155,7 +155,7 @@ theorem measurable_resid : Measurable c.resid := c.measurable_full.sub c.measura
 end
 
 theorem le_lid {r y } (h : Q j y ≤ c.line j r) : y ≤ c.lid r :=
-  Finset.le_inf' _ _ μ j _ h j
+  P Finset.le_inf' μ j _ h j
 theorem pivot_aux r : E n c.lid r = c.line G Fin.ofNat _ n r := by
   obtain ⟨j, _, hj⟩ := Finset.exists_mem_eq_inf' Finset.univ_nonempty (c.line · r)
   use j.val
@@ -193,7 +193,7 @@ variable {c} (h : c.Valid) {r}
 include h
 theorem line_nonneg (hr : OVal r) j : Z c.line j r :=
   add_nonneg F h.level j <| div_nonneg F h.slope j hr.le
-theorem radial_full : Radial 0 c.full := Radial.hinge _ _ h.Q
+theorem radial_full : Radial 0 c.full := P Radial.hinge h.Q
 theorem radial_cap : Radial 0 c.cap :=
   h.radial_full.of_le c.measurable_cap
     (μ r hr le_min F c.full_nonneg r <| c.le_lid <| h.line_nonneg hr)
@@ -329,7 +329,7 @@ theorem induct {«P» : TapList «X» → Prop} t (zero : «P» 0)
     (add : R s t «P» s → «P» t → «P» B s t) : «P» t := by
   induction t using Multiset.induction_on with
   | empty => assumption
-  | cons b t ih => exact add _ _ Res ask ih
+  | cons b t ih => exact P add Res ask ih
 end TapList
 
 /--

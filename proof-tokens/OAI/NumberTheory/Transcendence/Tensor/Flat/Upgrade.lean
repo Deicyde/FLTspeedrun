@@ -158,7 +158,7 @@ theorem Step.attach [Finite I] [Nonempty I] (h : Step s t a b c) {p } (m : Mask 
     ∃ (d : U → (↥s → I) × U) («k» : U → K),
       L.Local (sh .. |>.prod L) d ∧
       (Q x «k» x = 0 ∨ «k» x = 1) ∧ ProfileBound L «k» p ∧
-      Q x tmul W shared _ _ K G wire I K x = tmul W shared _ _ K «k» F d x := by
+      Q x tmul F P shared K G wire I K x = tmul F P shared K «k» F d x := by
   let «u» := insert c s
   let j (x : s) : «u» := mk _ Finset.mem_insert_of_mem x.property
   let ia : s := .«mk» a h.left
@@ -267,14 +267,14 @@ lemma price_val s :
   simp [shared]
 
 lemma label_pow s n :
-    p.val (sh s <| Fin n → I) W shared _ _ K = ↑(price I p s * n * Real.log 2) := by
+    p.val (sh s <| Fin n → I) F P shared K = ↑(price I p s * n * Real.log 2) := by
   classical
   rw [(by
     refine p.val_equiv F Equiv.piComm _ (fun _ _ _ h i j t => congrFun G h j t i) J
     intro
     simp [shared, Finset.prod_boole, funext_iff]
     exact if_congr ⟨fun h i a b c d => h .., fun h a b c d i => h ..⟩ rfl rfl : p.val .. =
-      p.val (sh .. |>.pow n) G tpow W shared _ _ K n), p.val_tpow, price_val, ← WithBot.coe_nsmul,
+      p.val (sh .. |>.pow n) G tpow F P shared K n), p.val_tpow, price_val, ← WithBot.coe_nsmul,
         nsmul_eq_mul,
     mul_comm _ T n ℝ, mul_assoc]
 end

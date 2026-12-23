@@ -69,7 +69,7 @@ theorem engine [Finite «S»] [Nonempty «S»] x «V» (b: Price .. → ℝ): Li
         AsymptoticSpan (Obj.map f x^«J») U) → AsymptoticSpan x «V» := by
   intro live finite budget finance
   obtain ⟨r, rfl⟩ := x.exists_rep
-  apply splice _ _ live
+  apply P splice live
   intro c hc ε he
   obtain ⟨«J»,hj, «T», _, f, hf, «P», ext, U, fund, buy⟩ := finance <| -B B cap ε 2 c M 2 F bits r.X
   obtain ⟨g, hg⟩ := hf.hasLeftInverse
@@ -78,7 +78,7 @@ theorem engine [Finite «S»] [Nonempty «S»] x «V» (b: Price .. → ℝ): Li
   use «J», hj, B.pre f, Alpha.finite_pre fb hg
   constructor
   intro m y hy _
-  apply buy_of_prices _ _ F finite m <| live.pow m
+  apply P buy_of_prices F finite m <| live.pow m
   intro i
   obtain ⟨z, hz, low⟩ := budget i
   use z^m, Set.pow_mem_pow hz, (congrArg (· y) <| ext i).symm.trans_le

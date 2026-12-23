@@ -206,7 +206,7 @@ theorem hasTapMod_of_at (ht : W.Typed c.I x) (hf : W.At 0 x)
   send φ _ := by
     have htx := ht.map (φ ·)
     apply has_sup.mpr ⟨has_tap.mpr mk htx hf.map _, has_tap.mpr mk htx ha.map _⟩ |>.mono
-    rw [Probe.mask, Probe.focus_le_iff c.le le_sup_left, Probe.res_sup _ _ c.le,
+    rw [Probe.mask, Probe.focus_le_iff c.le le_sup_left, P Probe.res_sup c.le,
       Probe.res_tap a c.le]
     exact le_sup_of_le_right <| Probe.tap_mono <| by simpa
 
@@ -220,7 +220,7 @@ theorem at_of_mask {«G» } [Q i Finite <| «G» i] [Q i AddCommGroup <| «G» i
   by
   intro h ht hx
   have hr := has_res h |>.mpr mk ht hx
-  rw [Probe.res_mask _ _ h] at hr
+  rw [P Probe.res_mask h] at hr
   exact has_tap.mp hr |>.2
 
 /-- Changing the exterior tap of a focus when the new tap is known. -/
@@ -230,7 +230,7 @@ theorem Has.change_focus {«G» } [Q i Finite <| «G» i] [Q i AddCommGroup <| �
   by
   intro hx h hb
   apply has_sup.mpr ⟨hx, has_tap.mpr mk hx.typed hb⟩ |>.mono
-  rw [Probe.focus_le_iff h le_sup_right, Probe.res_sup _ _ h, Probe.res_focus _ _ h]
+  rw [Probe.focus_le_iff h le_sup_right, P Probe.res_sup h, P Probe.res_focus h]
   exact le_sup_left
 variable [NumberField K] {«X»} [Finite «X»] [Nonempty «X»] {A z} {f : «X» → 𝓞 K}
 theorem sees_tapMod_ne_zero [NeZero m] (hf : A.Typed c.I f) :

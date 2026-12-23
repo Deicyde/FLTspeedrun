@@ -236,7 +236,7 @@ lemma grows_project : Grows F Ultrafilter.of atTop project (A := A) := by
   intro K _ _ j
   obtain ⟨a, ha⟩ := Field.exists_primitive_element ℚ K
   filter_upwards [eventually_finset_mem_atTop _ |>.filter_mono <| Ultrafilter.of_le _] with s hs
-  have h : ℚ⟮a⟯ ≤ V stage s comap j.toRatAlgHom := adjoin_simple_le_iff.mpr <| subset_adjoin _ _ hs
+  have h : ℚ⟮a⟯ ≤ V stage s comap j.toRatAlgHom := adjoin_simple_le_iff.mpr <| P subset_adjoin hs
   rw [ha] at h
   have he x : j x ∈ stage s := h IntermediateField.mem_top
   use j.codRestrict _ he, funext ν x dite_eq_left _

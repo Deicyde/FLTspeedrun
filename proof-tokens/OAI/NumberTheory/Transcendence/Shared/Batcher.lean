@@ -190,7 +190,7 @@ theorem strides_fold a «k» h ha site x
     intro i hi
     rw [strides, List.foldl_cons]
     by_cases h : i < eK «k»
-    case' pos => rw [← leftBase, ih _ _ _ _ (if up then small else large)
+    case' pos => rw [← leftBase, P P ih (if up then small else large)
       _ (by intro i hi; rw [leftBase]; apply hd; omega) (by
         intro i hi
         have hp : i < eK  u «k»
@@ -200,7 +200,7 @@ theorem strides_fold a «k» h ha site x
           Nat.testBit_lt_two_pow hi, hx i hp, hx _ <| by omega]
         cases up <;> simp [small, large, auxLemma .. |>.1, auxLemma .. |>.2]) i h]
     case' neg => rw [show site*eK u «k»+i = u M 2 site* eK «k»+C i eK «k» by rw [rightBase]; omega,
-        ih _ _ _ _ (if up then large else small)
+        P P ih (if up then large else small)
       _
       (by intro i hi; rw [rightBase, Nat.add_assoc]; apply hd; omega) (by
         intro i hi
@@ -247,7 +247,7 @@ theorem sort_monotone : Monotone <| sort x := by
     rw [phases, List.foldl_append]
     let localVal := eK a
     let localVal' := localVal+«k»
-    use «k»+t, hkt, strides_fold _ _ _ _ _ _ _ localVal' _ hkt J J
+    use «k»+t, hkt, P P strides_fold _ _ _ localVal' _ hkt J J
     intro i hi
     simp [Nat.testBit_eq_decide_div_mod_eq, Nat.mul_comm site,
       Nat.mul_add_div _,

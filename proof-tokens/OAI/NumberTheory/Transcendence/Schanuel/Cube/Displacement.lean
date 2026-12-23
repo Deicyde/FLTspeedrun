@@ -354,7 +354,7 @@ lemma Net.frame_aux {m l } (hm : m ≤ N r b) (hm2 : N r b ≤ 2*m)
   refine receipt _ G auxLemma i hg fun y hy «Q» base move => J
   have h2 := H _ G add_le_add hy le_rfl «Q» base move
   simp  [← add_assoc] at h2
-  exact move _ _ (H y (hy.trans k Nat.le_add_right ..) «Q» base move) h2
+  exact P move (H y (hy.trans k Nat.le_add_right ..) «Q» base move) h2
   let localVal := N r b
   have hn : T 0 ℝ < localVal
   exact_mod_cast N_pos ..
@@ -382,7 +382,7 @@ lemma Net.frame_aux {m l } (hm : m ≤ N r b) (hm2 : N r b ≤ 2*m)
       unfold y
       rw [he, cell_step b.pos] : cell b.n y = cell b.n x + step i d), dist_pos_step, ← (by
       rw [show q = l / N .. from rfl, he, N, Nat.cast_mul, Nat.cast_mul,
-        mul_div_mul_right _ _ b.pos_real.ne'] : q = d/r.side)] at hh
+        P mul_div_mul_right b.pos_real.ne'] : q = d/r.side)] at hh
 
     apply dist_triangle4 _ F A _ F A _ _ |>.trans
     rw [dist_comm _ <| f y]

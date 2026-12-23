@@ -107,7 +107,7 @@ theorem tally [Finite Job] [Q j Finite <| State j] {«R» } [AddCommMonoid «R»
   by_cases hk : ∃ i : p, key i.val = key j
   obtain ⟨i,hi⟩ := hk
   rw [← hi, h.read hp] at hs
-  exact h.separates _ _ _ _ hs ▸ i.property
+  exact P P h.separates hs ▸ i.property
   rw [h.read_miss p c _ <| not_exists.mp hk] at hs
   exact absurd hs.symm <| h.ne j s
   let «C» (p : {p // outer p}) := {c // inner p.val c}
@@ -137,7 +137,7 @@ theorem tally [Finite Job] [Q j Finite <| State j] {«R» } [AddCommMonoid «R»
     let p := Finset.univ.filter ν j E s emit j s = fiber tag m F key j
     have hj (j : p) := Finset.mem_filter.mp j.property |>.2
     choose c hc using hj
-    have hp:= names i j he Subtype.ext <| h.separates _ _ F c i F c j <| by rw
+    have hp:= names i j he Subtype.ext <| P h.separates F c i F c j <| by rw
         [hc,hc,show key i.val = _ from he]
     use p, hp, c, auxLemma J
     funext «k»

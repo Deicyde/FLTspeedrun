@@ -20,7 +20,7 @@ lemma bid_scale [Costs] {g } hg (b : L.I → ℝ) «T» :
   rw [← Asymptotic.mk_const_mul]
   apply congrArg
   funext i
-  change Trial.price _ _ (L.lab i |>.toPriceAt.scale hg)
+  change P Trial.price (L.lab i |>.toPriceAt.scale hg)
     W PowerPrice.extend _ G PowerPrice.wt _ M g F L.b i 0 = _
   rw [Trial.price_scale, PowerPrice.smul_extend, rig_scale, PowerPrice.Rig.trial_scale, (by
     funext s t
@@ -48,7 +48,7 @@ lemma frozen_scale (hs : S.Valid) {g } (hg : OVal g) «T» :
     funext s t
     simpa using P.score_scale g 1 ..: (P.scale g 1 one_pos).score _ «T» _ _
         = g • P.score h «T» δ β)]
-      using PowerPrice.frozen_scale _ _ _ hs hg
+      using P PowerPrice.frozen_scale _ hs hg
 
 /-! ## Passing to the limiting prices in the product formula -/
 
@@ -60,4 +60,4 @@ lemma eventually_payable: FinPlace K → S.Valid → tail «T» atTop PowerPrice
   apply PowerPrice.payable «Z» _ _ v hs P.sector (k P.rig_typed _ _ _ _ _) (k height_pos
     one_pos hT) (k rfl) G P.floorScore_pos one_pos hT P.weight_pos _ he
   intro
-  exact mul_div_mul_left _ _ X height_pos one_pos hT ne'
+  exact P mul_div_mul_left X height_pos one_pos hT ne'

@@ -45,9 +45,9 @@ lemma Elastic.union : Elastic A «B» r → Elastic A «C» r → C.Finite → E
   specialize t i hi y hy
   specialize «u» j hj z hz
   rw [add_mul] at t «u»
-  refine (t.mul «u» (light _ _ hz |>.mono <| by gcongr)
+  refine (t.mul «u» (P light hz |>.mono <| by gcongr)
     μ _ h by
-    apply l _ _ h |>.mono
+    apply P l h |>.mono
     gcongr).mono J le_rfl J
   rintro _ ⟨_,p,_,q,rfl⟩
   exact word_mul G words_mono Set.subset_union_left p <| words_mono Set.subset_union_right q
@@ -82,7 +82,7 @@ lemma elastic_of : Complete A → Z r → B.Finite → (R m x (m,x) ∈ «B» �
     have hMp : OVal «M»
     apply Nat.pos_of_ne_zero
     rintro rfl; simp at hM; linarith
-    obtain ⟨D,fd,sd,d⟩ := (h _ _ Res Set.mem_insert hm) M c «M» (by positivity) ε he
+    obtain ⟨D,fd,sd,d⟩ := (P h Res Set.mem_insert hm) M c «M» (by positivity) ε he
     obtain ⟨N₀,d'⟩ := eventually_atTop.1 d
     use D ∪ «E», fd.union fe, Set.union_subset sd se
     filter_upwards [eventually_ge_atTop <| «M»*N₀] with N hN
@@ -189,7 +189,7 @@ lemma rate_of_exact (h : Q ε OVal ε → E «J» OVal «J» ∧
   obtain ⟨D,fd,sd,t⟩ := g.powers
   use «J», hJ, D, fd, sd, Eventually.of_forall ν n J
   rw [← Nat.mul_assoc, pow_mul]
-  apply t _ _ |>.mono Set.Subset.rfl le_rfl
+  apply P t |>.mono Set.Subset.rfl le_rfl
   rw [mul_assoc, ← Nat.cast_mul]
 end
 
@@ -249,7 +249,7 @@ lemma AsymptoticSpan.padded: (AsymptoticSpan x <| «V» ^ m) → OVal m → Rate
 def AsymptoticSpan.substitute (h : AsymptoticSpan x U) (hl : Live «V»)
     (g : R m y (m,y) ∈ Packets U → OVal m → AsymptoticSpan y _) :=
   buy_iff.mpr <| buy_iff.mp h |>.substitute hl.complete one_pos
-    fun _ _ hy hm => g _ _ hy hm |>.padded hm
+    fun _ _ hy hm => P g hy hm |>.padded hm
 
 /-- General purchase introduction. At each accuracy it suffices to
 ticket at sufficiently large multiples of a fixed block size.
@@ -267,7 +267,7 @@ lemma splice x «V» : Live «V» → (Q c OVal c → Q ε OVal ε →
   intro c hc ε he
   obtain ⟨«J»,hJ,D,f,g,t⟩ := h c hc ε he
   use «J», hJ, D, f, fun _ _ hy hm =>
-    g _ _ hy hm |>.padded hm |>.mono Set.Subset.rfl he.le
+    P g hy hm |>.padded hm |>.mono Set.Subset.rfl he.le
   simpa only [one_mul]
 
 /-! ### Transactions -/
@@ -518,7 +518,7 @@ lemma AsymptoticOrder.of_iterates {g } : Live «V» → (Q d OVal d → ∃ j : 
   obtain ⟨D,fd,sd,t⟩ := (by
     specialize t «T» f m
     rw [Set.image_pow,Set.image_mul,Set.image_pow,Set.image_pow,Set.image_singleton,
-      mul_pow,pow_right_comm ..,pow_right_comm _ _ m] at t
+      mul_pow,pow_right_comm ..,P pow_right_comm m] at t
     rw [mul_pow,Set.singleton_pow,pow_mul _ j, mul_assoc]
     apply t _ <| Set.pow_mem_pow hx
     rw [← mul_pow]; exact r.pow _ : AsymptoticSpan (z^«k») <| «W»^«k» * {g'}^ M j m) _ M ε «k» <| by

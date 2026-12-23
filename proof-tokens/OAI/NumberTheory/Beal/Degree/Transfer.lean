@@ -161,7 +161,7 @@ theorem Good.perturb [Costs] [NeZero n] {d ε t}: C.Good s ε n d → Z t → V 
     apply localVal |>.val_le_ord _ F C.stage_gen n <| C.copies_sep n
     exact μ j m C.gen_raw n j id (Leg.gen_power <| C.input_int ht j ·) |>.mem _ :
         localVal.val W block t d localVal' ≤ ↑ M n V C.body F C.raw t ord)
-  exact localVal.val_scale _ _ a na be ▸ add_le_add h le_rfl
+  exact P localVal.val_scale a na be ▸ add_le_add h le_rfl
 end Scene
 end
 
@@ -256,7 +256,7 @@ theorem Near.val_bound (hw : C.Near q «w») (hq : OVal q) «M»
     let «T» := tap L C.d (id : (Fin n → «X») → _)
     let «B» := copies C.base n + S j X copiesLeg F «M» j n atSite F C.h j
     have h := (by
-      refine frameLE_pay_sum _ _ μ j _ frameLE_pay_sum _ _ μ r _ frameLE_pay_sum _ _ μ i _
+      refine P frameLE_pay_sum μ j _ frameLE_pay_sum _ _ μ r _ frameLE_pay_sum _ _ μ i _
           wire_power (k k congrArg _) hq (ν x hw ..) ..: «T»
           + S j S r S i X Leg.power L W C.err «w» r i atSite _ |>.FrameLE
         «T» <| S j S _ S _ boseCost G dist C.d F C.h j q) id «B» <| C.copies_sep n |>.add_right _
@@ -404,7 +404,7 @@ theorem latch {z y } (hz : Integral z) (hy : Integral y)
   intro hc he
   have le {«w»} hw   := by
     have h := Leg.closed_power L «w» |>.add hc
-    exact h.add_le F h.power_le W Submodule.sub_mem _ W Leg.le_add_right _ _ he W Leg.le_add_left
+    exact h.add_le F h.power_le W Submodule.sub_mem _ F P Leg.le_add_right he W Leg.le_add_left
         _ _ F Leg.mem_power hw <| Leg.le_add_right ..
   have hi : Integral <| y-z := ν x L.int.sub_mem F hy x <| hz x
   apply le_antisymm <| le hz
@@ -436,7 +436,7 @@ theorem transfer [Costs] [Nonempty «X»] [Nonempty Y]
       (r.shift F up t + c.comap snd).cost F A.prod «B» = b.cost A + A.drift F up t + c.cost «B»
   have free «w» hs := hd (show A.prod «B» |>.Typed I snd from hI.post _) «w» hs {up _}
     <| by simpa  using show Local _s I h+t ≤ d from k k by linarith
-  rw [← Costs.cost_shift _ hb, ← Costs.cost_prod _ _ F hb.shift _ hc,
+  rw [← Costs.cost_shift _ hb, ← P Costs.cost_prod F hb.shift _ hc,
     ← free _ <| sep' _, ← free _ <| hb.shift _ |>.prod hc, taps_singleton,
     up_add, ← shift_tap, comap_shift, add_right_comm, ← add_shift, eq, add_shift,
     add_right_comm]
@@ -457,20 +457,20 @@ theorem transfer [Costs] [Nonempty «X»] [Nonempty Y]
   have hr : r.Encodes fst := hc.encodes_comap fst |>.add_right _
   have iz : Integral <| z ∘ (fst : «X» × Y → _) := k hz _
   have iy : Integral <| y ∘ (snd : «X» × Y → _) := k hy _
-  refine auxLemma _ _ F hc.add_right _ (sep_tap _ |>.add_right _) hr h J |>.trans J
+  refine P auxLemma F hc.add_right _ (sep_tap _ |>.add_right _) hr h J |>.trans J
   rw [comap_add, Leg.comap_atSite, Leg.comap_power hz,
     add_assoc, add_assoc, ← Leg.tap_atSite, ← Leg.atSite_add, ← Leg.atSite_add,
     latch iz iy F Leg.closed_tap _ mk iy k k congrArg y]
   let e := Equiv.prodCongrRight (σ <| z ·)
   let A' := A.prod <| .atom «S» Y
-  rw [← Costs.cost_prod _ _ (hc.add_right _ |>.add_right _) <| sep_tap _ |>.add_right _,
+  rw [← P Costs.cost_prod (hc.add_right _ |>.add_right _) <| sep_tap _ |>.add_right _,
     ← Costs.cost_iso (by
     rintro I ⟨⟩ ⟨⟩
     simp  [ e, Equiv.prodCongrRight_apply]
     exact and_congr_right ν h imp_congr_right ν hl by rw
         [ht.mono hl h,EmbeddingLike.apply_eq_iff_eq]: A'.IsIso A' e)
         <| hc.add_right _ |>.add_right _ |>.prod <| sep_tap _ |>.add_right _]
-  apply FrameLE.cost _ _ (sep hr <| sep_tap _ |>.add_right _) <|
+  apply P FrameLE.cost (sep hr <| sep_tap _ |>.add_right _) <|
       (hc.add_right _ |>.add_right _ |>.prod
     <| sep_tap _ |>.add_right _).comap e.injective
   rw [comap_add, comap_add, comap_comap, comap_comap, show fst ∘ e = fst from rfl]
@@ -483,7 +483,7 @@ theorem transfer [Costs] [Nonempty «X»] [Nonempty Y]
   let err := mix - y'
   have recovers «u» v (h : key «u» = key v)  := by
     obtain ⟨hx,hv⟩ := Prod.mk.inj h
-    change σ _ _ = σ _ _ at hv
+    change P σ = P σ at hv
     rwa [hx, EmbeddingLike.apply_eq_iff_eq] at hv
   have err_small : Q «u» L.av F err «u» ≤ exp _ := k hp ..
   have err_key «u» v (h : key «u» = key v) : err «u» = err v
@@ -493,7 +493,7 @@ theorem transfer [Costs] [Nonempty «X»] [Nonempty Y]
     add_left_comm <| Leg.series .. |>.atSite _]
   apply wire_power err_key hb err_small .. |>.add_right _ |>.sandwich _ le_rfl
   rw [add_assoc]
-  apply add_le_add <| tap_mono _ _ recovers
+  apply add_le_add <| P tap_mono recovers
   rw [add_left_comm _]
   simp  [← Leg.atSite_add]
   apply Leg.atSite_mono

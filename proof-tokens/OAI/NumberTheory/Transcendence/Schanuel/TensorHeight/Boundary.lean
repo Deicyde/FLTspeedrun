@@ -71,7 +71,7 @@ theorem penalty p base (pos : OVal p.pay base)
   exact V max_eq_left G mul_le_mul_of_nonneg_left h.le F Nat.cast_nonneg n symm
 
 variable [Finite «S»]
-def ruler : Menu K «S» := Menu.single (Raw.label K id <| Fin 2).obj <| Raw.label_ne _ _ _
+def ruler : Menu K «S» := Menu.single (Raw.label K id <| Fin 2).obj <| P Raw.label_ne _
 lemma ruler_pay (p : Price K «S») : p.pay ruler = p.width id := p.pay_single _
 lemma width_cont : Continuous fun p : Price K «S» => p.width id := Price.continuous_eval _
 
@@ -120,7 +120,7 @@ theorem coupons p {a b } (one : p.d a b = 1) {U } (mem : U ∈ 𝓝 p)
     lt_of_lt_of_eq zero_lt_one one.symm |>.trans_le <| Price.d_width p id ..
   obtain ⟨d,c,y, gap, hd, hy⟩ : ∃ d c y : Menu K «S», p.pay y < p.pay d ∧
     p.pay d < p.pay c + C γ 1 ∧ p.pay c + C γ 10 < p.pay y
-  let A := Menu.single (Raw.edge K a b <| Fin 2).obj <| Raw.edge_ne _ _ _ _
+  let A := Menu.single (Raw.edge K a b <| Fin 2).obj <| P P Raw.edge_ne
   have anchor : p.pay A = 1 := p.pay_single _ |>.trans one
   use A^ u ⌊γ⌋₊, A^4, A^⌊γ⌋₊
   simp only [p.pay_pow, anchor, mul_one, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat]

@@ -57,7 +57,7 @@ end
 lemma grid_price d {z : Obj K «S»} (hz : z ≠ 0) (q : Price K <| «B» ⊕ d.X) :
     q G grid d z = q d.scaffold.obj + S i q G d.place i z := by
   unfold grid
-  rw [q.mul d.live <| right_ne_zero_of_mul <| grid_live d hz, q.prod _ _ μ i _ placed hz i]
+  rw [q.mul d.live <| right_ne_zero_of_mul <| grid_live d hz, P q.prod μ i _ placed hz i]
 
 section -- Square
 variable {H } {«w» : Outline H} {s}
@@ -159,7 +159,7 @@ lemma grid_finance (sale : PriceDefect <| H.pull s)
   exact track p i x hx
   rw [grid, map_mul, map_prod]
   refine (bond_sparse F d.scaffold.map «F» d.indicator h.sparse «P» |>.mul
-      <| PowerBound.prod _ _ _ _ μ i _ tiles i).mono J ν p J
+      <| P P PowerBound.prod μ i _ tiles i).mono J ν p J
   rw [Finset.sum_const, Finset.card_univ, d.card, nsmul_eq_mul, Nat.cast_mul, Nat.cast_mul]
   linarith  [mul_le_mul_of_nonneg_left w sub_le_comm.mp hn.le.trans F Nat.cast_le.mpr nd <|
     Nat.cast_nonneg d.J]

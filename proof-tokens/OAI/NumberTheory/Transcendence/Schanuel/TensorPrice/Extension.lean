@@ -47,7 +47,7 @@ lemma AsymptoticOrder.retract {i A «Z» } {Y : Set <| Obj K S'}
   rintro _ ⟨«w»,hw,«k»⟩
   rw [mul_pow, Set.singleton_pow, ← pow_mul, ← Set.image_pow] at hw
   obtain ⟨_,rfl,_,⟨y,hy,rfl⟩,rfl⟩ := hw
-  obtain ⟨j,hj⟩ := g _ _ hy
+  obtain ⟨j,hj⟩ := P g hy
   have k' := k.map <| e j
   rw [map_mul,map_pow,(by
     rw [Obj.map_map,Obj.map_map]
@@ -155,7 +155,7 @@ lemma stretch_finite [Finite S'] :
       -- transpose averages, infer one cheap retraction for this word
       rw [Finset.sum_comm] at hj
       let x := (Obj.map F f j <| «w» ·)
-      have hx l : x l ∈ «W» := mem _ _ <| hw l
+      have hx l : x l ∈ «W» := P mem <| hw l
       obtain ⟨e,he⟩ := balance hk _ _ «M» (⟨p.nonneg _,p.le_pay <| hx ·⟩) (by
         calc
           _ ≤ S _l b := hj.trans <| Finset.sum_le_sum <| by simp_all
@@ -168,7 +168,7 @@ lemma stretch_finite [Finite S'] :
           G Obj.map F f j y ≤ b) → Menu.R
         G Menu.map i A Y → p.pay A ≤ b)
   obtain ⟨q,rfl⟩ := Price.of_tropical hv
-  use q, Price.ext_pay ν A q.pay_pull .. |>.trans <| he _ _ <| by grind
+  use q, Price.ext_pay ν A q.pay_pull .. |>.trans <| P he <| by grind
   intro x
   by_cases z : x = 0
   simp_all

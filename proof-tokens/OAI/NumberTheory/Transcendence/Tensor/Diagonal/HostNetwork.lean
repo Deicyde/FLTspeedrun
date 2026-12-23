@@ -74,7 +74,7 @@ theorem bit_slot {p } (hp : s.pidCodec.Easy «w» «S» «k» p) i j :
   simp  [ite_eq_left hj]; exact Bit.const _
   simp  [ite_eq_right hj]
   by_cases hj' : j-h < s.L
-  simp  [site_testBit _ _ hj']
+  simp  [P site_testBit hj']
   exact hp _
   simpa  [testBit_hi _ <| le_of_not_gt hj'] using Bit.const _
 
@@ -134,7 +134,7 @@ theorem trace_check x p : N.Check p F x p <| star F N.trace x p := by
     site s G s.neighbor p j = xorBit j G site s p
   apply pos_ext
   intro t ht
-  rw [xorBit_bit, site_testBit _ _ ht, site_testBit _ _ ht]
+  rw [xorBit_bit, P site_testBit ht, P site_testBit ht]
   by_cases  j = .«mk» t ht <;> simp_all [Scale.neighbor, Fin.ext_iff, eq_comm]
   apply Fin.ext
   change partner .. = _
@@ -192,7 +192,7 @@ theorem test {p x } {v : σ → Dir s → N.Trace} {j } : N.Quick c «w» «S» 
   intro hu hx hv
   have he d t i  := hv d |>.apply t |>.apply i
   exact (test_all_fin ν i he none 0 i |>.eq <| hx.apply i).and
-      <| test_all_fin ν t test_all_fin ν i he _ _ _ |>.eq <| hu t i _ _ W he _ _ _ <| he _ _ _
+      <| test_all_fin ν t test_all_fin ν i he _ _ _ |>.eq <| hu t i _ _ F P he _ <| P he _
 end Net
 
 /-! ## Sorting -/
@@ -233,7 +233,7 @@ theorem sorter_quick {p c j}: s.pidCodec.Easy «w» «S» «k» p → (R x y c.E
   let l := layers _ |>.get t
   classical
   apply (Easy.ite (((bit_slot hp i l.j |>.eq <| bit_slot hp i l.a).congr <| by simp [Layer.minSel] :
-    Test «w» «S» _ ν a l.minSel W slot s h (p a, i) = true).iff <| hle _ _ hf hg) hf hg |>.mono
+    Test «w» «S» _ ν a l.minSel W slot s h (p a, i) = true).iff <| P hle hf hg) hf hg |>.mono
         <| by
       omega).congr
   intro
@@ -315,7 +315,7 @@ theorem source_succ (t : Fin b) i :
     same h.le]
   split <;> simp_all [source_test .., xorBit_bit]
   split <;> simp
-    [source_test _ _ hj, xorBit_bit, h.ne, not_lt_of_ge h.le, show ¬ j < u t.val by omega]
+    [P source_test hj, xorBit_bit, h.ne, not_lt_of_ge h.le, show ¬ j < u t.val by omega]
 end Shift
 
 open Shift
@@ -327,7 +327,7 @@ def shift b α : Net b α where
   run x t i := x <| source t i
   zero x := by
     funext
-    exact congrArg x <| pos_ext μ j hj by simp [source_test _ _ hj]
+    exact congrArg x <| pos_ext μ j hj by simp [P source_test hj]
   succ x t i := by grind [source_succ]
 
 theorem shift_depth b α : X shift b α depth = b := rfl

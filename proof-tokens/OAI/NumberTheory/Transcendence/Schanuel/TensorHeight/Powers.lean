@@ -117,7 +117,7 @@ theorem liquid_power [Fintype «S»] [Nonempty «X»] : L.Res v «M» z → E d 
   have rel : Obj.Res (Raw.of ..).obj X Raw.of _ G act _ G «w» t «k» obj :=
     Obj.res_obj.mpr <| Layout.res_iff .. |>.mpr
       receipt _ w (h i).1.hom Int.castRingHom K k rfl
-  exact stable _ _ _ rel (g .. |>.2 <| rel.ne hn) hn
+  exact P stable _ rel (g .. |>.2 <| rel.ne hn) hn
 
 /-! ### Bonds and their liquidity -/
 
@@ -174,7 +174,7 @@ lemma mul : PowerBound «P» x a b → PowerBound «P» y a' b' → PowerBound �
   use «X» × Y, inferInstance, L.prod «M», tmul v z, r.mul s, c+d
   intro n
   rw [charge_add, mul_add]
-  apply via_obj _ _ <| g n |>.prod F h n ..
+  apply P via_obj <| g n |>.prod F h n ..
   change V (Raw.of .. |>.prod <| Raw.of ..).power n obj =
     (Raw.of .. |>.power n).obj * (Raw.of .. |>.power n).obj
   rw [Raw.power_obj, Raw.power_obj, Raw.power_obj, Raw.prod_obj, mul_pow]

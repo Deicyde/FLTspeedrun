@@ -42,7 +42,7 @@ theorem win_save [L.WindowLaws] (hl : Z l) i (o : Slot K)
       L.RealizesProfile «W» w .full S.P.angle.side b g
         (o.σ⁻¹ • μ n «w» S.P.sig (j.1,i) b j.2 <| x n «w»)) :
     Afford (win L l j b i o) «B» <| S.P.angle.ω * (limit «S» l - ∫ r, g r ∂logHaar) := by
-  apply Afford.win _ _ hl hg hle hs |>.weaken
+  apply P Afford.win hl hg hle hs |>.weaken
   simp only [Packet.markerWin, Win.marker, Cut.full, Angle.mass_side]
   exact mul_le_mul_of_nonneg_left
     G sub_le_sub_right (length_limit l hl o hlen) _ S.P.angle.omega_pos.le
@@ -69,7 +69,7 @@ theorem bound [Nonempty A] :
     rw [← Multiset.card_coe, ← nsmul_eq_mul, ← Finset.card_univ, ← Finset.sum_const,
       ← Finset.sum_sub_distrib, Finset.mul_sum]
     exact Afford.sum <| ν o by
-      have hlen := hr.len _ _ <| show o.1 ∈ _ from Multiset.coe_mem
+      have hlen := P hr.len <| show o.1 ∈ _ from Multiset.coe_mem
       rw [mul_sub, mul_left_comm]
       apply Afford.one ν i win_full L l j b hl i o hlen |>.mono le_rfl bot_le
       rw [← mul_sub]
@@ -148,15 +148,15 @@ theorem near_lab [Nonempty A] : Prepared z → v ∈ z.small → Ready z «S» m
       let f i := S.P.sig (j.1, .inl <| .inl i) b j.2
       let y (_ : L.ι) x i := modO p.N <| f i x
       have ty : tail n L.U S.P.env.Typed _ <| y n :=
-        .of_forall fun _ _ _ h => funext k congrArg _ <| S.P.typed_sig _ _ _ h
+        .of_forall fun _ _ _ h => funext k congrArg _ <| P S.P.typed_sig _ h
       let D := s.band.scale cap S.κ 2 <| by positivity
       have hle r (hr : OVal r) : D.up 0 z.low r ≤ V S.P.angle.leaf S.band up 0 z.low r
       by_cases hd : r ∈ D
-      rw [D.up_of_mem _ _ hd, Band.up_of_mem]
+      rw [P D.up_of_mem hd, Band.up_of_mem]
       apply S.P.angle.mem_leaf_of_double
       rw [State.band, Band.mem_scale, show 2*r/S.κ = r/cap S.κ 2 by field_simp]
       exact Band.mem_scale .. |>.mp hd
-      exact D.up_of_notMem _ _ hd ▸ (Band.window_up ..).le hr
+      exact P D.up_of_notMem hd ▸ (Band.window_up ..).le hr
       apply ((by
         rw [← (by
         simpa  [max_eq_right z.low_pos.le, D] using D.integral_up 0 z.low : ), ←

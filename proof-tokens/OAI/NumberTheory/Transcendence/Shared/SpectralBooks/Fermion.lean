@@ -211,7 +211,7 @@ theorem pascal_gram_minor {N I «J» } : I ⊆ range N → stateMinor (μ i j i 
     S.orderEmbOfFin hS i =
       V S.map Fin.valEmbedding orderEmbOfFin (card_map _ |>.trans hS) i
   apply congrFun
-    <| orderEmbOfFin_unique _ _ <| Fin.val_strictMono.comp V S.orderEmbOfFin hS strictMono
+    <| P orderEmbOfFin_unique <| Fin.val_strictMono.comp V S.orderEmbOfFin hS strictMono
   exact ν j mem_map.mpr receipt _ Res S.orderEmbOfFin_mem rfl
   intro hI
   classical
@@ -536,12 +536,12 @@ theorem mixedNormal_coeff side l α β b :
     congr 1
     apply sum_congr rfl
     intro r hr
-    have e : weight _ + u M 2 r = weight α := Finset.sum_erase_add _ _ hr
+    have e : weight _ + u M 2 r = weight α := P Finset.sum_erase_add hr
     grind [fieldExponent]
     congr 1
     apply sum_congr rfl
     intro r hr
-    have e : weight _ + u M 2 r = weight β := Finset.sum_erase_add _ _ hr
+    have e : weight _ + u M 2 r = weight β := P Finset.sum_erase_add hr
     grind [fieldExponent]
 end
 

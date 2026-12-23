@@ -71,7 +71,7 @@ theorem diff_outer «M» :
     Asymptotic.outer _ rear (T.cost «M» - T.cost T.raw) = Asymptotic.mk T.full F T.diff «M» := by
   unfold cost multiCost
   rw [← Asymptotic.mk_sub, ← Asymptotic.pack_const]
-  apply Eq.trans _ <| Asymptotic.pack_mk _ _ μ i r T.diff «M» (i,r)
+  apply Eq.trans _ <| P Asymptotic.pack_mk μ i r T.diff «M» (i,r)
   congr
   funext i
   symm
@@ -119,11 +119,11 @@ theorem Valid.scale (hr : T.Valid r) i j :
   grind
   refine receipt _ (add_zero F f t ▸ (by
     rw [← Asymptotic.mk_eq_const, ← T.diff_outer, (by
-    rw [cost, cost, auxLemma _ _ _ T.rate _ _ _ _ hs,
-      auxLemma _ _ _ T.rate _ _ _ _ μ «u» v T.hs .. |>.le,
+    rw [cost, cost, P auxLemma _ T.rate _ _ _ _ hs,
+      P auxLemma _ T.rate _ _ _ _ μ «u» v T.hs .. |>.le,
       ← Finset.sum_sub_distrib, Finset.sum_eq_single_of_mem i <| Finset.mem_univ i]
     simpa [s]
-    intro «u» _ hu; simp [s,hu] : T.cost W plain T.L T.b s - T.cost T.raw = Asymptotic.const _ _),
+    intro «u» _ hu; simp [s,hu] : T.cost W plain T.L T.b s - T.cost T.raw = P Asymptotic.const),
       Asymptotic.outer_const] : Tendsto ..).add <| T.large.const_div_atTop 1) J
   filter_upwards [hr, T.pos] with z hz hp
   dsimp  [diff]
@@ -222,6 +222,6 @@ theorem gain [DecidableEq I] «M»
   let L := T.L z.1.1
   exact le_trans (add_le_add le_rfl <| Finset.sum_le_sum μ j _ sub_le_sub Res (ok j).2
     le_rfl) <| hz.gain hp F V L.S_le_O z.1.2 trans L.O_le_int
-    (Rear.symmetry _ _ _ _ _ _ he.1)
+    (P P Rear.symmetry _ _ he.1)
     (by positivity) he.2 p.property L.av_p_lt F sqrt_pos.mpr hp _ _
     (ν j (load_net ..).mpr <| bonus j) ν j (ok j).1

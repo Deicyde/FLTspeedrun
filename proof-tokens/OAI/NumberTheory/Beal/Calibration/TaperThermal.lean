@@ -85,7 +85,7 @@ theorem rebate_le [IsGalois ℚ K] (h : OVal H) (i : Fin q) : Z d → Asymptotic
   intro hd
   change _ ≤ X Finset.univ.sup' Finset.univ_nonempty G piece «J» i defect _
   unfold piece
-  rw [J.joint _ _ _ (k k tops a h i) hd, Asymptotic.const_le, Finset.sum_const,
+  rw [P J.joint _ (k k tops a h i) hd, Asymptotic.const_le, Finset.sum_const,
     Finset.card_univ, ← Nat.card_eq_fintype_card,
     IsGalois.card_aut_eq_finrank, nsmul_eq_mul, rebate,
     show top₁ .. + top₂ .. - 2 * d = top₁ .. - d + C Res top₂ d by ring,
@@ -103,7 +103,7 @@ theorem has_piece_of_unit (h : OVal H) (i : Fin q) τ (c : 𝓞 K) : v.abv (τ�
   intro hc hx hx'
   obtain ⟨h₁,h₂,h₃⟩ := tops a h i
   unfold piece World.HasResidue
-  rw [← J.unit τ c hc h₁ h₂ h₃, ← Probe.pull_focus _ _ _ a.mid_le, World.has_pull]
+  rw [← J.unit τ c hc h₁ h₂ h₃, ← P Probe.pull_focus _ a.mid_le, World.has_pull]
   use World.has_tap.mpr mk F hx.typed.map _ hx.floor.map _
   assumption
 
@@ -111,7 +111,7 @@ theorem has_crop (i : Fin q) : W.HasTapMod a.cut d 0 x → (Q τ W.HasResidue
     (piece «J» i τ |>.focus a.all 0) x) → W.HasResidue (crop «J» i d |>.focus a.all 0) x :=
   by
   intro hx hx'
-  rw [World.HasResidue, crop, Probe.focus_sup _ _ _ a.mid_le,
+  rw [World.HasResidue, crop, P Probe.focus_sup _ a.mid_le,
     Finset.apply_sup'_eq_sup'_comp _ (Probe.focus · ..)
       μ «P» «Q» Probe.focus_sup «P» «Q» 0 a.mid_le,
     World.has_sup, World.has_sup']

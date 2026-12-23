@@ -389,8 +389,8 @@ theorem creationField_anticommute N f g :
 
 theorem annihilationField_creationField N f g :
     annihilationField N f * creationField N g + creationField N g * annihilationField N f =
-      algebraMap _ _ W contractionPolynomial N f g :=
-  weighted_mixed_modes _ _ w annihilation_mul_creation LaurentPolynomial ℤ ..
+      P algebraMap W contractionPolynomial N f g :=
+  P weighted_mixed_modes w annihilation_mul_creation LaurentPolynomial ℤ ..
 
 /-- Wick expansion for the actual exterior-algebra operators at finite cutoff. -/
 theorem finite_normal_mul_normal N l r :
@@ -398,7 +398,7 @@ theorem finite_normal_mul_normal N l r :
       normal F LaurentPolynomial ℤ F creationField N F annihilationField N r =
       ∑ p : Matching l r, p.weight F contractionPolynomial N •
         normal F LaurentPolynomial ℤ F creationField N F annihilationField N p.residual :=
-  normal_mul_normal _ _ _ F annihilationField_creationField N (μ f g weighted_same_modes _
+  P normal_mul_normal _ F annihilationField_creationField N (μ f g weighted_same_modes _
       (by
         intro i j
         simpa  [annihilation]

@@ -1,5 +1,5 @@
 {
   "submitter": "Deicyde",
   "models": ["GPT-6 (Codex)"],
-  "summary": "Build on roy7’s #37 and AVSagents’ #31 with a scoped notation for pointwise assumptions on indexed families, shorter constant functions and unnamed sections."
+  "summary": "Build on roy7’s #37 by abbreviating pointwise assumptions and inferred arguments and simplifying constant functions and sections."
 }

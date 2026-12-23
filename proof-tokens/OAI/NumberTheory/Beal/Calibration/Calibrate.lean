@@ -230,7 +230,7 @@ theorem polar :
                   refine raise.mono le_rfl J |>.weaken J
                   · have hmid := r.bundle_le_mid (L := L) i
                     rw [bundle, sup_le_iff, sup_le_iff] at hmid
-                    exact sup_le G sup_le W r.base_le_mid _ _ _ hmid.2 hmid.1.2
+                    exact sup_le G sup_le F P r.base_le_mid _ hmid.2 hmid.1.2
                   have hn : T r.m ℝ * r.mult i ≠ 0 :=
                       by exact_mod_cast ne_zero_of_dvd_ne_zero r.hM hd
                   rw [← map_add, ← map_add, 
@@ -245,7 +245,7 @@ theorem polar :
               rw [r.sees_taps ha] at hx ⊢
               exact r.basis_change r.bwd_unit hx _
               simpa [path, taps, Act.idle] using
-                r.base_le_mid _ _⟩
+                P r.base_le_mid⟩
 end Row
 end OAI.NumberTheory.Beal.Calibration.PolarAux
 

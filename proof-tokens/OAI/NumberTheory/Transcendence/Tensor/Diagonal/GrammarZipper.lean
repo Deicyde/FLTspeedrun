@@ -55,7 +55,7 @@ theorem sockets_count [DecidableEq K] [DecidableEq «X»] m
   exact Nat.card_congr {
     toFun d := mk d.1.1 hx _ _ d.2 |>.1
     invFun i := mk (i.1,p) by simp [onPorts, i.2]
-    left_inv d := Subtype.ext <| Prod.ext rfl (hx _ _ d.2).2.symm
+    left_inv d := Subtype.ext <| Prod.ext rfl (P hx d.2).2.symm
     right_inv _ := rfl
   }
 
@@ -135,7 +135,7 @@ theorem match_glue_iff (φ : Stubs «k» → Stubs «k») (hinv : Involutive φ)
   intro p
   simpa [flip_stub] using hf p
   intro i d hd
-  simpa [flip_other _ _ _ _ _ hd] using hi i d hd
+  simpa [P P flip_other _ hd] using hi i d hd
 end Window
 
 namespace Grammar.Zipper

@@ -96,7 +96,7 @@ theorem tap_floor_bound {ι «u» } L
         linarith [log_le_sub_one_of_pos two_pos] : log 2 ≤ 1)]
   nlinarith [sq_nonneg <| ‖z‖ * exp (-s) - 1]
   intro ht hm
-  apply (Read.tap_bound _ _ (.of_forall k ht.post ν v ⌊v.re + v.im⌋)
+  apply (P Read.tap_bound (.of_forall k ht.post ν v ⌊v.re + v.im⌋)
     _ <| .of_forall names _ t _ (by
       let «E» := exp <| -s
       let q := exp <| -«E»

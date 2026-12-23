@@ -50,7 +50,7 @@ lemma Ready.frame (ok : Ready c A r)
   change c.price c.T ≤ q.pull f c.T + _
   rcases le_total _ <| c.η^2 with small|big
   have l : c.price c.T - 1/8 ≤ q.pull g c.T
-  apply c.cert _ _ up
+  apply P c.cert up
   intro i j
   rw [Price.d_pull, d]
   apply le_of_sq_le_sq _ c.pos.le

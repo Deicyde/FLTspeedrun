@@ -70,7 +70,7 @@ lemma buy [Finite «S»] [Nonempty «S»] (h: Finance D Y) {x z}: x ∈ D → x.
   intro a
   obtain ⟨«J», hj, «T», ft, i, hi, «P», ext, U, fund, low⟩ := h a
   have  := Nonempty.map i inferInstance
-  use «J», hj, «T», ft, i, hi, «P», ext, U, fund, buy_of_prices _ _ U.finite U.live ν q J
+  use «J», hj, «T», ft, i, hi, «P», ext, U, fund, P buy_of_prices U.finite U.live ν q J
   obtain ⟨y, hy, _, eq⟩ := q.pay_achieve U
   use y, hy, le_trans J <| low q |>.trans eq.le
   rw [q.pow]

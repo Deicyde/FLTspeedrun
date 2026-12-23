@@ -25,7 +25,7 @@ lemma tendsto_cost «μ» [Spectrum «μ»]
     (hf : Radial a f) (hj : tail i l Measurable F j i ∧ Q r OVal r → a ≤ j i r)
     (h : Q r OVal r → Tendsto (ν i max (f r - j i r) 0) l F 𝓝 G max (f r - g r) 0) :
     Tendsto (cost «μ» f <| j ·) l <| 𝓝 <| cost «μ» f g := by
-  apply tendsto_integral_filter_of_dominated_convergence _ _ _ G integrable_base «μ» hf <|
+  apply P tendsto_integral_filter_of_dominated_convergence _ G integrable_base «μ» hf <|
     Spectrum.positive.mono h
   exact hj.mono μ i hi hf.measurable.sub hi.1 |>.max measurable_const |>.aestronglyMeasurable
   refine hj.mono μ i hi Spectrum.positive.mono μ r hr J
@@ -99,8 +99,8 @@ include hf in
 lemma res (h : «J» ≤ I) : Span a f <| P.res «J» := by
   induction hf with
   | atom hs => rw [res_q hs.le h]; exact atom hs
-  | hi _ _ x y => rw [Probe.res_sup _ _ h]; exact hi x y
-  | lo _ _ x y => rw [Probe.res_inf _ _ h]; exact lo x y
+  | hi _ _ x y => rw [P Probe.res_sup h]; exact hi x y
+  | lo _ _ x y => rw [P Probe.res_inf h]; exact lo x y
 
 include hf in
 omit [Bose] in
@@ -287,11 +287,11 @@ lemma pull: Span a f «P» → a ≤ h → Score «L» c «k» → Span h (ν «
   have hk := add_pos_of_pos_of_nonneg hpos hc.nonneg
   have hq' : Span h _ <| p h b _ := atom hk
   apply sub_le_sub_iff_left (p h ..).len |>.mp
-  apply Probe.len_sub_le_defect _ _ |>.trans
+  apply P Probe.len_sub_le_defect |>.trans
   have he : (p a b s).pull F up h localVal = p h b B s «k»
   rw [pull_sc_raise hh, pull_q hc hpos.le, q_floor hk.le hh]
   rw [← he]
-  apply Probe.defect_pull_le _ _ _ _ |>.trans_eq
+  apply P P Probe.defect_pull_le |>.trans_eq
   rw [he, atom hpos |>.defect hf,
     show (p h ..).len - R.len = (p h ..).«cap» _ - R.cap _ from
       (sub_sub_sub_cancel_right ..).symm,

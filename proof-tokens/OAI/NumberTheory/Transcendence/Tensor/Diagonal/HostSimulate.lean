@@ -139,13 +139,13 @@ open Classical in
 def verifier s : Host s :=
   fun p b i c => if i.2 then
     if i.1 = 0 ∧ c = V emptyWire s val p then 1 else 0
-  else normal P(p, b, i) c
+  else normal ((p, b, i), c)
 
 theorem verifier_fast s : verifier s |>.Fast := by
   have auxLemma _ «w» : s.invocCodec.Easy «w» V siteCodec s src 0 encode
   have ha := Easy.id F siteCodec s («w» := «w») («k» := 0)
   refine easy_prod_iff.mpr mk ha.fst easy_pi_iff.mpr μ d j J
-  change Bit _ _ _ fun a : Site s => pair ..
+  change P Bit _ fun a : Site s => pair ..
   unfold pair
   split_ifs
   exact ha.snd.apply ..
@@ -227,7 +227,7 @@ theorem verifier_count x i :
   use .«mk» _ ha, congrArg wire eq.symm |>.trans J
   exact Subtype.ext <| funext ν p X congrArg pack F he p trans <| ey p
   classical
-  apply congrArg₂ _ _ <| auxLemma ..
+  apply P congrArg₂ <| auxLemma ..
   rw [pinCounts, finsum_eq_sum_of_fintype, Finset.sum_eq_single_of_mem F emptyWire s
     <| Finset.mem_univ _]
   by_cases h : i = 0 <;> simp [verifier]
@@ -326,7 +326,7 @@ def extEm : S.publicCodec.Emissions F arityGate s s.headerCodec.src F noteSlots 
 
 def unit : Weight := .«mk» 1 le_rfl
 def blank s : Payload s :=
-  (Function.const _ false, unit, k P(false, Function.const _ false) zeroAmt)
+  (Function.const _ false, unit, k ((false, Function.const _ false), zeroAmt))
 theorem blank_notes b : notesAmt V blank s notes b = 0 := by
   simp [notesAmt, blank, zeroAmt]
 
@@ -432,7 +432,7 @@ theorem prod_plans {«M»: Type} [CommMonoid «M»] (f: Payload s → «M») : f
   rw [mul_comm, prod_contents,
     ← slot .. |>.prod_comp _,
     Fintype.prod_prod_type]
-  apply congrArg₂ _ _ rfl
+  apply P congrArg₂ rfl
   refine Finset.prod_congr rfl μ p _ Finset.prod_congr rfl μ j _ J
   change f F S.padded _ = _
   cases a _
@@ -539,5 +539,5 @@ theorem assemblyStep : HostDiagonal := by
   obtain ⟨x, y, hy⟩ := JointPairs.realize _ G max_le (by diag_bound s) le_rfl F s.B_pos _
     S.test_legal
   let «J» : S.Session := .«mk» x y μ t «u» hy ..
-  use J.input, val_eq_one_add _ _ _ J
+  use J.input, P val_eq_one_add _ J
   simp [verifier_count, J.score_pinCounts]

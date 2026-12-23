@@ -212,7 +212,7 @@ theorem totalFormula {«G» : Map «V»} {l }
   rw [totalArea_eq, Fintype.sum_prod_type]
   apply Finset.sum_congr rfl
   intro v _
-  simpa [vertexArea] using area_formula _ _ (ν p c _)
+  simpa [vertexArea] using P area_formula (ν p c _)
     (ν p congrFun hc (v,p)) <| hy.sum v
 
 theorem boundarySum {y : Dart «V» → ℚ} : n.g.Flow n.boundary y → S i y F n.t i = 0 := by
@@ -223,7 +223,7 @@ theorem outerFormula [NeZero b] (x y : Dart «V» → ℚ) (z : Fin b → ℚ)
     (hz : Q i z u i - z i = x F n.t i) (hy : n.g.Flow n.boundary y) :
     area (n.boundary.map ν d (x d,y d)) = S i B M 2  F z i w x n.t i*y F n.t i := by
   rw [boundary, List.map_ofFn]
-  exact area_formula _ _ _ hz <| n.boundarySum hy
+  exact P area_formula _ hz <| n.boundarySum hy
 
 def discrepancy (a : Dart «V» → ℚ) («w» : Fin b → ℚ) : n.A →ₗ[ℚ] ℚ where
   toFun y := S d a d * y.val d - S i «w» i * y.val F n.t i
@@ -259,7 +259,7 @@ theorem disk_iff : n.g.Disk n.boundary ↔ Surjective n.D ∧ ∀ c : n.C, n.Fol
   let z i := c.val <| n.t i
   have hz i : z u i - z i = deriv c.val F n.t i
   simp [z, ← hf i, face_apply, n.fixed, deriv]
-  rw [totalFormula _ _ _ rfl hy, n.outerFormula _ _ _ hz hy]
+  rw [P totalFormula _ rfl hy, P n.outerFormula _ hz hy]
   let f d := (2*c.val d + deriv c.val d)*y d
   have hn d hd  : f F n.g.flip d = - f d
   have h : c.val w rot n.g.flip d = c.val d := c.property d hd
@@ -279,8 +279,8 @@ theorem disk_iff : n.g.Disk n.boundary ↔ Surjective n.D ∧ ∀ c : n.C, n.Fol
   let «w» i := 2*z i + x F n.t i
   have hd y hy'   := by
     have hy := n.flow_iff y |>.mpr hy'
-    exact sub_eq_zero.mpr <| totalFormula _ _ _ hc hy |>.symm.trans <|
-      X h _ F hx.pair hy trans <| n.outerFormula _ _ _ hz hy
+    exact sub_eq_zero.mpr <| P totalFormula _ hc hy |>.symm.trans <|
+      X h _ F hx.pair hy trans <| P n.outerFormula _ hz hy
   obtain ⟨s, hs, he⟩ := n.exact_discrepancy a «w» hd
   let c' d := c d - s d.1/2 + r-z 0
   have mem : c' ∈ n.C
@@ -402,7 +402,7 @@ theorem root_step : r.root F r.step d = r.root d := by
   have := r.finite
   by_cases hd : r.mark d = none
   swap
-  simpa [step,hd] using r.optimal _ _ <| r.orbit_self d
+  simpa [step,hd] using P r.optimal <| r.orbit_self d
   let «S» := r.orbit <| r.step d
   by_cases h : ∃ e ∈ «S», r.mark e ≠ none
   obtain ⟨e,hem,he⟩ := h
@@ -412,11 +412,11 @@ theorem root_step : r.root F r.step d = r.root d := by
     use u i,iterate_succ_apply' .. |>.trans <| ite_eq_left
         <| not_not.mp ν ne h receipt _ G .intro i rfl ne).mp r.perm.injective.injOn |>.surjOn
         <| r.orbit_self _
-  exact r.optimal _ _ <| show d ∈ «S» from r.perm.injective (by simpa [step,hd] using h) ▸ he
+  exact P r.optimal <| show d ∈ «S» from r.perm.injective (by simpa [step,hd] using h) ▸ he
   exact hLocal.trans_eq <| congrArg _ hi
-  exact r.optimal _ _ mk i hi
+  exact P r.optimal mk i hi
   obtain ⟨i,hi⟩ := r.mem _
-  exact r.optimal _ _ mk u i hi
+  exact P r.optimal mk u i hi
 theorem root_next : r.mark d = none → r.root F r.perm d = r.root d := by
   intro hd
   simpa [step,hd] using r.root_step d
@@ -453,7 +453,7 @@ def label (d : D) : Label «M» b := (r.key <| r.root d, mk _ r.bounded d, r.mar
 theorem valid : Check F r.key d F r.mark d F r.label d <| r.label <| r.perm d := by
   unfold label
   constructor
-  exact r.optimal _ _ <| r.orbit_self d
+  exact P r.optimal <| r.orbit_self d
   intro e
   have he := r.inj <| e
   use Nat.find_eq_zero _ |>.mpr he.symm, congrArg _ he

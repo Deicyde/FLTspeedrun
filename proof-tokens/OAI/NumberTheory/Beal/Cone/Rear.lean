@@ -104,7 +104,7 @@ theorem width_tail_union : Z r → I ≤ «J» → Flat.width («tail» I r ∪ 
   rw [Finset.image_union, top_union (tail_ne .. |>.image _) (tail_ne .. |>.image _),
     «tail», «tail», neg_smul, neg_smul, top_smul hr (rear_ne «J» |>.image _),
       top_smul hr (rear_ne I |>.image _),
-    top_both _ _|>.2, top_both _ _|>.2]
+    P top_both|>.2, P top_both|>.2]
   exact max_eq_left G mul_le_mul_of_nonneg_left (by grind ) hr
 
 /-! ### Width increment -/

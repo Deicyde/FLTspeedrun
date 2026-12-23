@@ -48,7 +48,7 @@ theorem record [Nonempty A] «P» (hz : Prepared z) (hr : Ready z «S» m H)
     simp only [State.cost, ← sub_div, ← mul_div_assoc, ← Finset.sum_div, ← add_div]
     apply div_le_div_of_nonneg_right _ hr.denom_pos.le
     simpa only [State.neutralTest_add, sub_zero, State.fee_neutralTest, State.flagTest]
-      using rule _ _ ⟨ν j z.width_lt.le.trans <| le_add_of_nonneg_left <| hr.basal j.1,
+      using P rule ⟨ν j z.width_lt.le.trans <| le_add_of_nonneg_left <| hr.basal j.1,
        μ j v z.flag_lt v |>.le.trans <| le_add_of_nonneg_left <| hr.basal j.1⟩
          F S.neutralTest_pure z.U S.κ_pos F sub_pos.mpr z.t_lt
         w .of_forall supply hr z.small «F»

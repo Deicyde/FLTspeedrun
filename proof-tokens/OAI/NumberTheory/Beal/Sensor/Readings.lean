@@ -214,7 +214,7 @@ theorem has_add_right (hy : W.Has p y) : W.Has p B x y ↔ W.Has p x := by
 /-- Isolate a term by subtraction. -/
 theorem has_of_sum {ι : Type} [Fintype ι] j {f : ι → W.Val L.R} (hs : W.Has p <| S i f i)
     (hf : ∀ i ≠ j, W.Has p <| f i) : W.Has p <| f j := by
-  rw [← Finset.add_sum_erase _ _ <| Finset.mem_univ j] at hs
+  rw [← P Finset.add_sum_erase <| Finset.mem_univ j] at hs
   exact (has_add_right <| has_sum μ i hi hf i (Finset.mem_erase.mp hi).1).mp hs
 
 /-! ## Pages -/

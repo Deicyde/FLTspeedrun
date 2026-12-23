@@ -76,7 +76,7 @@ theorem prod : LocalExpansion L v a b «W» → LocalExpansion «M» z a' b' W' 
   simpa [add_add_add_comm] using (g _).1.prod (g' _).1
   intro hn
   change (Raw.of ..).obj * (Raw.of ..).obj ≠ 0 at hn
-  exact hw _ _ _ _ (g _ |>.2 <| left_ne_zero_of_mul hn) (g' _ |>.2 <| right_ne_zero_of_mul hn) hn
+  exact P P hw (g _ |>.2 <| left_ne_zero_of_mul hn) (g' _ |>.2 <| right_ne_zero_of_mul hn) hn
 
 theorem comap (h : LocalExpansion L v a b «W») (e : Y ≃ «X») : M.Local L e → LocalExpansion «M»
     (v ∘ e) a b «W» :=

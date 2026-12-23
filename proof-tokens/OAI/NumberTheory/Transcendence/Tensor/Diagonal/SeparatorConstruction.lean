@@ -42,7 +42,7 @@ theorem hit i «k» : ∃! x, Hit i «k» (S j «w» j) x G below «w» x <| «w
   split_ifs <;> omega
   by_cases hd : S j «w» j = 0
   simp [Hit, hd]
-  obtain ⟨x, hx, hx'⟩ := Parent.window _ _ <| by
+  obtain ⟨x, hx, hx'⟩ := P Parent.window <| by
     rw [← mul_sum]
     exact Nat.mul_lt_mul_of_pos_right k.isLt <| Nat.pos_of_ne_zero hd
   simp only [← mul_ite_zero, ← mul_sum, ← mul_add, ← below.eq_def] at hx hx'
@@ -198,8 +198,8 @@ theorem masked («G» : Map «V») (p : «V» → Fin «M») (L : «V» → A) i
   funext t
   simp  [mask,  x.property]
   split
-  next h => rw [G.induce_flip_of_pos _ _ h]
-  next h => rw [G.induce_flip_of_neg _ _ h]
+  next h => rw [P G.induce_flip_of_pos h]
+  next h => rw [P G.induce_flip_of_neg h]
 
 variable {«G» } {n p : «V» → Fin «M»}
 theorem fiberRoot (hn : Injective n) (hp : Led «G» n p) i : {v // p v = i} → ∃! y : {v // p v
@@ -231,7 +231,7 @@ variable [Fintype «V»]
 theorem total (hn : Injective n) (hp : Led «G» n p) «w» {a} (ha : Checks «S» «G» n p «w» a) v :
     S.total F a v = S «u» if p «u» = p v then «w» «u» else 0 := by
   let x : {«u» // p «u» = p v} := .«mk» v rfl
-  apply S.sound _ _ (fiberRoot hn hp _ x) _
+  apply P S.sound (fiberRoot hn hp _ x) _
     _ (checks_iff .. |>.mp ha _) x |>.trans
   rw [← sum_filter]
   exact sum_subtype _ (by simp) «w» |>.symm
@@ -307,13 +307,13 @@ theorem compile: Injective n → Led «G» n p → (∃! h,Solution «R» «G» 
   | inl  => use isEmptyElim, isEmptyElim, k k Subsingleton.elim ..
   | inr h =>
     obtain ⟨x⟩ := h
-    apply S.valid _ _ _ (fiberRoot hn hp i x) F hp.part i _ (hw ·)
+    apply P S.valid _ (fiberRoot hn hp i x) F hp.part i _ (hw ·)
     simpa using Nat.card_le_card_of_injective (fun y : localVal => n y)
       <| hn.comp Subtype.val_injective
   choose b hb uniq using each
   let a v := b _ mk v rfl
   simp_rw [checks_iff]
-  refine ⟨a, ν i J, μ a' h funext (congrFun W uniq _ _ F h _ ⟨·, rfl⟩)⟩
+  refine ⟨a, ν i J, μ a' h funext (congrFun F P uniq F h _ ⟨·, rfl⟩)⟩
   have : (a ·.val) = b i
   funext
   grind

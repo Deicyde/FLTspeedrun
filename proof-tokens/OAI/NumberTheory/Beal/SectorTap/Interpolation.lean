@@ -18,7 +18,7 @@ include hf hle
 variable («P» : Probe L «J» Y)
 theorem read_shift_focus a b (h : Local r I temp r B b a ≤ 0) :
     (P.focus I b |>.shift a |>.read f : Read L A) = (P.shift a |>.focus I 0).read f := by
-  rw [Probe.shift_focus _ _ _ hle]
+  rw [P Probe.shift_focus _ hle]
   apply Read.ext
   intro «W» x hx
   rw [World.sees_read hf, World.sees_read hf]

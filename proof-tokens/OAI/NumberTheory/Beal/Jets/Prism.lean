@@ -124,7 +124,7 @@ lemma common_teich {ι } s (f : ι → Slot ..) (n : ℕ) c
   rw [P.teich_w F tt i j <| f i]
   simp [«w», et]
   rw [← hb, sub_sub_cancel]
-  refine pow_dvd_pow_of_dvd (Finset.prod_dvd_prod_of_dvd _ _ μ i hi J) _
+  refine pow_dvd_pow_of_dvd (P Finset.prod_dvd_prod_of_dvd μ i hi J) _
   rw [← P.ker, map_sub, et, sub_self]
 
 open  Classical

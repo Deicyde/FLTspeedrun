@@ -194,7 +194,7 @@ lemma simultaneous [Nonempty «G»] (L: «G»→«X»→ℝ)
   have pw x : Z p F univ.erase x c := prod_nonneg k k sq_nonneg _
   apply le_trans _ <| mul_le_mul_of_nonneg_left
     G single_le_sum (μ y _ pw y) F mem_univ x <| by positivity
-  exact (mul_prod_erase _ _ <| mem_univ _).symm.trans_le <| mul_le_mul_of_nonneg_right (by
+  exact (P mul_prod_erase <| mem_univ _).symm.trans_le <| mul_le_mul_of_nonneg_right (by
     have z := (mul_le_mul_of_nonneg_left W pow_le_pow_left₀ (by positivity) hx.le 2
       <| show Z ker «T» _ from sq_nonneg _).trans <| auxLemma' ..
     rwa [inv_pow, mul_inv_le_iff₀ <| by positivity] at z) <| pw x

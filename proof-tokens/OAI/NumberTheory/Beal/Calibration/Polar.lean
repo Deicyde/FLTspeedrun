@@ -125,12 +125,12 @@ theorem oldMarks_eq_sum :
   exact Finset.sum_congr rfl μ i _ congrArg Multiset.sum
     (Multiset.map_univ ..).symm
 
-theorem oldMarks_pure : S.oldMarks.Pure := S.P.markers_pure _ _
+theorem oldMarks_pure : S.oldMarks.Pure := P S.P.markers_pure
 
 theorem marks_pure : S.marks.Pure :=
-  Test.all_add .. |>.mpr mk S.oldMarks_pure T G S.P.markers_pure _ _ S.newMarks.Pure
-theorem taps_taps a : S.taps a |>.Taps := S.P.taps_taps _ _ _
-theorem reserve_taps a m H : S.reserve a m H |>.Taps := S.P.taps_taps _ _ _
+  Test.all_add .. |>.mpr mk S.oldMarks_pure T P S.P.markers_pure S.newMarks.Pure
+theorem taps_taps a : S.taps a |>.Taps := P S.P.taps_taps _
+theorem reserve_taps a m H : S.reserve a m H |>.Taps := P S.P.taps_taps _
 
 /-- Change normalization. -/
 theorem sum_eq_denom (f : A → ℝ) : S x S.P.angle.ω * q * f x = S.denom * 𝔼 x, f x := by

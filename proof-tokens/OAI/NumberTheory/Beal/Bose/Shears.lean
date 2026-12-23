@@ -203,7 +203,7 @@ theorem change_lift [Costs] (hu : L.av «u» ≤ 1)
   apply (by
     rw [weighted_eq, Leg.place_sum, «fee», Nat.card_eq_fintype_card,
       ← Finset.card_univ, ← nsmul_eq_mul, ← Finset.sum_const]
-    refine Body.frameLE_pay_sum _ _ μ d _ Body.wire_power names e e' he by rw
+    refine P Body.frameLE_pay_sum μ d _ Body.wire_power names e e' he by rw
         [hx e e' he,hy e e' he] F neg_pos.mpr G log_neg F L.threshold_pos i F L.threshold_lt i
         (ν e J) ..
     rw [neg_neg, exp_log <| L.threshold_pos i, obs, map_mul]
@@ -249,7 +249,7 @@ theorem good [Costs] (hs : Z s) {ε } (he : «fee» L «S» a c i ≤ ε) :
         _ |>.sandwich
     rw [add_add_add_comm, ← Body.tap_pair, add_left_comm <| (weighted «S» _ <| select «S» ∘
       Prod.fst).atSite c]
-    exact add_le_add (Body.tap_mono _ _ names x y h by rw [h]) le_rfl
+    exact add_le_add (P Body.tap_mono names x y h by rw [h]) le_rfl
     rw [add_add_add_comm _,  Body.tap_pair,
       add_left_comm _, ← Leg.atSite_add, ← Leg.atSite_add]
     refine add_le_add le_rfl <| Leg.atSite_mono J _
@@ -290,15 +290,15 @@ theorem realizes_tap_query (hs : Z s) (hu : L.av «u» = Real.exp (-s))
   filter_upwards [hx, hv, tends_fee .. |>.eventually <| gt_mem_nhds he]
     with i hi hvi hfee
   have hvf z «w» h  : f i z = f i «w»
-  rw [← hi, ← hi, hvi _ _ h]
+  rw [← hi, ← hi, P hvi h]
   let localVal := int_scl L hs
-  rw [comap_queryBody hs,← add_assoc,le_antisymm F X add_le_add le_rfl W Body.tap_mono _ _ hvf
+  rw [comap_queryBody hs,← add_assoc,le_antisymm F X add_le_add le_rfl F P Body.tap_mono hvf
       trans_eq Res Body.tap_add_self
       <| le_add_of_nonneg_right <| Body.nonneg _,
     ← weighted_congr «S» localVal <| av_scl .. |>.trans hu.symm]
   let localVal' := select «S» ∘ f i
   have hs' z «w» h :
-      localVal' z = localVal' «w» := congrArg F select «S» <| hvf _ _ h
+      localVal' z = localVal' «w» := congrArg F select «S» <| P hvf h
   have heq z : S.map _ _ = S.map _ G x i z :=
     π_select .. |>.trans V hi _ symm
   use change_lift localVal heq hs' hvi .. |>.mono hfee.le, change_lift localVal

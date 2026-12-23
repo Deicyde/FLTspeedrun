@@ -184,7 +184,7 @@ theorem cap_finset_sup_le s (p : κ → BProbe L I «X») :
 variable (f : Q i «X» i →+ Y i)
 
 def pull («F» : BProbe L I Y) (f : Q i «X» i →+ Y i) : BProbe L I «X» :=
-  receipt _ W Probe.tap_le_pull _ _ _ let .intro r h := F.bd; mk r (by
+  receipt _ F P Probe.tap_le_pull _ let .intro r h := F.bd; mk r (by
       simpa   using Probe.cap_pull_le f F.raw F.floor : X F.raw.pull 0 f len ≤ F.raw.len).trans h
 
 theorem raw_pull («F» : BProbe L I Y) : V F.pull f raw = F.raw.pull 0 f := rfl
@@ -344,7 +344,7 @@ theorem cool_le («P» : BProbe L I «X») t : P.cool t ≤ «P» := by
   simp
 theorem raw_cool («P»: BProbe L I «X») : Z t → V P.cool t raw = P.raw.shift (-up t) ⊔ Probe.tap 0 :=
   by simp_all [cool]
-@[simp] theorem cool_bot t : (⊥ : BProbe L I «X»).cool t = ⊥ := le_bot_iff.mp <| cool_le _ _
+@[simp] theorem cool_bot t : (⊥ : BProbe L I «X»).cool t = ⊥ := le_bot_iff.mp <| P cool_le
 theorem cool_sup («P» «Q» : BProbe L I «X») t : («P» ⊔ «Q»).cool t = P.cool t ⊔ Q.cool t := by
   apply raw_injective
   simp only [cool, raw_sup, Probe.shift_sup]

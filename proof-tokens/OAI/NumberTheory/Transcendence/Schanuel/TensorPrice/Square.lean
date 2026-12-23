@@ -156,14 +156,14 @@ lemma to_rule (h : AsymptoticSpan F cross K <| stock K) : CrossingRule := by
   obtain ⟨«B»,_,sub,bought⟩ := h.mask F live K u A (by positivity) cap 1 M 2 D <| by positivity
   filter_upwards [bought, eventually_ge_atTop _] with n tk hn
   rw [one_mul, zero_add] at tk
-  obtain ⟨«W»,card,mem,test⟩ := tk _ _ _ (pair_power ..).symm
+  obtain ⟨«W»,card,mem,test⟩ := P tk _ (pair_power ..).symm
   choose t eq using fun i : «W» => represent K
     <| masked_word <| words_mono sub <| mem _ i.property
   let e := Fintype.equivFin ↥«W» |>.symm
   refine ⟨_, (t <| e ·), J, J⟩
   simpa  using small_card hD hn card
   intro U inst a b c d f hf hz
-  let φ «u»  := P(a «u»,c «u»)(b «u»,d «u»)
+  let φ «u»  := ((a «u»,c «u»), (b «u»,d «u»))
   let g x := S «u» if φ «u» = x then f «u» else 0
   have pairSum (v : «X» n → ℤ) : S x g x * v x = S «u» f «u» * v F φ «u»
   simp [g, Finset.sum_mul,  Finset.sum_comm]
@@ -194,9 +194,9 @@ lemma to_rule (h : AsymptoticSpan F cross K <| stock K) : CrossingRule := by
 lemma nonTree [NoCrossing] : ∃ p : Price K «S», NonTree p.d := by
   by_contra! h
   exact NoCrossing.impossible <| to_rule K <| by
-    have auxLemma {a b } : bridge K a b ≠ 0 := Raw.edge_ne _ _ _ _
+    have auxLemma {a b } : bridge K a b ≠ 0 := P P Raw.edge_ne
     refine AsymptoticOrder.buy
-      (AsymptoticOrder.of_prices _ _ F Set.finite_singleton _ J
+      (P AsymptoticOrder.of_prices F Set.finite_singleton _ J
       (Set.finite_singleton _ |>.insert _) F live K J) rfl
     use cross K, rfl, mul_ne_zero auxLemma <| auxLemma
     rintro p _ rfl 

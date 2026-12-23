@@ -182,7 +182,7 @@ theorem literal : t.Literal → X frame «Z» v₀ OK t := by
   intro a ha
   simp  [C_cost, hom «Z» v₀ «P» hs m ha, Mean.mul]
   intro v _ hk ht
-  rw [W_cost _ _ _ _ hk]
+  rw [P P W_cost hk]
   apply factorMean.mono G TestPrice.cost_bdd W thermal_at «Z» v hk t <| TestPrice.cost_bdd
       (ν g frozen .. |>.testPrice_at) t
   intro g
@@ -193,7 +193,7 @@ theorem literal : t.Literal → X frame «Z» v₀ OK t := by
   rw [← sub_le_iff_le_add']
   have hg := final_gap «Z» v₀ «P» hs m «V» ht hk
   unfold gap at hg
-  simpa only [C_cost, W_cost _ _ _ _ hk, Mean.sub, Mean.sum, Mean.mul] using hg
+  simpa only [C_cost, P P W_cost hk, Mean.sub, Mean.sum, Mean.mul] using hg
 end Pool
 
 theorem from_inputs [Cone.Costs] [Degree.PenaltyTheory] [UnivBose] [Profiles]

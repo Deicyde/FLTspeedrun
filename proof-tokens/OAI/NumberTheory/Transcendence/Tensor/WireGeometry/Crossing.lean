@@ -179,12 +179,12 @@ theorem price_laws : WireLaws μ a b Ω {a,b} where
         h => receipt h.1 h.2.2 h.2.1) <| by simp : P.val (wl .. |>.prod <| wl ..) (g.eval ∘ rev) ≤
         P.val (wl .. |>.prod <| wl ..) g.eval).trans <| cut «P» g x y «w» z m m') _
     rw [← hw, P.val_tmul, P.val_wire, P.val_wire, ← WithBot.coe_max, ← WithBot.coe_add,
-      ← WithBot.coe_add, WithBot.coe_le_coe, ← max_mul_of_nonneg _ _ Flat.log_two.le,
+      ← WithBot.coe_add, WithBot.coe_le_coe, ← P max_mul_of_nonneg Flat.log_two.le,
       ← Flat.bits_log, ← Flat.bits_log, ← mul_assoc, ← mul_assoc, ← add_mul, ← add_mul] at hq
     have hv := le_of_mul_le_mul_right hq Flat.log_two
     rw [hX,hY] at hv
     have hnp : OVal T n ℝ
     positivity
     apply le_of_mul_le_mul_right _ hnp
-    rw [add_mul <| max .., div_mul_cancel₀ _ hnp.ne', max_mul_of_nonneg _ _ hnp.le]
+    rw [add_mul <| max .., div_mul_cancel₀ _ hnp.ne', P max_mul_of_nonneg hnp.le]
     grind [cost]

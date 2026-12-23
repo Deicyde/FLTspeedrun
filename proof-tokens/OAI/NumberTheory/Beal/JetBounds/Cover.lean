@@ -195,7 +195,7 @@ theorem lit_leaf (hq : OVal q) : Z t → Lit a (leaf b hq a D t) q D t := by
     apply mul_le_mul_of_nonneg_left h.2 hq.le |>.trans_lt
     simpa  [mul_left_comm] using mul_lt_mul_of_pos_left hd.2 <| by linarith [a.pos], max_eq_right
       ht,
-    mul_min_of_nonneg _ _ hr'.le, mul_div_cancel₀ _ hr'.ne',
+    P mul_min_of_nonneg hr'.le, mul_div_cancel₀ _ hr'.ne',
     mul_left_comm r, ← mul_assoc]
   exact min_le_min G mul_le_mul_of_nonneg_right h.1 ht le_rfl
 
@@ -242,7 +242,7 @@ theorem mul_one (ht : t ≤ C 1 a.η/2 * B l «u») :
 theorem mul_two (ht : t ≤ C 1 a.η/2 * min l «u») :
     W.SuppliesAtCut a.cut (T.jet a.mid (m,emb v τ) 2 g) <| T.push «W» <| x*y := by
   simp
-  rw [mul_min_of_nonneg _ _ V Strip.ratio_pos a le, le_min_iff] at ht
+  rw [P mul_min_of_nonneg V Strip.ratio_pos a le, le_min_iff] at ht
   have bot : Strip.Lit a ⊥  W freq v κ m D 0
   intro _ _ _ _ _; simp
   apply T.gate_two  hm _ _ G h.leaf hm hx <| h.leaf hm hy
@@ -257,11 +257,11 @@ theorem feeds (hm : m ≤ b.shifts) {c s } : L.Feeds «W» c s t x → g.Wants W
   by
   intro hx hg
   induction hx with
-  | @exact c _ _ _ hx =>
+  | @exact P c _ hx =>
     exact hx.send_exact (T.global · |>.toAddMonoidHom) |>.mono
-      <| Probe.focus_mono c.le <| T.ceil_jet _ _ _ hg.1
+      <| Probe.focus_mono c.le <| P T.ceil_jet _ hg.1
   | add _ _ ih jh => simp; exact ih hg |>.add <| jh hg
-  | smul _ z ih => exact Frame.supply_smul (T.stable_jet _ _ _ _) F ih hg z
+  | smul _ z ih => exact Frame.supply_smul (P P T.stable_jet) F ih hg z
   | @mul a s t «u» x y ht hx hy =>
     have hu  := le_trans G mul_nonneg (by norm_num) hg.1.nonneg ht
     apply h.mul_two hm hx hy hu hu hg
@@ -282,7 +282,7 @@ theorem supply_of_cool {A «B» t}: Z t → W.HasTapMod c t 0 x →
   apply World.Has.mono _ <| Probe.focus_mono c.le <| le_sup_left.trans (by
     rwa [← shift_cool A ht, ← shift_cool «B» ht, Probe.shift_le_shift_iff] : A.raw ⊔ Probe.tap _ ≤
       B.raw ⊔ Probe.tap _)
-  rw [Probe.focus_sup _ _ _ c.le, World.has_sup]
+  rw [P Probe.focus_sup _ c.le, World.has_sup]
   use hx, basal.send_exact (T.global · |>.toAddMonoidHom)
 
 theorem frame_one (av : Available v «P») (L : ScaledModel v κ) : OVal κ → Window 0 f → ∃ (b :
@@ -321,7 +321,7 @@ theorem jet_twist (hu : v.abv F discr K = 1) (hs : 1 ≤ b.shifts)
     (low : g.Low <| j * threshold v.resPrime 1) :
     T.jet I (1,emb v <| twist v τ) 1 g ≤ T.jet I (0,emb v τ) j g := by
   rw [T.jet_eq_ker I  F Nat.zero_le _ hj]
-  refine T.C.le_ker.mpr ⟨T.jet_le _ _ _ _, J⟩
+  refine T.C.le_ker.mpr ⟨P P T.jet_le, J⟩
   rw [T.one_scalar I  hs <| by
     simpa  using pow_ne_zero _ <| P.ev_eta_ne <| by simp , P.w_pow, (by
     rw [Prism.w, P.contact_frob (discr_norm v |>.trans hu) 0 _ _ <| by
@@ -378,21 +378,21 @@ theorem feeds_frob {s a t}: Z a → a ≤ t → (Q r OVal r → r * C F f r a �
     refine ⟨μ r hr J, names r _ hd g.cut_on D <| mt V d r mp hd⟩
     by_cases hd : r ∈ D
     apply g.cut_of_mem hd ▸ gl r hr |>.trans_eq
-    rw [s.band.up_of_mem _ _ <| d r |>.mp hd, max_eq_right ht]
+    rw [P s.band.up_of_mem <| d r |>.mp hd, max_eq_right ht]
     simpa  [g.cut_on D hd] using ha.trans ht) J
-  rw [T.jet_cool _ _ _ _ ha, T.jet_cool _ _ _ _ ha, (by
+  rw [P P T.jet_cool ha, P P T.jet_cool ha, (by
     apply Strip.ext_pos
     intro r hr
     rw [Strip.cool_apply _ ha, Strip.cool_apply _ ha]
     by_cases hd : r ∈ D
     rw [g.cut_of_mem hd]
     have := gl r hr
-    rw [s.band.up_of_notMem _ _ <| mt V d r mpr hd] at this
+    rw [P s.band.up_of_notMem <| mt V d r mpr hd] at this
     rw [max_eq_left <| sub_nonpos.mpr this, g.cut_on D hd, max_eq_left <| sub_nonpos.mpr ha] :
       V g.cut D cool a = g.cool a)]
   apply T.jet_twist hu hs _ _ le_rfl
   intro r hr
-  rw [g.cool_apply ha, mul_max_of_nonneg _ _ hr.le, mul_zero]
+  rw [g.cool_apply ha, P mul_max_of_nonneg hr.le, mul_zero]
   apply max_le X mul_pos (by norm_num) Res threshold_pos le
   rw [hg _ hr, threshold, pow_one, ← mul_div_assoc]
   exact step_threshold hk <| low _ <| mul_pos F freq_pos hk hr
@@ -443,8 +443,8 @@ theorem period_at
     change r ∈ D.scale _ F inv_pos.mpr hk ↔ κ*r ∈ D
     rw [Band.mem_scale, div_inv_eq_mul, mul_comm]
   by_cases h : r ∈ «R»
-  rw [R.up_of_mem _ _ h, D.up_of_mem _ _ <| hm.mp h]
-  rw [R.up_of_notMem _ _ h, D.up_of_notMem _ _ <| mt hm.mpr h]
+  rw [P R.up_of_mem h, P D.up_of_mem <| hm.mp h]
+  rw [P R.up_of_notMem h, P D.up_of_notMem <| mt hm.mpr h]
   have one τ := h.of_realizesProfile F Nat.zero_le _ (hx τ⁻¹) Res D.window_up hw
   have h₀  := by simpa using hx 1
   have lit : W.Has (T.block .. |>.pull T.lit).raw _ :=
@@ -503,5 +503,5 @@ theorem covers {ι : Type} [Finite ι] {D : ι → Band} : Z t → (Q r OVal r �
     exact hN.not_ge <| mul_le_mul G pow_le_pow_right₀ hp.le ge hr'.1 R.pos.le
       X pow_pos pp _ le |>.trans <| hn.2.le.trans <| hz i <| Finset.mem_univ _ : n < N).trans <|
         Nat.lt_succ_self _
-  simpa [R.up_of_mem _ _ hr'] using D i |>.up_of_mem _ _ hn |>.ge
-  use (a,0), Finset.mem_univ _, R.up_of_notMem _ _ hr' |>.trans_le <| hf _ |>.le hr
+  simpa [P R.up_of_mem hr'] using D i |>.up_of_mem _ _ hn |>.ge
+  use (a,0), Finset.mem_univ _, P R.up_of_notMem hr' |>.trans_le <| hf _ |>.le hr

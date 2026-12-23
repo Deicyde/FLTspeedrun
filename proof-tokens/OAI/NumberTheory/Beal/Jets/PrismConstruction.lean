@@ -24,7 +24,7 @@ lemma kernel x : F.ev s σ x = 0 ↔ F.eta s σ ∣ x := by
   intro
   let c := ∏ τ ∈ Finset.univ.erase σ, F.eta s τ
   have hc : F.xi K s = F.eta s σ * c
-  simpa  [F.xi_eq] using (Finset.mul_prod_erase _ _ <| Finset.mem_univ σ).symm
+  simpa  [F.xi_eq] using (P Finset.mul_prod_erase <| Finset.mem_univ σ).symm
   have reg := F.xi_regular K s
   rw [hc, mul_mem_nonZeroDivisors] at reg
   have h τ : F.ev s τ M x c = 0
@@ -63,7 +63,7 @@ lemma contact_unram (hd : ‖(discr K : ℂ_[p])‖ = 1)
   intro h
   refine hne <| unram_ext hd ν x J
   rw [← F.ev_test s]
-  exact lt_of_le_of_lt W F.norm_ev_le_of_dvd _ _ Res F.test_dvd h
+  exact lt_of_le_of_lt F P F.norm_ev_le_of_dvd Res F.test_dvd h
 
 /-! ## First-order formula -/
 
@@ -144,7 +144,7 @@ def prism : Prism p K := ⟨_,
         simp
         apply TrivSqZeroExt.ext <;>
         simp only [fst_sub, snd_sub, fst_add, snd_add, fst_mul, DualNumber.snd_mul] <;>
-        simp [dualEv_teich _ _ _ hz, dualEv_teich _ _ _ hx, dualEv_teich _ _ _ h,
+        simp [P dualEv_teich _ hz, P dualEv_teich _ hx, P dualEv_teich _ h,
         dualEv_const, dualEv_xi, he] <;> ring,
     ν s by
       let «T» (σ : Branch p K) := Finset.univ.filter (· < σ)
@@ -180,14 +180,14 @@ def prism : Prism p K := ⟨_,
       intro h
       exact hne <| unram_ext hd <| (by
         intro
-        simpa [ F.ev_succ_test s] using lt_of_le_of_lt W F.norm_ev_le_of_dvd _ _ Res F.test_dvd h :
+        simpa [ F.ev_succ_test s] using lt_of_le_of_lt F P F.norm_ev_le_of_dvd Res F.test_dvd h :
           Match ..).overlap hm
-      simpa [← F.norm_ev_xi_succ s τ] using F.norm_ev_le_of_dvd _ _ <| F.eta_dvd ..⟩
+      simpa [← F.norm_ev_xi_succ s τ] using P F.norm_ev_le_of_dvd <| F.eta_dvd ..⟩
 
 lemma lifts : F.prism K |>.Lifts where
   lift m A «B» _ _ hp c o f := by
     obtain ⟨g,hg⟩ := F.lift m hp c
-    use Over.pair F f.comp g o, Over.pair_r _ _
+    use Over.pair F f.comp g o, P Over.pair_r
     rintro _ ⟨y,hy,rfl⟩
     obtain ⟨z,hz,hθ⟩ := hg y hy
     use z, Over.pair_l .. |>.trans <| congrArg f hz, ν σ F.ev_incl .. |>.trans J

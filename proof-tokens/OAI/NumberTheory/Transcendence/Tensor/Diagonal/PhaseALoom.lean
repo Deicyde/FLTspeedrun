@@ -255,7 +255,7 @@ theorem soup_val (hL : L.Regular) x : P.soup.val x = L.val x := by
   apply Eq.trans _ <| finsum_comp_equiv <| Equiv.ofBijective _ (by
     rw [Function.bijective_iff_existsUnique]
     rintro ⟨m,hm⟩
-    obtain ⟨«W»,_,g,H,rfl,h⟩ := hL _ _ hm
+    obtain ⟨«W»,_,g,H,rfl,h⟩ := P hL hm
     obtain ⟨r,hb,hv,_,_,hu⟩ := P.lift_neat h hm.toChecks
     use .«mk» _ hv,Subtype.ext hb,μ m' hm' Subtype.ext <| hu _ m'.property
         <| congrArg Subtype.val hm': Function.Bijective <| P.flatten
@@ -337,7 +337,7 @@ theorem sparse_result (hL : L.Regular) (hd : Nat.card L.D ≤ s.B 1)
     Q «k» X P.soup.group m «k» card ≤ s.mesoSize := by
   intro hv
   have raw := flatten_valid hv
-  obtain ⟨«W», _, f, «G», he, h⟩ := hL _ _ raw
+  obtain ⟨«W», _, f, «G», he, h⟩ := P hL raw
   rw [← he] at raw
   obtain ⟨r, _, _, hg, cut, hu⟩ := P.lift_neat h raw.toChecks
   have := hu m hv he.symm

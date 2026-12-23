@@ -113,7 +113,7 @@ theorem Disk.closed : G.Disk b → (Local d b G.flip d = d) → G.Disk [] := by
     use List.length_map ..
     intro x hx
     obtain ⟨d, hd, rfl⟩ := List.mem_map.mp hx
-    apply hu.zero _ _ <| hs d hd
+    apply P hu.zero <| hs d hd
     simp : b.map «u» = List.replicate ..), area_replicate_zero]
   rfl
 end -- Flow
@@ -188,7 +188,7 @@ def join : Map <| Sigma «V» := by
   intro
   rw [joinFlip_stub «G» stub hinj, joinFlip_stub «G» stub hinj, hinv]
   intro i d hd
-  rw [joinFlip_other _ _ _ _ _ hd, joinFlip_other _ _ _ _ _ <| fun mk s e => hd mk s «G»
+  rw [P P joinFlip_other _ hd, P P joinFlip_other _ <| fun mk s e => hd mk s «G»
     i |>.involutive.injective <| hfix .. |>.trans e, flip_flip]
 
 local notation "K" => join «G» stub hinj hfix φ hinv
@@ -204,7 +204,7 @@ theorem join_inner i {x y } : V «G» i Reach x y → (K).Reach ⟨i,x⟩ mk i y
   by_cases hd : d ∈ Set.range F stub i
   obtain ⟨s,rfl⟩ := hd
   rw [hfix ..]
-  simpa  [join_flip_other _ _ _ _ _ _ _ _ hd] using K |>.reach_flip <| embedDart i d
+  simpa  [P P join_flip_other _ _ _ _ hd] using K |>.reach_flip <| embedDart i d
 
 def WiringReach  := Relation.ReflTransGen μ i j E s (φ mk i s).1 = j
 theorem join_reach_iff (conn : Q i «G» i |>.Preconn) x y :
@@ -218,18 +218,18 @@ theorem join_reach_iff (conn : Q i «G» i |>.Preconn) x y :
     rw [join_flip_stub]
     exact .«tail» .refl mk s.2 rfl
     intro i d hd
-    exact join_flip_other _ _ _ _ _ _ _ _ hd ▸ .refl : Q d WiringReach φ d.1.1 (K |>.flip d).1.1)
+    exact P P join_flip_other _ _ _ _ hd ▸ .refl : Q d WiringReach φ d.1.1 (K |>.flip d).1.1)
       (v,p)
   obtain ⟨j,y⟩ := y
   change WiringReach φ x.1 j → _
   intro h
   induction h with
-  | refl => exact join_inner _ _ _ _ _ _ x.1 <| conn ..
+  | refl => exact P P join_inner _ _ x.1 <| conn ..
   | @«tail» i j _ e ih =>
     obtain ⟨s,rfl⟩ := e
     have «k» := K |>.reach_flip <| embedStub stub mk i s
     rw [join_flip_stub] at «k»
-    exact ih _ |>.trans «k» |>.trans <| join_inner _ _ _ _ _ _ _ <| conn ..
+    exact ih _ |>.trans «k» |>.trans <| P P join_inner _ _ _ <| conn ..
 
 theorem join_preconn_iff [Q i Nonempty <| «V» i] (conn : Q i «G» i |>.Preconn) :
     (K).Preconn ↔ R i j WiringReach φ i j :=
@@ -373,7 +373,7 @@ variable {I : Type} {«k» : I → ℕ}
     (φ hinv)
 
 def glue  :=
-  Map.join _ _
+  P Map.join
     («W» · |>.inj) («W» · |>.fixed) φ hinv
 
 def terminals (v : Σ i, V «W» i «V»)  := «W» v.1 |>.terminal v.2
@@ -382,7 +382,7 @@ theorem flip_stub s : (glue «W» φ hinv).flip G embedStub «W» s = embedStub 
   Map.join_flip_stub ..
 theorem flip_other i d (hd : d ∉ Set.range V «W» i stub) :
     (glue «W» φ hinv).flip G embedDart i d = embedDart i («W» i |>.G.flip d) :=
-  Map.join_flip_other _ _ _ _ _ _ _ _ hd
+  P P Map.join_flip_other _ _ _ _ hd
 
 theorem flow_iff (r : Fin b → Σ i, V «W» i «V»)
     (each : Q t ∃! v, terminals «W» v = some t) (hr : Q t terminals «W» F r t = some t)
@@ -450,8 +450,8 @@ theorem glue_subs [Finite I] {W' } (h : Q i «W» i |>.Subs <| W' i)
   apply h i |>.unique _ y «w» hy hw
   intro a b ha hb
   simpa using hu ⟨i,a⟩ ha |>.trans X hu ⟨i,b⟩ hb symm
-  use (Map.join_preconn_iff _ _ _ _ _ _ (W' · |>.conn)) |>.mpr <|
-      (Map.join_preconn_iff _ _ _ _ _ _ («W» · |>.conn)) |>.mp hp.preconn, each, μ v hv by
+  use (P P Map.join_preconn_iff _ _ (W' · |>.conn)) |>.mpr <|
+      (P P Map.join_preconn_iff _ _ («W» · |>.conn)) |>.mp hp.preconn, each, μ v hv by
     obtain ⟨i,v⟩ := v
     apply (flip_other W' φ hinv i _ <| W' i |>.sep v hv).trans
     rw [W' i |>.term_fixed v hv]

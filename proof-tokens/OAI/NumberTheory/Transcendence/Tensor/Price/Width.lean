@@ -49,7 +49,7 @@ lemma diag (h «u» v g : Vec «k» m) : left h «u» + right h v + top g = 0 �
     grind
     simp  [eq] at quad
     have eq0  := by
-      apply Int.eq_zero_of_dvd_of_nonneg_of_lt _ _ quad
+      apply P Int.eq_zero_of_dvd_of_nonneg_of_lt quad
       positivity
       have b i : (entry g i - entry h i) ^ 2 ≤ m ^ 2
       rw [← sq_abs]
@@ -149,7 +149,7 @@ lemma charge (cover : Q i i = a ∨ i = b ∨ i = c) «k» m [NeZero m] :
     constructor
     grind
     rintro ⟨ab,bc,ca⟩
-    obtain ⟨⟩ := Cap.Code.triangle _ _ _ ab bc ca
+    obtain ⟨⟩ := P Cap.Code.triangle _ ab bc ca
     have e i : x a = x i
     rcases cover i with rfl|rfl|rfl <;> first | rfl | assumption
     grind

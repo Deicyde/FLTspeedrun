@@ -441,5 +441,5 @@ theorem profile_card x : Nat.card {p // A.Allowed x p} ≤ 2 ^ volume s := by
   have := Nat.card_le_card_of_injective _ c.encNat.injective
   simp at this
   exact this.trans <| Nat.pow_le_pow_right (by decide) h.len_le
-  apply (Capsule.profile_bound _ _ (μ _ h h.distinct) μ _ h h.volume).trans
+  apply (P Capsule.profile_bound (μ _ h h.distinct) μ _ h h.volume).trans
   diag_bound s [auxLemma A.data.key_fast, auxLemma A.packet_fast]

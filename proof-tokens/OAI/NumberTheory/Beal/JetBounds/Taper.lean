@@ -95,8 +95,8 @@ theorem Strip.Flat.cool (hf : g.Flat D t) {d } (hd : Z d) :
   intro r _
   rw [g.cool_apply hd]
   by_cases hr : r ∈ D
-  rw [hf.of_mem hr, D.up_of_mem _ _ hr, max_eq_right <| le_max_right .., max_comm]
-  rw [hf.onBand hr, D.up_of_notMem _ _ hr, max_eq_left <| sub_nonpos.mpr hd]
+  rw [hf.of_mem hr, P D.up_of_mem hr, max_eq_right <| le_max_right .., max_comm]
+  rw [hf.onBand hr, P D.up_of_notMem hr, max_eq_left <| sub_nonpos.mpr hd]
 
 /-- Energy requirement for height H on an absolute band. -/
 def need κ («B» : Band) H := κ⁻¹ * B.hi * H
@@ -162,7 +162,7 @@ theorem «cap» (hi : i.band ≤ «B») (ht : Z t) (ht' : t ≤ H) :
     (probe «T» «C» c i t).«cap» = 2 * M i.band.len t := by
   rw [probe, T.cap_lit C.full, jet, T.cap_two _  <| Nat.zero_le _,
     C.flat hi ht ht' |>.area, C.len]
-  exact T.jet_le _ _ _ _ |>.trans <| T.F_mono _ <| C.mono hi ht ht'
+  exact P P T.jet_le |>.trans <| T.F_mono _ <| C.mono hi ht ht'
 
 variable {s : Finset F OAI.NumberTheory.Beal.Slot K}
 def cooled (s : Finset <| OAI.NumberTheory.Beal.Slot K) d   :=
@@ -180,7 +180,7 @@ theorem joint (y : ScaledModel.sweepTile v → 𝓞 K) (hy : Q z modO _ F y z = 
     (tap ⊔ s.sup ν i probe «T» «C» c i H |>.read μ _ z modO _ <| y z).cost =
       tap.cost + Asymptotic.const L.U M M M c.J.mass 2 (fee i  s i.band.len) C H d := by
   dsimp
-  rw [← read_finset_sup, ← raise_cool _ _ hd, Read.cost_raise _ hd, (by
+  rw [← read_finset_sup, ← P raise_cool hd, Read.cost_raise _ hd, (by
     simp  [probe, cooled, cool_finset_sup, cool_pull, pull_finset_sup] : (s.sup ν i probe
       ..).cool d = (cooled «T» «C» c s d).pull T.lit),
     T.cost_tile F Nat.zero_le _ b.big y hy C.full,
@@ -189,7 +189,7 @@ theorem joint (y : ScaledModel.sweepTile v → 𝓞 K) (hy : Q z modO _ F y z = 
         (by decide) le_rfl _ _, Finset.sum_mul, Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro i hi
-      rw [jet, T.jet_cool _ _ _ _ hd, T.cap_two _  <| Nat.zero_le _,
+      rw [jet, P P T.jet_cool hd, T.cap_two _  <| Nat.zero_le _,
         C.area_cool G inB i hi C.height le_rfl hd, max_eq_left <| sub_nonneg.mpr hd']
       exact k k cool_le _ _
       intro i hi j hj h eq
@@ -200,15 +200,15 @@ theorem joint (y : ScaledModel.sweepTile v → 𝓞 K) (hy : Q z modO _ F y z = 
                 (∑ i ∈ s,i.band.len) C H d),add_comm,scale_apply]
   simp  [mul_assoc]
   exact Finset.sup_le μ i hi cool_le _ _ |>.trans <|
-    T.jet_le_block _ _ _ _ |>.trans <| T.block_mono _ _ _ <| C.mono G inB i hi C.height le_rfl
+    P P T.jet_le_block |>.trans <| P T.block_mono _ <| C.mono G inB i hi C.height le_rfl
 
 def pack [Profiles] («C» : Chart b κ «B» H) c (h : Ready «T»)
     (hu : v.abv F discr K = 1) : L.SweepPack c «B» H where
   N := v.resPrime.val ^ b.n
   jet i t := probe .. |>.raw
   floor _ _ _ _ _ := floor _
-  ceil _ _ _ ht _ := T.ceil_jet _ _ _ (C.wants ht).1 |>.pull ht _
-  stable i _ a _ _ _ := T.stable_jet _ _ _ _ |>.pull T.literal _
+  ceil _ _ _ ht _ := P T.ceil_jet _ (C.wants ht).1 |>.pull ht _
+  stable i _ a _ _ _ := P P T.stable_jet |>.pull T.literal _
   supply _ _ _ hx _ ht _ :=
     Frame.supply_lit  hx.basal.1 hx.basal.2
       <| h.feeds F Nat.zero_le _ hx <| by rw [freq_zero]; exact C.wants ht
@@ -216,7 +216,7 @@ def pack [Profiles] («C» : Chart b κ «B» H) c (h : Ready «T»)
     rw [defect_raw,defect_of_ge,«cap» «T» «C» c hi F hd.trans ht ht',«cap» «T» «C» c hi hd
         <| ht.trans ht']
     ring_nf
-    exact pull_mono _ <| T.jet_mono _ _ _ <| C.mono le_rfl hd ht
+    exact pull_mono _ <| P T.jet_mono _ <| C.mono le_rfl hd ht
   joint y hy inB apart hd hd' := joint «T» «C» c hu inB apart hd hd' y hy
 end Sweep
 
@@ -261,18 +261,18 @@ def layer j t := T.jet a.mid (0,emb v τ) j <| S.C.rect D t
 /-- Request height t in the first jet, u in both. -/
 def mixed t «u»   := S.layer τ 1 t ⊔ S.layer τ 2 «u»
 theorem stable t «u» : S.mixed τ t «u» |>.Stable :=
-  T.stable_jet _ _ _ _ |>.sup <| T.stable_jet _ _ _ _
+  P P T.stable_jet |>.sup <| P P T.stable_jet
 theorem mixed_le (fit : Fits H t «u») : S.mixed τ t «u» ≤ S.layer τ 2 H :=
   sup_le
-    (T.one_le_two _ _ _ |>.trans <| T.jet_mono _ _ _
+    (P T.one_le_two _ |>.trans <| P T.jet_mono _
       <| S.C.mono le_rfl F fit.1.trans fit.2.1 fit.2.2)
-    <| T.jet_mono _ _ _ <| S.C.mono le_rfl fit.1 <| fit.2.1.trans fit.2.2
+    <| P T.jet_mono _ <| S.C.mono le_rfl fit.1 <| fit.2.1.trans fit.2.2
 
 theorem unit c  (hc : v.abv (τ⁻¹ c) = 1) t «u» :
     T.C.star F P.of c W S.mixed τ t «u» = S.mixed τ t «u» := by
   have he : ‖P.ev (0,emb v τ) <| P.of c‖ = 1
   simpa  [P.ev_of] using emb_norm .. |>.trans hc
-  rw [mixed, layer, layer, Coeff.star_sup, T.jet_unit _ _ _ he, T.jet_unit _ _ _ he]
+  rw [mixed, layer, layer, Coeff.star_sup, P T.jet_unit _ he, P T.jet_unit _ he]
   all_goals first | exact Nat.zero_le _ | decide
 
 /-! ## Literal probes -/
@@ -323,8 +323,8 @@ def pack [Profiles] («S» : Taper «T» a D H N) : L.TaperPack a D H N where
   jet τ t «u» := S.probe .. |>.raw
   floor _ _ _ _ _ _ := floor _
   ceil τ _ _ hu h _ :=
-    (T.ceil_jet _ _ _ (S.C.wants <| hu.trans h).1 |>.sup
-      <| T.ceil_jet _ _ _ <| (S.C.wants hu).1.mono h).pull F hu.trans h _ |>.pull F hu.trans h _
+    (P T.ceil_jet _ (S.C.wants <| hu.trans h).1 |>.sup
+      <| P T.ceil_jet _ <| (S.C.wants hu).1.mono h).pull F hu.trans h _ |>.pull F hu.trans h _
   stable τ t «u» c _ _ _ :=
     S.stable τ t «u» |>.pull T.literal |>.pull _ _
   unit τ t «u» c hc _ _ _ := by
@@ -335,14 +335,14 @@ def pack [Profiles] («S» : Taper «T» a D H N) : L.TaperPack a D H N where
     rw [← raw_finset_sup hne, defect_up _ hd, scale_apply, Angle.mass_mid, mul_assoc]
     congr
     unfold probe
-    rw [← pull_finset_sup, ← pull_finset_sup, cool_pull, cap_pull _ _ <| surj_down S.dvd,
+    rw [← pull_finset_sup, ← pull_finset_sup, cool_pull, P cap_pull <| surj_down S.dvd,
       cool_pull, cool_finset_sup, T.cap_lit S.C.full,
       T.additive_slots (discr_norm v |>.trans S.good) F Nat.zero_le _ (by decide)
         le_rfl _ _,
       Finset.mul_sum]
     exact Finset.sum_congr rfl μ τ h by
       let localVal := fit τ h
-      rw [mixed, cool_sup, layer, layer, T.jet_cool _ _ _ _ hd, T.jet_cool _ _ _ _ hd,
+      rw [mixed, cool_sup, layer, layer, P P T.jet_cool hd, P P T.jet_cool hd,
         T.cap_mixed _  <| Nat.zero_le _,
         S.C.area_cool le_rfl F localVal.1.trans localVal.2.1 localVal.2.2 hd,
         S.C.area_cool le_rfl localVal.1 F localVal.2.1.trans localVal.2.2 hd, mul_add]
@@ -351,7 +351,7 @@ def pack [Profiles] («S» : Taper «T» a D H N) : L.TaperPack a D H N where
     exact μ τ h cool_le _ _ |>.trans <| S.mixed_le τ <| fit τ h
     exact fun _ _ _ _ h eq => False.elim <| h <| emb_inj v eq
     exact Finset.sup_le μ τ h cool_le _ _ |>.trans
-      <| X S.mixed_le τ G fit τ h trans <| T.jet_le _ _ _ _
+      <| X S.mixed_le τ G fit τ h trans <| P P T.jet_le
 end Taper
 
 theorem taper [Profiles] (lower : Lower K) (L : ScaledModel v κ) (hk : OVal κ)

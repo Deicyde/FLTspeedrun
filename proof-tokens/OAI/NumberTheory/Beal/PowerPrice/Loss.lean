@@ -27,7 +27,7 @@ lemma restore (h : ∀ t ≠ s , b t = a t)
   by
   intro hg
   rw [rest, body, add_assoc, ← ht, ← hg,
-    ← sum_erase_add _ _ <| mem_univ s]
+    ← P sum_erase_add <| mem_univ s]
   congr 2
   grind [sum_congr]
 end Rig
@@ -65,7 +65,7 @@ theorem payable [CharZero A] [IsAlgClosed A] (v : FinPlace K) (h : P.Valid)
   | empty => simp; rfl
   | insert s «T» hs ih =>
     rw [sum_insert hs, ← add_assoc]
-    refine ih.trans <| add_le_add (h _ _ _ J J J) le_rfl
+    refine ih.trans <| add_le_add (P h _ J J J) le_rfl
     simp [hs]
     simp
     intro j t ht
@@ -97,7 +97,7 @@ theorem payable [CharZero A] [IsAlgClosed A] (v : FinPlace K) (h : P.Valid)
     <| Eventually.of_forall ν j ⟨Body.sep_view V «R» F Z.b j separates |>.add_right _,
        «R» _ |>.signal_typed F ht _ ..,
        V «R» F Z.b j av_signal_lt _ P.arena.emb _ s F exp_pos _ <| hz j s,
-       charges_zero .., charges_mono _ _ F Z.b_pos_real j hε.le _,
+       charges_zero .., P charges_mono F Z.b_pos_real j hε.le _,
        by
          intro n _ «k»
          unfold charges

@@ -34,7 +34,7 @@ theorem exists_of_heightObstruction (hp : TensorHeight.HeightObstruction)
       intro «X» _ L «T» a ha
       rcases eq_or_ne «T» 0 with rfl | hT
       simp
-      rw [P.val_of_ne _ _ <| Raw.obj_ne.mpr hT, P.val_of_ne _ _ <| Raw.obj_ne.mpr hT,
+      rw [P P.val_of_ne <| Raw.obj_ne.mpr hT, P P.val_of_ne <| Raw.obj_ne.mpr hT,
         scaleBot_coe, ← mul_assoc]
       exact congrArg (ν x (↑x * Real.log 2 : WithBot ℝ)) <| hom a ha.le X Raw.of L «T» obj
   }
@@ -66,7 +66,7 @@ theorem exists_of_heightObstruction (hp : TensorHeight.HeightObstruction)
     rwa [LocalBound, unit]
     simp
     intro nz
-    rw [P.val_of_ne _ _ nz, WithBot.coe_le_coe, WithBot.coe_eq_coe.mp <| H.val_eq_real L
+    rw [P P.val_of_ne nz, WithBot.coe_le_coe, WithBot.coe_eq_coe.mp <| H.val_eq_real L
       hT |>.symm.trans
     <| P.val_of_ne L «T» <| Raw.obj_ne.mpr hT] at hz
     apply le_of_mul_le_mul_right _ hp

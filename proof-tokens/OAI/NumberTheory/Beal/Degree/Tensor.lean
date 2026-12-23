@@ -180,7 +180,7 @@ theorem det_bound [Q j Nonempty <| D j]
   have hc  := by
     apply hf.mid _ r m hm <| hf.iso «Q» «B» hq hBA
     rw [show (dia _ * M «Q» «B» ·) = «P»⁻¹ * M «B» U from funext endpoint]
-    exact hf.iso _ _ (hp · |>.inv) hu'
+    exact P hf.iso (hp · |>.inv) hu'
   have hcl j : lcd v F «C» j = lcd v F «B» j
   simp [«C», lcd_mul, lcd_dia, hm, ← Finset.sum_div, hr j |>.sum hv, lcd_inv,
     hu j |>.lcd_zero hv, hq j |>.lcd_zero hv]
@@ -205,7 +205,7 @@ theorem det_bound [Q j Nonempty <| D j]
   obtain ⟨«B»,hBA,hBl,hconj⟩ := auxLemma hv ho hf A hA hδ
   apply hr
   rw [← inv_mul_cancel «B»]
-  apply hf.left _ _ _ _ hBA
+  apply P P hf.left hBA
   intro j
   unfold fees
   rw [← hBl]
@@ -372,7 +372,7 @@ theorem val_mid_aux f (r s : Q j D j → L.Kˣ)
     mul_assoc, mul_comm]
   unfold val
   rw [e, e]
-  apply val_half _ _ _ _ F pure r F pure s F ne r <| ne s
+  apply P P val_half F pure r F pure s F ne r <| ne s
   intro
   rw [map_prod, map_prod, log_prod, log_prod, ← Finset.sum_add_distrib]
   exact Finset.sum_eq_zero μ j _ hn ..

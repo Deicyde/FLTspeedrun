@@ -80,7 +80,7 @@ instance : LinearOrder <| Letter s :=
       <| amtCodec s |>.encNat.injective h1.2
 
 theorem addr_middle {l m n : Letter s} : l ≤ m → m ≤ n → l.addr = n.addr → l.addr = m.addr :=
-  names hl hn e addrCodec s |>.encNat.injective <| le_antisymm W Prod.Lex.monotone_fst _ _ hl
+  names hl hn e addrCodec s |>.encNat.injective <| le_antisymm F P Prod.Lex.monotone_fst hl
     <| e ▸ Prod.Lex.monotone_fst _ _ hn
 end Letter
 

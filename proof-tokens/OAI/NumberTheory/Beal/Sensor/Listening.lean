@@ -45,7 +45,7 @@ variable [ΣK i Finite «X»] [ΣK i Nonempty «X»] {t}
 theorem Read.cost_tap_drift [Costs] : Z t → (tap F up t k id : Read L A).cost =
       Asymptotic.mk «u» ν i A i |>.drift <| up t := by
   intro ht
-  rw [← zero_add <| Asymptotic.mk _ _, ← cost_bot  (A := A), ← (by
+  rw [← zero_add <| P Asymptotic.mk, ← cost_bot  (A := A), ← (by
     refine le_bot_iff.mp <| le_iff.mpr names «W» x hx J
     exact W.sees_tap.mpr ⟨hx.assigns,hx.assigns.zero.cool <| by simp_all⟩: (tap
         (-up t) k id: Read L A) = ⊥),
@@ -66,7 +66,7 @@ theorem has_auto_apart : W.Typed I x → W.At F up a x → I ≤ c.I → c.J.Apa
   by
   intro hx hy hi ha
   refine World.has_res hi |>.mp J |>.2
-  rw [ScaledModel.view, Probe.res_focus_apart _ _ c.le hi ha]
+  rw [ScaledModel.view, P Probe.res_focus_apart c.le hi ha]
   apply World.has_tap.mpr <;> simp_all
 
 theorem has_full_iff [L.WindowLaws] {p : Finset Sector} (hp : I.Partition p)

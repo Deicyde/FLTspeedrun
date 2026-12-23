@@ -62,7 +62,7 @@ lemma cap_push : (Q i Function.Surjective <| f i) → (Q i Function.Exact
     F g i <| f i) → tap a ≤ «P» → V P.push f «cap» a = P.cap a - X P.pull a g «cap» a :=
   by
   intro hf h hp
-  rw [← cap_pull_of_surjective _ _ G tap_le_push hf hp <| Eventually.of_forall hf,
+  rw [← P cap_pull_of_surjective G tap_le_push hf hp <| Eventually.of_forall hf,
     (by
       apply le_antisymm <;> intro «W» x <;>
         rw [World.has_transfer, World.has_pull, World.has_push hf]
@@ -83,7 +83,7 @@ lemma cap_push : (Q i Function.Surjective <| f i) → (Q i Function.Exact
         h .. |>.mp <| by rw [map_sub, sub_eq_zero]; exact congrFun G congrFun hbe.symm i ω
       simp_all [ Function.invFun_eq] : V P.push f pull a f
           = P.transfer g F tap a),
-    «cap», len_transfer _ _ le_rfl, defect_tap_right <| tap_le_pull _ _ _, sub_right_comm]
+    «cap», P len_transfer le_rfl, defect_tap_right <| P tap_le_pull _, sub_right_comm]
   rfl
 
 lemma push_eq_of_exact : (Q i Function.Surjective <| f i) →

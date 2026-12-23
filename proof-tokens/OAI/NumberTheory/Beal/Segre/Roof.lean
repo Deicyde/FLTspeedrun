@@ -20,14 +20,14 @@ lemma roof_choice r : roof h s r = 0 ∨ E j roof h s r = h j - s j / r := by
   grind
 
 lemma roof_le {r c } (hc : Z c) (he : Q j h j - s j / r ≤ c) : roof h s r ≤ c :=
-  Finset.sup'_le _ _ μ j _ max_le hc <| he j
+  P Finset.sup'_le μ j _ max_le hc <| he j
 lemma roof_as_sup : roof h s =
     Finset.univ.sup' Finset.univ_nonempty μ j r max 0 <| h j - s j / r :=
   funext k by rw [Finset.sup'_apply]; rfl
 
 lemma radial_roof (hs : Q j OVal s j) : Radial 0 <| roof h s := by
   rw [roof_as_sup]
-  exact Finset.sup'_induction _ _ (names _ hx _ hx.sup) μ j _ .hinge _ _ <| hs j
+  exact P Finset.sup'_induction (names _ hx _ hx.sup) μ j _ .hinge _ _ <| hs j
 
 lemma measurable_roof : Measurable <| roof h s := by
   rw [roof_as_sup]
@@ -46,18 +46,18 @@ lemma roof_single j t r :
     roof h B s G Pi.single j t r =
       max (rest h s j r) C F h j cap B F s j t r := by
   apply le_antisymm
-  apply roof_le _ _ <| le_max_of_le_left <| roof_nonneg ..
+  apply P roof_le <| le_max_of_le_left <| roof_nonneg ..
   intro i
   by_cases hij : i = j
   simp [hij]
   apply le_max_of_le_left
   simpa [hij] using line_le_roof W Function.update h j 0 W Function.update s j 0 i r
-  refine max_le (roof_le _ _ Res roof_nonneg ν i J) J
+  refine max_le (P roof_le Res roof_nonneg ν i J) J
   by_cases hij : i = j
   simp [hij, roof_nonneg]
-  apply le_trans _ <| line_le_roof _ _ i _
+  apply le_trans _ <| P line_le_roof i _
   simp [hij]
-  apply le_trans _ <| line_le_roof _ _ j _
+  apply le_trans _ <| P line_le_roof j _
   simp
 
 lemma roof_lip j t «u» {r}: OVal r → |roof h B s G Pi.single j t r - roof h B s G Pi.single j «u» r|
@@ -128,7 +128,7 @@ lemma exposure (hh: Function.Injective h) j: OVal h j → OVal s j → Integrabl
   linarith  [lt_div_iff₀ hp |>.mp hr']
   simpa  [he _ ht, he _ hu, dist_self] using mul_nonneg F abs_nonneg _ dist_nonneg
   rw [indicator_of_mem <| mem_Ici.mpr hr', abs_of_pos <| inv_pos.mpr hr, mul_comm]
-  exact roof_lip _ _ _ _ _ hr
+  exact P P roof_lip _ hr
   exact integrable_indicator_iff measurableSet_Ici |>.mpr <| logHaar_integrableOn_Ici_inv <| div_pos
     F half_pos hs hp
   filter_upwards [auxLemma hh j hp] with r hr

@@ -102,12 +102,12 @@ theorem exists_clearing s v («P» : Prism v.resPrime K) :
   have hxy : ‖y * P.D x‖ ≤ 1 := V sm hdx trans w exp_le_one_iff.mpr neg_nonpos.mpr shift
 
   let z := P.teich 0 y
-  have ez σ : P.ev (0,σ) z = y := P.ev_teich _ _ _ hy'
+  have ez σ : P.ev (0,σ) z = y := P P.ev_teich _ hy'
   let a := z * P.teich 0 r + P.xi 0 * P.teich 0 M y F P.D r
   have ea σ : P.ev (0,σ) a = y*r := by
 
     unfold a
-    rw [map_add, map_mul, map_mul, ez, P.ev_teich _ _ _ hr, (P.ker ..).mpr
+    rw [map_add, map_mul, map_mul, ez, P P.ev_teich _ hr, (P.ker ..).mpr
         F P.eta_dvd_xi _, zero_mul, add_zero]
   have dv τ : P.eta W branch v 0 τ^2 ∣ z * P.of W hot s v τ - a := by
     have he : emb v τ W hot s v τ = emb v τ T 1 F 𝓞 K * r := by simp [er]
@@ -130,18 +130,18 @@ theorem exists_clearing s v («P» : Prism v.resPrime K) :
   · intro h0; exact ny (by rw [← ez σ, h0, map_zero])
   · intro i
     rw [P.teich_w tz i (0,σ)]
-    simp  [Prism.w, P.ev_teich _ _ _ hy', pow_zero, div_one, «Z»]
+    simp  [Prism.w, P P.ev_teich _ hy', pow_zero, div_one, «Z»]
   · refine auxLemma' _ G mul_mem tz Res P.isTeich_teich σ J
-    rw [map_mul, ez, P.ev_teich _ _ _ hx']
+    rw [map_mul, ez, P P.ev_teich _ hx']
     exact sm hx
   · refine auxLemma' _ Res P.isTeich_teich σ J
-    simpa  [P.ev_teich _ _ _ hxy] using sm hdx
+    simpa  [P P.ev_teich _ hxy] using sm hdx
   · intro τ
     simpa [sq z, mul_assoc, mul_comm a, ← mul_sub] using dvd_mul_of_dvd_right F dv τ _
   · intro τ
     let t := t₀ + P.xi 0 * t₁
     have h : P.eta W branch v 0 τ^2 ∣ z * P.of W cold s v τ - P.of W hot s v τ * t :=
-      P.clear _ _ _ x y hx' hy' hxy F V ex τ trans (by rw [← er τ]; rfl)
+      P P.clear _ x y hx' hy' hxy F V ex τ trans (by rw [← er τ]; rfl)
     have := dvd_add G dvd_mul_of_dvd_right h z G dvd_mul_of_dvd_left F dv τ t
     rw [mul_sub, sub_mul, mul_assoc z F P.of W hot s v τ, sub_add_sub_cancel,
       ← mul_assoc, ← sq] at this
@@ -229,7 +229,7 @@ theorem cap_mark [IsGalois ℚ K] {j g t x hx }
     exact mul_le_mul_of_nonneg_left
       F s.narrow.trans G mul_le_mul_of_nonneg_right
           (by exact_mod_cast v.resPrime.prop.two_le) s.band.pos.le hx.le)
-          <| T.joint_le _ _ _ _ _,«cap»,a.flat.area,Band.len_scale,
+          <| P P T.joint_le _,«cap»,a.flat.area,Band.len_scale,
     Band.width_scale]
   rw [Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.sum_mul, (by
     simpa [group, ← Nat.card_eq_fintype_card, IsGalois.card_aut_eq_finrank] using

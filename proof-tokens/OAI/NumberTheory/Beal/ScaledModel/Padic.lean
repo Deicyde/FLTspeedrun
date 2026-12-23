@@ -125,7 +125,7 @@ lemma approx_complex («w» : PPlace K p) (e : K →+* A)
   have norm x : ‖g x‖ = ‖x‖ := Completion.norm_coe _
   obtain ⟨ι, hi, hi'⟩ := complex «w» F g.comp e <| by simp_all
   choose f err val exact_ using ν x approx g Completion.denseRange_coe hr _
-  refine ⟨f, (exact_ _ _ <| hi' ·), ν x J, μ x y J, fun x y hx hy => J⟩
+  refine ⟨f, (P exact_ <| hi' ·), ν x J, μ x y J, fun x y hx hy => J⟩
   rw [← norm, val, hi]
   rw [← norm, map_sub, map_add]
   apply add_error F err x <| err y

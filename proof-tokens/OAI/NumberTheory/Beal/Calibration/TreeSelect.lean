@@ -195,7 +195,7 @@ theorem calibration_of_selection: Selection s «C» → Polar s «C» → Taper 
     Move.pure htu.le «P» |>.small_eventually, Move.pure hw «B» |>.small_eventually,
     Rate.big_r <| 5 * cap ε 7,
     eventually_all.mpr fun v : ↥small =>
-      (Move.mix _ _ <| «V» v).small_eventually.and
+      (P Move.mix <| «V» v).small_eventually.and
        <| Rate.big_r <| gap s t v + localVal']
     with g hs htap' he' hU i n p' b hb m
   have herr : g.r (-1500) ≤ ε / 7 := (g.r_strictMono.monotone <| by decide).trans he'
@@ -427,7 +427,7 @@ theorem exists_sharp : Run s «C» D g ε → ∃ (q : ℕ) (A : Type) (_ : Fint
   obtain ⟨x,hx,hx'⟩ := go n le_rfl
   exact hn x hx |>.not_ge hx'
   intro r
-  obtain ⟨l,hl,_,⟨A,«J»,f,d,ne,fj,x,hx,rfl⟩,h⟩ := auxLemma _ _ _ _ (⟨_,
+  obtain ⟨l,hl,_,⟨A,«J»,f,d,ne,fj,x,hx,rfl⟩,h⟩ := P P auxLemma (⟨_,
     ⟨_,_,inferInstance,inferInstance,inferInstance,inferInstance,_,
       r.valid_root,rfl⟩, r.root_gap⟩ : ∃ y ∈ r.heights 0, -g.r _ ≤ y) (by
     rintro _ ⟨A,«J»,f,d,ne,fj,x,hx,rfl⟩

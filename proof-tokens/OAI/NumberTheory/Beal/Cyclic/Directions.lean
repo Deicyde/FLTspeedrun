@@ -68,7 +68,7 @@ lemma scalar_fee «F» {r : ℝ} : OVal r → F.fee (T r ℂ • 1) = penalty «
   let := invertibleOfNonzero <| show T r ℂ ≠ 0 by exact_mod_cast hr.ne'
   change log _ / 4 +
     log _ / 2 = _
-  rw [Matrix.inv_smul _ _ <| by simp, invOf_eq_inv, inv_one, Matrix.vecMul_smul, Matrix.vecMul_one,
+  rw [P Matrix.inv_smul <| by simp, invOf_eq_inv, inv_one, Matrix.vecMul_smul, Matrix.vecMul_one,
     smul_dotProduct, smul_eq_mul, (by
     rw [Q_alpha]
     simp
@@ -188,7 +188,7 @@ theorem Witness.mark (hq : 1 < q) (hcorr : corr «w» z = a * log p) (ha : a ≤
     d_le := by gcongr }, mk hp J, J, Function.const _ hn, J⟩
   rwa [mul_div_cancel_left₀ _ hl.ne', mul_div_cancel_left₀ _ hl.ne']
   apply Credible.chosen hq hσ rfl <| mul_nonneg hl.le hd
-  rw [hcorr, score_scale _ _ _ _ hl.le]
+  rw [hcorr, P P score_scale hl.le]
   linear_combination log p * hg
   intro _ h₁ h₂
   exact (hclose.ne <| by cases b <;> simpa [ε]).elim

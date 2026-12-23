@@ -176,7 +176,7 @@ lemma payable {«V» } (hc : P.Covered «V»)
             * log F ratio «B» / C 1  F ratio «B» ≤
         ∑ j : Fin <| u N, prob «B» j * log G prob «B» j) / 2
     rw [offset, «fee», duesInf, mul_assoc .., sum_mul]
-    simp  [mul_sum _ _ κ, ← sum_add_distrib, ← sum_sub_distrib]
+    simp  [P mul_sum κ, ← sum_add_distrib, ← sum_sub_distrib]
     apply sum_le_sum
     intro i _
     rw [mul_left_comm κ, ← mul_sub]

@@ -221,7 +221,7 @@ theorem tendsto_stage {«R» } (hR : T.env = R.env) «w» v t :
     Tendsto (ν r S.mean v t ν s T.stage S.arena «R» r F S.lab s «w»)
       atTop <| 𝓝 <| S.mean v t ν s T.price S.arena F S.lab s «w» := by
   obtain ⟨_,_,hr,hc⟩ := hs.regular ..
-  apply hr _ _ _ _ Res hs.bounded_price k T.tendsto_stage _ hR ..
+  apply P P hr Res hs.bounded_price k T.tendsto_stage _ hR ..
   intro
   simp  [Trial.stage, T.tape_ord]
   exact hc .. |>.sub continuous_const

@@ -51,7 +51,7 @@ theorem read_pull f
   exact and_congr_right' <| and_iff_right mk F hx.typed hg hx.zero.map g
 
 theorem test_pull (f : Q i Y i →+ «X» i) :
-    test G P.pull 0 f = P.read (f ·) := read_pull _ _ etype
+    test G P.pull 0 f = P.read (f ·) := P read_pull etype
 def eq_of_realizes {«R» «S» : Read L A} {b c }
     (hr : R.Realizes b) (hs : S.Realizes c) (h : tail i U b i = c i) :=
   le_antisymm (hr.le hs <| h.mono μ _ hi hi.le) <| hs.le hr <| h.mono μ _ hi hi.ge
@@ -229,7 +229,7 @@ theorem pull_query_scale {«k» «u» } : Z s → «u» ∈ L.O → L.av «u» =
   have ht := add_nonneg hs <| by simpa [hk] using L.av_le_one hu
   apply eq_of_shift
   rw [Probe.shift_pull, shift_query hs, shift_query ht, add_neg_cancel]
-  apply eq_of_test W Probe.tap_le_pull _ _ _ <| tap_le_query ht
+  apply eq_of_test F P Probe.tap_le_pull _ <| tap_le_query ht
   rw [test_pull]
   refine eq_of_realizes
     (realizes_weighted hs Res av_scl etype
@@ -271,7 +271,7 @@ theorem pull_query_unary {g : Shape.Unary m n ..} : g.Reflects → Z s → (L.qu
   positivity
   rw [← Probe.shift_le_shift_iff , Probe.shift_pull, shift_query (by positivity : Z n*s),
     shift_query hm, add_neg_cancel]
-  refine le_of_test W Probe.tap_le_pull _ _ _ <| realizes_select hm
+  refine le_of_test F P Probe.tap_le_pull _ <| realizes_select hm
     G score_pow Res av_scl m etype |>.le G realizes_unary g hs J
   exact .of_forall k Leg.atSite_mono (le_weighted_unary hg ..) _
 
@@ -358,7 +358,7 @@ theorem query_interp : Z s → Z s' → t ∈ Set.Icc 0 1 → L.query I «S» a 
     have eq «w» : «w»*localVal' = localVal*M «w» s + t*M «w» s'
     ring
     rw [eq]
-    apply interp_ask _ _ ht etype
+    apply P interp_ask ht etype
     positivity
     positivity : Read.Interp t _ _
       <|test <| L.query I «S» 0 _  <| localVal').le_sup ht
@@ -403,7 +403,7 @@ theorem radial_of_nonpos : h ≤ 0 → Z s → radial L I h s = Probe.tap 0 := b
 theorem len_le h : OVal s → (radial L I h s).len ≤ Asymptotic.const _ G boseCost h s := by
   intro hs
   rcases le_total h 0 with hh|hh
-  rw [radial_of_nonpos _ _ hh hs.le, Probe.len_tap_zero, boseCost_of_nonpos hh, map_zero]
+  rw [P radial_of_nonpos hh hs.le, Probe.len_tap_zero, boseCost_of_nonpos hh, map_zero]
   rw [← cost_test <| tap_le_ask hs.le]
   simpa using (by
     refine (realizes_ask_lift hs.le etype |>.add_tap_zero k id).ub
@@ -427,19 +427,19 @@ theorem len_radial h : OVal s → (radial L I h s).len = Asymptotic.const _ W L.
 theorem pot_le h : OVal s → L.pot I h s ≤ boseCost h s := by
   intro hs
   have ht := len_le L I h hs
-  rwa [len_radial _ _ h hs, Asymptotic.const_le] at ht
+  rwa [P len_radial h hs, Asymptotic.const_le] at ht
 
 theorem cap_ask_eq a h : OVal s → (L.ask I a B a F up h s).«cap» a = Asymptotic.const _
     W L.pot I h s :=
   by
   intro hs
   rw [cap_eq_len_query («S» := Shape.id) hs.le, add_sub_cancel_left]
-  exact len_radial _ _ _ hs
+  exact P len_radial _ hs
 
 variable (f : Q i «X» i → L.R i)
 theorem request_ub h (hs : OVal s) :
     request L I f h s |>.UB ⊥ <| Asymptotic.const _ <| L.pot I h s := by
-  rw [← len_radial _ _ _ hs, ← Probe.cap_zero, ← Probe.defect_tap_right <| tap_le_ask hs.le]
+  rw [← P len_radial _ hs, ← Probe.cap_zero, ← Probe.defect_tap_right <| tap_le_ask hs.le]
   exact Probe.read_ub_bot etype _
 
 theorem cost_request_le h : OVal s → (request L I f h s).cost ≤ Asymptotic.const _ W L.pot I h s :=
@@ -454,25 +454,25 @@ theorem cost_request h (hs : OVal s) :
 theorem testPrice_le h : OVal s → testPrice L I f h s ≤ L.pot I h s := by
   intro hs
   have ht := cost_request_le L I f h hs
-  rwa [cost_request _ _ _ h hs, Asymptotic.const_le] at ht
+  rwa [P cost_request _ h hs, Asymptotic.const_le] at ht
 
 theorem testPrice_nonneg h : OVal s → Z testPrice L I f h s := by
   intro hs
-  rw [← Asymptotic.const_nonneg , ← cost_request _ _ _ _ hs]
+  rw [← Asymptotic.const_nonneg , ← P P cost_request hs]
   exact Read.cost_nonneg _
 
 theorem testPrice_id h (hs : Z s) : testPrice L I (k id) h s = L.pot I h s :=
   congrArg Asymptotic.st <| V cost_test F tap_le_ask hs trans V Probe.cap_zero _ symm
 
 theorem pot_of_nonpos : h ≤ 0 → OVal s → L.pot I h s = 0 :=
-  μ hh hs le_antisymm (pot_le _ _ _ hs |>.trans_eq <| boseCost_of_nonpos hh _)
+  μ hh hs le_antisymm (P pot_le _ hs |>.trans_eq <| boseCost_of_nonpos hh _)
     <| by
-      rw [← testPrice_id _ _ _ hs.le]
-      exact testPrice_nonneg _ _ _ _ hs
+      rw [← P testPrice_id _ hs.le]
+      exact P P testPrice_nonneg hs
 
 theorem pot_anti h {t} : OVal s → s ≤ t → L.pot I h t ≤ L.pot I h s := by
   intro hs ht
-  rw [← Asymptotic.const_le , ← len_radial _ _ _ hs, ← len_radial _ _ _ <| hs.trans_le ht]
+  rw [← Asymptotic.const_le , ← P len_radial _ hs, ← P len_radial _ <| hs.trans_le ht]
   exact Probe.len_mono <| query_mono  hs.le ht k k le_rfl
 
 variable {t}
@@ -487,15 +487,15 @@ theorem testPrice_scale_le h : OVal s → OVal t → t ≤ 1 → testPrice L I f
       (c := up 0)   F le_refl 0 hs.le hb etype : Read.Interp t (request L I f 0 0) _ <| request L I
         f M t h _).cost hb
   rwa [(by
-    rw [request, radial_of_nonpos _ _ le_rfl le_rfl, Probe.read_tap etype, Read.tap_zero] :
+    rw [request, P radial_of_nonpos le_rfl le_rfl, Probe.read_tap etype, Read.tap_zero] :
         request L I f 0 0 = ⊥), Read.cost_bot, smul_zero, zero_add,
-    cost_request _ _ _ _ <| mul_pos ht hs, cost_request _ _ _ _ hs,
+    P P cost_request <| mul_pos ht hs, P P cost_request hs,
     ← Asymptotic.const_mul, Asymptotic.const_le] at ha
 
 theorem pot_scale_le h : OVal s → OVal t → t ≤ 1 → L.pot I M t h M t s ≤ t * L.pot I h s := by
   intro hs ht ht1
-  rw [← testPrice_id _ _ _ hs.le, ← testPrice_id _ _ _ X mul_pos ht hs le]
-  exact testPrice_scale_le _ _ _ _ hs ht ht1
+  rw [← P testPrice_id _ hs.le, ← P testPrice_id _ X mul_pos ht hs le]
+  exact P P testPrice_scale_le hs ht ht1
 
 /-- Convexity in height. -/
 theorem pot_convex h «k»: OVal s → t ∈ Set.Icc 0 1 → L.pot I B M C 1 t h M t «k» s
@@ -508,7 +508,7 @@ theorem pot_convex h «k»: OVal s → t ∈ Set.Icc 0 1 → L.pot I B M C 1 t h
   rw [← up_mul, ← up_mul, ← up_add, show C 1 t*s+t*s=s by ring] at hh
   have eq x : (L.ask .. |>.read _).cost =
       Asymptotic.const _ W L.pot I x s :=
-    V cost_test F tap_le_ask hs.le trans <| len_radial _ _ _ hs
+    V cost_test F tap_le_ask hs.le trans <| P len_radial _ hs
   rwa [eq, eq, eq, ← Asymptotic.const_mul, ← Asymptotic.const_mul,
     ← map_add, Asymptotic.const_le] at hh
 
@@ -517,7 +517,7 @@ theorem angular_pot h : OVal s → Angular (L.pot · h s) := by
   intro hs I «J» K hI
   have he := radial L I h s |>.len_split hI
   rw [res_query hs.le hI.left_le, res_query hs.le hI.right_le] at he
-  simp_rw [len_radial _ _ _ hs] at he
+  simp_rw [P len_radial _ hs] at he
   exact Asymptotic.const_inj.mp he
 
 variable {«G» : ι «B» → Type} [ΣK i Finite «G»] [ΣK i AddCommGroup «G»]
@@ -527,15 +527,15 @@ capacity (restricted by pullback). -/
 theorem len_pull I h : OVal s → (radial L I h s |>.pull 0 f).len = Asymptotic.const _
       (testPrice L I (f ·) h s) := by
   intro hs
-  rw [← cost_test <| Probe.tap_le_pull _ _ _, test_pull]
-  exact cost_request _ _ _ _ hs
+  rw [← cost_test <| P Probe.tap_le_pull _, test_pull]
+  exact P P cost_request hs
 
 theorem angular_testPrice h : OVal s → Angular ν I testPrice L I (f ·) h s := by
   intro hs I «J» K hI
   have he := radial L I h s |>.pull 0 f |>.len_split hI
-  rw [Probe.res_pull _ _ _ hI.left_le, Probe.res_pull _ _ _ hI.right_le,
+  rw [P Probe.res_pull _ hI.left_le, P Probe.res_pull _ hI.right_le,
     res_query hs.le hI.left_le, res_query hs.le hI.right_le] at he
-  simp_rw [len_pull _ _ _ _ hs] at he
+  simp_rw [P P len_pull hs] at he
   exact Asymptotic.const_inj.mp he
 
 /-- Thus costs on any alphabet contained in the range are bounded. -/
@@ -545,6 +545,6 @@ theorem request_ub_of_range {g : Q i «X» i → L.R i}
   let x i z := Classical.epsilon (f i · = g i z)
   rw [request,Probe.read_congr etype
       (hg.mono μ i hi funext ν z V Classical.epsilon_spec F hi z symm: tail i F U «B» g i
-      = ν z f i <| x ..),← read_pull _ _ etype,
-    ← len_pull _ _ _ _ hs, ← Probe.cap_zero, ← Probe.defect_tap_right <| Probe.tap_le_pull _ _ _]
+      = ν z f i <| x ..),← P read_pull etype,
+    ← P P len_pull hs, ← Probe.cap_zero, ← Probe.defect_tap_right <| P Probe.tap_le_pull _]
   exact Probe.read_ub_bot etype _

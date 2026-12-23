@@ -42,7 +42,7 @@ instance : IsOrderedAddMonoid <| Leg L «X» where
 variable («M» : Leg L «X»)
 @[simp] theorem nonneg : Z «M» := Submodule.one_le.mpr M.one
 def precompHom (L : PriceModel) (g : Y → «X») : («X» → L.K) →ₐ[L.int] Y → L.K :=
-  .pi (Pi.evalAlgHom _ _ <| g ·)
+  .pi (P Pi.evalAlgHom <| g ·)
 
 /-- Pull a leg back along a function on assignments. -/
 def comap (g : Y → «X») : Leg L Y := ⟨M.space.map X precompHom L g toLinearMap,
@@ -384,10 +384,10 @@ variable {«Z»} (a «S» «T») (f : «X» → Y)
 @[simp] theorem tap_add_self : tap L a f + tap L a f = tap L a f := view_add_self ..
 
 theorem tap_mono {f : «X» → Y} {g : «X» → «Z»} (h : R x x' g x = g x' → f x = f x') :
-    tap L a f ≤ tap L a g := view_mono L fun _ _ _ «k» ha => h _ _ <| «k» ha
+    tap L a f ≤ tap L a g := view_mono L fun _ _ _ «k» ha => P h <| «k» ha
 theorem taps_mono {«S» «T» } {f : «X» → Y} {g : «X» → «Z»} (hs : «S» ⊆ «T»)
     (h : R x x' g x = g x' → f x = f x') : taps L «S» f ≤ taps L «T» g :=
-  view_mono L fun _ _ _ «k» ha => h _ _ <| «k» <| hs ha
+  view_mono L fun _ _ _ «k» ha => P h <| «k» <| hs ha
 
 theorem tap_pair (g : «X» → «Z») : tap L a (ν x (f x, g x)) = tap L a f + tap L a g := by
   simpa  [tap, ← view_sup] using congrArg _ <| View.ext k k k by simp [imp_and]
@@ -487,7 +487,7 @@ variable («M» )
     X tap L v atSite a = Body.tap L a v := by
   let D := Layout.atom a <| Set.range v
   let e := Set.rangeFactorization v
-  refine gen_tap_range.atSite a |>.eq_iff (Body.view_gen_basis _ _ _ _ <| by ext; simp [D,e] :
+  refine gen_tap_range.atSite a |>.eq_iff (P P Body.view_gen_basis <| by ext; simp [D,e] :
     Body.tap .. |>.Gen <| Fam.basis D e) |>.mpr <|
     Fam.sim_equiv F Equiv.refl _ (k k k Iff.rfl) J
   simp [e,Subtype.ext_iff]

@@ -70,8 +70,8 @@ theorem testPrice_joint (hs : OVal s) (ht : OVal t)
     (hr : request L I (μ i z r i z.2) h t ≤ request L I q h s) (d : Q i Y i → L.R i)
     (hd : tail i F U «B» Q z q i z * d i z.2 = f i z.1) :
     testPrice L I f h s + testPrice L I r h t ≤ testPrice L I q h s := by
-  rw [← Asymptotic.const_le , map_add, ← cost_request _ _ _ _ hs,
-    ← cost_request _ _ _ _ ht, ← cost_request _ _ _ _ hs]
+  rw [← Asymptotic.const_le , map_add, ← P P cost_request hs,
+    ← P P cost_request ht, ← P P cost_request hs]
   have ht' : (request L I r h t).comap _ ≤ request L I q h s
   rwa [comap_request]
   have hs' : (request L I f h s).comap _ ≤
@@ -103,13 +103,13 @@ theorem testPrice_noise (hs: OVal s) (ht: OVal t) (g : Q i «X» i × Y i → L.
   have hc := (request_ub L I g h <| add_pos hs ht).sup_left _ |>.mono (by
     simpa [request_congr hq, ← (by
       simp [request, ← pull_query_scale  hs.le hu hk, read_pull ..] : request L I
-          (μ i z L.red i «u» * g i z) h s = request L I g h B s t)] using request_add _ _ :
+          (μ i z L.red i «u» * g i z) h s = request L I g h B s t)] using P request_add :
           request L I q ..
       ≤ request .. ⊔ request ..) le_rfl |>.cost
-  rw [sup_bot_eq, auxLemma, cost_request _ _ _ _ hs,
-    cost_request _ _ _ _ hs, ← map_add, Asymptotic.const_le] at hc
+  rw [sup_bot_eq, auxLemma, P P cost_request hs,
+    P P cost_request hs, ← map_add, Asymptotic.const_le] at hc
   exact hc.trans <| add_le_add le_rfl <| (pot_anti L I h ht <| le_add_of_nonneg_left hs.le).trans
-    <| pot_le _ _ _ ht
+    <| P pot_le _ ht
 end
 
 section
@@ -171,7 +171,7 @@ theorem tends_pot h (hs : OVal s) :
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le G tends_lower hh hs tendsto_const_nhds
     (ν I by
       obtain ⟨emb⟩ := L.hasQbar
-      rw [← testPrice_id _ _ _ hs.le, ← sub_zero <| boseCost ..]
+      rw [← P testPrice_id _ hs.le, ← sub_zero <| boseCost ..]
       apply le_of_tendsto' <| tendsto_const_nhds.sub <| tends_tail p _ hs
       intro n
       exact testPrice_lower L I (k AddMonoidHom.id _)
@@ -312,7 +312,7 @@ theorem slot_bound : OVal h → OVal s → L.pot I h s ≤ testPrice L I W slotL
   let t := «k» / r
   have ht : OVal t := div_pos hk <| hk.trans_le hr
   have ha : L.pot I _ _ - boseCost _ M G q p n _ ≤
-    testPrice L I localVal _ _ + boseCost _ _
+    testPrice L I localVal _ _ + P boseCost
   obtain ⟨e, he⟩ := L.teich_extn emb n
   let  := (e · |>.group)
   let localVal' := mul_pos ht hs
@@ -329,17 +329,17 @@ theorem slot_bound : OVal h → OVal s → L.pot I h s ≤ testPrice L I W slotL
   rw [hi, red_natCast]
   exact congrArg _ z.2.property.choose_spec.symm
   have ht' : t*r = -log _ := div_mul_cancel₀ _ V hk.trans_le hr ne'
-  rw [pot_scale _ _ _ hs ht, mul_left_comm .., ← ht',
+  rw [P pot_scale _ hs ht, mul_left_comm .., ← ht',
     boseCost_scale ht.le, boseCost_scale ht.le] at ha
   rw [← mul_le_mul_iff_of_pos_left ht, mul_sub, mul_add]
-  exact ha.trans <| add_le_add (testPrice_scale_le _ _ _ _ hs ht
+  exact ha.trans <| add_le_add (P P testPrice_scale_le hs ht
       <| V div_le_one F hk.trans_le hr mpr hr) le_rfl
   intro hh hs
   rw [add_comm <| boseCost .., ← add_assoc, ← sub_le_iff_le_add]
   apply auxLemma hh hs |>.trans
   have hb := fee_bound L I Res one_lt_q hh.le |>.sup_left _ |>.mono
     F auxLemma' hs.le le_rfl |>.cost
-  rwa [sup_bot_eq, cost_request _ _ _ _ hs, cost_request _ _ _ _ hs, ← map_add,
+  rwa [sup_bot_eq, P P cost_request hs, P P cost_request hs, ← map_add,
     Asymptotic.const_le] at hb
 
 omit [Costs] in
@@ -356,7 +356,7 @@ theorem tends_slot : OVal h → OVal s → Tendsto (ν n testPrice L I
   by
   intro hh hs
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le _ tendsto_const_nhds (sub_le_iff_le_add.mpr
-      <| slot_bound _ _ emb · hh hs) k testPrice_le _ _ _ _ hs
+      <| P slot_bound emb · hh hs) k testPrice_le _ _ _ _ hs
   simpa   using
     tendsto_const_nhds (x := L.pot ..).sub
       <| tends_tail p h hs |>.add <| V tends_bitFee.comp F tends_q p const_mul h
@@ -415,15 +415,15 @@ theorem ask_seed [Costs] h b : OVal s → (L.ask I 0 F up h s).«cap» 0 ≤
   split
   next hp =>
     rcases le_or_gt h 0 with hh|hh
-    rw [pot_of_nonpos _ _ hh hs, boseCost_of_nonpos hh, max_eq_right hh, zero_mul, zero_add,
+    rw [P pot_of_nonpos hh hs, boseCost_of_nonpos hh, max_eq_right hh, zero_mul, zero_add,
       add_zero]
-    exact testPrice_nonneg _ _ _ _ hs
+    exact P P testPrice_nonneg hs
     rw [max_eq_left hh.le]
     exact slot_bound L I emb _ hh hs |>.trans
       <| add_le_add W auxLemma hp h hs le_rfl
-  next => exact pot_le _ _ _ hs |>.trans <| le_add_of_nonneg_left <| testPrice_nonneg _ _ _ _ hs
+  next => exact P pot_le _ hs |>.trans <| le_add_of_nonneg_left <| P P testPrice_nonneg hs
   intro hs
-  rw [Probe.cap_zero, len_radial _ _ _ hs, cost_request _ _ _ _ hs, ← map_add, Asymptotic.const_le]
+  rw [Probe.cap_zero, P len_radial _ hs, P P cost_request hs, ← map_add, Asymptotic.const_le]
   exact auxLemma h b hs
 
 theorem tends_seed_loss {«Z» : Type} {z } p h

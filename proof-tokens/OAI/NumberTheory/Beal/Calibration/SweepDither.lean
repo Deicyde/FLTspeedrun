@@ -163,7 +163,7 @@ theorem dither : s.Valid g → t.Valid n H → s.NoiseBound n L c e → g.r 1200
         exact sup_le_sup G Read.comap_mono (.of_forall k Env.local_fst) le_sup_right le_rfl,
           Read.prod_cost]
       refine add_le_add (ht.markers _ |>.trans J) le_rfl
-      rw [sup_idem, map_add, basal, Packet.cost_tap_id _ _ hs.base_nonneg, leafCost] :
+      rw [sup_idem, map_add, basal, P Packet.cost_tap_id hs.base_nonneg, leafCost] :
           V t.initial n cost ≤
         Asymptotic.const «u» B s.leafCost s.markerCost + (s.noiseTap n L s.base).cost
         + Asymptotic.const «u» G s.entropy c e) le_rfl

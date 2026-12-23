@@ -37,7 +37,7 @@ include hx hy
 theorem eval_left («S» : Read L A) :
     V Γ.prod Δ eval F S.left «B» G grid x y = Γ.eval «S» x := by
   rw [eval_comap <| hx.prod hy]
-  exact inc_prod_left _ _ _ μ i z S.rep.f ..
+  exact P inc_prod_left _ μ i z S.rep.f ..
 
 /-- Telescope with a reading only on the right: can evaluate it in
 isolation on the right, then the main reading on the product context
@@ -49,7 +49,7 @@ theorem eval_sup_right «T» («R» : Read L ν i A i |>.prod <| «B» i) :
     rw [← comap_mk <| Eventually.of_forall k Env.local_snd, mk_rep] : T.right A = Read.mk
       ..), eval_mk_sup <| hx.prod hy]
   let r i z := T.rep.f i <| y i z
-  exact congrArg₂ _ (inc_prod_right _ _ _ r)
+  exact congrArg₂ _ (P inc_prod_right _ r)
     <| Γ.prod_att_right Δ _ r |>.eval «R» <| grid x μ i z y i z.1
 end Ctx
 

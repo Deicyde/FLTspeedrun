@@ -245,7 +245,7 @@ theorem sectorMap_triangle_seminorm g (hB : SectorBusemann «X»)
   have hfrac {p q } (hp : p ∈ sectorDomain G Icc 0 «R»)
       (hq : q ∈ sectorDomain G Icc 0 «R») {t } ht  :
       SectorFraction F H p F H q (H <| C 1 t • p + t • q) t
-  change SectorFraction _ _ Res sectorMap _
+  change P SectorFraction Res sectorMap _
   let localVal' := sectorSegment g (sectorMap g a b p) (sectorMap g a b q) t
   exact (by
     let localVal := 1-t
@@ -263,8 +263,8 @@ theorem sectorMap_triangle_seminorm g (hB : SectorBusemann «X»)
         hq.1 G add_nonneg G mul_nonneg ht' hp.2.1 G mul_nonneg ht.1 hq.2.1 hr ▸ hsum
     have hp' := sectorMap_boundary_dist g hsep hp
     have hq' := sectorMap_boundary_dist g hsep hq
-    have hleft := hB _ _ _ _ _ _ t ht (radial_fraction ha hp.2.2 hq.2.2 ht hsum) hw
-    have hright := hB _ _ _ _ _ _ t ht hw <| radial_fraction hb hp.2.2 hq.2.2 ht hsum
+    have hleft := P P hB _ _ t ht (radial_fraction ha hp.2.2 hq.2.2 ht hsum) hw
+    have hright := P P hB _ _ t ht hw <| radial_fraction hb hp.2.2 hq.2.2 ht hsum
     rw [hp'.1, hq'.1] at hleft
     rw [hp'.2, hq'.2] at hright
     rw [show localVal*M c p.2+t*M c q.2 = c*«k».2 by rw [hk₂]; ring] at hleft
@@ -294,4 +294,4 @@ theorem sectorMap_triangle_seminorm g (hB : SectorBusemann «X»)
     sectorDomain_Icc_interior_nonempty hR
   exact fun _ hp _ hq _ ht ↦ hfrac hp hq ht |>.1
   intro z hz p hp q hq t ht
-  simpa using hB _ _ _ _ _ _ t ht W hfrac hz hp ht <| hfrac hz hq ht
+  simpa using P P hB _ _ t ht W hfrac hz hp ht <| hfrac hz hq ht

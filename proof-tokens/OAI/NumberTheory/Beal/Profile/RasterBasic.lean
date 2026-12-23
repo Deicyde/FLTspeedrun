@@ -140,7 +140,7 @@ end
 section
 variable [Bose]
 instance : Spectrum <| L.μShape I «S» b where
-  positive := Measure.ae_sum_iff.mpr k ae_mono G L.bose.μ_le_logHaar _ _ logHaar_ae_pos
+  positive := Measure.ae_sum_iff.mpr k ae_mono P L.bose.μ_le_logHaar logHaar_ae_pos
   «tail» l hl := by
     let := Fintype.ofFinite S.D
     rw [μShape, Measure.sum_apply _ measurableSet_Ici, tsum_fintype]
@@ -288,13 +288,13 @@ lemma pull_sc_mul (hc : Score L c «k») (hd : Score L d t) («P» : L.Screen I 
 
 lemma pull_sc_raise (hh : a ≤ h) («P» : L.Screen I «S») c :
     P.pull F up h W sc L «S» c = P.pull F up a W sc L «S» c ⊔ Probe.tap F up h :=
-  Probe.pull_raise _ _ <| up_le hh
+  P Probe.pull_raise <| up_le hh
 
 lemma pull_sc_sup_tap (hh : a ≤ h) («P» : L.Screen I «S») c :
     («P» ⊔ Probe.tap F up a).pull F up h W sc L «S» c = P.pull F up h W sc L «S» c := by
   rw [Probe.pull_sup, sup_eq_left]
   exact X Probe.pull_mono _ w Probe.tap_mono up_le hh trans
-    <| Probe.pull_tap .. |>.le.trans <| Probe.tap_le_pull _ _ _
+    <| Probe.pull_tap .. |>.le.trans <| P Probe.tap_le_pull _
 
 lemma pull_q [Bose] : Score L c «k» → Z s → (K a b s).pull F up a W sc L «S» c = K a b B s «k» :=
   μ hc hs L.bose.pull_query_scale hs hc.mem hc.av

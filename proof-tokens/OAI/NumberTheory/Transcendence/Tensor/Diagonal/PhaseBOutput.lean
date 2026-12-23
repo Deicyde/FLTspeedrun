@@ -48,7 +48,7 @@ theorem total_post c :
     Jobs.total (E.post · c) G E.aggregate p v = A.net p c := by
   rw [← total_at, aggregate, Jobs.aggregate, map_sum]
   refine congrFun (Finset.sum_congr rfl μ j _ J) c
-  exact E.anchor_sum _ _ ν a postAt a.1 a.2.val
+  exact P E.anchor_sum ν a postAt a.1 a.2.val
 
 theorem total_unit : Jobs.total E.unitCharge G E.aggregate p v = Capsule.volume p := by
   rw [aggregate, Jobs.aggregate, map_sum, Nat.cast_sum]
@@ -150,7 +150,7 @@ theorem aggregate_exponent : E.output.exponent G E.aggregate p v = E.exponent p 
 
 /-- Reassembly, exactly. -/
 theorem value_eq x : E.output.val x = E.value x := by
-  refine (E.faithful.tally _ _ _ E.Accept J
+  refine (P E.faithful.tally _ E.Accept J
     (fun p h _ _ e => h.distinct <| congrArg Prod.fst e)
     names p hd v (by
       have auxLemma x _ :
@@ -167,7 +167,7 @@ theorem value_eq x : E.output.val x = E.value x := by
           by_cases h : ∃ j : p, A.worker j.val = «w»
           obtain ⟨j, rfl⟩ := h
           simpa [E.faithful.read hd] using E.good_emit ..
-          rw [E.faithful.read_miss _ _ _ <| not_exists.mp h, map_zero]⟩
+          rw [P E.faithful.read_miss _ <| not_exists.mp h, map_zero]⟩
       use ν hv auxLemma x hd |>.mp hv.charges
       intro h
       obtain ⟨hs, hl, hu⟩ := E.bounds h.1 h.2
@@ -327,7 +327,7 @@ theorem ballot_emits :
   rw [len_prod, len_bool]; diag_bound s [E.tile_fast.len_le]
   rw [Nat.mul_zero]; diag_bound s
   intro r q
-  apply le_trans _ <| Nat.one_le_pow _ _ <| by decide
+  apply le_trans _ <| P Nat.one_le_pow <| by decide
   unfold ballot vote
   split_ifs <;> decide
 

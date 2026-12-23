@@ -19,7 +19,7 @@ theorem triangular {I A : Type} [Nonempty A] {r } (h : WellFounded r)
   let Ψ : Q i (Q j r .. → A) → A :=
     μ i g Φ (ν j if hj : r j i then g j hj else Classical.ofNonempty) i
   let f := h.fix  Ψ
-  have hf  := ν i h.fix_eq Ψ i |>.trans <| tri _ _ _ μ j hj dite_eq_left hj
+  have hf  := ν i h.fix_eq Ψ i |>.trans <| P tri _ μ j hj dite_eq_left hj
   use f, hf, μ g hg funext ν i J
   induction i using h.induction with
   | h i ih => exact hg i |>.trans <| tri i g f ih |>.trans V hf i symm
@@ -83,7 +83,7 @@ theorem Valid.topDown {«P» : «V» → Prop} (base : Q v root v = true → «P
     by_cases hr : root v = true
     exact base v hr
     have hs : sends .. := mk G mt V h.root_iff v mpr hr rfl
-    simpa using step _ _ (auxLemma .. |>.mpr hs)
+    simpa using P step (auxLemma .. |>.mpr hs)
       <| ih _ <| Nat.lt_of_succ_le X h.send_eq (v, p v |>.2) hs le
 
 theorem Valid.reached v : E x root x = true ∧ G.Reach v x :=
@@ -279,7 +279,7 @@ theorem Prefix.window (ht : Totals «G» p (k 1) s)
     rcases lo.eq_or_lt with e | h
     use v
     rw [ht v] at hi
-    obtain ⟨i, hlo, hhi⟩ := Parent.window _ _
+    obtain ⟨i, hlo, hhi⟩ := P Parent.window
       <| show x - n v - 1 < S i subpay «G» p s v i by dsimp  at hi; omega
     have hc : child «G» p v i
     grind [subpay]
@@ -364,7 +364,7 @@ def sumScheme «M» «B» : SumScheme «M» «B» where
     have ht : u M «M» «B» ≤ B B «M» «B»  2^2
     rw
       [pow_two, mul_add, mul_add, add_mul, add_mul, add_mul, add_mul]; omega
-    apply row_card _ _ _ _ _ _ ht ht
+    apply P P row_card _ _ ht ht
     omega
     omega
   test := CountCheck
@@ -395,7 +395,7 @@ def nameScheme «M» : NameScheme «M» where
   card := by
     have ht : u «M» ≤ B «M» 2^2
     rw [pow_two, mul_add]; omega
-    apply row_card _ _ _ _ _ _ ht
+    apply P P row_card _ _ ht
     omega
     omega
     omega

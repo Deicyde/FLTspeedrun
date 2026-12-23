@@ -125,9 +125,9 @@ theorem Run.final_bound [Finite «X»] [Nonempty «X»] («R» : S.Run «T» L) 
     have h := R.ok.curve i a
     rw [curve, S.path_curve] at h
     rw [S.path_curve] at h₀
-    apply (Bose.tends_μ L.lab a.val L.tendsto_b <| Trajectory.integrable_reduction _ _ h₀ h).congr
+    apply (Bose.tends_μ L.lab a.val L.tendsto_b <| P Trajectory.integrable_reduction h₀ h).congr
     intro
     simp_rw [S.path_curve]
-    exact integral_sub (integral_ready _ _ _ h₀.radial_resid)
-        <| integral_ready _ _ _ h.radial_resid : P.baseline S.h «T» L R.b - R.backing = const L.u
+    exact integral_sub (P integral_ready _ h₀.radial_resid)
+        <| P integral_ready _ h.radial_resid : P.baseline S.h «T» L R.b - R.backing = const L.u
         F S.adjustment «T»), ← map_sub, ← const_abs, const_le]

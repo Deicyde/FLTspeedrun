@@ -18,7 +18,7 @@ theorem Probe.ScalarStable.focus {«P» : p «J»} : P.ScalarStable → «J» �
     X P.focus I 0 ScalarStable :=
   by
   intro h hle c
-  rw [pull_focus _ _ _ hle]
+  rw [P pull_focus _ hle]
   exact focus_mono hle <| h c
 
 namespace World
@@ -50,7 +50,7 @@ theorem hasResidue_mulVec {A «B» } [Fintype «B»] (hp : P.ScalarStable)
 theorem hasResidue_focus {«P» : p «J»} (hle : «J» ≤ I) (ht : W.Typed «J» x) :
     W.HasResidue G P.focus I 0 x ↔ W.HasResidue «P» x := by
   have h := has_res (x := μ i «w» modO N <| x i «w») («P» := P.focus I 0) hle
-  rw [Probe.res_focus _ _ hle, and_iff_right <| ht.map _] at h
+  rw [P Probe.res_focus hle, and_iff_right <| ht.map _] at h
   exact h.symm
 
 variable {c d }

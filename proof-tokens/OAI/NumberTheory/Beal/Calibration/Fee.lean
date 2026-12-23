@@ -108,7 +108,7 @@ theorem fee_old_le :
       apply mul_le_mul_of_nonneg_left _ <| by positivity
       have hk := S.κ_pos
       have hd := S.P.angle.leaf z.1.band |>.width_pos
-      apply mul_le_mul_of_nonneg _ _ (by positivity) <| le_max_left ..
+      apply P mul_le_mul_of_nonneg (by positivity) <| le_max_left ..
       apply mul_le_mul_of_nonneg_left _ <| by norm_num
       apply mul_le_mul_of_nonneg_left F S.P.angle.leaf_width_crude _ hk.le |>.trans
       rw [← mul_div_assoc, mul_comm S.κ, ← div_div_eq_mul_div]
@@ -160,7 +160,7 @@ theorem eventually_fee [IsGalois ℚ K] :
     intro x _
     rw [mul_left_comm _, ← IsGalois.card_aut_eq_finrank,
       Nat.card_eq_fintype_card, ← nsmul_eq_mul, ← Finset.card_univ, ← Finset.sum_const]
-    refine Finset.sum_le_sum μ τ _ (hr.fee_marker _ _ <| s.band.len_scale _ S.κ_pos).trans J
+    refine Finset.sum_le_sum μ τ _ (P hr.fee_marker <| s.band.len_scale _ S.κ_pos).trans J
     rw [hr.width_flat .., band, S.P.angle.leaf_scale, Band.width_scale, mul_div_cancel₀ _
         S.κ_pos.ne'] : S.κ * S.newMarks.fee / S.denom ≤
       Module.finrank ℚ K *

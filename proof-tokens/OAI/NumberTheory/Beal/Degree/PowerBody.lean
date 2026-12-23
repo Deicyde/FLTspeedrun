@@ -44,7 +44,7 @@ theorem pow_span [Finite «X»] {f : «X» → L.K} (hf : Q x L.av F f x ≤ 1)
   let a x : L.int := mk _ hf x
   let p  := ∏ x, C Polynomial.X w «C» a x
   exact (by
-    rw [← Submodule.span_range_natDegree_eq_adjoin (monic_prod_of_monic _ _ μ x _ monic_X_sub_C
+    rw [← Submodule.span_range_natDegree_eq_adjoin (P monic_prod_of_monic μ x _ monic_X_sub_C
       _) (by
     funext x
     rw [map_prod, Finset.prod_apply]
@@ -57,7 +57,7 @@ theorem pow_span [Finite «X»] {f : «X» → L.K} (hf : Q x L.av F f x ≤ 1)
     let : DecidableEq <| «X» → L.K := k k Classical.propDecidable _
     obtain ⟨j,hj,rfl⟩ := Finset.mem_image.mp hy
     exact .intro ⟨j,Finset.mem_range.mp hj⟩ rfl : (Algebra.adjoin ..).toSubmodule ≤ Submodule.span
-      ..) <| Algebra.adjoin .. |>.pow_mem G Algebra.self_mem_adjoin_singleton _ _ _
+      ..) <| Algebra.adjoin .. |>.pow_mem P Algebra.self_mem_adjoin_singleton _
 
 /-- High powers follow from the first `Nat.card X`, also with a prefactor. -/
 theorem pow_mem [Finite «X»] (hf : Q x L.av F f x ≤ 1) {h } i
@@ -101,7 +101,7 @@ include h in
 theorem Closed.add_le {A «B» } (ha : A ≤ «M») (hb : «B» ≤ «M») :
     A + «B» ≤ «M» := add_le_add ha hb |>.trans h.le
 theorem Closed.sum {s } {A : I → Leg L «X»} : (Local i s V A i Closed) → (fee i  s A i).Closed :=
-  Finset.sum_induction _ _ (k k Closed.add) closed_zero
+  P Finset.sum_induction (k k Closed.add) closed_zero
 include h in
 theorem Closed.sum_le {s } {A : I → Leg ..}
     (hle : Local i s A i ≤ «M») : fee i  s A i ≤ «M» :=
@@ -214,7 +214,7 @@ include hf in
 theorem power_add_le (hg : Q x L.av F g x ≤ 1) :
     power L B f g ≤ power L f + power L g :=
   (closed_power .. |>.add <| closed_power ..).power_le
-    <| Submodule.add_mem _ W le_add_left _ _ F mem_power hf <| le_add_right _ _ <| mem_power hg
+    <| Submodule.add_mem _ F P le_add_left F mem_power hf <| P le_add_right <| mem_power hg
 
 theorem power_smul_le {a b } (hab : L.av a ≤ L.av b) (hb : Q x L.av M b  F f x ≤ 1) :
     power L (a • f) ≤ power L (b • f) :=
@@ -247,7 +247,7 @@ theorem slide_power_scl {s₀ s₁ sm t a₀ a₁ am } : sm = C 1 t*s₀ + t*s�
   subst am
   let c s (i : Fin <| Nat.card «X») := L.scl s ^ i.val
   have ne s i : c s i ≠ 0 := pow_ne_zero _ <| L.scl_ne_zero s
-  apply Slide.leg _ _ _ _ _ _ F ne _ F ne _ F ne _ w Leg.gen_power_smul_card int h₀
+  apply P P Slide.leg _ _ F ne _ F ne _ F ne _ w Leg.gen_power_smul_card int h₀
     w Leg.gen_power_smul_card int h₁ <| Leg.gen_power_smul_card <| int hm
   intro
   simp  [c,  hs]

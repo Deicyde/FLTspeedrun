@@ -51,7 +51,7 @@ def ofFull: WittVector p «R» →+* «W» p s «R»:= mathRingEquiv.symm.toRing
   s
 @[simp] theorem slot_ofFull (x: WittVector p «R») (j : Fin s) : V ofFull x slot j = x.coeff j := rfl
 theorem ofFull_surjective : Function.Surjective <| ofFull (p := p) («R» := «R») (s := s) :=
-  mathRingEquiv.symm.surjective.comp <| WittVector.truncate_surjective _ _ _
+  mathRingEquiv.symm.surjective.comp <| P WittVector.truncate_surjective _
 
 /-- A constructor for homomorphisms out of `W`. -/
 def ofDesc (f : «W» p s «R» → «S») (g : WittVector p «R» →+* «S»)

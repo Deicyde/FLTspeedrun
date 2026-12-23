@@ -68,7 +68,7 @@ theorem archivePlus_pure m H : S.archivePlus m H |>.Pure :=
   Test.all_add .. |>.mpr mk S.archive_pure S.reserve_taps _ _ _ |>.pure
 theorem fee_archivePlus m H : X S.archivePlus m H «fee» = S.oldMarks.fee := by
   rw [archivePlus, archive, map_add, map_add, S.taps_taps _ |>.«fee»,
-    S.reserve_taps _ _ _ |>.«fee», add_zero, add_zero]
+    P S.reserve_taps _ |>.«fee», add_zero, add_zero]
 open Cone
 /-- Take X-side from the first assignment and Z-side from the second. -/
 def splice (x y : S.P.Assign) : S.P.Assign

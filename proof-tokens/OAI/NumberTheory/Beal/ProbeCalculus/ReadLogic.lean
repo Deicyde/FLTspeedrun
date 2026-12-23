@@ -139,7 +139,7 @@ theorem Read.mk_le_iff :
         Γ.Fills q x → Γ.Fills p x := by
   constructor
   intro h D _ _ Γ x hx hq
-  exact World.generic_supplies.mp (h _ _ mk F World.generic_assigns hx World.generic_supplies
+  exact World.generic_supplies.mp (P h mk F World.generic_assigns hx World.generic_supplies
       (x:= μ i z q.f ..) |>.mpr hq).2
   exact fun h «W» x mk hx hq => receipt hx F hx.1.map p.f hx.2.and hq.2 |>.mono μ _ hc h _ _ _
       hc.1 hc.2
@@ -149,9 +149,9 @@ theorem Ctx.charge_le_add : Γ.Assigns A x → (∀ D [Q i Finite <| D i] [Q i N
       (Γ : Ctx L D) x, Γ.Assigns A x →
       Γ.Fills q x → Γ.charge p x ≤ d) → Γ.charge p x ≤ Γ.charge q x + d := by
   intro hx h
-  apply le_trans _ <| add_le_add le_rfl <| h _ _ _ F hx.ext Res Γ.request_ext <| Γ.supplies_att ..
-  rw [inc_swap _ _ _ _ μ i z p.f ..]
-  exact le_add_of_nonneg_right <| inc_nonneg _ _ _
+  apply le_trans _ <| add_le_add le_rfl <| P h _ F hx.ext Res Γ.request_ext <| Γ.supplies_att ..
+  rw [P P inc_swap μ i z p.f ..]
+  exact le_add_of_nonneg_right <| P inc_nonneg _
 
 namespace Ctx
 variable (hx : Γ.Assigns A x)
@@ -173,7 +173,7 @@ theorem eval_mono (h : «R» ≤ «S») : Γ.eval «R» x ≤ Γ.eval «S» x :=
   apply charge_mono hx
   simpa
 theorem eval_nonneg (Γ : Ctx ..) («R» : Read L A) (x : Q i D i → «X» i) : Z Γ.eval «R» x :=
-  inc_nonneg _ _ _
+  P inc_nonneg _
 include hx in
 theorem eval_bot : Γ.eval (⊥ : Read L A) x = 0 := by
   rw [← Read.mk_empty, eval_mk hx]
@@ -200,7 +200,7 @@ theorem Read.le_of_eval (h : ∀ D
     «R» ≤ «S» := by
   rw [← mk_rep «R», ← mk_rep «S», mk_le_iff]
   intro D _ _ Γ x hx «k» D' _ _ Δ f e
-  exact le_antisymm (h _ _ _ F hx.ext e V k.ext e inc) <| Δ.eval_nonneg «R» _
+  exact le_antisymm (P h _ F hx.ext e V k.ext e inc) <| Δ.eval_nonneg «R» _
 
 theorem Ctx.Iso.eval {f } (h : Γ.Iso Δ f) («R» : Read L A) x :
     Δ.eval «R» (μ i z x i <| f i z) = Γ.eval «R» x := h.inc R.rep.P μ i z R.rep.f ..
@@ -236,7 +236,7 @@ def Bound := Q «T» («R» ⊔ «T»).cost ≤ («S» ⊔ «T»).cost + d
 end
 @[simp] theorem cost_bot : (⊥ : Read L A).cost = 0 := Ctx.eval_bot <| Ctx.assigns_base ..
 theorem cost_mono : «R» ≤ «S» → R.cost ≤ S.cost := Ctx.eval_mono <| Ctx.assigns_base ..
-theorem cost_nonneg («R» : Read L A) : Z R.cost := Ctx.eval_nonneg _ _ _
+theorem cost_nonneg («R» : Read L A) : Z R.cost := P Ctx.eval_nonneg _
 theorem le_iff_ub_zero : «R» ≤ «S» ↔ R.UB «S» 0 :=
   by
   constructor

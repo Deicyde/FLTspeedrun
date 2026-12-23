@@ -238,7 +238,7 @@ theorem mass_mvt : ∃ s ∈ I, I.mass = C I.hi I.lo/(2*√(1+s^2)^3) := by
   have d x : HasDerivAt _ (1 / √(1+x^2)^3) x
   convert! V hasDerivAt_id' x fun_div F normDeriv x <| by positivity using 1
   grind
-  obtain ⟨s, hs, he⟩ := exists_hasDerivAt_eq_slope _ _ I.lt
+  obtain ⟨s, hs, he⟩ := P exists_hasDerivAt_eq_slope I.lt
     (μ x _ d x |>.continuousAt.continuousWithinAt) μ x _ d x
   use s, mk hs.1.le hs.2.le
   rw [mass_eq, ← V eq_div_iff F sub_ne_zero.mpr I.lt.ne' mp he]

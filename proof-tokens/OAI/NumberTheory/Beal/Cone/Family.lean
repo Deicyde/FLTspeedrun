@@ -124,7 +124,7 @@ section
 variable (h : t.Init «R»)
 include h
 theorem Init.tmul («k» : u.Init «R») : t.tmul «u» |>.Init «R» :=
-  Sim.tmul h «k» |>.trans <| init_coord P()() k mul_one _
+  Sim.tmul h «k» |>.trans <| init_coord ((), ()) k mul_one _
 theorem Init.comap (f : Y → «X») : t.comap f |>.Init «R» := Sim.comap h f
 theorem Init.map f : t.map f |>.Init «R» :=
   Sim.map h f |>.trans <| init_coord () k rfl

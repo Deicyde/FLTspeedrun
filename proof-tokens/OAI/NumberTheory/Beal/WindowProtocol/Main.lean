@@ -39,7 +39,7 @@ include hs
 lemma ice_net v (hh : OVal h) δ :
     Tracks (ν «T» P.frozen h δ 0 true «Z» «T» - P.frozen h δ 0 false «Z» «T»)
       <| P.cost F Z.coldLab v δ := by
-  rw [P.frozen_eq _ _ _ _ _ hs v, P.frozen_eq _ _ _ _ _ hs v]
+  rw [P P P.frozen_eq _ hs v, P P P.frozen_eq _ hs v]
   exact net «P» e F Z.coldLab v S.arena rfl (ν «k» S.generic_lab _)
     _ ⟨1, one_pos, k one_mul _ |>.symm⟩ hh δ
 
@@ -49,7 +49,7 @@ lemma homogeneous v {g } : OVal g → (P.scale g 1 one_pos).cost F Z.coldLab v 0
   intro hg
   apply ice_net «Z» _ hs v G mul_pos hg one_pos 0 |>.eq <| ice_net «Z» «P» hs v one_pos 0 |>.smul hg
   intro
-  rw [smul_sub, ← P.frozen_scale _ _ _ _ _ hs hg, ← P.frozen_scale _ _ _ _ _ hs hg,
+  rw [smul_sub, ← P P P.frozen_scale _ hs hg, ← P P P.frozen_scale _ hs hg,
     smul_zero, smul_zero]
 
 /-- Baseline in a particular cold laboratory. -/
@@ -59,7 +59,7 @@ lemma ice v δ β :
     Tracks (ν «T» P.frozen 1 δ β true «Z» «T» - bench «Z» «P» v «T»)
       <| P.cost F Z.coldLab v δ - P.correction v 0 β := by
   intro ε hε
-  rw [P.frozen_eq _ _ _ _ _ hs v]
+  rw [P P P.frozen_eq _ hs v]
   filter_upwards [P.near_bid e v 0 one_pos δ β hε] with «T» ht
   exact ht true F Z.coldLab v _
     ⟨1, one_pos, k one_mul _ |>.symm⟩ S.arena rfl ν «k» S.generic_lab _

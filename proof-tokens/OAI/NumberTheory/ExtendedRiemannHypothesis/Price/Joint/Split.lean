@@ -223,7 +223,7 @@ theorem splits : Splits (μ a b «W» {a,b}) <| Billable («M» := «M») p := b
     _ s ha (by simp [s]) _ <| by
     simpa  [mul_assoc] using (div_lt_iff₀ <| by positivity).mp hn |>.le
   intro
-  rw [← p.val_comap _ _ e, ← he, Function.comp_assoc, Equiv.symm_comp_self,
+  rw [← P p.val_comap e, ← he, Function.comp_assoc, Equiv.symm_comp_self,
     Function.comp_id, p.val_tpow, hf, ← WithBot.coe_nsmul, nsmul_eq_mul, mul_add,  mul_assoc]
   rw [← Layout.supp_comap .., ← he]
   intro x hx

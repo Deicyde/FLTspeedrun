@@ -45,7 +45,7 @@ theorem ticket_easy {σ «S» b } {a : σ → s.pid × Bool}
     ΣK receipt |>.Emits p «S» B u L  u L ν x ticket w v b x <| a x := by
   have key «p» : ΣK receipt |>.Easy p «S» _ ν x («p»,a x) :=
     Easy.prod F .const _ <| ha.mono <| Nat.le_succ _
-  have bound i : V v i natAbs ≤ eK  u L := hv i |>.trans <| Nat.one_le_pow _ _ <| by decide
+  have bound i : V v i natAbs ≤ eK  u L := hv i |>.trans <| P Nat.one_le_pow <| by decide
   exact Emits.add
     (.single F key true (ν i hb.map ν j v j |>.testBit i)
       (ν x bound _) <| Nat.zero_lt_succ _)
@@ -340,7 +340,7 @@ theorem host_slab {«F» }: F.Fast → ∃ a: Slab s.arity,a.Small F s.B «p» F
   have auxLemma «w» «k» : Codec.word _ |>.Easy «w» s.invocCodec.src «k» s.ask
   have hr : s.invocCodec.Easy «w» s.invocCodec.src «k» id := .id _
   intro t
-  change Bit _ _ _ ν «u» s.ask ..
+  change P Bit _ ν «u» s.ask ..
   rcases s.terminal_cases t with ⟨a,rfl⟩ | ⟨i,j,rfl⟩
   simp_rw [s.ask_early]
   exact hr.fst _
@@ -348,7 +348,7 @@ theorem host_slab {«F» }: F.Fast → ∃ a: Slab s.arity,a.Small F s.B «p» F
   exact hr.snd.apply ..
   intro h
   obtain ⟨a,hs,hv⟩ := (s.fast_invocCodec.mono <| by diag_bound s).slab
-    G auxLemma _ _ h.digits k h.bound ..
+    P auxLemma h.digits k h.bound ..
   use a, hs.mono (by diag_bound s [arity_bound s]) <| by diag_bound s
   intro
   simp [hv, finsum_eq_sum_of_fintype, s.ask_inj.eq_iff]

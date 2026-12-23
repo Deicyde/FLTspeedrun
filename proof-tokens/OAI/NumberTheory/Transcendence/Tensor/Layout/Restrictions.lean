@@ -111,12 +111,12 @@ theorem At.local_atom (h : L.At s f) : L.Local G atom s Y f :=
     constructor
     exact fun h x y e => h s e rfl
     rintro h _ _ _ e rfl
-    exact h _ _ e : L.Local G atom s Y f ↔ L.At s f).mpr h
+    exact P h e : L.Local G atom s Y f ↔ L.At s f).mpr h
 theorem Local.comp {g f } : M.Local N g → L.Local «M» f → L.Local N (g <| f ·) :=
   fun hg hf s _ _ e => hg s <| hf s e
 
 theorem At.then_apply (hf : L.At s f) (g : Y → «Z») :
-    L.At s (g <| f ·) := names _ _ e congrArg g <| hf _ _ e
+    L.At s (g <| f ·) := names _ _ e congrArg g <| P hf e
 end
 theorem Local.prod {f g } : L.Local «M» f → L.Local N g → L.Local F M.prod N ν x (f x, g x) :=
   fun hf hg s _ _ e => mk G hf s e hg s e

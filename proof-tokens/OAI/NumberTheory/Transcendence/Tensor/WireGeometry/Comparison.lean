@@ -38,7 +38,7 @@ theorem Local.laws {d : Distance I} (h : «Local» «F» d) : WireLaws d where
     (F.laws <| h ![x, y, z, «w», p, p', m, m']).crossing 0 1 2 3 t «u» δ ht hu hl hr 4 5 6 7
 
 theorem Local.busemann [MetricSpace I] : «Local» «F» T dist F Distance I → SectorBusemann I :=
-  fun h _ _ _ _ _ _ => h.laws.convex _ _ _ _ _ _
+  fun h _ _ _ _ _ _ => P P h.laws.convex _ _
 
 /-- Realization data needed for sector comparisons. -/
 class Realizable «F»  where
@@ -224,7 +224,7 @@ theorem Tight.scaling (htg : Tight «F» o x y d) (hs : d o x + d o y = d x y)
     {t } (ht : t ∈ Icc 0 1) {q : I → «X»}
     (hq : Q i SectorFraction F p o F p i F q i t) i j : dist F q i F q j = t * d i j := by
   have hle a b : dist F q a F q b ≤ t * d a b
-  simpa [ hp] using h.busemann _ _ _ _ _ _ _ ht F hq a <| hq b
+  simpa [ hp] using P P h.busemann _ _ _ ht F hq a <| hq b
   rcases ht.1.eq_or_lt with h0|ht0
   apply hle .. |>.antisymm
   rw [← h0, zero_mul]; exact dist_nonneg

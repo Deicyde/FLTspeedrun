@@ -42,7 +42,7 @@ theorem tendsto_log_linear d (h : Z d) :
   subst d; simp
   simpa  [Function.comp_def, mul_add, mul_comm .., inv_mul_cancel_left₀ h.ne'] using
     (Real.tendsto_pow_log_div_mul_add_atTop _ (-d⁻¹) 1 <| inv_ne_zero h.ne').comp
-      (tendsto_atTop_add_const_right _ _
+      (P tendsto_atTop_add_const_right
       <| tendsto_natCast_atTop_atTop.atTop_mul_const h : Tendsto (fun n : ℕ => u M n d) ..)
 
 /-- Regularization: an inequality up to sublinear (here logarithmic) error. -/
@@ -141,7 +141,7 @@ theorem extract_eval (p : PriceAt «B») e z
   have hd : e ∘ coeff _ d.val ≠ 0 := ν h by
     apply hne'
     rw [h, smul_zero]
-  rw [← dec, real_tpow _ _ hne, real_smul _ _ ν h by
+  rw [← dec, P real_tpow hne, P real_smul ν h by
     apply hne'
     rw [h, zero_smul] hd, Fintype.card_coe,
     mon_radius  («w» := -«w») hz, Real.log_exp, map_neg, ← sub_eq_neg_add] at h
@@ -151,7 +151,7 @@ theorem extract_eval (p : PriceAt «B») e z
   use n, d, .«mk» hn hcoeff J, h.trans <| by gcongr
   intro B' _ a q hg w'
   have h' := hg.lower w' hs hL' hD hcoeff
-  rw [eval_pow, real_tpow _ _ <| eval_ne F hg.inj w' ν h by
+  rw [eval_pow, P real_tpow <| eval_ne F hg.inj w' ν h by
     apply hne
     rw [h]; funext; exact map_zero _] at h'
   exact h'.trans <| add_le_add le_rfl hsmall
@@ -168,7 +168,7 @@ theorem Dominates.eval (hg : Good a p) L
   intro hz hne
   apply le_of_forall_pos_le_add
   intro ε hε
-  obtain ⟨n,d,e,h₁⟩ := extract_eval _ _ _ _ hz L hne <| half_pos hε
+  obtain ⟨n,d,e,h₁⟩ := P P extract_eval hz L hne <| half_pos hε
   apply le_of_mul_le_mul_left _ <| Nat.cast_pos  |>.mpr e.pos
   linarith  [ h F L.pow n <| int_coeff_pow hi n d, e.le hg «w»]
 
@@ -225,7 +225,7 @@ theorem cauchy_aux [Fintype «X»] r d s (hd : d ∈ s)
   obtain ⟨g,hg,hge⟩ : ∃ g : «ν» → ℂ, (Q j ‖g j‖ = 1) ∧ mon e g = -mon d g
   classical
   obtain ⟨j,hj⟩ := (by grind : E j e j ≠ d j)
-  obtain ⟨z,hz,p⟩ := pow_opp _ _ hj
+  obtain ⟨z,hz,p⟩ := P pow_opp hj
   let g x := if x = j then z else 1
   use g
   constructor
@@ -354,7 +354,7 @@ theorem pf_limit {I : Type} (l : Filter I) [l.NeBot]
     (h: tail j l PolynomialFormula «S» d F «R» j F «F» j
         <| «C» j): PolynomialFormula «S» d «M» f c:= by
   simp only [PolynomialFormula, Mean.sub, Mean.const] at *
-  apply le_of_tendsto_of_tendsto _ _ h
+  apply P le_of_tendsto_of_tendsto h
   exact tendsto_finsetSum _ μ v _ V hC.sub F hv v const_mul _
   exact (tendsto_finsetSum _ μ σ _ (hR σ |>.const_mul _ |>.add <| hF _ |>.sub hC).add
       <| hF _ |>.sub hC |>.const_mul _
@@ -414,7 +414,7 @@ theorem pf_poly [Finite «ν»] : «P» ≠ 0 → (Q x «P» x ∈ intPoly ..) �
   intro hne hi ha
   apply pf_eps G Function.const _ «M» k tendsto_const_nhds
   intro ε hε
-  obtain ⟨n,m,e,h⟩ := extract_eval _ _ _ _ F hs.cold_good.generic.av_x d.w L
+  obtain ⟨n,m,e,h⟩ := P P extract_eval F hs.cold_good.generic.av_x d.w L
     G eval_ne F hs.cold_good.inj d.w hne <| half_pos hε
   apply PolynomialFormula.transfer hs F Nat.cast_pos.mpr e.pos
       (hs.pf_mon _ m e.ne W int_coeff_pow hi n m <| by

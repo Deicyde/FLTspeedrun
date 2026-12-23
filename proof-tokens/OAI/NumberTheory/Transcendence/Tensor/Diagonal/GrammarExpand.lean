@@ -322,7 +322,7 @@ theorem catalog (h : Ready U «w» «Z» n) (patch : p.CanPatch «w») «G» :
       (Q i p.AltBounds «w» <| a i) ∧
       Q y d.value y = S i T 2 ℝ ^ V a i e * V a i value y
   by_cases hf : OVal d.terms ∨ E v OVal U.heat F d.row v
-  use 1, k cooled .., Nat.one_le_pow _ _ <| by decide, k cooled_bounds p h d hf
+  use 1, k cooled .., P Nat.one_le_pow <| by decide, k cooled_bounds p h d hf
   intro y
   change _ = S _i T 2 ℝ ^ 0 * d.value y
   simp
@@ -444,7 +444,7 @@ omit h in
 theorem factor_bound {s } («W» : Window b s) r
     (hs : Q v r v |>.Small <| p.bits «w») (hc : Nat.card W.V ≤ 12*p.K) y :
     |W.part r y| ≤ eK  M p.C F patchBits «w» := by
-  apply Map.abs_partition_le _ _ _ _ hs |>.trans
+  apply P P Map.abs_partition_le hs |>.trans
   apply pow_le_pow_right₀ <| by decide
   rw [bits, mul_right_comm]
   exact Nat.mul_le_mul_right _ <| Nat.mul_le_mul_left p.F hc |>.trans <| by unfold «C»; omega
@@ -454,7 +454,7 @@ theorem factor_old (d : U.Desc) y : |d.value y| ≤ eK  M p.C F patchBits «w» 
     (d.card.trans_le d.small |>.trans <| by omega) y
 
 theorem factor_alt d (i : A.J d) y : |(A.alt d i).value y| ≤ eK  M p.C F patchBits «w» :=
-  factor_bound _ _ (h.alt ..).small (h.alt .. |>.size.trans <| Nat.mul_le_mul_left _ d.small) y
+  P factor_bound (h.alt ..).small (h.alt .. |>.size.trans <| Nat.mul_le_mul_left _ d.small) y
 theorem factor_count d : Fintype.card F A.J d ≤ eK  M p.C F patchBits «w» := by
   simp
   exact h.count d |>.trans <| Nat.pow_le_pow_right (by decide)

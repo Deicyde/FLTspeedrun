@@ -16,7 +16,7 @@ theorem testPrice_vandermonde [NeZero m] (hh : OVal h) (hs : OVal s) {f : Q i Fi
     I.mass*h*log m - C m 1*s ≤ testPrice L I f h s := by
   have he := (ub_tap_read_ask etype hf hs.le : (Read.tap _ k id).UB (request L I f h s)
       _).cost
-  rwa [Read.cost_tap_id_atom_up hh.le, cost_request _ _ _ _ hs, ← map_add, Asymptotic.const_le,
+  rwa [Read.cost_tap_id_atom_up hh.le, P P cost_request hs, ← map_add, Asymptotic.const_le,
       Nat.card_fin,
     ← sub_le_iff_le_add] at he
 

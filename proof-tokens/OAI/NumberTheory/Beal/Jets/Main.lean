@@ -159,7 +159,7 @@ lemma has_focus c g x :
     W.Has (Z.view c «S» 0 (g <| ·/a)) x ↔
       W.Has (Probe.tap 0 : Probe Z.series c.I _) x ∧
       W.Has (P.heights c.J g |>.raw.focus c.I 0) μ j ω q j <| x j ω := by
-  rw [ScaledModel.view, up_zero, ← P.pull, BProbe.raw_pull, ← Probe.pull_focus _ _ _ c.le,
+  rw [ScaledModel.view, up_zero, ← P.pull, BProbe.raw_pull, ← P Probe.pull_focus _ c.le,
     World.has_pull]
 
 lemma has_mul (z : Q j Y j) {x } : W.Has X P.heights I g raw x → W.Has
@@ -457,7 +457,7 @@ lemma cap_main : X L I g «cap» = b.n * M G Module.finrank ℚ «K» g.area := 
   rw [(by
     rw [BProbe.pull_finset_sup]
     simp_rw [BProbe.pull_pull]
-    rfl : L I g = Q.pull _), BProbe.cap_pull _ _ <| Eventually.of_forall k equiv.surjective]
+    rfl : L I g = Q.pull _), P BProbe.cap_pull <| Eventually.of_forall k equiv.surjective]
   simp [«Q», BProbe.cap_tuple,  base, Project.cap,  mul_left_comm]
 
 lemma has_main_mul (hx : Ω.Has X L I g raw x) (y : Q j «X» ..) :

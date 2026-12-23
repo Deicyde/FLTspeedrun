@@ -279,7 +279,7 @@ abbrev device [Nonempty ι] : Device K ι <| Boundary ι r := ⟨_,
     scaffold K ι r b,
     by
         simpa only [Raw.pi_obj] using prod_ne_zero_iff.mpr k k Raw.label_ne _ _ _,
-    ν x or_iff_not_imp_left.mpr (support _ _ _ _ x · |>.1)⟩
+    ν x or_iff_not_imp_left.mpr (P P support x · |>.1)⟩
 
 variable {K ι r b}
 /-- Baseline expense from corners (divided by J). -/
@@ -413,7 +413,7 @@ lemma Near.close {q : Price K <| Sites ..} (h : c.Near <| q.pull Sum.inl)
     refine le_trans (mul_le_mul_of_nonneg_left J <| by positivity) low
     exact single_le_sum (μ i _ sub_nonneg.mpr <| pins_le q i) <| mem_univ i).trans
         <| add_le_add (by
-          apply (Price.width_star _ _ <| anchor ..).trans
+          apply (P Price.width_star <| anchor ..).trans
           calc
             _ ≤ S _ (r.h^2 * extent c.v + r.h^2) := by
               apply sum_le_sum

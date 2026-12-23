@@ -46,7 +46,7 @@ theorem Routing.openLift {l } : G.Routing l → l.Nodup → G.OpenLift l := by
   obtain ⟨hx, hy⟩ := Prod.mk.inj hb
   exact ⟨_, r.flow x hx |>.pair <| r.flow y hy,
     List.map_congr_left μ d hd Prod.ext W r.agree x d hd <| r.agree y d hd,
-    r.area_eq _ _ hx hy⟩
+    P r.area_eq hx hy⟩
 
 open Equiv Equiv.Perm Euler
 theorem tour [Fintype «V»] : G.Preconn → Dart «V» → ∃ (n : ℕ) (e : Fin u n ≃ Dart «V») (σ : Perm _),
@@ -200,14 +200,14 @@ theorem exists_routing [Finite «V»] (conn : G.Preconn)
   have neg d (hd ) : g F G.flip d = -g d
   rcases edge d hd with h|h <;>
     simp  [g,h x hx |>.1,h x hx |>.2,h y hy |>.1,h y hy |>.2] <;> ring
-  rw [Net.totalFormula _ _ (c · x) F funext G grad x hx <| flow y hy,
+  rw [P Net.totalFormula (c · x) F funext G grad x hx <| flow y hy,
     Fintype.sum_prod_type]
   apply sum_boundary_eq hl (μ d hd fixed d <| mem d |>.mp hd) neg |>.symm.trans
   rw [← sum_map_ite_filter p, ← auxLemma p, (by
     funext ; rw [z,z]; split <;> rfl : (if p · then pair .. else 0) = ν d («Z» d x, «Z» d
       y)), List.map_ofFn, List.map_ofFn,
       List.sum_ofFn]
-  apply Eq.trans _ (area_formula _ _ (ν i c _ x)
+  apply Eq.trans _ (P area_formula (ν i c _ x)
         G arc x hx <| sumZ y hy).symm
   apply Finset.sum_congr rfl
   intro i _
@@ -257,11 +257,11 @@ theorem contraction [Finite «V»] [Fintype I] {«G» : Map «V»} {«k» } (hg 
   choose f src tgt using names i j h (mem_arcs .. |>.mp h).2.2.2
   have rev i j (h : (i,j) ∈ G.arcs p s) : (j,i) ∈ G.arcs p s
   obtain ⟨hi,hj,ne,_⟩ := mem_arcs .. |>.mp h
-  exact mem_arcs .. |>.mpr ⟨hj,hi,ne.symm,_,tgt _ _ h,by simp [src]⟩
+  exact mem_arcs .. |>.mpr ⟨hj,hi,ne.symm,_,P tgt h,by simp [src]⟩
   refine ⟨ν d ∃ i j h, e i < e j ∧ (d = f i j h ∨ d = G.flip W f i j h), J, J, J⟩
   rintro d ⟨i,j,h,_,rfl|rfl⟩ <;> simp only [flip_flip, src, tgt]
   assumption
-  exact rev _ _ h
+  exact P rev h
   rintro d ⟨i,j,h,lt,rfl|rfl⟩ <;> exact ⟨i,j,h,lt,by simp⟩
   intro i j hij
   rcases lt_or_gt_of_ne <| e.injective.ne (mem_arcs .. |>.mp hij).2.2.1 with h|h
@@ -277,9 +277,9 @@ theorem contraction [Finite «V»] [Fintype I] {«G» : Map «V»} {«k» } (hg 
   have arc i d (hd : use <| emb i d) : (i, tgt i d) ∈ G.arcs p s
   grind
   have ne i d hd : tgt i d ≠ i :=
-    (mem_arcs .. |>.mp <| arc _ _ hd).2.2.1.symm
+    (mem_arcs .. |>.mp <| P arc hd).2.2.1.symm
   have fixed i d nd : V H i flip d = d :=
-    G.induce_flip_of_neg _ _ nd
+    P G.induce_flip_of_neg nd
   choose b nod mem routing using ν i exists_routing F hp i _ μ d hd fixed i d <| ne i d hd
 
   let l i := b i |>.map <| tgt i
@@ -288,7 +288,7 @@ theorem contraction [Finite «V»] [Fintype I] {«G» : Map «V»} {«k» } (hg 
   apply nod i |>.map_on
   intro d hd e he' eq
   have de := mem .. |>.mp hd
-  have same := (he _ _ <| arc i d de).unique
+  have same := (P he <| arc i d de).unique
     ⟨de,src ..,rfl⟩
     <| receipt (mem .. |>.mp he') Res src eq.symm
   exact Prod.ext F Subtype.ext G congrArg Prod.fst same <| congrArg (·.2) same
@@ -315,7 +315,7 @@ theorem contraction [Finite «V»] [Fintype I] {«G» : Map «V»} {«k» } (hg 
   have value d hd : liftX x d = x _ F p (G.flip d).1 :=
     r _ |>.agree _ _ <| mem .. |>.mpr hd
   have zer d hd (cut : p (G.flip d).1 ≠ p d.1) : liftX x d = 0 :=
-    localFlow _ |>.zero _ G mt (mem ..).mp hd <| fixed _ _ cut
+    localFlow _ |>.zero _ G mt (mem ..).mp hd <| P fixed cut
 
   constructor
   exact ν v localFlow _ |>.sum _
@@ -327,7 +327,7 @@ theorem contraction [Finite «V»] [Fintype I] {«G» : Map «V»} {«k» } (hg 
     apply hd
     simpa using hflip _ h : ¬use F G.flip d) <| by simpa using cut.symm, zer _ hd cut, neg_zero]
   rw [← (by
-    rw [G.induce_flip_of_pos _ _ <| not_not.mp cut] : emb _ w V H _ flip «mk» d = G.flip d),
+    rw [P G.induce_flip_of_pos <| not_not.mp cut] : emb _ w V H _ flip «mk» d = G.flip d),
       restrict]
   exact localFlow _ |>.neg _ <| mt (mem ..).mp hd
   obtain ⟨test,htest⟩ := hg
@@ -339,7 +339,7 @@ theorem contraction [Finite «V»] [Fintype I] {«G» : Map «V»} {«k» } (hg 
   calc
     _ = totalArea G pair G piece i x G piece i y := List.map_map ▸ (r i |>.area_eq _ _ W bal _ hx i
       <| bal _ hy i).symm
-    _ = totalArea (pair _ _ ∘ emb i) := by
+    _ = totalArea (P pair ∘ emb i) := by
       congr 1
       funext
       simp [restrict]
@@ -524,7 +524,7 @@ theorem length_bound (s : Finset I) l (hn : Q i l i |>.Nodup) (hloop : Q i i ∉
       have yij i j : Y t .. = (r i F t i j).2 - (r j F t j i).2 := rfl
       change ((checks s l _, checks s l _), test _) = ((0,0),0) at ht
       simp only [Prod.mk.injEq] at ht
-      have he := htest _ _
+      have he := P htest
         μ i j by simp [xij] μ i j by simp [yij]
         G bal _ ht.1.1 G bal _ ht.1.2 ht.2
 

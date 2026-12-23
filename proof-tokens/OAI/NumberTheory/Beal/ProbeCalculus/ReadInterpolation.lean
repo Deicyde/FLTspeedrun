@@ -189,8 +189,8 @@ theorem realizes_tap a (f : Q i «X» i → Y i) :
   refine realizes_mk_ofBody .. |>.congr
     <| .of_forall k J
   simp
-  exact le_antisymm (Body.tap_mono _ _ k k tapCode_eq.mpr)
-    <| Body.tap_mono _ _ k k tapCode_eq.mp
+  exact le_antisymm (P Body.tap_mono k k tapCode_eq.mpr)
+    <| P Body.tap_mono k k tapCode_eq.mp
 
 @[simp] theorem tap_zero (f : Q i «X» i → Y i) : (tap 0 f : Read L A) = ⊥ := by
   apply ext
@@ -206,7 +206,7 @@ theorem cost_tap_atom a :
   refine Asymptotic.mk_congr <| .of_forall ν i J
   beta_reduce
   rw [add_comm, ← Body.taps_singleton, ← Body.taps_singleton ..,
-    ← Body.taps_union, Finset.singleton_union, Costs.cost_atom _ _ _ <| Finset.insert_nonempty ..]
+    ← Body.taps_union, Finset.singleton_union, P Costs.cost_atom _ <| Finset.insert_nonempty ..]
   simp [Sector.w_pair]
 
 variable [ΣK i Finite Y] [ΣK i Nonempty Y]
@@ -261,7 +261,7 @@ theorem cost_raise («R» : Read L A) {t } : Z t → V R.raise t cost = R.cost +
   let b i := Body.tap F L.lab i F up t (id : «X» i → «X» i)
   rw [raise, cost, realizes_tap .. |>.eval_sup hx, add_comm]
   simp
-  apply congrArg₂ _ _ rfl
+  apply P congrArg₂ rfl
   rw [eval_mk (hx.ext <| Γ.more_ext b : Γ.more b |>.Assigns A k id), (Ctx.ext (by
     funext; simp) <| by funext; simp [b,Γ,s,add_comm] : Γ.more b = V Γ.shift s more Γ.b), (by
     change Γ.shift s |>.At ..
@@ -502,7 +502,7 @@ theorem interp_ofBody [Q i Finite <| Y i] [Q i AddCommGroup <| Y i]
 theorem interp_tap (f : Q i «X» i → Y i) (h : c = C 1 t • a + t • b) :
     Interp t (tap a f : Read L A) G tap b f <| tap c f := by
   subst c
-  exact interp_ofBody _ _ _ _
+  exact P P interp_ofBody
     <| .of_forall k Body.slide_tap ..
 
 theorem interp_ticket_shift (p : ProbeRequest L «X») (h : c = C 1 t • a + t • b) :

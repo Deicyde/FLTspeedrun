@@ -486,7 +486,7 @@ theorem budgeted : (S i b i) * n ≤ N → (Q e «P» e) → Budgeted (ν i kit 
   use le_trans J h, hP _
   rw [Finset.sum_mul]
   refine Finset.sum_le_sum μ i _ le_trans J <| Nat.le_mul_of_pos_left _ <| hb i
-  apply le_trans _ <| size _ _ _ <| c i
+  apply le_trans _ <| P size _ <| c i
   simp [Knit.mass, kit]
 end Init
 

@@ -99,7 +99,7 @@ lemma eventual_test_defect : Radial a f → Radial a g → OVal s → Score «L�
     eventual_cost_bend L F radial_line hs F .const _ hk.le,
     eventual_cost_bend L hf hg hk.le] with b hb hline he
   rintro «P» «R» ⟨«X», xl, xu, rfl, xp⟩ ⟨Y, yl, yu, rfl, yp⟩
-  rw [← pull_one, ← pull_one, Probe.defect_pull_interval _ _ _ J xl xu yl yu,
+  rw [← pull_one, ← pull_one, P Probe.defect_pull_interval _ J xl xu yl yu,
     ← Probe.defect_pull_interval  W sc «L» «S» c _ _ J xl xu yl yu, xp.defect yp, he]
   rw [← Probe.defect_of_ge <| Probe.pull_mono _ le_sup_left,
     upper_pull hs hc hk |>.defect <| lower_pull hc hk, hline, gap hb hs, cap_q hs]
@@ -223,9 +223,9 @@ lemma Cert.res : Cert a f «P» → «J» ≤ I → Cert a f F P.res «J» := by
   rintro b ⟨«X», xl, xu, xa, xp⟩
   refine ⟨X.res «J», J, J, J, J⟩
   simpa [ res_q le_rfl hj] using Probe.res_mono hj xl
-  simpa [← res_q le_rfl hj, ← res_q hs.le hj,  Probe.res_sup _ _ hj] using Probe.res_mono hj xu
-  rw [← xa, Probe.res_sup _ _ hj, Probe.res_tap _ hj]
-  simpa [ Probe.res_pull _ _ _ hj] using xp.res hj
+  simpa [← res_q le_rfl hj, ← res_q hs.le hj,  P Probe.res_sup hj] using Probe.res_mono hj xu
+  rw [← xa, P Probe.res_sup hj, Probe.res_tap _ hj]
+  simpa [ P Probe.res_pull _ hj] using xp.res hj
 
 lemma Test.shift (hf : Test a f «P» h s c «k» b) (hs : OVal s) t :
     Test B a t (f · + t) w P.shift up t B h t s c «k» <| b + t := by
@@ -241,7 +241,7 @@ include hf
 lemma Cert.shift t : Cert B a t (f · + t) <| P.shift <| up t := by
   obtain ⟨h, s, c, «k», hs, hc, hk, he⟩ := hf.test
   use hf.radial.shift t, h + t, s, c, «k», hs, hc, hk
-  filter_upwards [(tendsto_atBot_add_const_right _ _ tendsto_id : Tendsto (· - t)
+  filter_upwards [(P tendsto_atBot_add_const_right tendsto_id : Tendsto (· - t)
     ..).eventually he] with b hb
   simpa   using hb.shift hs t
 
@@ -441,7 +441,7 @@ lemma local_tent (hf' : LowerSemicontinuous f)
   have he : j = line a (h + s * r⁻¹) s ⊓ line a (h - s * r⁻¹) (-s)
   funext
   simp only [j, line, bend, Pi.inf_apply]
-  rw [← sup_inf_left, abs_eq_max_neg, mul_max_of_nonneg _ _ hs.le,
+  rw [← sup_inf_left, abs_eq_max_neg, P mul_max_of_nonneg hs.le,
     ← min_sub_sub_left]
   ring_nf
   exact ⟨_, _, _, hs, he⟩

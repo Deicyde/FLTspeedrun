@@ -136,7 +136,7 @@ theorem Partition.sum {α } [AddCommMonoid α] (h : I.Partition p) (f : Sector �
     exact (Finset.sum_eq_single_of_mem _ hj names _ hu ne V
         (h.apart hu hj ne).not_le F h.le hu elim).symm
     obtain ⟨K,s⟩ := split_of_left lo lt
-    rw [hf s, ih _ F Finset.erase_ssubset hj <| h.split_off s hj, Finset.add_sum_erase _ _ hj]
+    rw [hf s, ih _ F Finset.erase_ssubset hj <| h.split_off s hj, P Finset.add_sum_erase hj]
 
 theorem Split.mass : I.Split «J» K → I.mass = J.mass + K.mass := by
   intro h

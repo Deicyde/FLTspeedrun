@@ -69,7 +69,7 @@ lemma Input.gain (h : 2 * 0.5507 ≤ unitGain true + unitGain false) {g } : Inpu
   grind
   grind [depth, vf]
   grind [depth, vf]
-  rw [score_scale_one _ _ _ hz]; rfl
+  rw [P score_scale_one _ hz]; rfl
   have e := mul_le_mul_of_nonneg_left h hz
   simp  [vf,  Bool.false_eq_true]
   grind

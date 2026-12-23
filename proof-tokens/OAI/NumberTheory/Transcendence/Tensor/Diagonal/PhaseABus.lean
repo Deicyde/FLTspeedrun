@@ -376,7 +376,7 @@ structure Correct  where
 
 theorem regular : B.Correct → B.loom.Regular := by
   intro h x m hm
-  obtain ⟨t,rfl⟩ := h.extract _ _ hm
+  obtain ⟨t,rfl⟩ := P h.extract hm
   exact h.neat ..
 
 theorem loom_val (hb : B.Bounded) (h : B.Correct) x :
@@ -390,7 +390,7 @@ theorem loom_val (hb : B.Bounded) (h : B.Correct) x :
   simp  [Pi.add_apply, offset, ← add_sub_assoc, sub_nonpos]
   use ν hv auxLemma _ |>.mpr hv.charges
   intro ha
-  obtain ⟨size,lo,hi⟩ := hb _ _ ha
+  obtain ⟨size,lo,hi⟩ := P hb ha
   obtain ⟨«V»,_,f,«G»,hf,hg⟩ := h.neat ..
   rw [← B.sum_exp] at lo hi
   exact ⟨⟨B.marks t ν r (r.1,r.2.1), auxLemma _ |>.mp ha,
@@ -401,7 +401,7 @@ theorem loom_val (hb : B.Bounded) (h : B.Correct) x :
     constructor
     exact names _ _ e Subtype.ext <| B.records_inj x <| congrArg Subtype.val e
     rintro ⟨m,hm⟩
-    obtain ⟨t,rfl⟩ := h.extract _ _ hm
+    obtain ⟨t,rfl⟩ := P h.extract hm
     exact .intro ⟨t,auxLemma hb h _ |>.mp hm⟩ rfl : Function.Bijective g),
       finsum_eq_sum_of_fintype]
   calc
@@ -627,7 +627,7 @@ theorem neat [SparseGenus] : B.loom.Neat r.map r.f where
     exact r.link_back p (d := (v,i)) q (d' := («w»,j)) hl
   preconn := by
     let : Q p Nonempty _ := ν p ⟨s.cableStub F panel r p (.«mk» 0 s.L_pos,.«mk» 0 s.n_pos) |>.1⟩
-    apply join_preconn_iff _ _ _ _ _ _ (F panel r · |>.preconn) |>.mpr
+    apply P P join_preconn_iff _ _ (F panel r · |>.preconn) |>.mpr
     exact ν p s.neighbor_induct p .refl names _ i ih .«tail» ih mk (i,.«mk» 0 s.n_pos) rfl
   sparse := SparseGenus.sparse <| s.joinCables_limited _
 end Run

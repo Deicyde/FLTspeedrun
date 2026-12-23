@@ -62,7 +62,7 @@ theorem len_transfer : X F.transfer f «P» len = F.len - X F.pull a f defect «
     rw [has_sup, has_pull_send, has_ask le_rfl]
     use ν «k» mk «k».2 «k».1.2,ν «k» ⟨mk F «k».1.mono h «k».2,«k».1⟩: F.pull .. ⊔ «P»
         = P.ask «F» f),
-      sub_sub_eq_add_sub, eq_sub_iff_add_eq, add_comm, len_ask_add_tr _ _ _ le_rfl, add_comm]
+      sub_sub_eq_add_sub, eq_sub_iff_add_eq, add_comm, P len_ask_add_tr _ le_rfl, add_comm]
 
 theorem pull_transfer : X F.transfer f «P» pull a f = «P» ⊓ F.pull a f := by
   apply ext
@@ -111,7 +111,7 @@ variable (h : tap a ≤ «F»)
 include h
 theorem cap_pull_le : X F.pull a f «cap» a ≤ F.cap a := by
   rw [← defect_tap_right <| tap_le_pull f «F» a, ← defect_tap_right h, ← pull_tap  f a]
-  exact defect_pull_le _ _ _ _
+  exact P P defect_pull_le
 
 theorem cap_pull_of_surjective (hf : tail i «u» Function.Surjective <| f i) :
     X F.pull a f «cap» a = F.cap a := by
@@ -206,7 +206,7 @@ theorem res_pull («Q» : Probe L I Y) a (f : Q i «X» i →+ Y i) : «J» ≤ 
     V Q.res «J» pull a f :=
   by
   intro h
-  simp [pull, res_ask _ _ _ h, res_tap _ h]
+  simp [pull, P res_ask _ h, res_tap _ h]
 
 /-! ### Additivity on sectors -/
 
@@ -267,7 +267,7 @@ theorem add_defect_le: «P» ≤ «Q» → I.Split «J» K → V Q.res «J» def
   let localVal := Q.shiftSeq s
   rw [(by
     have h : localVal.defect «Q» = V P.shiftSeq s defect «P» :=
-      le_antisymm W displacement_le _ _ _ <| displacement_le _ _ _
+      le_antisymm F P displacement_le _ <| P displacement_le _
     unfold defect at *
     rw [sup_left_comm «Q», sup_eq_left.mpr hle, sup_left_comm _,
       sup_eq_left.mpr <| shiftSeq_le_shiftSeq_iff.mpr hle,
@@ -275,12 +275,12 @@ theorem add_defect_le: «P» ≤ «Q» → I.Split «J» K → V Q.res «J» def
     linear_combination (norm := abel) -h : Q.defect «P» = Q.defect (P.shiftSeq s ⊔ «P») +
       localVal.defect («Q» ⊔ P.shiftSeq s)), add_assoc]
   apply add_le_add
-  simpa  [res_sup _ _ h.left_le, res_shiftSeq _ _ h.left_le, sup_eq_right.mpr hj]
+  simpa  [P res_sup h.left_le, P res_shiftSeq h.left_le, sup_eq_right.mpr hj]
     using defect_res_le «Q» (P.shiftSeq s ⊔ «P») h.left_le
-  apply le_trans _ <| add_le_add W defect_res_le _ _ h.right_le hk
-  rw [← defect_shiftSeq .., res_sup _ _ h.right_le,
-    res_shiftSeq _ _ h.right_le, res_shiftSeq _ _ h.right_le]
-  apply le_trans <| defect_triangle _ _ _
+  apply le_trans _ <| add_le_add F P defect_res_le h.right_le hk
+  rw [← defect_shiftSeq .., P res_sup h.right_le,
+    P res_shiftSeq h.right_le, P res_shiftSeq h.right_le]
+  apply le_trans <| P defect_triangle _
   rw [defect_of_ge le_sup_right]
   rfl
 
@@ -315,13 +315,13 @@ theorem defect_partition («P» «Q» : Probe L I «X») {p } (h : I.Partition p
   rw [defect, auxLemma _ h, auxLemma «Q» h, ← Finset.sum_sub_distrib]
   apply Finset.sum_congr rfl
   intro _ hj
-  rw [res_sup _ _ <| h.le hj]
+  rw [P res_sup <| h.le hj]
   rfl
 
 theorem le_partition {p } (h : I.Partition p) :
     «P» ≤ «Q» ↔ Local «J» p P.res «J» ≤ Q.res «J» := by
   simp  [← defect_eq_zero]
-  rw [defect_partition _ _ h]
+  rw [P defect_partition h]
   exact Finset.sum_eq_zero_iff_of_nonneg k k defect_nonneg _ _
 
 theorem le_split (h : I.Split «J» K) : «P» ≤ «Q» ↔ P.res «J» ≤ Q.res «J» ∧ P.res K ≤ Q.res K := by
@@ -337,7 +337,7 @@ theorem defect_local (hout : ∀ K ≤ I, J.Apart K → P.res K ≤ Q.res K) :
   induction h using Sector.subsector_induction with
   | self => simp
   | @split I I' K s h _ ih =>
-    rw [defect_partition _ _ s.pair, Finset.sum_pair s.apart.ne,
+    rw [P defect_partition s.pair, Finset.sum_pair s.apart.ne,
       defect_eq_zero.mpr <| hout K s.right_le <| s.apart.mono h le_rfl, add_zero, ih,
       res_res _ s.left_le h, res_res _ s.left_le h]
     intro U hu ha
@@ -379,7 +379,7 @@ theorem res_patch_bisect («Q» : Probe L I «X») : I.Bisect «J» K → V P.pa
     intro «W» x
     rw [has_ask_id h.left_le, has_sup, has_res h.left_le]
     use ν hx receipt hx.1 hx.1.typed hx.2, ν hx ⟨hx.1,hx.2.2⟩ : P.ask .. = «P» ⊔ Q.res «J»), ←
-      patch, len_bisect _ h, len_bisect «Q» h, res_patch _ _ h.left_le] at add
+      patch, len_bisect _ h, len_bisect «Q» h, P res_patch h.left_le] at add
   linear_combination (norm := abel) add - len_sup_add_len_inf «P» _
 
 theorem splice «P» «Q»: I.Bisect «J» K → ∃ «R» : Probe L I «X»,R.res «J» = «P» ∧ R.res K = «Q» := by
@@ -391,9 +391,9 @@ theorem splice «P» «Q»: I.Bisect «J» K → ∃ «R» : Probe L I «X»,R.r
   let «Q» := «mk» I «Q»
   use P.res «J» |>.patch <| Q.res K |>.patch <| «P» ⊔ «Q»
   constructor
-  rw [res_patch _ _ h.left_le, res_patch_bisect _ _ h.symm]
+  rw [P res_patch h.left_le, P res_patch_bisect h.symm]
   exact inf_eq_left.mpr <| res_mono h.left_le le_sup_left
-  rw [res_patch_bisect _ _ h, res_patch _ _ h.right_le]
+  rw [P res_patch_bisect h, P res_patch h.right_le]
   exact inf_eq_left.mpr <| res_mono h.right_le le_sup_right
 
 /-- Surgery on an arbitrary subsector. -/
@@ -442,11 +442,11 @@ theorem res_focus_apart a : «J» ≤ I → K ≤ I → J.Apart K → X P.focus 
   exact surgery «P» _ h|>.choose_spec.2 K «k» hk |>.trans <| res_tap _ «k»
 
 @[simp] theorem focus_self («P» : Probe L I «X») a : P.focus I a = «P» :=
-  res_self _ |>.symm.trans <| res_focus _ _ le_rfl
+  res_self _ |>.symm.trans <| P res_focus le_rfl
 theorem eq_focus {«P» } (h : «J» ≤ I)
     (hj : Q.res «J» = «P») (hk : ∀ K ≤ I, J.Apart K → Q.res K = tap a) : «Q» = P.focus I a :=
-  eq_of_res h F hj.trans (res_focus _ _ h).symm names K «k» ha hk K «k» ha |>.trans
-      (res_focus_apart _ _ h «k» ha).symm
+  eq_of_res h F hj.trans (P res_focus h).symm names K «k» ha hk K «k» ha |>.trans
+      (P res_focus_apart h «k» ha).symm
 
 theorem focus_focus («P»: Probe L K «X») a: K ≤ «J» → «J» ≤ I → X P.focus «J» a focus I a
     = P.focus I a :=
@@ -454,31 +454,31 @@ theorem focus_focus («P»: Probe L K «X») a: K ≤ «J» → «J» ≤ I → 
   intro «k» h
   symm
   apply eq_focus h
-  exact eq_focus «k» (res_res _ h «k» |>.trans <| res_focus _ _
+  exact eq_focus «k» (res_res _ h «k» |>.trans <| P res_focus
       <| k.trans h) names _ l ha res_res _ h l |>.trans
-      <| res_focus_apart _ _ F k.trans h F l.trans h ha
+      <| P res_focus_apart F k.trans h F l.trans h ha
   exact names _ l ha res_focus_apart _ _ F k.trans h l <| ha.mono «k» le_rfl
 
 theorem defect_focus («P» «Q» : Probe L «J» «X») a : «J» ≤ I → X P.focus I a defect G Q.focus I a
     = P.defect «Q» :=
   by
   intro h
-  rw [defect_local h, res_focus _ _ h, res_focus _ _ h]
+  rw [defect_local h, P res_focus h, P res_focus h]
   intro K «k» ha
-  rw [res_focus_apart _ _ h «k» ha, res_focus_apart _ _ h «k» ha]
+  rw [P res_focus_apart h «k» ha, P res_focus_apart h «k» ha]
 
 theorem focus_mono {«P» «Q»: Probe L «J» «X»}: «J» ≤ I → «P» ≤ «Q» → P.focus I a ≤ Q.focus I a := by
   intro h hle
-  rwa [← defect_eq_zero, defect_focus _ _ _ h, defect_eq_zero]
+  rwa [← defect_eq_zero, P defect_focus _ h, defect_eq_zero]
 
 theorem focus_le_iff {«P» } (h : «J» ≤ I) (hq : tap a ≤ «Q») :
     P.focus I a ≤ «Q» ↔ «P» ≤ Q.res «J» :=
   by
   use ν hp res_focus _ _ h |>.ge.trans <| res_mono h hp
   intro hp
-  apply le_of_res h <| res_focus _ _ h |>.le.trans hp
+  apply le_of_res h <| P res_focus h |>.le.trans hp
   intro _ «k» ha
-  rw [res_focus_apart _ _ h «k» ha, ← res_tap _ «k»]
+  rw [P res_focus_apart h «k» ha, ← res_tap _ «k»]
   exact res_mono «k» hq
 
 theorem focus_tap a (h : «J» ≤ I) : (tap a : Probe L «J» «X»).focus I a = tap a :=
@@ -486,8 +486,8 @@ theorem focus_tap a (h : «J» ≤ I) : (tap a : Probe L «J» «X»).focus I a 
 variable («P» : Probe L «J» «X»)
 theorem cap_focus a : «J» ≤ I → X P.focus I a «cap» a = P.cap a := by
   intro h
-  rw [«cap», ← focus_tap _ h, ← defect_sub_defect, defect_focus _ _ _ h,
-    defect_focus _ _ _ h, defect_sub_defect]
+  rw [«cap», ← focus_tap _ h, ← defect_sub_defect, P defect_focus _ h,
+    P defect_focus _ h, defect_sub_defect]
   rfl
 
 theorem focus_sup («P» «Q»: Probe L «J» «X») a: «J» ≤ I → («P» ⊔ «Q»).focus I a
@@ -496,46 +496,46 @@ theorem focus_sup («P» «Q»: Probe L «J» «X») a: «J» ≤ I → («P» �
   intro h
   symm
   apply eq_focus h
-  rw [res_sup _ _ h, res_focus _ _ h, res_focus _ _ h]
+  rw [P res_sup h, P res_focus h, P res_focus h]
   intro K «k» ha
-  rw [res_sup _ _ «k», res_focus_apart _ _ h «k» ha, res_focus_apart _ _ h «k» ha, sup_idem]
+  rw [P res_sup «k», P res_focus_apart h «k» ha, P res_focus_apart h «k» ha, sup_idem]
 
 theorem shift_focus a b : «J» ≤ I → X P.focus I a shift b = V P.shift b focus I
     B a b :=
   by
   intro h
   apply eq_focus h
-  rw [res_shift _ _ h, res_focus _ _ h]
+  rw [P res_shift h, P res_focus h]
   intro K «k» ha
-  rw [res_shift _ _ «k», res_focus_apart _ _ h «k» ha, shift_tap]
+  rw [P res_shift «k», P res_focus_apart h «k» ha, shift_tap]
 
 theorem pull_focus («Q»: Probe L «J» Y) a (f: Q i «X» i →+ Y i) : «J» ≤ I → X Q.focus I a pull a f =
     X Q.pull a f focus I a :=
   by
   intro h
   apply eq_focus h
-  rw [res_pull _ _ _ h, res_focus _ _ h]
+  rw [P res_pull _ h, P res_focus h]
   intro K «k» ha
-  rw [res_pull _ _ _ «k», res_focus_apart _ _ h «k» ha, pull_tap]
+  rw [P res_pull _ «k», P res_focus_apart h «k» ha, pull_tap]
 
 theorem focus_raise : «J» ≤ I → (Local r I temp r a ≤ temp r b) →
     P.focus I a ⊔ tap b = («P» ⊔ tap b).focus I b :=
   by
   intro h hab
   apply eq_focus h
-  rw [res_sup _ _ h, res_focus _ _ h, res_tap _ h]
+  rw [P res_sup h, P res_focus h, res_tap _ h]
   intro K «k» ha
-  rw [res_sup _ _ «k», res_focus_apart _ _ h «k» ha, res_tap _ «k»]
+  rw [P res_sup «k», P res_focus_apart h «k» ha, res_tap _ «k»]
   exact sup_eq_right.mpr <| tap_mono μ r hr hab r <| «k» hr
 
 /-! ## Masks -/
 
 def mask «J» a b   := (tap b : Probe L «J» «X»).focus I a
 @[simp] theorem mask_self a b : (mask I a b : Probe L I «X») = tap b := focus_self ..
-theorem res_mask a b : «J» ≤ I → (mask «J» a b : Probe L I «X»).res «J» = tap b := res_focus _ _
+theorem res_mask a b : «J» ≤ I → (mask «J» a b : Probe L I «X»).res «J» = tap b := P res_focus
 theorem res_mask_apart a b: «J» ≤ I → K ≤ I → J.Apart K → (mask «J» a b: Probe L I «X»).res K
     = tap a :=
-  res_focus_apart _ _
+  P res_focus_apart
 section
 variable (h : «J» ≤ I)
 include h
@@ -550,7 +550,7 @@ end
 theorem shift_mask a b c: «J» ≤ I → (mask «J» a b: Probe L I «X»).shift c
     = mask «J» B a c B b c:= by
   intro h
-  rw [mask, mask, shift_focus _ _ _ h, shift_tap]
+  rw [mask, mask, P shift_focus _ h, shift_tap]
 end Probe
 
 /-! ### Testing masks -/
@@ -561,10 +561,10 @@ theorem Has.mask_map (hx : W.Has (Probe.mask «J» a b : Probe L I «X») x)
     (h : «J» ≤ I) (f : Q i «X» i →+ Y i) :
     W.Has (Probe.mask «J» a b : Probe L I Y) μ i «w» f i <| x i «w» := (has_ask le_rfl |>.mp <| (by
     apply eq_of_res h
-    rw [res_ask _ _ _ h, res_mask _ _ h, res_mask _ _ h]
+    rw [P res_ask _ h, P res_mask h, P res_mask h]
     exact pull_tap ..
     intro K «k» ha
-    rw [res_ask _ _ _ «k», res_mask_apart _ _ h «k» ha, res_mask_apart _ _ h «k» ha]
+    rw [P res_ask _ «k», P res_mask_apart h «k» ha, P res_mask_apart h «k» ha]
     exact pull_tap .. : (mask ..).ask (mask «J» a b : Probe L ..) f = mask «J» a b).symm ▸ hx).2
 
 theorem has_mask_of_injective (h : «J» ≤ I) (f : Q i «X» i →+ Y i)
@@ -582,9 +582,9 @@ theorem has_mask_of_injective (h : «J» ≤ I) (f : Q i «X» i →+ Y i)
   exact has_tap.mpr mk hq.typed (has_tap.mp hc).2.of_factors <| hf.mono fun _ hi _ _ e => hi e
   exact (by
     apply le_of_res h
-    simpa  [res_ask _ _ _ h, res_mask _ _ h] using key _ _
+    simpa  [P res_ask _ h, P res_mask h] using P key
     intro K «k» ha
-    simpa [res_ask _ _ _ «k»,res_mask_apart _ _ h «k» ha] using key _ _ : mask .. ≤ P.ask ..) _ _ <|
+    simpa [P res_ask _ «k»,P res_mask_apart h «k» ha] using P key : mask .. ≤ P.ask ..) _ _ <|
       has_ask le_rfl |>.mpr mk hp hx
 
 theorem has_mask_pi {κ } [Finite κ] {«X» : κ → ι → Type}

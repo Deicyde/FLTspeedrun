@@ -300,13 +300,13 @@ theorem eventually_bounded :
   use hp.radial_depth _ _ hc
   intro r hr
   by_cases h : r ∈ s
-  rw [rise_of_mem _ _ h]
-  refine Port.depth_le _ _ _ hc hr |>.trans <| max_le_max_left _ <|
+  rw [P rise_of_mem h]
+  refine P Port.depth_le _ hc hr |>.trans <| max_le_max_left _ <|
     sub_le_sub_right (z.curve .. |>.cap_le_line r j.castSucc) _ |>.trans J
   rw [line_gap, sub_self, zero_mul, sub_zero]
   exact add_le_add le_rfl <| z.div_bound h.1 _
-  rw [rise_of_notMem _ _ h]
-  refine le_of_eq <| Port.depth_zero _ _ _ hc hr J
+  rw [P rise_of_notMem h]
+  refine le_of_eq <| P Port.depth_zero _ hc hr J
   rcases le_total r z.B.lo with hb|hb
   exact z.cheap γ σ j hc hp hr hb
   exact ht r hb <| le_of_not_ge (h ⟨hb,·⟩)
@@ -336,7 +336,7 @@ theorem tends_sent :
     unfold sent target
     rcases he with he|⟨«k»,hk⟩
     filter_upwards [z.eventually_curve γ, z.eventually_port le_rfl σ] with «T» hc hp
-    rw [Port.depth_zero _ _ _ hc hr <| z.cheap γ σ j hc hp hr he.le, Band.lid_of_notMem]
+    rw [P Port.depth_zero _ hc hr <| z.cheap γ σ j hc hp hr he.le, Band.lid_of_notMem]
     exact ν hj he.not_ge <| lo_base .. |>.trans hj.1
     filter_upwards [z.eventually_curve γ, z.eventually_cap γ hk, z.eventually_other γ σ hk]
       with «T» hc he ho
@@ -344,12 +344,12 @@ theorem tends_sent :
     subst «k»
     have hb := hk.mem
     simp [region] at hb
-    rw [Band.lid_of_mem _ _ _ _ hb]
+    rw [P P Band.lid_of_mem hb]
     show max 0 C _ Res (z.port ..).line = _
-    rw [Port.channel_eq_cap _ _ _ _
+    rw [P P Port.channel_eq_cap
         μ «k» h ho «k» <| Fin.castSucc_injective _ |>.ne h,
       he, z.line_gap, sub_self, zero_mul, sub_zero]
-    rw [Port.depth_zero _ _ _ hc hr <| ho j e, Band.lid_of_notMem]
+    rw [P Port.depth_zero _ hc hr <| ho j e, Band.lid_of_notMem]
     exact ν hj e <| region_unique (by simpa [region] ) hk.mem :
         ∀ᵐ r ∂logHaar, tail «T» atTop z.sent γ σ lower j «T» r = z.target γ σ j r)] with r hr
   exact tendsto_const_nhds.congr' <| hr.mono μ _ hT by simp [hT]
@@ -416,7 +416,7 @@ theorem tends_reduction :
         filter_upwards [z.eventually_curve γ, z.eventually_curve 0] with «T» h h₀
         rw [reduction_eq, z.cap_zero γ h hr he.le, z.cap_zero 0 h₀ hr he.le, sub_zero]
         exact Finset.sum_eq_zero k k indicator_of_notMem
-          (he.not_ge <| region_subset _ _ ·) _
+          (he.not_ge <| P region_subset ·) _
         filter_upwards [z.eventually_cap γ hj, z.eventually_cap 0 hj] with «T» h h₀
         rw [reduction_eq, h, h₀, line_shift,
           limiting, Finset.sum_eq_single_of_mem j <| Finset.mem_univ _, indicator_of_mem hj.mem,

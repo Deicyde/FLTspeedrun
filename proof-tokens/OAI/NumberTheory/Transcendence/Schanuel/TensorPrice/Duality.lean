@@ -93,7 +93,7 @@ lemma DualBound.refl (h : x ∈ A) c : DualBound A c 0 x :=
   simp⟩
 lemma DualBound.mono : DualBound A c b x → A ⊆ «B» → c' ≤ c → b ≤ b' → DualBound «B» c' b' x := by
   intro h hab hc hb «X» _ L t e
-  obtain ⟨«W»,hw,hA,g⟩ := h _ _ _ e
+  obtain ⟨«W»,hw,hA,g⟩ := P h _ e
   use «W», hw.trans <| Real.rpow_le_rpow_of_exponent_le (by norm_num) hb, μ _ hw hab <| hA _ hw,
     μ f ht g f ν x ht x |>.mono hc
 
@@ -110,7 +110,7 @@ lemma Tests.trans (g: Q «w» X Raw.of L «w» obj ∈ A →
   rw [Real.rpow_add <| by norm_num]
   apply Nat.cast_le.mpr Finset.card_biUnion_le |>.trans
   simp
-  apply (Finset.sum_le_card_nsmul _ _ _ μ «w» _ hw' «w»).trans
+  apply (P Finset.sum_le_card_nsmul _ μ «w» _ hw' «w»).trans
   simpa  using mul_le_mul_of_nonneg_right hw
     <| Real.rpow_nonneg (by norm_num) b'
   grind
@@ -119,7 +119,7 @@ lemma Tests.trans (g: Q «w» X Raw.of L «w» obj ∈ A →
 
 lemma DualBound.trans (h : DualBound A c b x)
     (g : Local y A DualBound «B» c b' y) :
-    DualBound «B» c B b b' x := fun «X» _ L t e => h _ _ _ e |>.trans μ _ hw g _ hw _ _ _ rfl
+    DualBound «B» c B b b' x := fun «X» _ L t e => P h _ e |>.trans μ _ hw g _ hw _ _ _ rfl
 
 end -- DualBound
 
@@ -267,8 +267,8 @@ lemma DualBound.mul {A «B» } {p q }
   obtain ⟨s,rfl⟩ := y.exists_rep
   let := Fintype.ofFinite r.X
   let := Fintype.ofFinite s.X
-  obtain ⟨U,hu,hm,H⟩ := h _ _ _ rfl
-  obtain ⟨«V»,hv,hn,«G»⟩ := g _ _ _ rfl
+  obtain ⟨U,hu,hm,H⟩ := P h _ rfl
+  obtain ⟨«V»,hv,hn,«G»⟩ := P g _ rfl
   refine Tests.ticket <| Tests.of_family (U ×ˢ «V») (ν «w» tmul «w».1 «w».2) J J J
   rw [Finset.card_product,Nat.cast_mul,Real.rpow_add <| by norm_num]
   apply mul_le_mul hu hv
@@ -279,11 +279,11 @@ lemma DualBound.mul {A «B» } {p q }
   exact Set.mul_mem_mul G hm _ hu <| hn _ hv
   intro f hf hw
   rw [Fintype.sum_prod_type]
-  apply pierce _ _ H s ha _ k k hf _
+  apply P pierce H s ha _ k k hf _
   intro «u» hu
   rw [Finset.sum_comm]
   simp_rw [mul_comm _ <| s.val _]
-  apply pierce _ _ «G» _ G hb _ G hm _ hu _ k k hf _
+  apply P pierce «G» _ G hb _ G hm _ hu _ k k hf _
   intro v hv
   have eq := hw («u»,v) <| Finset.mem_product.mpr mk hu hv
   rw [Fintype.sum_prod_type] at eq
@@ -434,7 +434,7 @@ lemma DualBound.word_unmap
     {A : Alpha K S'} {m c b } (t : DualBound G Words A m c b <| Obj.map f x) :
     DualBound G Words F A.pre f m c b x := by
   intro «X» _ L «u» e
-  obtain ⟨«W»,hw,hA,H⟩ := t _ _ «u» <| congrArg F Obj.map f e
+  obtain ⟨«W»,hw,hA,H⟩ := P t «u» <| congrArg F Obj.map f e
   refine ⟨W.filter (· ≠ 0), V Nat.cast_le.mpr Res Finset.card_filter_le trans hw,
     J, names v hv r H v hv J⟩
   intro «w» hwi

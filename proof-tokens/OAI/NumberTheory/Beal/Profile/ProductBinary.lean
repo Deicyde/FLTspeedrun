@@ -148,7 +148,7 @@ theorem localize (hf: Radial a f) (d: D → Demand) «W»I «S»  :
   let good g := Q z W.Has (L.raster I «S» b g) z → p F scale z
   let localVal := bend b «k» f
   suffices good localVal by
-    simpa using add _ _ hr G this y hy
+    simpa using P add hr G this y hy
   have hf' : Radial b localVal := radial_bend_pos hf hk
   refine lattice_rule hf' good J J
     (ν j line b V d j height B V d j score «k») (ν j radial_line F hk' j) J
@@ -210,7 +210,7 @@ lemma separate : EnergyLe I «J» K f g h → OVal r → t < h r → Z «u» →
 
   simp at hn
   have hm {x y : ℝ} (le : x ≤ y) := mul_le_mul_of_nonneg_left le <| Nat.cast_nonneg n
-  linarith  [ hfail _ _ _ _ (by
+  linarith  [ P P hfail (by
     simp only [ok, temp_smul]
     use μ x hx hm <| h.1 x hx, μ x hx hm <| h.2.1 x hx, μ x hx hm <| h.2.2 x hx : ok
       (T n ℝ • «S») ..)]
@@ -225,17 +225,17 @@ lemma separate : EnergyLe I «J» K f g h → OVal r → t < h r → Z «u» →
     rw [image_mul_left_Icc hu I.lt.le, image_mul_left_Icc hv J.lt.le,
       image_mul_left_Icc hr.le K.lt.le,
       Icc_add_Icc hI hJ, Icc_inter_Icc, nonempty_Icc]
-    exact max_le (le_min G add_le_add hI hJ <| by linarith  [test _ _ _ _ (by
+    exact max_le (le_min G add_le_add hI hJ <| by linarith  [P P test (by
     simp  [ok,  hS]
     use μ _ h h.1, μ _ h h.1, μ _ h h.2 : ok (-«S») (-K.hi) (-I.lo) <| -J.lo)])
-      <| le_min (test _ _ _ _ (by
+      <| le_min (P P test (by
     simp  [ok, hS]
     use μ _ h h.2, μ _ h h.2, μ _ h h.1 : ok «S» ..)) <| mul_le_mul_of_nonneg_left
       K.lt.le hr.le : (_ '' Icc I.lo I.hi + _ '' Icc J.lo J.hi) ∩
       (r * ·) '' Icc K.lo K.hi |>.Nonempty)
   linarith  [mul_lt_mul_of_pos_left ht hr, he x hx y hy z hz _ _ _ hu hv hr (by
-    linarith  [test _ _ _ _ <| hup 1, test _ _ _ _ <| hup <| -1]) e.symm,
-    hfail _ _ _ _ <| hup 0]
+    linarith  [P P test <| hup 1, P P test <| hup <| -1]) e.symm,
+    P P hfail <| hup 0]
 
 lemma Demand.eventual (d : Demand) : LowerSemicontinuous f → d.eligible f «u» → tail x F 𝓝 «u» Z x →
     d.eligible f x :=
@@ -344,11 +344,11 @@ lemma output (hs : IsBand s) {j } (hu : Local r D.J «u» ≤ temp r j)
   have hlo := sub_le_self b <| div_nonneg hc.nonneg hr.le
   unfold bend
   by_cases hrs : r ∈ s
-  rw [rise_of_mem _ _ hrs, ← max_sub_sub_right, ← max_assoc, max_eq_left hlo]
+  rw [P rise_of_mem hrs, ← max_sub_sub_right, ← max_assoc, max_eq_left hlo]
   apply max_le_max_left
   have := div_le_iff₀' hr |>.mpr <| he r hrs
   grind
-  rw [rise_of_notMem _ _ hrs, max_eq_left hlo]
+  rw [P rise_of_notMem hrs, max_eq_left hlo]
   exact le_max_left ..
 
 lemma local_term (hI : I ≤ D.I) (hJ : «J» ≤ D.I) (hf : Radial «u» f) (hg : Radial v g)
@@ -361,11 +361,11 @@ lemma local_term (hI : I ≤ D.I) (hJ : «J» ≤ D.I) (hf : Radial «u» f) (hg
   have : Finite «M» := hM
   filter_upwards [localize hf (fun z : «M» => z.val.left) «W» ..,
     localize hg (fun z : «M» => z.val.right) «W» ..] with b h₁ h₂
-  apply h₁ _ _ _ x hx
+  apply P h₁ _ x hx
   intro x z hx hz
   exact hx.add hz |>.congr <| Eventually.of_forall ν i funext ν «w» by simp [product]
   intro r hr c «k» hc x hx
-  apply h₂ _ _ _ y hy
+  apply P h₂ _ y hy
   intro y z hy hz
   exact hy.add hz |>.congr <| Eventually.of_forall ν i funext ν «w» by simp [product]
   intro s hs' d l hd y hy
@@ -421,7 +421,7 @@ lemma product_lsc : Radial «u» f → Radial v g → Radial a h → a ≤ «u»
   assumption
   assumption
   filter_upwards [hs'] with x hx
-  simpa  [rise_of_mem _ _ hx]
+  simpa  [P rise_of_mem hx]
 
 /-- Bilinear profile rule for measurable inputs. -/
 theorem read_product_le (hf : Radial «u» f) (hg : Radial v g) (hh : Radial a h)

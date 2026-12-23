@@ -54,7 +54,7 @@ theorem Fast.test_image_exists {«R» r}: Test «w» c.src r «R» →
   intro hr
   obtain ⟨g, hg, hgf⟩ := hb.decoder
   let «T» := d.src ∪ V word _ ofFn g
-  have hread : word _ |>.Easy «w» «T» 0 g := Easy.from_input _ _ |>.more Set.subset_union_right
+  have hread : word _ |>.Easy «w» «T» 0 g := P Easy.from_input |>.more Set.subset_union_right
   choose out ho he using (hf · |>.extend_src)
   apply Test.after _ hg.make.keep
   apply hc.test_exists hr |>.rewire («u» := g) hread |>.and (by
@@ -99,7 +99,7 @@ variable (e : c.idx ↪ I)
 theorem patch_apply x i : c.patch e x F e i = c.val x i :=
   e.injective.extend_apply ..
 theorem patch_outside x {j } : j ∉ Set.range e → c.patch e x j = false :=
-  Function.extend_apply' _ _ _
+  P Function.extend_apply' _
 theorem patch_injective : Function.Injective <| c.patch e :=
   names _ _ h c.inj <| funext ν i by rw [← patch_apply e, h, patch_apply]
 def intoFin (c : Codec α) {n } (h : c.len ≤ n)  :=

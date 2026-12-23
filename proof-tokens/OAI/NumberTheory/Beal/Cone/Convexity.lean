@@ -80,7 +80,7 @@ theorem sep_pi {I } [Fintype I] {Y : I → Type} [Q i Finite <| Y i]
     (S i V b i comap fun x : Q i Y i => x i).Sep := by
   apply encodes_pi
   intro i
-  rw [← Finset.add_sum_erase _ _ <| Finset.mem_univ i]
+  rw [← P Finset.add_sum_erase <| Finset.mem_univ i]
   exact h i |>.encodes_comap _ |>.add_right _
 
 theorem sep_view (h : V.Separates) : view L «V» |>.Sep :=
@@ -165,7 +165,7 @@ theorem FrameLE.mono {d d' } : b.FrameLE c d → d ≤ d' → b.FrameLE c d' :=
 theorem FrameLE.add_left {b c d } (h : b.FrameLE c d) (a : Body L «X») :
     a+b |>.FrameLE B a c d := by
   intro Y _ _ f s hs
-  simpa  [ add_assoc] using h _ _ <| hs.add_right _
+  simpa  [ add_assoc] using P h <| hs.add_right _
 
 theorem FrameLE.add_right {b c d } (h : b.FrameLE c d) (a : Body L «X») :
     b+a |>.FrameLE B c a d := by
@@ -344,7 +344,7 @@ theorem antitone_of_convex_bdd {f : ℝ → ℝ} : ConvexOn ℝ Set.univ f → a
   obtain ⟨«M»,hM⟩ := hb
   have hq  := by
     apply ge_of_tendsto <| tendsto_const_nhds (x := «M» - f y).div_atTop <|
-      tendsto_atTop_add_const_right _ _ tendsto_id
+      P tendsto_atTop_add_const_right tendsto_id
     filter_upwards [hM, eventually_gt_atTop y] with z hz hyz
     exact hf.slope_mono_adjacent trivial trivial h hyz |>.trans <|
       div_le_div_of_nonneg_right G sub_le_sub_right hz _ <| sub_nonneg.mpr hyz.le

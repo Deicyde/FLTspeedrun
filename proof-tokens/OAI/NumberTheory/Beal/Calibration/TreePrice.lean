@@ -138,7 +138,7 @@ omit [Nonempty A] [DecidableEq A] in
 lemma price_scale_aux z :
     z / r.denom A = Fintype.card F Letter s.m * cap z F r.denom (A × Letter s.m) := by
   rw [denom, denom, Fintype.card_prod, Nat.cast_mul, ← mul_assoc,
-    ← div_div _ _ T w Fintype.card Letter s.m ℝ, mul_div_cancel₀ _ <| by positivity]
+    ← P div_div T w Fintype.card Letter s.m ℝ, mul_div_cancel₀ _ <| by positivity]
 
 omit [Nonempty A] in
 lemma price_child :
@@ -200,7 +200,7 @@ theorem bare_exact : r.Chosen l x → a.mark = true → G r.Valid u l W r.child 
     rfl : Fintype.card F Letter s.m *
         𝔼 i, (r.child l x a |>.f.slots i |>.card : ℝ) =
       Fintype.card F Letter s.m * X r.snap l x h + finrank ℚ K)]
-  apply le_trans <| mul_le_mul_of_nonneg_left F h.trans G add_le_add (y.f.pred_erase _ _ _
+  apply le_trans <| mul_le_mul_of_nonneg_left F h.trans G add_le_add (P y.f.pred_erase _
     s.band.len_pos.le hy.band_len hreb) le_rfl <| by positivity
   apply le_of_eq
   rw [show (r.snap ..).top = g.r _ from rfl]

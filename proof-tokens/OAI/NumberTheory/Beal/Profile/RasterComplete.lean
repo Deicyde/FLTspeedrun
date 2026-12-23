@@ -82,8 +82,8 @@ lemma res (h : «J» ≤ I) : Completion a f <| P.res «J» := by
   exact ⟨_, _, cg.res h,
     (cost_mono_measure _ hf.radial cg.radial <| μShape_mono h).trans h₁,
     (cost_mono_measure _ cg.radial hf.radial <| μShape_mono h).trans h₂,
-    Probe.defect_res_le _ _ h |>.trans h₃,
-    Probe.defect_res_le _ _ h |>.trans h₄⟩
+    P Probe.defect_res_le h |>.trans h₃,
+    P Probe.defect_res_le h |>.trans h₄⟩
 
 lemma pull (hh : a ≤ h) (hc : Score L c «k») :
     Completion h W bend h «k» f <| P.pull F up h <| sc L «S» c := by
@@ -93,8 +93,8 @@ lemma pull (hh : a ≤ h) (hc : Score L c «k») :
   exact ⟨_, _, cg.pull hh hc,
     cost_bend_le _ hf.radial cg.radial hh hc.nonneg |>.trans h₁,
     cost_bend_le _ cg.radial hf.radial hh hc.nonneg |>.trans h₂,
-    Probe.defect_pull_le _ _ _ _ |>.trans h₃,
-    Probe.defect_pull_le _ _ _ _ |>.trans h₄⟩
+    P P Probe.defect_pull_le |>.trans h₃,
+    P P Probe.defect_pull_le |>.trans h₄⟩
 
 lemma shift t :
     Completion B a t (f · + t) <| P.shift <| up t := by

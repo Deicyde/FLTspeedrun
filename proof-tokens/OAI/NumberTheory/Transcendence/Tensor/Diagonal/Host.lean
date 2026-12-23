@@ -86,7 +86,7 @@ namespace Host
 variable {s}
 /-- Uncurried. -/
 def run («F» : Host s) : s.Invoc → ℤ
-  | P(p, b, i) c => «F» p b i c
+  | ((p, b, i), c) => «F» p b i c
 
 /-- Local tensors are simple deterministic bounded signed tables. -/
 structure Fast («F» : Host s)  where

@@ -21,7 +21,7 @@ variable {L} (h : Good L «P» x)
 include h
 theorem split : «P» = ∏ i, C «X» w «C» x i := by
   apply eq_of_monic_of_dvd_of_natDegree_le
-    (monic_prod_of_monic _ _ k k monic_X_sub_C _) h.monic
+    (P monic_prod_of_monic k k monic_X_sub_C _) h.monic
     (prod_dvd_of_coprime G Pairwise.set_pairwise F pairwise_coprime_X_sub_C h.inj _
       μ i _ dvd_iff_isRoot.mpr <| h.root i)
   simp_all [h.deg]
@@ -33,7 +33,7 @@ theorem sep : Pairwise μ i j L.av (x i - x j) = 1 := by
   rw [h.split, ← mul_prod_erase univ _ <| mem_univ i] at e
   have le «k»  := L.av_le_one <| L.O.sub_mem F h.mem i <| h.mem «k»
   apply le_antisymm <| le j
-  rw [← (by simpa [eval_prod] using e : ),← mul_prod_erase _ _ <| mem_erase.mpr mk hij.symm mem_univ
+  rw [← (by simpa [eval_prod] using e : ),← P mul_prod_erase <| mem_erase.mpr mk hij.symm mem_univ
     j]
   exact mul_le_of_le_one_right F L.av.nonneg _ <| prod_le_one₀ (k k L.av.nonneg _)
     k k le _

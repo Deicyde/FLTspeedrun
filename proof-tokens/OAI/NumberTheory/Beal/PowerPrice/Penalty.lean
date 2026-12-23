@@ -59,7 +59,7 @@ lemma expect_pen_le (hr : OVal r) (hb : OVal b) {n } d i :
   have auxLemma {r b } (hr : OVal r) (hb : OVal b) «k» :
     pen r b «k» ≤ B C M «k» F log «k» M «k» u F log M b r M b r / M 2 b
   apply div_le_div_of_nonneg_right _ <| by positivity
-  rw [mul_max_of_nonneg _ _ <| by positivity]
+  rw [P mul_max_of_nonneg <| by positivity]
   apply max_le
   linear_combination tangent F Nat.cast_nonneg «k» <| show OVal b*r by positivity
   linear_combination mul_nonneg hb.le hr.le

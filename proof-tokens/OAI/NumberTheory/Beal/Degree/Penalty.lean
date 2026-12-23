@@ -44,7 +44,7 @@ theorem conclude {c d a b t }
   rw [show flat .. = tensor .. from rfl, map_neg, neg_le, neg_sub] at model
   rw [← Asymptotic.outer_le , map_add, Asymptotic.outer_const]
   apply le_trans _ <| add_le_add le_rfl model
-  rw [← add_sub_assoc, le_sub_iff_add_le, ← add_zero <| Asymptotic.outer _ _ G Asymptotic.mk «u» d +
+  rw [← add_sub_assoc, le_sub_iff_add_le, ← add_zero <| P Asymptotic.outer G Asymptotic.mk «u» d +
     _,
     ← map_zero <| Asymptotic.outer .., ← Asymptotic.mk_eq_zero.mpr he]
   simp  [Asymptotic.outer_mk]

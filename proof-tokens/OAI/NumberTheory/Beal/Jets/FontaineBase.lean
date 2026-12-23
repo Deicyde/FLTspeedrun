@@ -62,7 +62,7 @@ lemma br_spec : ‖x‖ ≤ 1 → F.atShift s G F.br s x = x := by
 
 lemma br_succ : ‖x‖ ≤ 1 → F.atShift u s G F.br s x = x ^ p.val := by
   intro hx
-  rw [F.atShift_add_T _ _ <| F.br_mem .., F.br_spec _ hx, pow_one]
+  rw [P F.atShift_add_T <| F.br_mem .., F.br_spec _ hx, pow_one]
 
 def param := p.val - F.bracket p.val
 @[simp] lemma θ_param : F.θ F.param = 0 := by
@@ -104,7 +104,7 @@ lemma atShift_ξ_ne {s t} : t ≠ s → F.atShift t F F.ξ s ≠ 0 := by
   have H {x} hx  {i j} (h : i < j)
       (hi : F.atShift i x = p.val) (hj : F.atShift j x = p.val) : False
   obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le h.le
-  rw [F.atShift_add_T _ _ hx, hi] at hj
+  rw [P F.atShift_add_T hx, hi] at hj
   exact (normP_pow_lt <| one_lt_pow₀ p.prop.one_lt <| by omega).ne <| congrArg norm hj
   rcases hne.lt_or_gt with h|h
   exact H Res F.br_mem h ht hs

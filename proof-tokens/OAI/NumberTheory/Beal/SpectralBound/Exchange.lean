@@ -327,7 +327,7 @@ theorem peek_upgrade (hle : «Q» ≤ Probe.tap F up H) {d gain }
     allowance, Finset.sum_const]
   grind
   apply Probe.read_ub (.of_forall k S.P.typed _) .. |>.weaken
-  rw [Probe.defect_focus _ _ _ S.P.angle.mid_le, Probe.defect_of_ge hle]
+  rw [P Probe.defect_focus _ S.P.angle.mid_le, Probe.defect_of_ge hle]
   unfold Probe.cap at *
   grind
 

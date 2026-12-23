@@ -10,10 +10,10 @@ namespace OAI.NumberTheory.Beal.Jets
 namespace WittBuild
 open OAI.NumberTheory.Transcendence.Arith.Local
 variable (p : Nat.Primes)
-local instance : Fact ¬IsUnit T p.val F OC p := ⟨p_mem_maximalIdeal _ _⟩
+local instance : Fact ¬IsUnit T p.val F OC p := ⟨P p_mem_maximalIdeal⟩
 abbrev «B» := PreTilt F OC p p
 abbrev «W» := WittVector p <| «B» p
-local instance : IsDomain <| «B» p := PreTilt.isDomain _ _ _ valuation_integers _
+local instance : IsDomain <| «B» p := P PreTilt.isDomain _ valuation_integers _
 
 open Perfection
 def seq : «B» p ≃* Perfection F OC p p := quotientMulEquiv .. |>.symm

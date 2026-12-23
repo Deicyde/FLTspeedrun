@@ -165,8 +165,8 @@ theorem exposed [Bose] (hb : Tendsto b «u» atTop) s : d < h → OVal s () → 
   filter_upwards [hb.eventually <| eventually_gt_atTop 0] with ω hω
   have «cap» := L ω |>.bose
   simp  [H, roof_eq]
-  rw [integral_sub (cap.integrable_hinge _ _ _ hp) <| cap.integrable_hinge _ _ _ hs,
-    map_sub, ← cap.cap_ask _ _ _ hω hp, ← cap.cap_ask _ _ _ hω hs,
+  rw [integral_sub (P cap.integrable_hinge _ hp) <| P cap.integrable_hinge _ hs,
+    map_sub, ← P cap.cap_ask _ hω hp, ← P cap.cap_ask _ hω hs,
     Probe.cap, Probe.cap, sub_sub_sub_cancel_right, up_sub, add_sub_cancel]
 end
 
@@ -210,7 +210,7 @@ theorem symmetry {q}: L.threshold «k» ≤ exp (-q) → (scene L «k» «S» d 
   let c := Equiv.piComm fun T _ F Fin n T _ I => L.R «k»
   refine receipt (c.trans <| Equiv.piCongrRight g |>.trans c.symm) J names x i s hg .. |>.trans hq
   rw [Scene.copies_base, comap_add, comap_tap]
-  apply add_le_add _ <| tap_mono _ _ <| by simp
+  apply add_le_add _ <| P tap_mono <| by simp
   simp  [copies, scene, ← view_join]
   apply view_mono
   intro a x y he s a' ha i hi

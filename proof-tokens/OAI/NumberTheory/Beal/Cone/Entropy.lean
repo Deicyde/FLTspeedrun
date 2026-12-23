@@ -340,7 +340,7 @@ theorem deficit_frame «R» {b «u» v }
   intro he
   linear_combination auxLemma L «R» hr he + (by
     rw [backed,backed,comap_add,comap_add,add_comm _,add_comm <| tap .. |>.comap e]
-    exact h _ _ <| V sep_view F R.backs_separates r comap he : (b.backed .. |>.comap e).ord ≤ (tap
+    exact P h <| V sep_view F R.backs_separates r comap he : (b.backed .. |>.comap e).ord ≤ (tap
       .. |>.backed .. |>.comap e).ord + «u») + k.stage ..
 
 end

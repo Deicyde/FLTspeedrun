@@ -169,9 +169,9 @@ lemma propagate (hq : E m q = p.val ^ m) (hk : Margin «L» q l «k»)
   have he : Low a «k» <| rise a b <| s' n
   intro r hr
   by_cases hr : r ∈ s' n
-  rw [rise_of_mem _ _ hr, max_eq_right hab]
+  rw [P rise_of_mem hr, max_eq_right hab]
   exact X mul_le_mul_of_nonneg_right hr.1.2 F sub_nonneg.mpr hab trans hd
-  simpa  [rise_of_notMem _ _ hr] using hk.pos.le
+  simpa  [P rise_of_notMem hr] using hk.pos.le
   use hf, has_low_congr hf hc he
     (has_raster_frob hf (μ r hr he r hr |>.trans hk.low) (q ^ n)
      ⟨m * n, by simp_all [pow_mul]⟩ <| hx.mono J)
@@ -186,13 +186,13 @@ lemma propagate (hq : E m q = p.val ^ m) (hk : Margin «L» q l «k»)
   by_cases h : q ^ n * r ∈ s' n
   have hm  := by simpa  [mul_div_cancel_left₀ _ hqn.ne'] using h.2
   simp_all [rise_of_mem]
-  simpa  [rise_of_notMem _ _ h] using radial hs |>.le hr
+  simpa  [P rise_of_notMem h] using radial hs |>.le hr
   intro r _ t hat ht
   have hr : r ∈ Icc A D
   grind [rise_of_notMem]
   obtain ⟨n, hn⟩ := h r hr.1
-  rw [rise_of_mem _ _ hr] at ht
-  use n, ht.le.trans_eq (rise_of_mem _ _ <| by grind).symm
+  rw [P rise_of_mem hr] at ht
+  use n, ht.le.trans_eq (P rise_of_mem <| by grind).symm
 
 omit [Bose] in
 lemma line_cost «μ» [Spectrum «μ»] : a < b → OVal A → OVal D → cost «μ» W line a b M C b a A
@@ -203,7 +203,7 @@ lemma line_cost «μ» [Spectrum «μ»] : a < b → OVal A → OVal D → cost 
   rw [← max_eq_right hab.le, ← integral_rise measurableSet_Ici, max_eq_right hab.le]
   apply integral_le «μ» W cost_int «μ» F radial_line hs F radial G isBand_Icc hA _
       <| integrable_base
-    «μ» <| radial_rise _ _ measurableSet_Ici
+    «μ» <| P radial_rise measurableSet_Ici
       <| gt_mem_nhds hD |>.filter_mono nhdsWithin_le_nhds |>.mono <| by simp
   intro r hr
   have h₁ := div_nonneg hs.le hr.le

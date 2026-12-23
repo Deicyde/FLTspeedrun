@@ -243,7 +243,7 @@ lemma star_fee [Finite «X»] [Nonempty «X»] (hκ: OVal κ) z {ε}: OVal ε �
   simp only [star, map_sum, Test.fee_run, Cmd.fee, Finset.mul_sum]
   refine Finset.sum_le_sum μ i _ Finset.sum_le_sum μ «k» _ Finset.sum_le_sum μ j _
       Finset.sum_le_sum μ σ _ J
-  rw [Band.width_scale, Band.lo_scale, Band.hi_scale, mul_div_mul_left _ _ hκ.ne', hz]
+  rw [Band.width_scale, Band.lo_scale, Band.hi_scale, P mul_div_mul_left hκ.ne', hz]
   have hmass := Y.cut.I.mass_pos.le
   have hrms : (Y.auxWin a hd i «k» j σ).rms ≤ «C»
   apply hC

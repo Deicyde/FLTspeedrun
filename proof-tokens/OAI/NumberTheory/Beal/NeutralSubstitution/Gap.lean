@@ -43,19 +43,19 @@ lemma RealizesRow.of_linearCombination {ι : Type} [Fintype ι] (x : ι → W.Va
   intro i _ hai r hr h
   obtain ⟨hd, ha⟩ := mul_ne_zero_iff.mp hai
   by_cases hD : r ∈ D
-  rw [D.lid_of_mem _ _ _ hD] at h ⊢
+  rw [P D.lid_of_mem _ hD] at h ⊢
   rw [max_eq_right V V lt_max_iff.mp h resolve_left F lt_irrefl _ le,
     map_mul, log_mul V v.abv.pos hd ne' V v.abv.pos ha ne']
   field_simp
   linarith [hle i ha r hD]
-  simp [D.lid_of_notMem _ _ _ hD] at h
+  simp [P D.lid_of_notMem _ hD] at h
 
 lemma RealizesRow.of_taps (σ : Gal(K/ℚ)) (hy : Q «k» W.HasTapMod c t 0 <| y «k»)
     (h : κ = 0 ∨ Q i v.abv F χ i ≤ 1) : RealizesRow «W» c D t χ <| σ • y := by
   apply RealizesRow.of_linearCombination _ χ _ (k D.window_up ..)
       (ν i ScaledModel.RealizesProfile.up_of_exact G tapped_conj σ F hy i _) k k rfl
   intro i _ r hr
-  rw [D.up_of_mem _ _ hr]
+  rw [P D.up_of_mem hr]
   refine add_le_of_nonpos_right J |>.trans
     <| mul_le_mul_of_nonneg_right Res le_max_right <| D.pos.le.trans hr.1
   apply h.elim _ (mul_nonpos_of_nonneg_of_nonpos L.nonneg <| log_nonpos F v.abv.nonneg _ <| · i)
@@ -139,19 +139,19 @@ lemma two_layer hk (hu : v.abv F discr K = 1)
       le_add_of_nonneg_right hδ.le ha0.le _ _ hx hb
   intro r hr
   by_cases h : r ∈ D.scale κ hk
-  rw [Band.lid_of_mem _ _ _ _ h, max_eq_right <| add_nonneg ht0 <| div_nonneg hlow.le hr.le,
+  rw [P P Band.lid_of_mem h, max_eq_right <| add_nonneg ht0 <| div_nonneg hlow.le hr.le,
     add_sub_cancel_left, mul_div_cancel₀ _ hr.ne']
-  exact Band.lid_of_notMem _ _ _ _ h ▸ X mul_nonpos_of_nonneg_of_nonpos hr.le F sub_nonpos.mpr ht0
+  exact P P Band.lid_of_notMem h ▸ X mul_nonpos_of_nonneg_of_nonpos hr.le F sub_nonpos.mpr ht0
       trans hlow.le
   intro r hr
   by_cases h : v.resPrime.val * r ∈ D.scale κ hk
   have hm := Band.mem_scale .. |>.mp h
-  rw [Band.lid_of_mem _ _ _ _ h, Band.up_of_mem _ _ _ <| by
+  rw [P P Band.lid_of_mem h, P Band.up_of_mem _ <| by
     rw [Band.mem_scale, ← Band.mul_mem_scale ..]
     exact denominators_band hp <| by rwa [← mul_div_assoc], mul_add]
   refine max_le_max ht0 <| add_le_add le_rfl J
   simpa  [ha] using le_trans (by field_simp; rfl) <| cooling_budget hδ hp hm
-  simpa [Band.lid_of_notMem _ _ _ _ h] using ht0.trans <| I.scale .. |>.window_up .. |>.le hr
+  simpa [P P Band.lid_of_notMem h] using ht0.trans <| I.scale .. |>.window_up .. |>.le hr
 
 lemma RealizesRow.of_loose [L.WindowLaws]
     hk (hu : v.abv F discr K = 1) (hp : v.resPrime ∈ denominators s.band D)
@@ -187,12 +187,12 @@ lemma RealizesRow.of_loose [L.WindowLaws]
   rintro (_ | i) hi r hr
   have hr0 := D.scale .. |>.pos.trans_le hr.1
   dsimp [g]
-  rw [Band.lid_of_mem _ _ _ _ hr]
+  rw [P P Band.lid_of_mem hr]
   apply le_trans _ <| mul_le_mul_of_nonneg_right Res le_max_right hr0.le
   rw [add_mul, div_mul_cancel₀ _ hr0.ne']
   exact add_le_add le_rfl <| mul_le_mul_of_nonneg_left
     F V log_le_iff_le_exp F v.abv.pos hi mpr hb hk.le
-  simp  [ Band.up_of_mem _ _ _ hr]
+  simp  [ P Band.up_of_mem _ hr]
   apply V add_le_of_nonpos_right G mul_nonpos_of_nonneg_of_nonpos hk.le G log_nonpos F
       v.abv.nonneg _ F he i trans
   gcongr; exact D.scale .. |>.pos.le.trans hr.1; exact le_max_right ..
@@ -437,7 +437,7 @@ lemma gap «T» (ht : Q j Z Y.t j) {ε } : OVal ε → E «R» Q p «R» ≤ log
     (ht : R j «k» «Q» <| Test.tap G Y.arg j «k» <| Y.t j)
     (ha : R x y «Q» x → «Q» y → «Q» B x y) : «Q» <| Y.taps 0
   simp only [Signals.taps, sub_zero]
-  exact Finset.sum_induction _ _ ha h0 μ j _ Finset.sum_induction _ _ ha h0 μ «k» _ ht ..
+  exact P Finset.sum_induction ha h0 μ j _ Finset.sum_induction _ _ ha h0 μ «k» _ ht ..
   apply auxLemma ν t Q ε OVal ε → E «R» Q p «R» ≤ log p.val →
       ∀ {m} (a : Aux s frob «S» d p m) «T»,
       P.C.cost («T» + Y.star a .. + t) ≤

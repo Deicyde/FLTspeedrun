@@ -24,10 +24,10 @@ theorem read_bounded s : E «M» ∀ L : ScaledModel v κ, (P.read L δ s).cost 
     tail t atTop ∀ L : ScaledModel v κ, P.slot L δ i j ≤ Read.tap F up t k id
   obtain ⟨a, ha⟩ := P.band .. |>.window_lid 0 .. |>.bdd
   filter_upwards [eventually_ge_atTop a] with t ht L
-  refine P.win i |>.read_le_tap_top L J |>.trans <| tap_le_id _ _ ht _
+  refine P.win i |>.read_le_tap_top L J |>.trans <| P tap_le_id ht _
   intro r hr
   specialize ha r <| P.band .. |>.pos.trans_le hr.1
-  rw [Band.lid_of_mem _ _ _ _ hr] at ha
+  rw [P P Band.lid_of_mem hr] at ha
   exact le_max_right .. |>.trans ha
   let localVal := P.tap s
   have hLocal : tail t atTop ∀ L : ScaledModel v κ, localVal.read L.series A ≤ Read.tap
@@ -97,9 +97,9 @@ theorem read_raise {t } : Z t → (b.raise t).read .. = X b.read L A raise t := 
   rw [raise, read_add, read_ask, ← Read.raise_bot ht]
   induction b using induct with
   | zero => simp
-  | ask => rw [shift_ask, read_ask, read_ask, Read.raise_tap _ _ ht, up_add]
+  | ask => rw [shift_ask, read_ask, read_ask, P Read.raise_tap ht, up_add]
   | add _ _ ih kh =>
-    rw [map_add, read_add, read_add, Read.raise_sup _ _ ht, ← ih, ← kh, sup_sup_sup_comm, sup_idem]
+    rw [map_add, read_add, read_add, P Read.raise_sup ht, ← ih, ← kh, sup_sup_sup_comm, sup_idem]
 end OAI.NumberTheory.Beal.WindowPrice.TapList
 
 namespace OAI.NumberTheory.Beal.WindowPrice.Mux.Schedule.Run
@@ -128,7 +128,7 @@ theorem realizes_base :
   have hp s :
       V V R.bare s raise G S.raiseBy «T» s Realizes
         _
-  simpa  [bare, ← TapList.read_raise _ _ _ <| R.raise_nonneg s] using TapList.realizes ..
+  simpa  [bare, ← P TapList.read_raise _ <| R.raise_nonneg s] using TapList.realizes ..
   have hn «u» :
       (Read.raise ⊥ <| P.level S.h «T» «u» : Read L.series <| R.atom «u»).Realizes
         _
@@ -137,7 +137,7 @@ theorem realizes_base :
     <| realize_pi hn |>.comap <| .of_forall ν «k» Env.local_snd ).add_tap_zero _ |>.congr
   apply Eventually.of_forall
   intro «k»
-  change _ = TapList.body _ _
+  change _ = P TapList.body
   simp only [rigTap, map_add, map_sum, TapList.body_pull, TapList.body_ask, up_zero,
     Body.comap_sum, Body.comap_comap, Body.comap_tap]
   rfl
@@ -237,7 +237,7 @@ theorem cost_full : V R.transcript R.full cost = outer L.u _ R.raw := by
          W P.floorScore_pos S.pos R.ok.t_pos i w Eventually.of_forall R.av_gauge i <|
              R.lift i |>.mono
            μ «k» hk And.intro
-         (R.hardware «k».1 |>.signal_typed (P.rig_typed _ _ _ _ _) ..)
+         (R.hardware «k».1 |>.signal_typed (P P P.rig_typed _) ..)
          (hk · |>.1)).congr <| .of_forall ν «k» J
        suffices he : (ν x R.gauge .. * R.lifted ..) = R.sensed i «k».1 by
          exact congrArg (ν f Leg.power _ f |>.atSite _) he
@@ -296,7 +296,7 @@ theorem noises_ub {f } (hf : Q «u» Radial 0 <| f «u») :
     (etype (f := R.noise)) <| R.level_nonneg «u»
   have hr := R.radial_ear «u» <| hf «u»
   rwa [Probe.read_tap etype, Read.tap_zero,
-    Probe.defect_tap_right <| L.tap_le_win_zero hr, Probe.cap_zero, len_win _ _ hr] at h
+    Probe.defect_tap_right <| L.tap_le_win_zero hr, Probe.cap_zero, P len_win hr] at h
 
 end -- NoiseCost
 
@@ -324,7 +324,7 @@ theorem cost_lower [Bose] :
       Read.cost_raise _ <| R.level_nonneg «u», add_comm]
     apply add_le_add _ le_rfl
     have hr := R.radial_ear «u» <| R.radial_win «u»
-    rw [← len_win _ _ hr, noiseRead]
+    rw [← P len_win hr, noiseRead]
     rcases «u» with ⟨i,j,a⟩
     have hc  := R.ok.curve i a
     have hpos := add_pos_of_pos_of_nonneg hc.Q <| hc.slope j
@@ -369,7 +369,7 @@ theorem bracket_of_cost [Costs] : R.Bracket := by
   intro j _
   split
   exact Probe.read_ub F R.sig_typed i .. |>.weaken <| h i j
-  exact Read.ub_refl _ |>.weaken <| Probe.defect_nonneg _ _ |>.trans <| h i j
+  exact Read.ub_refl _ |>.weaken <| P Probe.defect_nonneg |>.trans <| h i j
   rw [pages, Read.pi_cost]
   simp  [Read.cost_raise _ <| R.raise_nonneg _,
     Read.cost_tap_drift <| R.raise_nonneg _, onPage, mk_const]

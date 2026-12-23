@@ -161,7 +161,7 @@ theorem thin_noncrossing {τ : Bdy «w» s → ℤ} {d N } : Noncrossing chord �
     intro i j hij
     rcases (Nat.findGreatest_spec (by omega) <| .inl rfl : «P» m) with e|e
     omega
-    use fun receipt x y z => hplan _ _ _ _ x y z e hij,fun receipt x y z => hplan _ _ _ _ x y z
+    use fun receipt x y z => P P hplan x y z e hij,fun receipt x y z => P P hplan x y z
         hij e
     refine ⟨m,ham,by
       have : m ≤ b-1 := Nat.findGreatest_le _
@@ -480,7 +480,7 @@ theorem Small.thin {«k» } : N*N*«k» ≤ «w» → OVal s → s ≤ N → 2*�
   classical
   have rect x y : q _ ∧ q _ ↔ q x ∧ q y :=
     ⟨fun mk a b => by simpa [Space.mix_mix] using And.intro (h _ _ a b) <| h _ _ b a,
-      fun mk a b => ⟨h _ _ a b, h _ _ b a⟩⟩
+      fun mk a b => ⟨P h a b, P h b a⟩⟩
   intro x x'
   let σ (p : P.Ω.el × P.Ω.el) := (P.Ω.mix «S» p.1 p.2, P.Ω.mix «S» p.2 p.1)
   unfold part
@@ -522,7 +522,7 @@ theorem Small.thin {«k» } : N*N*«k» ≤ «w» → OVal s → s ≤ N → 2*�
     split
     rename_i hcut
     by_cases hd : «k» ≤ P.web.d e
-    have hall := hall _ _ ⟨e,rfl,rfl,hd⟩
+    have hall := P hall ⟨e,rfl,rfl,hd⟩
     have he := e.le
     simp [Edge.cuts, band] at hcut
     grind [inc]

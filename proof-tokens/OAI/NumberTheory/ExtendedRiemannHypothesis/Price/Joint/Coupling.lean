@@ -97,7 +97,7 @@ theorem Splits.joint (s : Finset «M») (ht : t ∈ Set.Icc 0 1) {p q z } : (Q i
     induction n generalizing f with
     | zero =>
       have rest a : f W update z i a ≤ localVal'' * f W update p i a + t * f W update q i a
-      apply ih _ _ hf
+      apply P ih hf
       intro j
       by_cases h : j = i
       simp [Between, h, dself]

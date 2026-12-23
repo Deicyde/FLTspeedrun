@@ -72,7 +72,7 @@ theorem ord_prod [Nonempty «X»] [Nonempty Y] {c : Body L Y} : b.Sep → c.Sep 
     rw [Fam.total_apply, Fintype.sum_prod_type, tmul_apply, Fam.total_apply, Fam.total_apply,
       Finset.sum_mul_sum] : (b.out.comap Prod.fst |>.tmul _).total =
       tmul b.out.total c.out.total)]
-  exact L.price.real_tmul _ _ G total_ne_zero b.out_gen hb <| total_ne_zero c.out_gen hc
+  exact P L.price.real_tmul G total_ne_zero b.out_gen hb <| total_ne_zero c.out_gen hc
 
 theorem ord_pi {ι } [Fintype ι] {«X» : ι → Type}
     [Q i Finite <| «X» i] [Q i Nonempty <| «X» i] {b : Q i Body L _} (hb : Q i b i |>.Sep) :

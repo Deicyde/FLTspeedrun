@@ -52,7 +52,7 @@ theorem loss_prod (b : Box H a) (r q : Test i) s :
   simp  [loss, Test.prod]
   rw [show a.emb ∘ tmul r.T q.T = tmul (a.emb ∘ r.T) (a.emb ∘ q.T)
       from funext k map_mul ..,
-    H.real_tmul _ _ r.ne q.ne, b.lab s |>.price.real_tmul _ _ F ne r <| ne q]
+    P H.real_tmul r.ne q.ne, b.lab s |>.price.real_tmul _ _ F ne r <| ne q]
   ring
 end
 

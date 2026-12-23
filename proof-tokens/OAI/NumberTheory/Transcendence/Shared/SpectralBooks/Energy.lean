@@ -49,7 +49,7 @@ def stride «k» (b : Bool) : (Σ _ : Fin «k», ℕ) ↪ ℕ where
     have hm := congrArg (· % «k») he
     have hd := congrArg (· / «k») he
     simp  [ Nat.mod_eq_of_lt _] at hm
-    simp  [Nat.add_mul_div_left _ _ <| Fin.pos j] at hd
+    simp  [P Nat.add_mul_div_left <| Fin.pos j] at hd
     have hj  := by cases b <;> simpa using Fin.ext hm
     grind
 

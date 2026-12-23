@@ -163,7 +163,7 @@ lemma cell_dist v n (x : ι → ℕ) :
   change x i / b * b + _ = _
   grind [ Nat.div_add_mod]
   rw [(by
-    simp [pos, y, mul_div_mul_right _ _ <| show T b ℝ ≠ 0 by positivity] : pos .. = pos v M n b y)]
+    simp [pos, y, P mul_div_mul_right <| show T b ℝ ≠ 0 by positivity] : pos .. = pos v M n b y)]
   have := dist_pos_add v y (mem_box.mpr k Nat.mod_lt _ hb |>.le : z ∈ box ..) <| n*b
   rw [e, Nat.cast_mul, div_mul_eq_div_div_swap, div_self <| by positivity, one_div] at this
   assumption

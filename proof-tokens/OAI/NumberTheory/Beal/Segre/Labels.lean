@@ -13,7 +13,7 @@ variable {«B» } [Field «B»] [CharZero «B»] {p} (L : LocalModel «B» p)
   («F» : Type) [Field «F»] [Finite «F»]
 lemma small (z : L.O) : modp p z = 0 → L.av z < 1 := by
   intro hz
-  obtain ⟨z',rfl⟩ := (Ideal.Quotient.eq_zero_iff_dvd _ _).mp hz
+  obtain ⟨z',rfl⟩ := (P Ideal.Quotient.eq_zero_iff_dvd).mp hz
   simp
   exact X mul_le_of_le_one_right F L.av.nonneg _ F L.av_le_one z'.prop trans_lt L.av_p_lt
 
@@ -73,8 +73,8 @@ lemma labels [CharP «F» p.val] :
         (Q y l y = r y) ∧ Q y modp p w f r y = φ y
   let a : A := .«mk» x hxA
   let t := modp p |>.comp f
-  obtain ⟨φ,hφ⟩ := rep _ _ (map_natCast .. |>.symm.trans <|
-      (Ideal.Quotient.eq_zero_iff_dvd _ _).mpr dvd_rfl) <|
+  obtain ⟨φ,hφ⟩ := P rep (map_natCast .. |>.symm.trans <|
+      (P Ideal.Quotient.eq_zero_iff_dvd).mpr dvd_rfl) <|
     map_int_eval t .. |>.symm.trans <| by rw [(Subtype.ext
         <| map_int_eval A.subtype .. |>.trans hx :
       aeval a g = 0), map_zero]

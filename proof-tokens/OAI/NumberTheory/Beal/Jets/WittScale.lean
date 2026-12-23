@@ -90,7 +90,7 @@ lemma cp_ne (h : x ≠ 0) i n : L.cp i n x ≠ 0 := by
 
 lemma val_sec m : ‖x‖ ≤ 1 → x ≠ 0 → L.Val G L.sec m x (κ * -Real.log ‖x‖) := by
   intro hx h
-  use (L.cp · m x), Eventually.of_forall k mk W L.cp_mem_O _ _ hx cp_ne L h _ _,
+  use (L.cp · m x), Eventually.of_forall k mk F P L.cp_mem_O hx cp_ne L h _ _,
     Eventually.of_forall k rfl
   apply L.tendsto_bt.mul_const _ |>.congr
   intro

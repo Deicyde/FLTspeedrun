@@ -254,7 +254,7 @@ theorem hinge_int a :
 
 theorem hinge_id a x : OVal s / b → max C a cap s cap b x 0 = s/b * max C cap a cap s b x 0 := by
   intro ht
-  rw [mul_max_of_nonneg _ _ ht.le, mul_zero, mul_sub, mul_div_cancel₀ _ ht.ne',
+  rw [P mul_max_of_nonneg ht.le, mul_zero, mul_sub, mul_div_cancel₀ _ ht.ne',
     div_div_eq_mul_div, mul_div_right_comm]
 
 include h in

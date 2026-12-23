@@ -21,7 +21,7 @@ def logScale («w» : ℝ) : Letter m → ℝ := Sum.elim (k 0) k «w»
 /-- Certificate for GS lengths of the rows after column scaling. -/
 structure Vol (a : Act K m) «w» where
   len : (K →+* ℂ) → Letter m → ℝ
-  lo : (K →+* ℂ) → Matrix _ _ ℂ
+  lo : (K →+* ℂ) → P Matrix ℂ
   rank : Letter m → ℕ
   diag : R σ i lo σ i i = 1
   tri : ∀ σ i j, lo σ i j ≠ 0 → i = j ∨ rank j < rank i ∧ a.h i ≤ a.h j

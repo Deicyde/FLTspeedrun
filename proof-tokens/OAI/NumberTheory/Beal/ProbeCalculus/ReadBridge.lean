@@ -210,7 +210,7 @@ theorem pack_ask («R» : Q i Probe _ I _) (f : R i j «X» .. →+ Y i j) :
     pack «u» (ν i «P» i |>.ask F «R» i <| f i) =
       X pack «u» «P» ask G pack «u» «R» ν z f .. := by
   show pack «u» (ν i «mk» ..) = («mk» ..).ask Res «mk» _
-  rw [← mk_pack, ← mk_ask _ _ _ le_rfl]
+  rw [← mk_pack, ← P mk_ask _ le_rfl]
 
 theorem pack_pull a (f : R i j Y i j →+ «X» ..) :
     pack «u» (ν i «P» i |>.pull a <| f i) = X pack «u» «P» pull a ν z f .. := by
@@ -228,11 +228,11 @@ theorem pack_focus a: I ≤ «J» → pack «u» ν i «P» i |>.focus «J» a
     = X pack «u» «P» focus «J» a:= by
   intro h
   apply eq_focus h
-  rw [← pack_res _ _ h]
-  simp  [res_focus _ _ h]
+  rw [← P pack_res h]
+  simp  [P res_focus h]
   intro K «k» ha
-  rw [← pack_res _ _ «k»]
-  simp  [res_focus_apart _ _ h «k» ha, pack_tap]
+  rw [← P pack_res «k»]
+  simp  [P res_focus_apart h «k» ha, pack_tap]
 
 variable {«u» «P» «Q»}
 theorem pack_mono (h : tail i «u» «P» i ≤ «Q» i) : pack «u» «P» ≤ pack «u» «Q» := by

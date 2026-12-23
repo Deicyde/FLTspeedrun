@@ -66,7 +66,7 @@ lemma grow_mask (hs : J'.Bisect «J» «T») (hi : J' ≤ I) {t } : Z t → (R.l
   have hr := hs.right_le.trans hi
   let localVal := m J'
   have hon {U } hu  : localVal.res U = Probe.tap F up t
-  rw [← Probe.res_res _ hi hu, Probe.res_mask _ _ hi, Probe.res_tap _ hu]
+  rw [← Probe.res_res _ hi hu, P Probe.res_mask hi, Probe.res_tap _ hu]
   have hle : m «J» ≤ localVal :=
     (Probe.focus_le_iff hl <| Probe.tap_le_mask hi k k by simp [ht]).mpr
       V hon hs.left_le ge
@@ -79,7 +79,7 @@ lemma grow_mask (hs : J'.Bisect «J» «T») (hi : J' ≤ I) {t } : Z t → (R.l
     add_comm .., ← map_sub]
   ring
   rw [← cost]
-  apply fresh «R» hf hr hle <| Probe.res_mask_apart _ _ hl hr hs.apart
+  apply fresh «R» hf hr hle <| P Probe.res_mask_apart hl hr hs.apart
   rw [cost, hon hs.right_le, Probe.defect_of_ge <| Probe.tap_mono <| by simp [ht]]
   simp [Probe.len_tap, mk_const]
 end
@@ -153,14 +153,14 @@ lemma ok_grow h [NeZero a.m]
   rw [← Asymptotic.const_inj , map_add, L.const_testPrice, L.const_testPrice]
   simp  [Test.read_add, Test.read_tap, Test.read_pull]
   rcases le_total h 0 with hh|hh
-  rw [Tap.read_bot _ _ hh, Tap.read_bot _ _ hh]
+  rw [P Tap.read_bot hh, P Tap.read_bot hh]
   simpa [hh] using Read.cost_left ..
   rw [max_eq_left hh]
   simp  [Tap.read, grow]
   rw [Read.tapMod_ne_zero, Read.tapMod_ne_zero]
   simp  [modO_surjective _ |>.choose_spec]
   exact grow_mask _ F a.typed.post _ s hi hh
-  apply F.ok_limit _ _ (k ih) <| T.mass * max h 0 * Real.log F Nat.card G ModO K a.m
+  apply P F.ok_limit (k ih) <| T.mass * max h 0 * Real.log F Nat.card G ModO K a.m
   simp [ all_pull]
   simp [ all_pull]
   simp [ all_pull]
@@ -171,13 +171,13 @@ lemma ok_grow h [NeZero a.m]
   simp  [map_add, Test.discount_run, Cmd.discount, Test.scale_run, discount_pull, ← Test.pull_scale]
   rw [auxLemma hb]
   have e : g * max h 0 = max M g h 0
-  rw [mul_max_of_nonneg _ _ hg.le, mul_zero]
+  rw [P mul_max_of_nonneg hg.le, mul_zero]
   grind
 
 lemma ok_exact h (ha : a.m = 0)
     (ih : Q n F.OK <| t + Test.tap {a with m := u n} h) :
     F.OK <| t + Test.tap a h := by
-  apply F.ok_limit _ _ ih 0
+  apply P F.ok_limit ih 0
   simp
   simp
   simp

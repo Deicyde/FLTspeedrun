@@ -51,14 +51,14 @@ theorem le_depth r : profile D κ «E» p r ≤ depth D p := by
 variable (a : Angle)
 theorem le_old r : profile D κ «E» p r ≤ V a.leaf «E» up 0 G depth D p r := by
   by_cases h : r ∈ a.leaf «E»
-  simpa [Band.up_of_mem _ _ _ h] using le_max_of_le_right <| le_depth D hk ..
-  rw [Band.up_of_notMem _ _ _ h, profile, ite_eq_right ν he h <| a.mem_leaf_of_double he.1]
+  simpa [P Band.up_of_mem _ h] using le_max_of_le_right <| le_depth D hk ..
+  rw [P Band.up_of_notMem _ h, profile, ite_eq_right ν he h <| a.mem_leaf_of_double he.1]
 
 theorem le_new r :
     profile D κ «E» p M p.val r ≤ V a.leaf G D.scale κ hk up 0 G depth D p r := by
   by_cases h : r ∈ a.leaf G D.scale κ hk
-  simpa [Band.up_of_mem _ _ _ h] using le_max_of_le_right <| le_depth D hk ..
-  rw [Band.up_of_notMem _ _ _ h, profile, ite_eq_right]
+  simpa [P Band.up_of_mem _ h] using le_max_of_le_right <| le_depth D hk ..
+  rw [P Band.up_of_notMem _ h, profile, ite_eq_right]
   intro
   have := prime_pos p
   apply h ∘ a.mem_leaf_of_double
@@ -72,7 +72,7 @@ theorem low {r } : OVal r → r * profile D κ «E» p r ≤ κ * log p.val := b
 
 theorem window : Window 0 <| profile D κ «E» p := by
   have he : IsBand {r  | 2*r ∈ «E»} := E.isBand.dilate zero_lt_two
-  apply he.window _ _ (μ r _ profile_nonneg D hk ..) _ μ r _ le_depth D hk ..
+  apply P he.window (μ r _ profile_nonneg D hk ..) _ μ r _ le_depth D hk ..
   exact Measurable.ite w he.measurable.inter D.measurableSet.preimage (by fun_prop)
     F measurable_const.div measurable_id' measurable_const
   intro _ _ h

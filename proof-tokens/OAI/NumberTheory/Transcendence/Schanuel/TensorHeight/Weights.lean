@@ -45,7 +45,7 @@ def Cashable a δ
 lemma batch («P» : WeightedPrices K «S» I) b a δ :
     Batch <| Cashable «P» b a δ where
   mono h hs le := by
-    apply h.mono _ _ names _ _ hx Submonoid.closure_mono G Set.inter_subset_inter_left _ hs hx
+    apply P h.mono names _ _ hx Submonoid.closure_mono G Set.inter_subset_inter_left _ hs hx
     gcongr
     gcongr
   one := by
@@ -142,7 +142,7 @@ theorem redeem (r : Raw ..) {c ε } : OVal c → OVal ε → a + ε/2 + c + 2 * 
   intro t
   apply Tests.ticket
   rw [show ε*n = ε/2*n + ε/2*n by ring]
-  apply t _ _ _ rfl |>.trans
+  apply P t _ rfl |>.trans
   intro «w» hw
   refine (stock n _ hw _ «w» rfl |>.exit (by linarith  )
     G mul_nonneg hc.le F Nat.cast_nonneg n J

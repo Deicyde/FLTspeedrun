@@ -50,7 +50,7 @@ theorem fits_iff v (z : Fin 2 → K) :
 theorem Fits.smul {v } {z : Fin 2 → K} {«F» : Flag}
     (h : F.Fits v z) {a : K} (ha : a ≠ 0) : F.Fits v <| a • z := by
   rw [Fits, pivot_smul, (by
-    rw [slope, pivot_smul, cross_smul, mul_div_mul_left _ _ ha, slope] : F.slope _
+    rw [slope, pivot_smul, cross_smul, P mul_div_mul_left ha, slope] : F.slope _
         = F.slope z)]
   use mul_ne_zero ha h.1
   exact h.2
@@ -69,7 +69,7 @@ theorem delta_smul v {z } (hz : z ≠ 0) {a : K} : a ≠ 0 → delta v (a • z)
   rcases show i = 0 ∨ i = 1 by omega with rfl | rfl
   exact v.abv.pos hi |>.trans_le <| le_max_left ..
   exact v.abv.pos hi |>.trans_le <| le_max_right ..
-  rw [← mul_max_of_nonneg _ _ <| v.abv.nonneg _, log_mul V v.abv.pos ha ne' hLocal.ne']
+  rw [← P mul_max_of_nonneg <| v.abv.nonneg _, log_mul V v.abv.pos ha ne' hLocal.ne']
   ring
 
 theorem finite_delta (z : Fin 2 → K) : HasFiniteSupport (delta · z) :=

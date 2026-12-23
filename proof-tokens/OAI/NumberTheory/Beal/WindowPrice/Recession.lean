@@ -245,7 +245,7 @@ include hb
 def mix hs  (h : Test.Mix C 1 s s x y z) :=
   hb.cost_interp hs ν L (by
     induction h with
-    | zero => exact Read.interp_refl _ _
+    | zero => exact P Read.interp_refl
     | run h => simpa  using Cmd.interp_read L _ hs h
     | add _ _ hx hy => simpa using hx.sup hy : Read.Interp s F x.read L F y.read L <| z.read L)
 theorem continuous_cost {t : ℝ → Test K A} (ht : ∀ x y s, s ∈ Set.Icc 0 1 →
@@ -267,7 +267,7 @@ theorem Test.read_scale_zero_of [L.WindowLaws] : (x.All ν «w» w.slope v κ = 
   induction x using Test.induct2 <;> simp_all
 
 theorem Test.Pure.read_scale_zero [L.WindowLaws] (hx : x.Pure) : Test.read L F x.scale 0 = ⊥ :=
-  Test.read_scale_zero_of L fun _ _ _ h => Win.slope_one (hx _ _ _ h).1
+  Test.read_scale_zero_of L fun _ _ _ h => Win.slope_one (P hx _ h).1
 theorem Test.read_scale_zero (L : ScaledModel v 0) [L.WindowLaws] (x : Test K A) :
     Test.read L F x.scale 0 = ⊥ := Test.read_scale_zero_of L fun _ _ _ _ => Win.slope_zero _
 

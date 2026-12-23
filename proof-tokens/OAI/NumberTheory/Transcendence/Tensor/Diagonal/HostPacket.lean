@@ -190,7 +190,7 @@ theorem sum_letters h «u» (d : Addr s) :
   symm
   apply Fintype.sum_of_injective _ V allot s injective
   intro «k» hk
-  simp [letters, Function.extend_apply' _ _ «k» hk, charge, zeroAmt]
+  simp [letters, P Function.extend_apply' «k» hk, charge, zeroAmt]
   intro
   rw [letters, allot s |>.injective.extend_apply]
   rw [Fintype.sum_option, Fintype.sum_prod_type]
@@ -247,7 +247,7 @@ theorem easy_letters: s.headerCodec.Easy «w» «S» «k» h → V planCodec s E
   intro i
   by_cases hi : i ∈ Set.range F allot s
   swap
-  simp only [letters, Function.extend_apply' _ _ i hi]
+  simp only [letters, P Function.extend_apply' i hi]
   exact .const _
   obtain ⟨j, rfl⟩ := hi
   simp only [letters, allot s |>.injective.extend_apply]

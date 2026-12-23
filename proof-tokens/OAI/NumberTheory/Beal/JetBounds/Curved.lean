@@ -91,7 +91,7 @@ theorem star_zero_of (h : tail i «u» C.rep a i = 0) : C.star a «P» = ⊥ := 
   C.star_zero_of «P» <| by simpa using C.add 0 0
 end
 theorem star_add a b («P» : BProbe L I «X») : C.star B a b «P» ≤ C.star a «P» ⊔ C.star b «P» := by
-  refine pull_congr _ J |>.trans_le <| pull_add_le _ _ _
+  refine pull_congr _ J |>.trans_le <| P pull_add_le _
   filter_upwards [C.add a b] with i h x
   simp [act_apply, h, add_mul]
 
@@ -102,11 +102,11 @@ theorem star_sum s (f : κ → «R») («P» : BProbe L I «X») :
   | empty => simp
   | insert _ _ hi ih =>
     rw [Finset.sum_insert hi, Finset.sup_insert]
-    exact C.star_add _ _ _ |>.trans <| sup_le_sup le_rfl ih
+    exact P C.star_add _ |>.trans <| sup_le_sup le_rfl ih
 
 theorem kill_sum s (f : κ → «R») (h : Local i s C.star F f i «P» = ⊥) :
     C.star (fee i  s f i) «P» = ⊥ :=
-  le_bot_iff.mp <| C.star_sum _ _ _ |>.trans <| Finset.sup_le μ i hi h i hi |>.le
+  le_bot_iff.mp <| P C.star_sum _ |>.trans <| Finset.sup_le μ i hi h i hi |>.le
 
 theorem star_congr : C.star C a b «P» = ⊥ → C.star a «P» = C.star b «P» := by
   intro h
@@ -118,8 +118,8 @@ theorem star_congr : C.star C a b «P» = ⊥ → C.star a «P» = C.star b «P�
 
 /-- Largest subprobe killed by a coefficient. -/
 def ker : «R» → BProbe L I «X» → BProbe L I «X» := μ a «P» ⟨P.raw.transfer F C.act a _,
-    Probe.le_transfer_iff _ _ _ le_rfl |>.mpr mk P.floor Probe.pull_tap .. |>.le,
-    bd_of_le <| Probe.transfer_le _ _ _⟩
+    P Probe.le_transfer_iff _ le_rfl |>.mpr mk P.floor Probe.pull_tap .. |>.le,
+    bd_of_le <| P Probe.transfer_le _⟩
 
 theorem has_ker {«W» : World L} {x } :
     W.Has X C.ker a «P» raw x ↔
@@ -128,7 +128,7 @@ theorem has_ker {«W» : World L} {x } :
 
 theorem le_ker : «P» ≤ C.ker a «Q» ↔ «P» ≤ «Q» ∧ C.star a «P» = ⊥ := by
   rw [← le_bot_iff]
-  exact Probe.le_transfer_iff _ _ _ le_rfl
+  exact P Probe.le_transfer_iff _ le_rfl
 
 section
 variable (a) («P» : BProbe L I «X»)
@@ -138,7 +138,7 @@ theorem ker_le : C.ker a «P» ≤ «P» := C.le_ker.mp le_rfl |>.1
 end
 
 def ker_interval (hl : C.ker a «Q» ≤ «P») hu  :=
-  le_antisymm F C.le_ker.mpr ⟨C.ker_le _ _ |>.trans hu, C.kill_ker ..⟩
+  le_antisymm F C.le_ker.mpr ⟨P C.ker_le |>.trans hu, C.kill_ker ..⟩
       <| C.le_ker.mpr mk hl C.kill_ker ..
 
 /-! ## Loss -/
@@ -152,7 +152,7 @@ theorem cap_ker : X C.ker a «P» «cap» = C.loss a «P» := by
   rw [loss, ← defect_bot <| C.star ..]
   apply scale_inj ..
   rw [map_sub, scale_cap, scale_cap, scale_defect]
-  exact Probe.len_transfer _ _ le_rfl
+  exact P Probe.len_transfer le_rfl
 
 theorem cap_add : X C.star a «P» «cap» + X C.ker a «P» «cap» = P.cap := by
   rw [cap_ker, loss, add_sub_cancel]
@@ -162,7 +162,7 @@ end
 theorem cap_ker_sup {A}: A = C.ker a «P» → «Q» ≤ «P» → (A ⊔ «Q»).«cap» = X C.star a «Q» «cap»
     + A.cap:= by
   intro he h
-  rw [he, ← C.cap_add a, C.ker_interval le_sup_left <| sup_le G C.ker_le _ _ h,
+  rw [he, ← C.cap_add a, C.ker_interval le_sup_left <| sup_le P C.ker_le h,
     C.star_sup, C.kill_ker, bot_sup_eq]
 
 @[simp] theorem loss_one («P» : BProbe L I «X») : C.loss 1 «P» = 0 := by simp [loss]
@@ -228,7 +228,7 @@ theorem loss_mul_eq_of_dvd : 2 ≤ n → a*b ∣ x → C.loss M a b «P» = C.lo
     intro hle
     rw [loss_mul_eq, ← cap_ker «C» b, C.ker_interval hle <| C.star_le h.stable _, cap_ker] :
         C.ker b «P» ≤ C.star a «P» → C.loss M a b «P» = C.loss a «P» + C.loss b «P»)
-  apply C.le_ker.mpr ⟨C.ker_le _ _, C.kill_dvd Res C.kill_ker <| dvd_of_mul_left_dvd hd⟩ |>.trans
+  apply C.le_ker.mpr ⟨P C.ker_le, C.kill_dvd Res C.kill_ker <| dvd_of_mul_left_dvd hd⟩ |>.trans
   rw [← pow_one x, h.ker_pow <| by omega]
   exact C.star_anti h.stable <| dvd_of_mul_right_dvd hd |>.trans <| dvd_pow_self x <| by omega
 
@@ -251,12 +251,12 @@ theorem ker_factor : 2 ≤ n → i ≤ n → b*a = x → C.ker (a^i) «P» = C.s
   rw [star_mul, ← h.ker_pow hi]
   symm
   refine eq_of_cap_le (C.le_ker.mpr
-    mk F X C.star_mono _ G C.ker_le _ _ trans G C.star_le h.stable _ J) J
+    mk F X C.star_mono _ P C.ker_le trans G C.star_le h.stable _ J) J
   rw [← star_mul, ← mul_pow, he, kill_ker]
   have loss := h.loss_mul_eq_of_dvd hn <| dvd_of_eq he
   rw [he] at loss
   rw [cap_ker, cap_star, cap_ker, le_sub_iff_add_le', h.loss_pow_eq hi, loss, mul_add]
-  exact add_le_add (X pull_loss_mono _ G C.ker_le _ _ trans <| C.loss_pow h.stable ..)
+  exact add_le_add (X pull_loss_mono _ P C.ker_le trans <| C.loss_pow h.stable ..)
     <| C.loss_pow h.stable ..
 end Full
 end Jets.Coeff
@@ -305,7 +305,7 @@ theorem cost_read_eq_of_le {«P» «Q»: BProbe L I «X»}: «P» ≤ «Q» → 
     V P.read g cost = scale «u» I P.cap :=
   by
   intro h he
-  apply cost_read_le _ _ |>.antisymm
+  apply P cost_read_le |>.antisymm
   simpa only [he, defect_of_ge h, map_sub, sub_le_sub_iff_left] using cost_read_sub g «Q» «P»
 end ProbeCalculus.BProbe
 

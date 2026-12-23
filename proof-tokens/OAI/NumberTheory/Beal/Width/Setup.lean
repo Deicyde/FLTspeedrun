@@ -32,7 +32,7 @@ abbrev red i : 𝓞 K →+* L.k i := Res.red _
 theorem dvd_iff x : T D F 𝓞 K ∣ x ↔ Q i x ∈ L.prime i ^ L.m i := by
   rw [← Ideal.mem_span_singleton, L.factor, Ideal.prod_eq_iInf_of_pairwise_isCoprime]
   simp
-  exact fun _ _ _ _ h => (HeightOneSpectrum.isCoprime_of_ne _ _ <| L.inj.ne h).pow
+  exact fun _ _ _ _ h => (P HeightOneSpectrum.isCoprime_of_ne <| L.inj.ne h).pow
 
 theorem prod_card : ∏ i, Fintype.card F L.k i ^ L.m i = D ^ finrank ℚ K := by
   have h := congrArg Ideal.absNorm L.factor

@@ -167,7 +167,7 @@ theorem val_le (sat : Segre.Saturated L) {H } : Z H → Asymptotic.const «u» (
     use hs
     intro r
     have hr := World.has_shift (a := -up c).mpr <| ho r
-    rw [Probe.shift_mask _ _ _ g.mid_le, up_add, add_comm <| up c, add_neg_cancel_right] at hr
+    rw [P Probe.shift_mask _ g.mid_le, up_add, add_comm <| up c, add_neg_cancel_right] at hr
     exact hr.change_focus g.mid_le <| hs.zero.map μ _ y Segre.coeff y r :
         (Segre.taps L g n «F» H).raise c ≤ pair L g n «F» (k c) k c + H) trans <| by
     simpa  [hi, plus, p, t, ← add_smul] using interp.cost ⟨by norm_num, by norm_num⟩ |>.trans <|
@@ -385,7 +385,7 @@ theorem core_iff :
   ring
   apply Iff.trans (b := W.HasTapMod P.angle.cut t 0 q) _ ⟨ν hq hq.of_mul <| pow_ne_zero _ <|
     D_ne («P» := «P»), ν hy hy.mul_left d⟩
-  change W.HasTapMod _ _ _ p ↔ _
+  change P W.HasTapMod _ p ↔ _
   constructor
   intro hp
   simpa using hp.sub hs
@@ -517,7 +517,7 @@ theorem step : Segre.Saturated L.series → V r.base.read L cost + Asymptotic.co
       (r.core + r.reserve |>.read L).cost := by
   intro sat
   have hLocal : Read.Interp cap 1 2 G r.path L 0 G r.path L M 2 r.H <| r.path L r.H
-  refine Read.interp_refl _ _ |>.sup <| .sup J J
+  refine P Read.interp_refl |>.sup <| .sup J J
   exact Read.interp_finset_sup k k Read.interp_finset_sup k k Read.interp_finset_sup k k
       Read.interp_tap _
       <| up_mid <| by unfold Setup.inp widen ig; ring
@@ -570,5 +570,5 @@ theorem step : Segre.Saturated L.series → V r.base.read L cost + Asymptotic.co
   refine Finset.sum_le_sum k k Finset.sum_le_sum μ i _ J
   rw [gain, two_mul, map_sub, map_add]
   have hp := Pure.val_le L.series P.angle F P.N i F P.L.k i sat r.nonneg
-  exact sub_le_sub G add_le_add hp hp (Pure.cost_digits _ _ _ _
+  exact sub_le_sub G add_le_add hp hp (P P Pure.cost_digits
      ν j cap_nonneg _ r.nonneg ..).le

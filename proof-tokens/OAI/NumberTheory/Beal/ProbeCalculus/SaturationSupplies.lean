@@ -70,8 +70,8 @@ theorem Known.of_factors (h : tail i «u» R «w» v x i «w» = x i v → y i �
     W.Known «k» y := by
   use hx.1.of_factors h, hx.2.mono μ _ hc J
   cases «k»
-  exact hc.and h |>.mono fun _ hi _ _ r => hi.2 _ _ <| hi.1 r
-  exact Ctx.At.of_factors hc <| h.mono fun _ hi _ _ => hi _ _
+  exact hc.and h |>.mono fun _ hi _ _ r => P hi.2 <| hi.1 r
+  exact Ctx.At.of_factors hc <| h.mono fun _ hi _ _ => P hi
 
 theorem Known.congr (h : tail i «u» x i = x' i) : W.Known «k» x' :=
   hx.of_factors <| h.mono μ i hi by rw [hi]; simp

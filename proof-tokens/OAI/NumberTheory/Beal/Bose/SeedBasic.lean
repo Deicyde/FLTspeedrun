@@ -91,7 +91,7 @@ theorem value_finOrder : IsOfFinOrder <| value A x :=
     (by simp) k k slot_finOrder ..
 
 theorem value_integral : IsIntegral ℤ <| value A x :=
-  Finset.prod_induction _ _ (k k IsIntegral.mul)
+  P Finset.prod_induction (k k IsIntegral.mul)
     isIntegral_one k k slot_integral ..
 
 @[simp] theorem norm_embedding_value (σ : A →+* ℂ) (x : Seed b) : ‖σ <| value A x‖ = 1 :=

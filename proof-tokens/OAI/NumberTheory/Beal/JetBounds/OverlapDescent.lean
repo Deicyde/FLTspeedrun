@@ -58,7 +58,7 @@ theorem row_mod {x y x' y' a } : C.star a «Q» = ⊥ → a ∣ x-x' → a ∣ y
   rw [C.kill_dvd h hx, C.kill_dvd h hy] at hb
   have h : Q.pull (C.row f g x y) ≤ Q.pull (C.row f g C x x' <| y-y') ⊔
       Q.pull (C.row f g x' y')
-  refine pull_congr _ J |>.trans_le <| pull_add_le _ _ _
+  refine pull_congr _ J |>.trans_le <| P pull_add_le _
   filter_upwards [C.add C x x' x', C.add C y y' y'] with i h «k» z
   simp at h «k»
   simp  [ row_apply, h, «k», add_mul]
@@ -72,7 +72,7 @@ section -- Blocks
 variable (I) {m g h}
 
 theorem ceil_block m j {t } (h : g.Ceil t) : T.block I m j g |>.Ceil t :=
-  T.ceil_F I g h |>.of_le <| T.block_le _ _ _ _
+  T.ceil_F I g h |>.of_le <| P P T.block_le
 end -- Blocks
 
 /-! ## Band requests -/
@@ -134,35 +134,35 @@ theorem savings: W T.Covers α «G» B A cap V s.flag v «w» 2 →
       gcongr
       exact h.2 hx _
       unfold shorter
-      refine T.C.row_le _ _ _ _ _ |>.trans <| sup_le J J
+      refine P P T.C.row_le _ |>.trans <| sup_le J J
       apply le_sup_of_le_right
       apply ha
-      refine (T.ceil_block I 0 2 R.alpha |>.of_le <| auxLemma _ _ _ mk c.teich μ _ i c.w
+      refine (T.ceil_block I 0 2 R.alpha |>.of_le <| P auxLemma _ mk c.teich μ _ i c.w
         i |>.ge).of_le <| T.C.star_mono _ J
-      exact sup_le W T.block_one_le_two _ _ _ <| T.block_mono I _ _ R.order
-      apply X pull_mono _ W T.C.star_add _ _ _ trans
+      exact sup_le F P T.block_one_le_two _ <| T.block_mono I _ _ R.order
+      apply X pull_mono _ F P T.C.star_add _ trans
       have hk := T.kill_block I F Nat.zero_le _ (by decide : 1 ≤ 2) R.h₁
       simp at hk
       rw [pull_sup, Coeff.star_mul, Coeff.star_sup _ <| P.xi 0, hk, bot_sup_eq, T.cancel_block]
       apply sup_le _ <| le_sup_of_le_left <| pull_mono _
-        <| auxLemma _ _ _ c.deriv |>.trans <| T.block_mono I _ _ R.deriv
+        <| P auxLemma _ c.deriv |>.trans <| T.block_mono I _ _ R.deriv
       rw [Coeff.star_sup, pull_sup]
       apply sup_le_sup
-      exact pull_mono _ <| auxLemma _ _ _ c.value |>.trans <| T.block_mono I _ _ R.beta₁
-      exact hb _ <| T.ceil_block I _ _ R.beta₂ |>.of_le <| auxLemma _ _ _ c.value :
+      exact pull_mono _ <| P auxLemma _ c.value |>.trans <| T.block_mono I _ _ R.beta₁
+      exact hb _ <| T.ceil_block I _ _ R.beta₂ |>.of_le <| P auxLemma _ c.value :
           X T.shorter c «R» pull W T.common α β c ≤ localVal) trans <|
           defect_pull_le .. |>.trans J
   rw [shorter, defect_of_ge, (by
     have hj : 1 ≤ b.n := le_trans (by decide) b.big
     have he := T.block_eq_ker I F Nat.zero_le _ hj R.h₁
     simp at he
-    rw [T.C.cap_ker_sup he <| T.block_le _ _ _ _ |>.trans <| T.F_mono I R.order, cancel_block,
+    rw [T.C.cap_ker_sup he <| P P T.block_le |>.trans <| T.F_mono I R.order, cancel_block,
       T.cap_block I F Nat.zero_le _ hj, T.cap_block I
           F Nat.zero_le _ hj, Nat.cast_one, one_mul, one_mul, add_comm, mul_add] :
           (T.block I 0 1 R.h₁ ⊔ T.block I 0 2 R.h₂).«cap» = Module.finrank ℚ K
               * B R.h₁.area R.h₂.area)]
   refine sup_le J J |>.trans h
-  exact T.block_one_le_two _ _ _ |>.trans <| T.block_mono I _ _ R.shorter
+  exact P T.block_one_le_two _ |>.trans <| T.block_mono I _ _ R.shorter
   exact T.block_mono I _ _ <| R.order.trans R.shorter
   have hj : 1 ≤ b.n := le_trans (by decide) b.big
   rw [defect, sup_right_idem]
@@ -279,10 +279,10 @@ theorem defect_marker : V s.flag v «w» /2 ≤ A → Z U → Priced s v «P» b
       simp  [f, g, lp, j,  Coeff.row_apply,
         auxLemma, h1, h2] : tail i «u» Q x lit «T» _ i x =
             B f g i x) |>.trans_le <|
-          pull_add_le _ _ _ |>.trans <| sup_le_sup J J
+          P pull_add_le _ |>.trans <| sup_le_sup J J
     apply covers «T» _ hu
     exact le_sup_of_le_left <| Finset.le_sup_of_le F Finset.mem_univ j le_rfl
-    exact T.ceil_jet _ _ _ (Strip.le_rect hu |>.mp le_rfl).2
+    exact P T.ceil_jet _ (Strip.le_rect hu |>.mp le_rfl).2
     exact Finset.le_sup_of_le F Finset.mem_univ τ le_rfl : Finset.univ.sup _
         ≤ taps A U ⊔
       T.requests G lit «T» Res alpha G lit «T» G beta s b I s s.band U) le_rfl |>.trans
@@ -339,7 +339,7 @@ theorem eventually_gain [IsGalois ℚ K] «P» : V s.flag v «w» /2 ≤ A →
   intro b ι «u» L «T» I g
   rw [← T.block_teich I _ _ _ hz hn,
     T.C.star_congr <| T.C.kill_dvd (T.kill_block I F Nat.zero_le _ le_rfl g) hd]
-  refine T.C.star_sum _ _ _ |>.trans <| Finset.sup_le μ σ _ J
+  refine P T.C.star_sum _ |>.trans <| Finset.sup_le μ σ _ J
   apply le_trans _ <| T.le_envelope c I g σ
   rw [Frame.jet, ← Coeff.star_mul]
   exact T.C.star_anti (T.stable_block I 0 2 g) <| dvd_mul_right ..

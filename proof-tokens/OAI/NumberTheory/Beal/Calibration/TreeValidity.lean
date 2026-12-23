@@ -36,7 +36,7 @@ theorem mgf_tail {f : A → ℝ} : l ≤ g.r 10000 → mgf g f ≤ exp M l F g.r
   apply le_of_mul_le_mul_left _ <| g.r_pos <| -5200
   have hpt x y : g.r (-5200) * max C C x F g.r 6000 y 0 ≤
       exp _ * exp M F g.r _ C x y
-  rw [← exp_add, mul_max_of_nonneg _ _ V g.r_pos _ le, mul_zero, sub_right_comm,
+  rw [← exp_add, P mul_max_of_nonneg V g.r_pos _ le, mul_zero, sub_right_comm,
     mul_sub, ← g.r_add, neg_add_eq_sub (a := g.r 800)]
   exact max_le G le_trans F le_add_of_nonneg_right zero_le_one F add_one_le_exp _ V exp_pos _ le
   rw [Finset.mul_expect]

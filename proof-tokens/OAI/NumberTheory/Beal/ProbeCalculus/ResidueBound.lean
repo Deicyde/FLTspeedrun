@@ -23,8 +23,8 @@ lemma Probe.mask_upgrade (h : «J» ≤ I) (hg : tail i «u» V A i Typed I <| g
   intro h₀ h₁
   have hu := read_ub hg W mask «J» 0 b <| Q.pull a f |>.focus I 0
   rw [← cap_pull_of_surjective f «Q» h₀ hf, «cap», «cap», sub_sub_sub_cancel_right]
-  rw [mask, defect_focus _ _ _ h, defect_of_ge <| pull_mono _ h₁ |>.trans <| sup_le_iff.mp (by rw [←
-    pull_raise _ _ hab, pull_tap]) |>.1] at hu
+  rw [mask, P defect_focus _ h, defect_of_ge <| pull_mono _ h₁ |>.trans <| sup_le_iff.mp (by rw [←
+    P pull_raise hab, pull_tap]) |>.1] at hu
   refine hu.mono le_rfl <| Read.le_iff.mpr μ «W» z J
   rw [World.sees_sup, World.sees_read hg, World.sees_read hg,
     World.sees_read <| by exact hg.mono μ i hi hi.post _]
@@ -32,8 +32,8 @@ lemma Probe.mask_upgrade (h : «J» ≤ I) (hg : tail i «u» V A i Typed I <| g
   use ha, by
     apply World.has_sup.mpr ⟨hx, World.has_pull (f :=
         f).mpr mk (World.has_tap.mpr mk hx.typed ha.zero.map _) hy⟩ |>.mono
-    rw [focus_le_iff h <| le_sup_of_le_right <| tap_le_pull _ _ _, res_sup _ _ h,
-        res_mask _ _ h, res_pull _ _ _ h, res_focus _ _ h]
+    rw [focus_le_iff h <| le_sup_of_le_right <| P tap_le_pull _, P res_sup h,
+        P res_mask h, P res_pull _ h, P res_focus h]
     intro «W» z hz
     obtain ⟨h₁, h₂⟩ := World.has_sup.mp hz
     exact World.has_pull.mpr mk h₁ World.has_pull.mp h₂ |>.2

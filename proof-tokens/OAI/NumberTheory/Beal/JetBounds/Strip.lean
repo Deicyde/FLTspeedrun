@@ -67,9 +67,9 @@ section
 variable (h : g.Flat D t)
 include h
 theorem Flat.onBand : g.On D :=
-  on_of_pos names r hr hd h.2 r hr |>.trans <| D.up_of_notMem _ _ hd
+  on_of_pos names r hr hd h.2 r hr |>.trans <| P D.up_of_notMem hd
 theorem Flat.of_mem (hr : r ∈ D) : g r = t := by
-  rw [h.2 r <| D.mem_pos hr, D.up_of_mem _ _ hr, max_eq_right h.1]
+  rw [h.2 r <| D.mem_pos hr, P D.up_of_mem hr, max_eq_right h.1]
 
 theorem Flat.ceil : g.Ceil t := by
   intro r hr
@@ -100,7 +100,7 @@ instance : Max <| Strip b where
   max f g :=
     ⟨_, f.win.sup g.win, by
       intro r hr
-      exact mul_max_of_nonneg _ _ hr.le ▸ max_le F f.low hr <| g.low hr,
+      exact P mul_max_of_nonneg hr.le ▸ max_le F f.low hr <| g.low hr,
     ν hr by rw [f.off hr, g.off hr, max_self]⟩
 
 instance : Min <| Strip b where
@@ -160,28 +160,28 @@ theorem le_rect (ht : Z t) : g ≤ rect b D t ↔ g.On D ∧ g.Ceil t := by
   have le r hr : g r ≤ D.up .. :=
     h r |>.trans <| by rw [rect, clip_apply hr]; exact min_le_left ..
   constructor
-  refine on_of_pos names r hr hd V X le r hr trans_eq W D.up_of_notMem _ _ hd antisymm <| g.nonneg r
+  refine on_of_pos names r hr hd V X le r hr trans_eq F P D.up_of_notMem hd antisymm <| g.nonneg r
   intro r hr
   apply le r hr |>.trans
   by_cases hd : r ∈ D
-  rw [D.up_of_mem _ _ hd, max_eq_right ht]
-  rwa [D.up_of_notMem _ _ hd]
+  rw [P D.up_of_mem hd, max_eq_right ht]
+  rwa [P D.up_of_notMem hd]
   rintro ⟨ho, hc⟩
   apply le_of_pos
   intro r hr
   rw [rect, clip_apply hr]
   apply le_min _ <| le_div_iff₀' hr |>.mpr <| g.low hr
   by_cases hd : r ∈ D
-  simpa  [D.up_of_mem _ _ hd, max_eq_right ht] using hc r hr
-  rw [D.up_of_notMem _ _ hd, ho hd]
+  simpa  [P D.up_of_mem hd, max_eq_right ht] using hc r hr
+  rw [P D.up_of_notMem hd, ho hd]
 
 theorem rect_flat : Z t → D.hi * t ≤ b.energy → (rect b D t).Flat D t := by
   intro ht he
   use ht, μ r hr clip_of_low hr J
   by_cases hd : r ∈ D
-  rw [D.up_of_mem _ _ hd, max_eq_right ht]
+  rw [P D.up_of_mem hd, max_eq_right ht]
   exact mul_le_mul_of_nonneg_right hd.2.le ht |>.trans he
-  simpa [D.up_of_notMem _ _ hd] using b.pos.le
+  simpa [P D.up_of_notMem hd] using b.pos.le
 
 section
 variable (g )
@@ -278,14 +278,14 @@ theorem induction_simple {motive : Strip b → Prop} (base : Q g g.Simple → mo
     let A := period p _ D.pos
     let «B» : Band := .«mk» A.hi D.hi A.hi_pos h
     rw [(by
-      apply le_antisymm _ <| sup_le G auxLemma _ _ <| auxLemma _ _
+      apply le_antisymm _ <| sup_le P auxLemma <| P auxLemma
       intro r
       by_cases hd : r ∈ D
       rcases lt_or_ge r A.hi with hl | hr
       exact le_max_of_le_left (g.cut_of_mem (D := A) mk hd.1 hl).ge
       exact le_max_of_le_right (g.cut_of_mem (D := «B») mk hr hd.2).ge
       exact hg hd |>.trans_le <| nonneg .. : g = g.cut A ⊔ g.cut «B»)]
-    apply step _ _ _ (base _ receipt A rfl cut_on ..) <| ih _ _ Res cut_on ..
+    apply P step _ (base _ receipt A rfl cut_on ..) <| P ih Res cut_on ..
     exact g.cut_on A |>.disjoint F g.cut_on «B» <|
       Set.disjoint_left.mpr names _ ha hb ha.2.not_ge hb.1
     rwa [pow_succ, mul_assoc] at hn

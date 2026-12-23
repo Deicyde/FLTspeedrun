@@ -66,18 +66,18 @@ theorem row_sweep («u» r d l : Fin _ → Plane) : (Q j «u» j + r j + d j + l
   constructor
   simpa [h, ← add_assoc]
   change area ([«u»,r,d] ++ [l]) + _ = _
-  rw [area_append_closed _ _ <| by simpa [← add_assoc]]
+  rw [P area_append_closed <| by simpa [← add_assoc]]
   simp [area_cons, area_append, h, add_comm, add_left_comm]
   intro closed adjacent right
   induction m with
-  | zero => simpa  using auxLemma _ _ _ _ F closed 0 [] right.symm
+  | zero => simpa  using P P auxLemma F closed 0 [] right.symm
   | succ m ih =>
-    obtain ⟨hs,ha⟩ := ih _ _ _ _
+    obtain ⟨hs,ha⟩ := P P ih
       (ν j closed _) (adjacent ·.succ) right
     rw [adjacent, ← sub_eq_add_neg, sub_eq_zero] at hs
     rw [List.ofFn_succ, List.ofFn_succ (f:=d), List.reverse_cons, ← List.append_assoc,
       Fin.sum_univ_succ, ha]
-    exact auxLemma _ _ _ _ F closed 0 _ hs
+    exact P P auxLemma F closed 0 _ hs
 
 theorem area_prefix {t } f (hb : b ≤ t) (h : Q j b ≤ j.val → f j = 0) :
     area F List.ofFn f = area (List.ofFn (f <| Fin.castLE hb ·)) := by
@@ -99,30 +99,30 @@ theorem disk hb : grid n m |>.Disk <| List.ofFn fun «k» : Fin b => (start hb �
     ν j by simpa [Fin.sum_univ_four] using hu.sum (i,j)
     (by
       intro j
-      simpa using hu.neg ((i,j.castSucc),1) <| off _ _ <| by decide) <| hu.zero
-      ((i,Fin.last m),1) (off _ _ <| by decide) <| by simp
-  rw [hu.zero _ (off _ _ <| by decide) <| by simp, add_zero, List.sum_append] at hs
-  rw [area_append_closed _ _ hs, area_reverse] at ha
+      simpa using hu.neg ((i,j.castSucc),1) <| P off <| by decide) <| hu.zero
+      ((i,Fin.last m),1) (P off <| by decide) <| by simp
+  rw [hu.zero _ (P off <| by decide) <| by simp, add_zero, List.sum_append] at hs
+  rw [P area_append_closed hs, area_reverse] at ha
   rwa [sub_eq_add_neg]
   have hstep (i : Fin n) : A i.succ 0 = A i.castSucc 2
   unfold A
   rw [← area_map_neg <| List.ofFn ν j «u» ((i.castSucc,j),2), List.map_ofFn]
   exact congrArg (area ∘ List.ofFn) <| funext ν j by
-    simpa using hu.neg ((i.castSucc,j),2) <| off _ _ <| by decide
+    simpa using hu.neg ((i.castSucc,j),2) <| P off <| by decide
   rw [totalArea_eq, Fintype.sum_prod_type]
   simp_rw [hrow]
   rw [Finset.sum_sub_distrib, Fin.sum_univ_succ,
     Fin.sum_univ_castSucc _, (by
     unfold A
     rw [area_prefix _ F Nat.zero_le _ μ j _ by
-      apply hu.zero _ <| off _ _ <| by decide
+      apply hu.zero _ <| P off <| by decide
       simp]
     simp : A _ 2 = 0)]
   simp_rw [hstep]
   simp
   apply area_prefix ..
   intro j hj
-  apply hu.zero _ _ <| by simp
+  apply P hu.zero <| by simp
   intro he
   obtain ⟨«k»,he⟩ := List.mem_ofFn.mp he
   have hj' : Fin.castLE hb «k» = j := congrArg (·.1.2) he
@@ -227,7 +227,7 @@ theorem value x : V slab L value x = ∑ᶠ a, if lab a = x then wt a else 0 := 
   change @ite ℤ (Q v Q «k» terminal b v = some «k» → L.bit _ = x «k»)
     F Classical.propDecidable _
     (∏ᶠ v , if v = (0,0) then L.score _ else 1) 0 = _
-  rw [finprod_eq_single _ _ μ _ hv ite_eq_right hv]
+  rw [P finprod_eq_single μ _ hv ite_eq_right hv]
   simp_rw [terminal_iff L.le]
   apply if_congr _ Res L.score_col rfl
   use ν h funext ν «k» L.bit_col .. |>.symm.trans <| h _ «k» rfl

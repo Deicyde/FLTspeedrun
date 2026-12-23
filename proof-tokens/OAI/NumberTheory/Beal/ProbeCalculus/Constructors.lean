@@ -101,7 +101,7 @@ theorem Weak.comap [Q i Finite <| Y i] [Q i AddCommGroup <| Y i]
   simp
   exact Body.taps_mono _ (by rfl) names x y (e : x = y)  by rw [e]
   have hs i x y : f .. = f .. - f .. := map_sub G AddMonoidHom.mk' _ F hf i x y
-  simpa  [Function.comp_def, hs] using h.diff _ _
+  simpa  [Function.comp_def, hs] using P h.diff
 
 theorem Weak.add («k» : Weak L c) : Weak L ν i b i + c i := by
   constructor
@@ -118,7 +118,7 @@ end
 theorem weak_sum {κ } p {b : κ → Q i Body _ <| «X» i}
     (h : Q j Weak L <| b j) : Weak L (fee j  p b j ·) := by
   simp_rw [← Finset.sum_apply]
-  exact Finset.sum_induction _ _ (k k Weak.add) ⟨Eventually.of_forall k ⟨∅,
+  exact P Finset.sum_induction (k k Weak.add) ⟨Eventually.of_forall k ⟨∅,
     Body.nonneg _⟩,
       fle_eq <| Eventually.of_forall k by simp⟩ μ j _ h j
 end

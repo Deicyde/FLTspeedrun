@@ -194,7 +194,7 @@ lemma achieve m : ∃ x ∈ m, E hx v m = v G single x hx := by
     by_cases z : x = 0
     subst x; exact receipt _ F mem y' Obj.Res.zero _
     exact receipt _ (mem mk G .«mk» _ hx z) Obj.Res.refl _
-  rw [Finset.apply_sup'_eq_sup'_comp _ _ hv.sup] at «k»
+  rw [P Finset.apply_sup'_eq_sup'_comp hv.sup] at «k»
   obtain ⟨x,_,e⟩ := Finset.exists_mem_eq_sup' Finset.univ_nonempty <| v ∘ f
   exact ⟨_, x.1.2, x.2, le_antisymm F k.trans e.le <| single_le hv _ x.1.2⟩
 end Menu

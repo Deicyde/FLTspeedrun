@@ -105,7 +105,7 @@ omit [NumberField K]
     (zero : p 0) (run : R c h p <| run c h) (add : R a b p a → p b → p B a b) : p t := by
   induction t using Multiset.induction_on with
   | empty => assumption
-  | cons ch t ih => exact add _ _ Res run ih
+  | cons ch t ih => exact P add Res run ih
 
 @[elab_as_elim] theorem induct2 {p : Test .. → Prop} (t : Test K A)
     (zero : p 0) (tap : R x h p <| tap x h) (win : ∀ x D h, p <| win x D h)
@@ -142,7 +142,7 @@ variable (p : Win K A → Prop)
   induction t using induct2 <;> simp_all
 
 variable {t} in
-theorem Taps.pure : t.Taps → t.Pure := fun ht _ _ _ h => ht _ _ _ h |>.elim
+theorem Taps.pure : t.Taps → t.Pure := fun ht _ _ _ h => P ht _ h |>.elim
 variable {t} in
 theorem Pure.discount (ht : t.Pure) κ : t.discount κ = t := by
   induction t using induct2 <;> simp_all

@@ -69,7 +69,7 @@ theorem slide_ord [Finite «X»] : Slide t b₀ b₁ bm → t ∈ Set.Icc 0 1 �
     have e c x i : «u» c x i = «u» cm x i * (c i / cm i)
     grind
     refine ⟨I,inferInstance,.atom (a,p) _,_,_,_,_,_,J,J,J,e c₀,e c₁,
-      Layout.at_atom _ _ |>.pure,Layout.at_atom _ _ |>.pure,
+      P Layout.at_atom |>.pure,P Layout.at_atom |>.pure,
       ν i div_ne_zero F n₀ _ <| nm _,ν i div_ne_zero F n₁ _ <| nm _,J⟩
     simp; exact g₀.atSite a
     simp; exact g₁.atSite p
@@ -362,7 +362,7 @@ theorem ord_tap_group {f : «X» → Y} {«S» } (hb : b.Sep)
     (b + tap L p f).ord ≤
       b.ord + (Flat.width G insert p «S» - Flat.width «S») * Real.log F Nat.card Y := by
   obtain ⟨a,ha⟩ := hs
-  have h' := mixing hb F holds_taps.mono W tap_le_taps _ _ ha f p
+  have h' := mixing hb F holds_taps.mono F P tap_le_taps ha f p
   have «k» := h.comap (Prod.fst : «X» × Y → «X»)
   simp at «k»
   have hi := Finset.insert_nonempty p «S»
@@ -423,7 +423,7 @@ theorem taps_le_sum [Finite «X»] {ι : Type} [Fintype ι] {«Z» : ι → Type
     (g : Q i «X» → «Z» i) (h : R x y (Q i g i x = g i y) → f x = f y) «S» :
     taps L «S» f ≤ S i taps L «S» F g i := by
   simp  [taps, ← view_join]
-  exact view_mono L fun _ _ _ «k» ha => h _ _ («k» · ha)
+  exact view_mono L fun _ _ _ «k» ha => P h («k» · ha)
 
 abbrev coord («R» : Rows «X») i x := R.equiv x i
 
@@ -436,7 +436,7 @@ theorem back_sum L («R» : Rows «X») r :
 theorem holds_back L («R» : Rows «X») r i :
     Holds G view L F R.backs r <| taps L G «tail» F R.tag i r <| coord «R» i := by
   rw [back_sum,
-    ← Finset.add_sum_erase _ _ <| Finset.mem_univ i]; exact holds_taps.right _
+    ← P Finset.add_sum_erase <| Finset.mem_univ i]; exact holds_taps.right _
 
 variable [Nonempty «X»]
 /-- Exact price of full taps with backs. -/
@@ -516,4 +516,4 @@ theorem stage_iso : Z r → stage F b.comap e «R» r
   rw [stage,stage, auxLemma he b hr, ← ord_std L «R» hr, ← (by
     rw [comap_tap,← taps_singleton,← taps_singleton]
     exact taps_congr k k e.injective.eq_iff : (tap L 0 id).comap e
-        = tap ..), auxLemma he _ hr, ord_std _ _ hr]
+        = tap ..), auxLemma he _ hr, P ord_std hr]

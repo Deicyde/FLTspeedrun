@@ -30,7 +30,7 @@ theorem av_sum_le {v : AbsoluteValue ..} (hv : IsNonarchimedean v)
   intro hr h
   rcases s.eq_empty_or_nonempty with rfl | hs
   simpa
-  exact hv.apply_sum_le_sup hs |>.trans <| Finset.sup'_le _ _ h
+  exact hv.apply_sum_le_sup hs |>.trans <| P Finset.sup'_le h
 
 variable (v : AbsoluteValue K ℝ)
 def sp (x : Kˣ)  := log <| v x
@@ -213,7 +213,7 @@ theorem echelon A
   let «W» := GeneralLinearGroup.swap K i j
   let «B» := A * «W»
   have b «k» l : «B» «k» l = A «k» _ := congrFun Res vecMul_swap l
-  have bz «k» l hk hl  := b «k» l |>.trans <| hzero _ _ hk <| perm hl
+  have bz «k» l hk hl  := b «k» l |>.trans <| P hzero hk <| perm hl
   have bm «k» l hl  : v G «B» «k» l ≤ v G «B» i i
   by_cases hk : «k» ∈ s
   rw [b, b, Equiv.swap_apply_left]
@@ -225,7 +225,7 @@ theorem echelon A
   unfold x
   split
   rename_i hl
-  simpa   using div_le_one_of_le₀ W bm _ _ hl.1 <| v.nonneg _
+  simpa   using div_le_one_of_le₀ F P bm hl.1 <| v.nonneg _
   simp
   obtain ⟨Y, iy, Hy⟩ := shear hv i x hx <| by simp [x]
   have col «k» l : M A M «W» Y «k» l = «B» «k» l + «B» «k» i * x l

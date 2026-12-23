@@ -107,7 +107,7 @@ variable (hf : Radial a f)
 include hf
 lemma layer_shift t :
     X p a f shift F up t = p B a t (f · + t) := by
-  rw [Probe.shift_focus _ _ _ D.le, raster_shift hf, ← up_add]
+  rw [P Probe.shift_focus _ D.le, raster_shift hf, ← up_add]
 
 lemma layer_raise (hab : a ≤ b) :
     p a f ⊔ Probe.tap F up b = p b (max b <| f ·) := by
@@ -122,15 +122,15 @@ lemma layer_mono (hg : Radial b g) (h : Q r OVal r → f r ≤ g r) :
     hr
 
 lemma layer_sup (hg : Radial a g) : p a f ⊔ p a g = p a (f ⊔ g) := by
-  rw [← Probe.focus_sup _ _ _ D.le, raster_sup hf hg]
+  rw [← P Probe.focus_sup _ D.le, raster_sup hf hg]
 
 lemma layer_defect (hg : Radial a g) :
     X p a f defect G p a g = Asymptotic.const _ W cost W L.μShape D.J «S» 1 f g := by
-  rw [Probe.defect_focus _ _ _ D.le, raster_defect hf hg]
+  rw [P Probe.defect_focus _ D.le, raster_defect hf hg]
 
 lemma layer_pull (hab : a ≤ b) (hc : Score «L» c «k») :
     X p a f pull F up b W sc «L» «S» c = p b W bend b «k» f := by
-  rw [pull_sc_raise hab, Probe.pull_focus _ _ _ D.le, Probe.focus_raise _ D.le <| up_le hab,
+  rw [pull_sc_raise hab, P Probe.pull_focus _ D.le, Probe.focus_raise _ D.le <| up_le hab,
     ← pull_sc_raise hab, raster_pull hf hab hc]
 end
 
@@ -237,10 +237,10 @@ lemma eventual_transfer : Score «L» c «k» → OVal s → Measurable f → (Q
     have hl : K _ _ ≤ K _ _ := raster_mono h he' k k min_le_left ..
     symm
     apply Probe.eq_of_len
-    rw [Probe.le_transfer_iff _ _ _ <| tap_le_raster localVal, raster_pull h le_rfl hc]
+    rw [P Probe.le_transfer_iff _ <| tap_le_raster localVal, raster_pull h le_rfl hc]
     use hl, raster_mono W radial_bend h le_rfl hc.nonneg localVal
       μ _ hr max_le (localVal |>.le hr) <| sub_le_iff_le_add.mpr <| min_le_right ..
-    rw [Probe.len_transfer _ _ <| tap_le_raster localVal, eq_sub_iff_add_eq, ← eq_sub_iff_add_eq',
+    rw [P Probe.len_transfer <| tap_le_raster localVal, eq_sub_iff_add_eq, ← eq_sub_iff_add_eq',
       ← Probe.defect_of_ge hl,
       raster_pull he' le_rfl hc, raster_defect he' h,
         raster_defect W radial_bend he' le_rfl hc.nonneg localVal]
@@ -409,7 +409,7 @@ lemma cut {s } : MeasurableSet s → X L a f pull F up a φ = K a G re d f →
     rw [raster_inf localVal <| hh.dilate law.pos, ← raster_const]
     exact raster_congr (localVal |>.inf <| hh.dilate law.pos) F .const _
       μ _ hx (part _ <| mul_pos law.pos hx).2 : K a _ ⊓ K a _ = Probe.tap _), sup_eq_left.mpr
-        <| Probe.tap_le_pull _ _ _,
+        <| P Probe.tap_le_pull _,
     inf_of_le_right <| hl.trans <| sup_le_sup le_rfl <| law.le hh] at hm
   use hg
 
@@ -441,14 +441,14 @@ lemma eq (ex : Q b (q «L» I «T» a b 1).pull F up a φ = q «L» I «S» a b 
   use hg.dilate law.pos, hk.ge.trans <| Probe.pull_mono _ <| raster_mono hg hf J
   intro r hr
   by_cases h : r ∈ s b
-  simpa  [piecewise_eq_of_mem _ _ _ h]
-  simpa  [piecewise_eq_of_notMem _ _ _ h] using hf.le hr
+  simpa  [P piecewise_eq_of_mem _ h]
+  simpa  [P piecewise_eq_of_notMem _ h] using hf.le hr
   intro r hr t _ ht
   obtain ⟨b, hb, hb'⟩ := exists_rat_btwn <| add_lt_add_left ht _
   have hx : d * r ∈ s b := max_le F hf.le G mul_pos law.pos hr <| sub_le_iff_le_add.mpr hb'.le
   use b
   unfold re g
-  exact piecewise_eq_of_mem _ _ _ hx ▸ V le_sub_iff_add_le.mpr hb.le trans Res le_max_right
+  exact P piecewise_eq_of_mem _ hx ▸ V le_sub_iff_add_le.mpr hb.le trans Res le_max_right
 end Law
 
 variable {m n } (hm : OVal m) (hn : OVal n)

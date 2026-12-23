@@ -38,8 +38,8 @@ theorem piece_bound {«T» d } (hT : «T» ≠ 0) (hd : L.Pure d) (hn : Q x d x 
   exact Function.ne_iff.mpr mk x mul_ne_zero hx <| hn x
   rw [← (by
     rw [show z = ∏ i, d _ from rfl, map_prod, Real.log_prod]
-    exact μ i _ v.eq_zero.not.mpr <| hn _ : Real.log F v z = S i Real.log _), ← real_smul _ _
-      hz hq, ← real_tpow _ _ hTd, (by simp : V L.map f pow n = V L.pow n map f),
+    exact μ i _ v.eq_zero.not.mpr <| hn _ : Real.log F v z = S i Real.log _), ← P real_smul
+      hz hq, ← P real_tpow hTd, (by simp : V L.map f pow n = V L.pow n map f),
     ← WithBot.coe_le_coe, ← p.val_eq_real _ <| smul_ne_zero hz hq,
     ← p.val_eq_real _ <| tpow_ne_zero hTd n]
   apply p.val_le_of_pull_mul F Layout.local_id _ <| mask_pure .. |>.map f
@@ -71,7 +71,7 @@ theorem bound (L : Layout ..) (f g : «S» → Plane) («T» d₀ d₁ : «X» �
   intro n _
   obtain ⟨q,hq,h⟩ := p.exists_term_real hs (M.supp_pow n |>.trans <| by simp [s]) (by
     rw [sum_piece]; exact tpow_ne_zero hT n : ∑ q : Sector L n, piece q «T» ≠ 0)
-  rw [sum_piece, real_tpow _ _ hT] at h
+  rw [sum_piece, P real_tpow hT] at h
   refine h.trans <| add_le_add J J
   have ht'  := sub_nonneg.mpr ht.2
   have e : M.pow n = V L.pow n map _ := Layout.map_pi .. |>.symm

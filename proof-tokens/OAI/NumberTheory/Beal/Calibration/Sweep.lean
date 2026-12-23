@@ -26,7 +26,7 @@ theorem sweepUpper K [Field K] [NumberField K] [IsGalois ℚ K]
       <| tendsto_id (α := ℝ).mul_const <| s.test.fee / v.place.weight) J
   filter_upwards [self_mem_nhdsWithin] with κ hk
   refine sub_le_sub_left (div_le_iff₀ hd |>.mp J) _ |>.trans <| S.pf_single v hk <| Test.all_add
-    .. |>.mpr mk G s.P.markers_pure _ _ s.P.taps_taps _ _ _ |>.pure
+    .. |>.mpr mk P s.P.markers_pure s.P.taps_taps _ _ _ |>.pure
   apply S.W_transfer v hk |>.le G .div_const F .cost s.test _ <| .const _
   intro L
   obtain ⟨r⟩ := JetAPI.sweep L hk hu s.P.angle.cut _ F span_simple hp _ <| g.r_pos _

@@ -207,7 +207,7 @@ def grid n : Mux K A G WindowProtocol D n (Σ i : D, Fiber n i) <| u n where
 lemma band_grid «F» j :
     X P.grid g n band «F» j =
       V P.stretch G P.factor g G line «F».1 (j, «F».2) base «F».1 := by
-  ext <;> simp [band, bandAt, grid, stretch, factor_line _ _ _ _ j, mul_assoc]
+  ext <;> simp [band, bandAt, grid, stretch, P P factor_line j, mul_assoc]
 
 variable [NumberField K] [Finite «X»]
 lemma cost_grid [Nonempty «X»] {v κ} (L : ScaledModel v κ) δ n :

@@ -31,7 +31,7 @@ lemma win : Z.win I «S» a f = Probe.pack Z.u (frame «Z» · I «S» a f) := b
 lemma view {D } :
     Z.view D «S» a f =
       Probe.pack Z.u ν i Z.lab i |>.layer D «S» a <| phys «Z» i f := by
-  rw [ScaledModel.view, win,  Probe.pack_focus _ _ _ D.le]
+  rw [ScaledModel.view, win,  P Probe.pack_focus _ D.le]
 
 abbrev «ν» I «S»   := Z.lab i |>.μShape I «S» <| Z.b i
 attribute [local instance] Profiles.bose
@@ -57,7 +57,7 @@ lemma tendsto_ν I «S» (hf : Integrable f logHaar) :
   rw [mul_assoc, Nat.card_eq_fintype_card, ← nsmul_eq_mul, ← Finset.card_univ, ← Finset.sum_const]
   apply tendsto_finsetSum
   intro d _
-  exact Bose.tends_μ _ _ (Z.tendsto_b.atTop_div_const <| by exact_mod_cast S.pos d) hf
+  exact P Bose.tends_μ (Z.tendsto_b.atTop_div_const <| by exact_mod_cast S.pos d) hf
 
 variable {«Z»}
 lemma win_const : Z.win I «S» a (k a) = Probe.tap F up a := by
@@ -89,7 +89,7 @@ lemma win_raise (hab : a ≤ b) :
   rw [raster_const, raster_raise W radial «Z» hf i hab]
 
 lemma win_res (h : «J» ≤ I) : (Z.win I «S» a f).res «J» = Z.win «J» «S» a f := by
-  rw [win, ← Probe.pack_res _ _ h]
+  rw [win, ← P Probe.pack_res h]
   exact Probe.pack_congr <| .of_forall ν i raster_res W radial «Z» hf i h
 
 lemma win_shift t :
@@ -233,7 +233,7 @@ lemma win_pull_scale (hf : Radial a f) {c d} : Z.Val c d → (Z.win I «S» a f)
   rw [(by
     funext
     unfold phys bend
-    rw [mul_div_mul_left _ _ V Z.b_pos i ne'] : phys «Z» i W bend a _ f = bend a _ _), ← raster_pull
+    rw [P mul_div_mul_left V Z.b_pos i ne'] : phys «Z» i W bend a _ f = bend a _ _), ← raster_pull
       W radial «Z» hf i le_rfl hk]
   apply Probe.ext
   intro «W» y
@@ -354,7 +354,7 @@ theorem at_of_win (hl : tail i Z.u (Q x l i x ∈ V Z.lab i O) ∧
       obtain ⟨n, hn, rfl⟩ := hq
       exact_mod_cast one_lt_pow₀ v.resPrime.prop.one_lt hn.ne') hs
     have hr : Read.pack Z.u (ν i (Read.tap .. :
-      Read V Z.lab i series k Env.atom I «F»)) = Read.tap F up t _ := Read.pack_tap _ _ k k id
+      Read V Z.lab i series k Env.atom I «F»)) = Read.tap F up t _ := P Read.pack_tap k k id
     rw [read_win «Z» <| Eventually.of_forall k Env.typed_atom, ← hr, Read.le_iff_ub_zero, ← (by
       rw [Asymptotic.pack_const, Asymptotic.mk_eq_const.mpr <| by
       simpa using tendsto_const_nhds.div_atTop Z.tendsto_b (a := A).const_mul _ |>.mul_const _,

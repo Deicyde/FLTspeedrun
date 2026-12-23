@@ -216,7 +216,7 @@ theorem poly_lower «w» (f : A → ℝ) {«P» } : «P» ≠ 0 → E b OVal b �
   intro hP
   obtain ⟨d,hd⟩ : E d P.coeff d ≠ 0
   by_contra! h
-  exact hP <| MvPolynomial.ext _ _ ν d by simp [h]
+  exact hP <| P MvPolynomial.ext ν d by simp [h]
   have rp : OVal max (f (P.coeff d)⁻¹) 0 + 1 := add_pos_of_nonneg_of_pos Res le_max_right
     zero_lt_one
   refine receipt _ G mul_pos F Real.exp_pos G wt d «w» F inv_pos.mpr rp J
@@ -227,7 +227,7 @@ theorem poly_lower «w» (f : A → ℝ) {«P» } : «P» ≠ 0 → E b OVal b �
     simpa [← map_inv₀] using V V h _ trans Res le_max_left trans_lt <| lt_add_one _) <|
       Real.exp_pos _]
     with i hi
-  change _ < v W eval₂Hom _ _ «P»
+  change _ < v F P eval₂Hom «P»
   rwa [expand   k id]
 
 variable [Algebra G MvPolynomial «ν» A «B»] [IsFractionRing G MvPolynomial «ν» A «B»]
@@ -248,7 +248,7 @@ theorem fraction_upper «w» (f : A → ℝ) y :
   have he (d : P.support)  :=
     hx.mon_lim d.val |>.eventually <| ge_mem_nhds <| lt_add_one _
   filter_upwards [eventually_all.mpr he] with i hi
-  change v W eval₂Hom _ _ «P» ≤ _
+  change v F P eval₂Hom «P» ≤ _
   rw [expand   k id]
   refine v.sum_le .. |>.trans <| Finset.sum_le_sum μ d _ J
   simp
@@ -321,7 +321,7 @@ theorem extending : Extending T arena G Arena A «B» := by
   filter_upwards [hgen _ G isOpen_ne_fun F cg t F cg s
     <| dense_neq F Subtype.val_injective.ne h _ _ he] with i hi _ hp eq
   apply hi
-  rw [← log _ _ hp, eq, log _ _ <| eq ▸ hp]
+  rw [← P log hp, eq, P log <| eq ▸ hp]
   have : Nonempty _ := .intro d
   filter_upwards [(by
     simpa [term] using hlim d.val |>.mul_const _ |>.eventually <| lt_mem_nhds hc : tail i «u» c < v
@@ -406,7 +406,7 @@ theorem empirical_pf (h : T.Arch i d.radius «M» sign) :
           <| hs.bounded_stage «T» «R» r
   intro p _ «w»
   simp only [System.polyProf, ← T.batchTape_ord, Trial.stage]
-  exact sub_le_sub (Costs.ord_batch_le _ _ _ hne) hcold |>.trans <| le_of_eq <| by ring
+  exact sub_le_sub (P Costs.ord_batch_le _ hne) hcold |>.trans <| le_of_eq <| by ring
 end
 
 section

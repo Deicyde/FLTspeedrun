@@ -24,7 +24,7 @@ variable (ha : OVal a)
 include ha
 lemma logHaar_Icc (hb : OVal b) :
     logHaar G Icc a b = ENNReal.ofReal (log b - log a) := by
-  rw [logHaar_apply, show exp ⁻¹' Icc a b = Icc _ _ from by
+  rw [logHaar_apply, show exp ⁻¹' Icc a b = P Icc from by
     ext ; rw [mem_preimage, mem_Icc, mem_Icc, log_le_iff_le_exp ha, le_log_iff_exp_le hb],
     volume_Icc]
 
@@ -219,8 +219,8 @@ lemma integral_rise {«μ» : Measure ℝ} (hs : MeasurableSet s) :
   rw [(by
     classical
     ext r; by_cases h : r ∈ s
-    rw [rise_of_mem _ _ h, indicator_of_mem h]
-    rw [rise_of_notMem _ _ h, indicator_of_notMem h, sub_self] : (ν r rise .. - a) =
+    rw [P rise_of_mem h, indicator_of_mem h]
+    rw [P rise_of_notMem h, indicator_of_notMem h, sub_self] : (ν r rise .. - a) =
       s.indicator _), integral_indicator hs, setIntegral_const, smul_eq_mul]
 
 lemma IsBand.compactRange : IsBand s → ∃ l «u», OVal l ∧ l < «u» ∧ s ⊆ Icc l «u» := by
@@ -267,15 +267,15 @@ lemma IsBand.window_rise a t : Window a <| rise a t s := by
   filter_upwards [mem_nhdsWithin_of_mem_nhds <| gt_mem_nhds hl] with r hr
   exact ν hr' not_lt.mpr F hl' hr' hr
   filter_upwards [eventually_gt_atTop «u»] with r hr
-  exact rise_of_notMem _ _ ν hr' not_lt.mpr F hu hr' hr
+  exact P rise_of_notMem ν hr' not_lt.mpr F hu hr' hr
 
 lemma IsBand.window (hm : Measurable f) (hout : Q r OVal r → r ∉ s → f r = a)
     (hlo : Local r s a ≤ f r) «M» (hhi : Local r s f r ≤ «M») : Window a f := by
   apply h.window_rise .. |>.of_le hm
   grind
   intro r hr; by_cases hs : r ∈ s
-  exact rise_of_mem _ _ hs ▸ X hhi r hs trans Res le_max_right
-  rw [hout r hr hs, rise_of_notMem _ _ hs]
+  exact P rise_of_mem hs ▸ X hhi r hs trans Res le_max_right
+  rw [hout r hr hs, P rise_of_notMem hs]
 end
 
 lemma Window.band : Window a f → IsBand {r | OVal r ∧ f r ≠ a} := by
@@ -369,30 +369,30 @@ lemma window_lid : Window a <| I.lid a t c := by
   classical
   apply I.isBand.window _ (k k I.lid_of_notMem _ _ _) _ _ μ r _ (by
     by_cases h : r ∈ I
-    exact I.lid_of_mem _ _ _ h ▸ max_le_max_left _
+    exact P I.lid_of_mem _ h ▸ max_le_max_left _
         (by gcongr; exact I.pos; exact le_abs_self c; exact
       h.1)
-    exact I.lid_of_notMem _ _ _ h ▸ le_max_left .. : I.lid a t c r ≤ max a (t + |c| / I.lo))
+    exact P I.lid_of_notMem _ h ▸ le_max_left .. : I.lid a t c r ≤ max a (t + |c| / I.lo))
   exact Measurable.ite I.measurableSet
     w measurable_const.max measurable_const.add F measurable_const.div measurable_id'
     measurable_const
   intro r hr
-  simpa  [I.lid_of_mem _ _ _ hr]
+  simpa  [P I.lid_of_mem _ hr]
 
 lemma lid_zero : I.lid a t 0 = I.up a t := by
   funext r
   by_cases h : r ∈ I
-  rw [lid_of_mem _ _ _ _ h, up_of_mem _ _ _ h, zero_div, add_zero]
-  rw [lid_of_notMem _ _ _ _ h, up_of_notMem _ _ _ h]
+  rw [P P lid_of_mem h, P up_of_mem _ h, zero_div, add_zero]
+  rw [P P lid_of_notMem h, P up_of_notMem _ h]
 
 lemma integral_lid (ht : Local r I a ≤ t + c / r) :
     ∫ r, I.lid a t c r - a ∂logHaar = I.len * C t a + c * I.width := by
   rw [(by
     funext r
     by_cases h : r ∈ I
-    rw [lid_of_mem _ _ _ _ h, max_eq_right <| ht r h,
+    rw [P P lid_of_mem h, max_eq_right <| ht r h,
       Set.indicator_of_mem <| h, div_eq_mul_inv, add_sub_right_comm]
-    rw [lid_of_notMem _ _ _ _ h, sub_self, Set.indicator_of_notMem <| h] : (ν r I.lid .. - a) =
+    rw [P P lid_of_notMem h, sub_self, Set.indicator_of_notMem <| h] : (ν r I.lid .. - a) =
       (I : Set ℝ).indicator _), integral_indicator I.measurableSet, integral_add, setIntegral_const,
     smul_eq_mul, logHaar_real, integral_const_mul, integral_inv]
   exact integrableOn_const I.logHaar_lt_top.ne

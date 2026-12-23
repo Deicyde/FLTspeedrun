@@ -31,8 +31,8 @@ namespace Ctx
 /-- Exchange seeds and change variable in the port. -/
 def portSwap {A «G» U «V» : Type} [AddCommGroup «G»] (x : A → «G») :
     (A × «G» × «V») × U ≃ (A × «G» × U) × «V» where
-  toFun z := P(z.1.1, x z.1.1 + z.1.2.1, z.2) z.1.2.2
-  invFun z := P(z.1.1, -x z.1.1 + z.1.2.1, z.2) z.1.2.2
+  toFun z := ((z.1.1, x z.1.1 + z.1.2.1, z.2), z.1.2.2)
+  invFun z := ((z.1.1, -x z.1.1 + z.1.2.1, z.2), z.1.2.2)
   left_inv _ := by simp
   right_inv _ := by simp
 
@@ -90,8 +90,8 @@ theorem port_inc_eq_zero {«P» «Q» : Raw L «X»} :
   rw [mk_le_mk]
   constructor
   intro h _ _ _ Γ x hx hq _ _ _ Δ f he
-  exact le_antisymm F (Ctx.inc_le_port «P» F hx.ext he <| hq.ext he).trans h.le <| Δ.inc_nonneg _ _
-  exact ν h (h _ _ _ F Q.typed_port I <| Q.supplies_port I).inc
+  exact le_antisymm F (Ctx.inc_le_port «P» F hx.ext he <| hq.ext he).trans h.le <| P Δ.inc_nonneg
+  exact ν h (P h _ F Q.typed_port I <| Q.supplies_port I).inc
 
 theorem len_mk I («P» : Raw L «X») : X «mk» I «P» len = P.len I := by
   have h := Ctx.port_reciprocity «P» X «mk» I «P» rep I
@@ -181,7 +181,7 @@ theorem len_sup_add_len_inf : («P» ⊔ «Q»).len + («P» ⊓ «Q»).len = P.
   len_ask_add_tr «P» «Q» _ le_rfl
 theorem defect_mk I («P» «Q» : Raw L «X») :
     X «mk» I «P» defect G «mk» I «Q» = V Q.port I inc «P» k Prod.fst := by
-  rw [defect, sup_comm, ← ask_id, ← mk_ask _ _ _ le_rfl, len_mk, len_mk,
+  rw [defect, sup_comm, ← ask_id, ← P mk_ask _ le_rfl, len_mk, len_mk,
     Raw.len_ask, add_sub_cancel_left]
   rfl
 end Probe
@@ -202,7 +202,7 @@ theorem defect_nonneg («P» «Q» : Probe L I «X») : Z P.defect «Q» := sub_
 
 @[simp] theorem defect_le_zero : P.defect «Q» ≤ 0 ↔ «P» ≤ «Q» := by
   rw [← defect_eq_zero]
-  use (le_antisymm · <| defect_nonneg _ _), Eq.le
+  use (le_antisymm · <| P defect_nonneg), Eq.le
 
 @[simp] theorem defect_self («P» : Probe L I «X») : P.defect «P» = 0 := by simp
 theorem defect_of_ge : «Q» ≤ «P» → P.defect «Q» = P.len - Q.len := by
@@ -232,7 +232,7 @@ theorem defect_triangle («P» «Q» «R»: Probe L I «X»): P.defect «R» ≤
     + Q.defect «R»:= by
   apply le_of_sub_nonpos
   rw [sub_add_eq_sub_sub_swap, sub_nonpos, defect, defect, sub_sub_sub_cancel_right]
-  exact len_sub_le_defect _ _ |>.trans <| defect_sup_right _ _ _
+  exact P len_sub_le_defect |>.trans <| P defect_sup_right _
 end Probe
 
 namespace World
@@ -245,7 +245,7 @@ theorem has_of_approx : W.Typed I x → (Q ε OVal ε → E «Q» W.Has «Q» x 
   use hx, hx.1
   filter_upwards [W.eventually_root_le, hx.1, hx.2] with c hc r ht
   intro D _ _ Δ f he
-  refine le_antisymm (Asymptotic.le_of_forall_le_add_const μ ε hε J) <| Δ.inc_nonneg _ _
+  refine le_antisymm (Asymptotic.le_of_forall_le_add_const μ ε hε J) <| P Δ.inc_nonneg
   obtain ⟨«Q»,hq,hd⟩ := h ε hε
   apply (Ctx.inc_le_defect F ht.ext he <| (has_iff.mp hq).2.eval hc r |>.ext he).trans
   rwa [Probe.mk_rep, Probe.mk_rep, zero_add]

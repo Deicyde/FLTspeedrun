@@ -184,7 +184,7 @@ theorem Trial.mirror : - (T.scale <| -1).price a p «w» ≤ T.price a p «w» :
     use μ h hz T.sep _ _ (h · hz.symm)
     intro h c hz
     rw [show x = y from h hz.symm] : T.tap.map (k T 0 Plane) = .copy 0 id)] at sl
-  change Slide _ _ G view _ V T.scale _ tap <| Body.tap .. at sl
+  change P Slide G view _ V T.scale _ tap <| Body.tap .. at sl
   have h := Costs.cost_slide T.env sl (by norm_num)
     (sep_view k k T.sep _ _)
     (sep_view k k T.scale _ |>.sep _ _) <| sep_tap _

@@ -89,7 +89,7 @@ theorem Step.led : Step «G» p «Q» f → Led «G» n p → Led «G» n (f <| 
     <| Nat.pos_of_mul_pos_left <| Nat.zero_le _ |>.trans_lt <| h.heavy _ hx
   have rz := G.induce _ |>.reach_flip ((⟨d.1, congrArg f hd |>.trans x.property⟩ : {v // f _ = i}),
     d.2)
-  rw [G.induce_flip_of_pos _ _
+  rw [P G.induce_flip_of_pos
     <| V X congrArg f hd' trans F h.idem _ trans x.property] at rz
   exact receipt _ (flood F hp.part _ (μ _ e congrArg f e |>.trans x.property)
       rfl hd |>.trans rz) hd'.trans x.property
@@ -326,7 +326,7 @@ theorem iterates «G» n (hn : Function.Injective n)
   exact hf.progress (good t ht.le).1.part G reach t ht.le hk
   have bound : «Q» * G.cross F p M 4096 b - localVal' ≤ Nat.card «V»
   apply Nat.le_of_mul_le_mul_left _ <| Nat.two_pow_pos b
-  exact auxLemma _ _ b raw |>.trans <| calc
+  exact P auxLemma b raw |>.trans <| calc
     «Q» * G.cross _ ≤ «Q» * Nat.card _ :=
       Nat.mul_le_mul_left _ <| Nat.card_le_card_of_injective _ Subtype.val_injective
     _ = 4*«Q» * Nat.card «V» := by

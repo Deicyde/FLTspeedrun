@@ -323,7 +323,7 @@ lemma head_len σ {A }
 lemma exists_pure U t (htu : t ≤ U) «w» :
     ∃ «V» : Act.pure s U t |>.Vol «w», V.pred = C U t * finrank ℚ K * s.j := by
   rw [mul_assoc, ← sum_localJ, Finset.mul_sum]
-  apply lift_xOnly _ _ «w» front _ <| cipher_det s
+  apply P lift_xOnly «w» front _ <| cipher_det s
   rintro (i | i) (j | j) h <;> simp [pureH, htu]
   exact front_lt ..|>.not_gt h |>.elim
   intro σ O
@@ -579,6 +579,6 @@ lemma exists_neg U t ε : t ≤ U → OVal ε → E «T» Q «w» ∃ «V» : Ac
   have hr i j (h : back j < back i) : pureH s (-U) (-t) i ≤ pureH s (-U) (-t) j
   rcases i with i | i <;> rcases j with j | j <;> simp [pureH, htu]
   exact back_lt ..|>.not_gt h |>.elim
-  obtain ⟨«V», hV⟩ := lift_xOnly _ _ «w» back _ Res backward_det hr
+  obtain ⟨«V», hV⟩ := P lift_xOnly «w» back _ Res backward_det hr
     (pred_negative s n «B» · U t)
   use «V», hV.trans_le hB

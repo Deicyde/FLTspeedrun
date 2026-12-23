@@ -179,7 +179,7 @@ theorem laurentCrossingIdentity : LaurentCrossingIdentity := by
     let l := fieldWord false i
     let r := fieldWord true j
     let n := normal F LaurentPolynomial ℤ F creationField N <| annihilationField N
-    have h := congrArg (· α β) <| wickSum_reverse _ _ _
+    have h := congrArg (· α β) <| P wickSum_reverse _
       F annihilationField_creationField N F creationField_anticommute N l r
     simp  [ show l.length = i.card by simp [l, fieldWord],
       show r.length = j.card by simp [r, fieldWord]] at h

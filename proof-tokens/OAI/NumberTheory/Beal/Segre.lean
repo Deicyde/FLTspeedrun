@@ -24,7 +24,7 @@ lemma standard {ι } {«u» : Ultrafilter ι} L g n t :
       _ <| ∑ _ : Fin <| 2*n-1, P.defect _).cost
   unfold «P» Probe.mask at hc
   rw [Finset.sup_bot, Read.cost_bot, zero_add,
-    ← Probe.focus_tap 0 g.mid_le, Probe.defect_focus _ _ _ g.mid_le,
+    ← Probe.focus_tap 0 g.mid_le, P Probe.defect_focus _ g.mid_le,
     Probe.defect_tap, Asymptotic.mk_const, ← map_sum] at hc
   exact Asymptotic.const_st_of_nonneg F Read.cost_nonneg _ hc
 

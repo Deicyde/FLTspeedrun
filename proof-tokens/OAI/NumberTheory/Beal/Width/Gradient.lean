@@ -75,7 +75,7 @@ def term (x : Fin P.q → 𝓞 K) (z : P.L.Digits P.q) : P.Idx i → 𝓞 K
 
 theorem term_mem x z a : P.term i x z a ∈ P.L.prime i ^ cap F P.deg a P.q := by
   cases a with
-  | inl  => exact Ideal.mul_mem_right _ _ <| P.L.delta_pow_mem ..
+  | inl  => exact P Ideal.mul_mem_right <| P.L.delta_pow_mem ..
   | inr j =>
     rw [term, deg, (by
       rw [N,Low.len,mul_comm,Nat.mul_add_div P.pos,Nat.div_eq_of_lt j.isLt,add_zero]: B F P.N i
@@ -186,7 +186,7 @@ theorem carry (x : Bool → Fin P.q → 𝓞 K) (z : Bool → P.L.Digits P.q)
   rw [deg, deg]
   split
   rename_i h
-  rw [ite_eq_right <| by omega, sub_zero, auxLemma _ _ _ _ _ _ _ h]
+  rw [ite_eq_right <| by omega, sub_zero, P P auxLemma _ _ _ h]
   simp
   split
   exact sub_self _ |>.symm

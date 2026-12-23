@@ -43,7 +43,7 @@ theorem expansion m :
   apply IsHomogeneous.prod ..
   intro i _
   have hi : lin A i |>.IsHomogeneous 1 :=
-    IsHomogeneous.sum _ _ _ k k isHomogeneous_C_mul_X ..
+    P IsHomogeneous.sum _ k k isHomogeneous_C_mul_X ..
   simpa   using hi.pow _ : mon d F lin A m |>.IsHomogeneous d).coeff_eq_zero e]
 variable (φ : «R» →+* «S»)
 theorem eval_mat x m :
@@ -408,8 +408,8 @@ lemma rank1 (hv : IsNonarchimedean v) (hs : Local x «S» v x ≤ 1)
   simp only [ite_true, «Q», mul_pow, ← map_pow, coeff_C_mul,
     coeff_linearCombination_X_pow_of_fintype,
     (by
-    rw [Finsupp.sum_fintype _ _ k rfl]; exact j.property : V Homog.idx j sum (μ _ m m) =
-      d), Finsupp.prod_fintype _ _ k pow_zero _,
+    rw [P Finsupp.sum_fintype k rfl]; exact j.property : V Homog.idx j sum (μ _ m m) =
+      d), P Finsupp.prod_fintype k pow_zero _,
     Homog.idx_apply, ← Finsupp.multinomial_of_support_subset <| Finset.subset_univ _]
   simp_rw [mul_left_comm <| b _, ← Finset.mul_sum]
   rw [ysum]

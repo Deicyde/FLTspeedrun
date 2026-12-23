@@ -62,7 +62,7 @@ theorem dither_testPrice (hs : s.Valid g) (ht : s.base ≤ s.top)
       C B B B M M q «w» l M M M 2 q «w» m B M q M «w» c M M q n e M M q «w» p M M q «w» r/M M q
           «w» n =
         B l c/n + C B M 2 m  p  r/n + e/«w» from
-    this _ _ _ _ _ _ _ _ F Nat.cast_pos.mpr hs.q_pos s.P.angle.omega_pos <| by positivity
+    P P this _ _ _ _ F Nat.cast_pos.mpr hs.q_pos s.P.angle.omega_pos <| by positivity
   intros
   field_simp
   ring
