@@ -257,7 +257,7 @@ theorem feeds (hm : m ≤ b.shifts) {c s } : L.Feeds «W» c s t x → g.Wants W
   by
   intro hx hg
   induction hx with
-  | @exact P c _ hx =>
+  | @exact c _ _ _ hx =>
     exact hx.send_exact (T.global · |>.toAddMonoidHom) |>.mono
       <| Probe.focus_mono c.le <| P T.ceil_jet _ hg.1
   | add _ _ ih jh => simp; exact ih hg |>.add <| jh hg
