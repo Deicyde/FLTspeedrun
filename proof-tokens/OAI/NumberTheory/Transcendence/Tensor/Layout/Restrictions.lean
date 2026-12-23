@@ -44,7 +44,7 @@ theorem supp_map : V L.map f supp = f '' L.supp := by
   grind
 
 theorem finite_supp [Finite «X»] : L.supp.Finite :=
-  Set.finite_univ.of_injOn (μ _ _ Set.mem_univ _) (by
+  Set.finite_univ.of_injOn (k k Set.mem_univ _) (by
   classical
   rintro s ⟨x,y,h⟩ t - e
   by_contra hne
@@ -93,12 +93,12 @@ theorem map_congr {f g : «S» → S'} : Set.EqOn f g L.supp → L.map f = L.map
 
 /-! ## Local maps -/
 
-theorem local_id : L.Local L id := names _ _ _ id
+theorem local_id : L.Local L id := k k k id
 theorem local_const y : L.Local «M» k y := fun s _ _ _ => M.refl ..
 theorem local_fst : L.prod «M» |>.«Local» L Prod.fst := fun _ _ _ h => h.1
 theorem local_snd : L.prod «M» |>.«Local» «M» Prod.snd := fun _ _ _ h => h.2
 
-theorem local_comap (e : Y ≃ «X») : L.comap e |>.«Local» L e := names _ _ _ id
+theorem local_comap (e : Y ≃ «X») : L.comap e |>.«Local» L e := k k k id
 
 theorem at_atom (s : «S») (f : «X» → Y) : atom s «X» |>.At s f := names _ _ e congrArg f <| e rfl
 
@@ -219,12 +219,12 @@ calculus of restrictions on finite formats.
 variable {«S» S' «X» Y «Z» X' Y' I K K' }
   {L : Layout «S» «X»} {«M» : Layout «S» Y} {N : Layout «S» «Z»}
   {«T» T' : «X» → K} {U «V» }
-section Monoid
+section -- Monoid
 variable [CommMonoid K]
 theorem Pure.congr (h : L.Pure «T») (e : Q x «T» x = T' x) : L.Pure T' := funext e ▸ h
 theorem pure_const (L : Layout «S» «X») (c : K) : L.Pure k c :=
   by
-  use ∅, c, μ _ _ 1, fun _ _ _ _ => rfl
+  use ∅, c, k k 1, fun _ _ _ _ => rfl
   simp
 theorem At.pure {s } : L.At s «T» → L.Pure «T» := by
   intro h
@@ -325,7 +325,7 @@ theorem Pure.factor_all [Fintype «S»] [Nonempty «S»] : L.Pure «T» → ∃ 
   intro h
   apply h.factor_nonempty _ Finset.univ_nonempty
   simp
-end Monoid
+end -- Monoid
 
 /-- Equality tests between indices computed locally are themselves pure. -/
 theorem pure_eq [CommMonoidWithZero K] [Finite Y] [DecidableEq Y]
@@ -472,8 +472,8 @@ theorem sum_shared_mul [Nonempty I] [Fintype «X»] [Fintype <| I → «X»] (g 
   classical
   simp  [Tensor.shared, ← Finset.sum_filter]
   refine Finset.sum_bij' (μ x _ x <| Classical.arbitrary I) (names a _ _ a)
-      (μ _ _ Finset.mem_univ _)
-    (by simp) J (μ _ _ rfl) J
+      (k k Finset.mem_univ _)
+    (by simp) J (k k rfl) J
   exact μ x hx funext ν j Finset.mem_filter.mp hx |>.2 ..
   exact μ x hx congrArg g <| funext ν j Finset.mem_filter.mp hx |>.2 ..
 

@@ -52,7 +52,7 @@ theorem conclude {c d a b t }
 
 theorem env «S» Y :
     Env.pi (k Env.atom «S» Y) = Env.atom «S» (Unit → Y) :=
-  Env.ext names _ _ _ by
+  Env.ext k k k by
   constructor
   exact μ h e funext (h · e)
   intro h i e

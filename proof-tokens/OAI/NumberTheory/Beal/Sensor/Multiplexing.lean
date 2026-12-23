@@ -116,7 +116,7 @@ theorem radial_listen (ha : Z a) (hd : Z d) (hf : Radial 0 f) : Radial 0 <| list
   hf.of_le
     w measurable_const.max hf.measurable.sub w measurable_const.add measurable_const.div
         measurable_id'
-    (μ _ _ le_max_left ..)
+    (k k le_max_left ..)
     μ _ hr max_le F hf.le hr
       <| sub_le_self _ <| add_nonneg ha <| div_nonneg hd hr.le
 

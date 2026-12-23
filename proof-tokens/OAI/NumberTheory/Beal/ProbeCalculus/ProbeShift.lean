@@ -1,5 +1,6 @@
 -- Revised for ShortFLT9, adapted from OpenAI.
 import OAI.NumberTheory.Beal.ProbeCalculus.ProbeValuation
+open scoped PointwiseFamily
 noncomputable section
 namespace OAI.NumberTheory.Beal.ProbeCalculus
 open OAI.NumberTheory.Beal.Cone Filter
@@ -8,7 +9,7 @@ variable {ι } {«u»} {L : Series «u»} {«W» : World L}
   {«X»  : ι → Type}
   {A : Q i Env F «X» i} 
   {«C» I «J»} {a b  : Plane} {s t }
-  {x  : W.Val «X»}  [Q i Finite F «X» i] [Q i AddCommGroup F «X» i]
+  {x  : W.Val «X»}  [ΣK i Finite «X»] [ΣK i AddCommGroup «X»]
 namespace Raw
 variable {b : Q i Body F L.lab i F «X» i}
 /-- Seedless port context. -/
@@ -114,7 +115,7 @@ theorem exists_le_tapSeq : ∃ t : ι → ℝ, «P» ≤ tapSeq (up <| t ·) := 
 end Probe
 
 namespace World
-omit [Q i Finite F «X» i] [Q i AddCommGroup F «X» i]
+omit [ΣK i Finite «X»] [ΣK i AddCommGroup «X»]
 theorem assigns_shift_iff (hx : W.Assigns A x) : V W.shift a Assigns A x ↔ W.At (-a) x :=
   assigns_shift (s := Function.const _ a).trans <| and_iff_right hx.loc
 end World

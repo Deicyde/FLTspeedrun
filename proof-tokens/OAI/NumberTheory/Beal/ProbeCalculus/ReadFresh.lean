@@ -1,13 +1,14 @@
 -- Revised for ShortFLT9, adapted from OpenAI.
 import OAI.NumberTheory.Beal.ProbeCalculus.ReadLogic
+open scoped PointwiseFamily
 noncomputable section
 namespace OAI.NumberTheory.Beal.ProbeCalculus
 open OAI.NumberTheory.Beal.Cone Filter
 variable {ι «u»} {L : Series «u»} 
   {«X» Y  : ι → Type}
   {A : Q i Env F «X» i} {«B» : Q i Env F Y i}
-  {D } [Q i Finite F D i] [Q i Nonempty F D i]
-  {H } [Q i Finite F H i] [Q i Nonempty F H i]
+  {D } [ΣK i Finite D] [ΣK i Nonempty D]
+  {H } [ΣK i Finite H] [ΣK i Nonempty H]
   {Γ : Ctx L D} {Δ : Ctx L H}
 abbrev grid (x : Q i D i → «X» i) (y : Q i H i → Y i) i (z : D i × H i) := (x i z.1, y i z.2)
 theorem Ctx.Assigns.prod {x y}: Γ.Assigns A x → Δ.Assigns «B» y → V Γ.prod Δ Assigns
@@ -18,9 +19,9 @@ theorem Ctx.Assigns.prod {x y}: Γ.Assigns A x → Δ.Assigns «B» y → V Γ.p
   filter_upwards [hx.1, hy.1] with i hx hy
   exact fun _ _ _ h => mk F hx h.1 hy h.2
 
-variable [Q i Finite F «X» i] [Q i Nonempty F «X» i]
+variable [ΣK i Finite «X»] [ΣK i Nonempty «X»]
   {«R» «S»  : Read L A} {d e x}
-  [Q i Finite F Y i] [Q i Nonempty F Y i]
+  [ΣK i Finite Y] [ΣK i Nonempty Y]
   {y}
 namespace Read
 abbrev left («B» : Q i Env <| Y i) («R» : Read L A) : Read L ν i A i |>.prod <| «B» i :=
@@ -81,7 +82,7 @@ theorem cost_right (A : Q i Env <| «X» i) («S» : Read L «B») : V S.right A
     bot_sup_eq, cost_bot, zero_add] at h
 end Read
 
-section Pi
+section -- Pi
 variable {κ} [Fintype κ] {«X» : κ → ι → Type}
   [R j i Finite G «X» j i] [R j i Nonempty G «X» j i]
   {A : R j i Env G «X» j i}
@@ -117,7 +118,7 @@ theorem Read.cost_pi :
         S j V «R» j cost := by
   rw [sup_pi, cost, Ctx.eval_mk <| Ctx.assigns_base .., Ctx.base_pi]
   exact Ctx.inc_pi ..
-end Pi
+end -- Pi
 
 /-! ### Decoupling and fresh variables -/
 

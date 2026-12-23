@@ -164,7 +164,7 @@ theorem Tri.det {«M» : Matrix n n K} : Tri «M» → M.det = ∏ i, «M» i i 
   by_contra hn
   exact hσ <| h σ μ i _ Finset.prod_ne_zero_iff.mp hn i <| Finset.mem_univ _
 
-section echelon
+section -- echelon
 
 variable (hv : IsNonarchimedean v)
 include hv
@@ -258,7 +258,7 @@ theorem echelon A
   have fixed := zt σ μ «k» hk hn «k» <| Finset.mem_of_mem_erase hk
   have inj := σ.injective
   grind
-end echelon
+end -- echelon
 
 section
 variable (v : AbsoluteValue K ℝ) (A : GL n K)

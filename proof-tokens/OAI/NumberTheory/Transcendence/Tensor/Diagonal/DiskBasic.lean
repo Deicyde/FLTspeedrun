@@ -8,7 +8,7 @@ namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal
 namespace Map
 /-! ## Signed area  -/
 
-section Area
+section -- Area
 variable (x y z)
 @[simp] theorem wedge_zero : wedge x 0 = 0 := by simp [wedge]
 @[simp] theorem zero_wedge : wedge 0 x = 0 := by simp [wedge]
@@ -56,11 +56,11 @@ theorem area_cons_closed : x + a.sum = 0 → area (x::a) = area a := by
   induction n with
   | zero
   | succ n ih => simpa [List.replicate_succ]
-end Area
+end -- Area
 
 /-! ## Flow identities  -/
 
-section Flow
+section -- Flow
 variable {«V» A : Type} [AddCommGroup A] {«G» : Map «V»} {b : List F Dart «V»} {«u» : Dart «V» → A}
 /-- Bundle two scalar flows. -/
 abbrev pair {α : Type} (x y : α → ℚ) (a : α) : Plane := (x a,y a)
@@ -85,7 +85,7 @@ theorem sum_boundary_eq [Fintype «V»] : b.Nodup → (Local d b G.flip d = d) �
   classical
   rw [← Fintype.sum_prod_type, ← Finset.sum_add_sum_compl b.toFinset,
     (by
-      apply Finset.sum_involution (μ d _ G.flip d) _ _ _ μ _ _ G.flip_flip _
+      apply Finset.sum_involution (μ d _ G.flip d) _ _ _ k k G.flip_flip _
       intro d hd
       rw [hn d <| by simpa using hd, add_neg_cancel]
       intro d hd ne eq
@@ -116,7 +116,7 @@ theorem Disk.closed : G.Disk b → (Local d b G.flip d = d) → G.Disk [] := by
     apply hu.zero _ _ <| hs d hd
     simp : b.map «u» = List.replicate ..), area_replicate_zero]
   rfl
-end Flow
+end -- Flow
 
 /-! ## Change of names  -/
 variable {«V» «W»} {«G» : Map «V»} {b} (e : «V» ≃ «W»)

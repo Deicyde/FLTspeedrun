@@ -124,7 +124,7 @@ lemma dist_pos_add x (hy : y ∈ box ι m) n :
     dist W pos v n x W pos v n B x y ≤ m/n * extent v := by
   simp_all [ pos_add, norm_pos]
 
-section Cells
+section -- Cells
 variable {b }
 /-- Cell index with bin length `b`. -/
 def cell (b : ℕ) (x : ι → ℕ) : ι → ℕ := (x · / b)
@@ -167,7 +167,7 @@ lemma cell_dist v n (x : ι → ℕ) :
   have := dist_pos_add v y (mem_box.mpr k Nat.mod_lt _ hb |>.le : z ∈ box ..) <| n*b
   rw [e, Nat.cast_mul, div_mul_eq_div_div_swap, div_self <| by positivity, one_div] at this
   assumption
-end Cells
+end -- Cells
 
 /-! ### Parameters for the two meshes -/
 

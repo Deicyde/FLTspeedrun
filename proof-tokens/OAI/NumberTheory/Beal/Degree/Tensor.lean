@@ -241,7 +241,7 @@ end
 
 namespace Stage
 variable [Fintype «J»] («S» : Stage L «X» «J»)
-section basic
+section -- basic
 variable [Q j Finite F D j]
 variable (f : Lines L «X» D)
 abbrev fam :=
@@ -302,9 +302,9 @@ theorem val_le_reindex {g } (e : Equiv.Perm «X») : V S.c.comap e Sim L.int S.c
     rw [Fam.total_apply, Fam.total_apply]
     exact Fintype.sum_equiv e _ _ k rfl : (S.fam g |>.comap e).total = V S.fam g total)]
   exact Proof.val_le_of_sim hs
-end basic
+end -- basic
 
-section proj
+section -- proj
 variable [Finite «X»] [Q j Finite F D j]
   {A : Type} [Fintype A] [DecidableEq A] [Nonempty A]
 /-- Find a high-priced block among those indexed by the per-line labels. -/
@@ -332,7 +332,7 @@ theorem proj {s : Finset Plane} (hs : s.Nonempty) (hc : S.c.lay.supp ⊆ s) (hh 
       μ j a if label j F p.2 j = a then f j x <| p.2 j else 0] : S d V S.fam F «F» d total =
         V S.fam f total)]
   apply L.price.exists_term <;> assumption
-end proj
+end -- proj
 
 variable [Finite «X»] [Q j Fintype F D j] [Q j DecidableEq F D j]
 

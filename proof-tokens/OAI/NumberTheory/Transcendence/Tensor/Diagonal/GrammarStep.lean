@@ -69,7 +69,7 @@ theorem bill_next z :
       S s p.tariff «w» «G» X desc «P» s cost (desc «P» s |>.mass p.q) (alt A «P» s <| z s).e := by
   rw [Fintype.sum_sigma]
   exact Finset.sum_congr rfl μ i _ A i |>.cost .. |>.trans
-      <| Finset.sum_congr rfl μ _ _ h i |>.charge ..
+      <| Finset.sum_congr rfl k k h i |>.charge ..
 
 theorem accept_next z :
     (p.gate «w» N «G»).Accept j F bill W nextTuple A «P» z ↔

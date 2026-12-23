@@ -291,7 +291,7 @@ theorem comparisons [Realizable «F»] (hd : F.good d) {t } (ht : t ∈ Icc 0 1)
   by_contra hne
   apply not_lt_of_ge <| isMinOn_iff.mp hm b
     ⟨mk V F.laws hb nonneg hle.trans he, hb, hbo.trans ho, hbxy.trans hxy⟩
-  exact Finset.sum_lt_sum (μ _ _ hle ..) receipt (i,j) F Finset.mem_univ _ hle .. |>.lt_of_ne hne
+  exact Finset.sum_lt_sum (k k hle ..) receipt (i,j) F Finset.mem_univ _ hle .. |>.lt_of_ne hne
   obtain ⟨e, he, hle, hor, hxy, htg⟩ := auxLemma hd ..
   have hx  := F.laws hd |>.comm .. |>.trans ho.1
   obtain ⟨«X», _, p, hX, hp, g⟩ : ∃ («X» : Type) (_ : MetricSpace «X») (f : I → «X»),

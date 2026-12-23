@@ -106,7 +106,7 @@ end Cell
 
 open Cell
 variable {z m } {H } [IsGalois ℚ K] (L : ScaledModel v S.κ) [L.WindowLaws]
-section Far
+section -- Far
 variable [JetAPI K]
 
 theorem far_lab [Nonempty A]: v ∉ z.small → Ready z «S» m H →
@@ -134,7 +134,7 @@ theorem far_lab [Nonempty A]: v ∉ z.small → Ready z «S» m H →
     V hw.dilate F prime_pos _ toRadial μ r _ Echo.le_new _ S.κ_pos ..
   simpa only [State.rebate, mul_zero, sub_zero] using
     hLocal.bound (Echo.depth_pos ..).le hr
-end Far
+end -- Far
 
 theorem near_lab [Nonempty A] : Prepared z → v ∈ z.small → Ready z «S» m H → S.cost L.testPrice
     G shallow «S» z.low ≤ capAt «S» z.low - 4*z.loss v :=

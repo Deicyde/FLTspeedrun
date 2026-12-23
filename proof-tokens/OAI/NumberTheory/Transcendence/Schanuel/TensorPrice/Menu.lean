@@ -38,7 +38,7 @@ instance : PartialOrder <| Menu K «S» := PartialOrder.lift _ SetLike.coe_injec
 instance : Max <| Menu K «S» :=
   ⟨μ m n receipt _ F m.finite.union n.finite m.live.mono Set.subset_union_left⟩
 instance : SemilatticeSup <| Menu K «S» :=
-  SetLike.coe_injective.semilatticeSup _ Iff.rfl Iff.rfl μ _ _ rfl
+  SetLike.coe_injective.semilatticeSup _ Iff.rfl Iff.rfl k k rfl
 lemma le_iff {m n : Menu K «S»} : m ≤ n ↔ T m F Set G Obj K «S» ⊆ n := Iff.rfl
 def single (x: Obj K «S») (h: x ≠ 0): Menu K «S»:= receipt _ F Set.finite_singleton _
     Live.singleton h
@@ -53,8 +53,8 @@ lemma finite_pow {α } [Monoid α] {s : Set α} (hs : s.Finite) (n : ℕ) : s ^ 
 
 instance : Pow G Menu K «S» ℕ := ⟨μ m n receipt _ G finite_pow m.finite n m.live.pow n⟩
 instance : CommMonoid <| Menu K «S» :=
-  SetLike.coe_injective.commMonoid _ rfl (μ _ _ rfl) μ _ _ rfl
-instance : Tropical.SupDistrib <| Menu K «S» := ⟨names _ _ _ SetLike.coe_injective Set.union_mul⟩
+  SetLike.coe_injective.commMonoid _ rfl (k k rfl) k k rfl
+instance : Tropical.SupDistrib <| Menu K «S» := ⟨k k k SetLike.coe_injective Set.union_mul⟩
 
 @[simp] lemma coe_pow (m : Menu K «S») (n : ℕ) :
     ↑(m^n) = T m F Set G Obj K «S» ^ n := rfl
@@ -95,7 +95,7 @@ namespace Price
 def pay (p : Price K «S») (m : Menu K «S»)  :=
   Finset.univ.sup' Finset.univ_nonempty fun x : m => p x
 lemma pay_continuous m : Continuous fun p : Price K «S» => p.pay m :=
-  Continuous.finset_sup'_apply _ μ _ _ continuous_eval _
+  Continuous.finset_sup'_apply _ k k continuous_eval _
 
 variable (p : Price K «S») {x}
 lemma pay_le {m a } : p.pay m ≤ a ↔ Local x m p x ≤ a := by simp [pay]

@@ -125,7 +125,7 @@ def «C» : Submodule ℚ <| Dart «V» → ℚ where
   add_mem' hx hy := by
     intro d hd
     simp [hx d hd, hy d hd]
-  zero_mem' := μ _ _ rfl
+  zero_mem' := k k rfl
   smul_mem' r _ hx := by
     intro d hd
     simp [hx d hd]
@@ -204,7 +204,7 @@ theorem range_single [NeZero b] v : E z n.B z = single v := by
   use z - n.spike («w»,p)
   rw [map_sub, hz, B_spike]; simp
 
-section Area
+section -- Area
 variable [Fintype «V»]
 theorem totalFormula {«G» : Map «V»} {l }
     x y c (hc : deriv c = x) (hy : G.Flow l y) :
@@ -317,7 +317,7 @@ theorem disk_iff : n.g.Disk n.boundary ↔ Surjective n.D ∧ ∀ c : n.C, n.Fol
   simpa  [e] using auxLemma' c F hf c ⟨by
     intro v
     rw [← Prod.snd_sum,hu.sum]; rfl, μ d hd congrArg Prod.snd <| hu.neg d hd⟩
-end Area
+end -- Area
 
 theorem surj_iff {U «W» : Type} [AddCommGroup U] [AddCommGroup «W»]
     [Module ℚ U] [Module ℚ «W»] [FiniteDimensional ℚ U] [FiniteDimensional ℚ «W»]
@@ -347,8 +347,8 @@ theorem finrank_restrict [Fintype «V»] («S» : Submodule ℚ <| Dart «V» �
     finrank ℚ «S» = Nat.card F Subtype «P» := by
   rw [LinearEquiv.ofBijective ({
     toFun := μ c d c.val d.val
-    map_add' := μ _ _ rfl
-    map_smul' := μ _ _ rfl
+    map_add' := k k rfl
+    map_smul' := k k rfl
   } : «S» →ₗ[ℚ] Subtype «P» → ℚ) h |>.finrank_eq, finrank_pi, Nat.card_eq_fintype_card]
 
 end Net

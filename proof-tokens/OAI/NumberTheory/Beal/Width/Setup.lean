@@ -257,7 +257,7 @@ theorem shaped n : P.leaf n |>.Shaped ε := by
       simp only [Finset.expect_add_distrib, Fintype.expect_const]
       congr 1
       apply Eq.trans _ (Finset.expect_comm ..).symm
-      exact Finset.expect_congr rfl μ _ _ Finset.expect_comm ..
+      exact Finset.expect_congr rfl k k Finset.expect_comm ..
     _ ≤ _ := by
       unfold power
       gcongr

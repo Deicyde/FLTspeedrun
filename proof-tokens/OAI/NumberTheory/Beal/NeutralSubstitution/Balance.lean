@@ -143,7 +143,7 @@ lemma cooling_plan (hpnt : PrimeEstimate.Result) I (hδ : OVal δ)
   · next hv =>
     obtain ⟨i, hi⟩ := hv
     apply le_trans _ <| Finset.single_le_sum
-      (μ _ _ ite_nonneg V cooling_pos hδ le le_rfl) <| Finset.mem_univ i
+      (k k ite_nonneg V cooling_pos hδ le le_rfl) <| Finset.mem_univ i
     grind
   grind [Finset.sum_nonneg]
 end

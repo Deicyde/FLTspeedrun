@@ -198,7 +198,7 @@ theorem gain [DecidableEq I] «M»
   have t:= V (tendsto_finsetSum _ μ j
       (_: j ∈ Finset.univ)  lim j).sub F T.large.const_div_atTop 1 sub (by
       simpa [Scene.budget] using tendsto_finsetSum Finset.univ
-        μ j _ tendsto_finsetSum Finset.univ μ _ _ V boseCost_tendsto_atTop G dist T.d F T.h j comp
+        μ j _ tendsto_finsetSum Finset.univ k k V boseCost_tendsto_atTop G dist T.d F T.h j comp
             T.large: Tendsto
               (ν z Scene.budget I T.d T.h <| T.zoom z) T.full <| 𝓝 0)
   rw [sub_zero, sub_zero] at t

@@ -66,7 +66,7 @@ theorem Sep.encodes_comap (h : b.Sep) (r : Y → «X») : b.comap r |>.Encodes r
   use V.comap r
   constructor
   simpa using comap_mono hb r
-  exact μ _ _ hV _ _ 
+  exact k k hV _ _
 theorem Sep.comap (h : b.Sep) {r : Y → «X»} (hr : Function.Injective r) :
     b.comap r |>.Sep := h.encodes_comap r |>.mono names _ _ e hr e
 theorem Sep.map (h : b.Sep) p : b.map p |>.Sep := Encodes.map h p
@@ -246,8 +246,8 @@ theorem Body.gen_sum {L } [Fintype I] {b : I → Body L «X»} {t }
       simp
       apply zero_gen.reindex ⟨μ _ i isEmptyElim i, k (), Function.const _ rfl,
           k funext isEmptyElim⟩
-      exact names _ _ _ mk G Function.const _ isEmptyElim Function.const _ trivial
-      exact μ _ _ Fintype.prod_empty .. |>.symm
+      exact k k k mk G Function.const _ isEmptyElim Function.const _ trivial
+      exact k k Fintype.prod_empty .. |>.symm
     | inr hn =>
       let i := Classical.choice hn
       rw [Fintype.sum_eq_add_sum_subtype_ne ..]

@@ -9,7 +9,7 @@ open Real  OAI.NumberTheory.Transcendence.Arith Filter Function
 variable {K : Type} [Field K] [NumberField K]
 namespace Flag
 variable («F» : Flag)
-section Map
+section -- Map
 variable {«R» «S»}
 theorem map_pivot [Ring «R»] [Ring «S»] (f : «R» →+* «S») z :
     f F F.pivot z = F.pivot (f <| z ·) := by simp [pivot]
@@ -18,7 +18,7 @@ theorem map_cross [Ring «R»] [Ring «S»] (f : «R» →+* «S») z :
 theorem map_slope [Field «R»] [Field «S»] (f : «R» →+* «S») z :
     f F F.slope z = F.slope (f <| z ·) := by
   rw [slope, map_div₀, map_cross, map_pivot, slope]
-end Map
+end -- Map
 variable {«R»} [CommRing «R»] (a : «R»)
 theorem det_cast : T F F.α 0 «R» * F.β 1 - F.α 1 * F.β 0 = 1 := by
   have h := F.det

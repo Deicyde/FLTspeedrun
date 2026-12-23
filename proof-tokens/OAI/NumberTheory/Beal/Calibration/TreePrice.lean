@@ -29,7 +29,7 @@ lemma root_gap : -g.r (-10000) ≤ r.gap r.root := by
 variable [Fintype A] [DecidableEq A] [Fintype «J»]
 /-! ### Across one width step -/
 
-section Widen
+section -- Widen
 variable (x : Node K A «J»)
 variable («w» )
 def basic :=
@@ -95,7 +95,7 @@ lemma idle_lower l : x.f.Sound → (Q i x.f.h i ≤ g.r 500000) → r.refPrice x
   unfold State.oldSlots
   rw [r.width.slice_reserve, Finset.sum_div, Finset.expect_sum_comm, ← Finset.sum_sub_distrib]
   rfl
-end Widen
+end -- Widen
 
 /-! ### Prediction along an edge -/
 

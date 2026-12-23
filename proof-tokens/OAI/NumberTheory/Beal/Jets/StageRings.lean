@@ -47,7 +47,7 @@ omit [NumberField K]
 variable {«B» : Type} [CommRing «B»] (f : A →+* «B») (g : 𝓞 K →+* «B»)
 /-- Lift a pair of ring homomorphisms, for either stage or prism coefficients. -/
 def pair : A ⊗[ℤ] 𝓞 K →+* «B» :=
-  (Algebra.TensorProduct.lift f.toIntAlgHom g.toIntAlgHom μ _ _ Commute.all ..).toRingHom
+  (Algebra.TensorProduct.lift f.toIntAlgHom g.toIntAlgHom k k Commute.all ..).toRingHom
 
 lemma pair_l x : pair f g W algebraMap A _ x = f x := by
   change f x * g 1 = _

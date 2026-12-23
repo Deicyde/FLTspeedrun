@@ -185,7 +185,7 @@ theorem Step.attach [Finite I] [Nonempty I] (h : Step s t a b c) {p } (m : Mask 
   exact hy ..
   use μ x z e x |>.trans V e z symm, hm.2
   rintro ⟨hy, h⟩
-  use μ _ _ hy ..
+  use k k hy ..
   rw [hy .., m.diag]
   use hy ..
 

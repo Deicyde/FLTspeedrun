@@ -184,7 +184,7 @@ theorem leg_discount a «u» (hu : «u» ≠ 0) (h : Local f M.space «u» • f
   intro i x; rw [Pi.smul_apply, smul_eq_mul,mul_right_comm,mul_inv_cancel₀ hu,one_mul]
   rw [dist_self,soft_zero,map_inv₀,
     logBot_of_ne_zero <| inv_ne_zero <| L.av.ne_zero hu, Real.log_inv]
-  exact Finset.sup_le μ _ _ le_rfl
+  exact Finset.sup_le k k le_rfl
 
 variable [Finite «X»]
 theorem wire [Fintype I] (hg : M.Gen f) (v : «X» → Y)
@@ -431,7 +431,7 @@ variable [Finite «X»]
 theorem back_sum L («R» : Rows «X») r :
     view L F R.backs r = S i taps L G «tail» F R.tag i r G coord «R» i := by
   rw [Rows.backs,← map_view,view_join,sum_map]
-  exact Finset.sum_congr rfl μ _ _ map_taps ..
+  exact Finset.sum_congr rfl k k map_taps ..
 
 theorem holds_back L («R» : Rows «X») r i :
     Holds G view L F R.backs r <| taps L G «tail» F R.tag i r <| coord «R» i := by
@@ -515,5 +515,5 @@ theorem stage_iso : Z r → stage F b.comap e «R» r
   intro hr
   rw [stage,stage, auxLemma he b hr, ← ord_std L «R» hr, ← (by
     rw [comap_tap,← taps_singleton,← taps_singleton]
-    exact taps_congr μ _ _ e.injective.eq_iff : (tap L 0 id).comap e
+    exact taps_congr k k e.injective.eq_iff : (tap L 0 id).comap e
         = tap ..), auxLemma he _ hr, ord_std _ _ hr]

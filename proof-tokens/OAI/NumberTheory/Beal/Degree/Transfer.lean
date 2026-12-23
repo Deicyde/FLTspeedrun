@@ -219,7 +219,7 @@ theorem tap_pi L {Y : I → Type} [Fintype I] [Q i Finite <| Y i] d :
     S i tap L d (fun x : Q i Y i => x i) = tap L d id := by
   unfold tap
   rw [← view_join]
-  exact congrArg _ <| OAI.NumberTheory.ExtendedRiemannHypothesis.View.ext names _ _ _ ⟨μ h ha
+  exact congrArg _ <| OAI.NumberTheory.ExtendedRiemannHypothesis.View.ext k k k ⟨μ h ha
       funext (h · ha),names h i ha congrFun F h ha i⟩
 
 namespace Scene
@@ -257,7 +257,7 @@ theorem Near.val_bound (hw : C.Near q «w») (hq : OVal q) «M»
     let «B» := copies C.base n + S j X copiesLeg F «M» j n atSite F C.h j
     have h := (by
       refine frameLE_pay_sum _ _ μ j _ frameLE_pay_sum _ _ μ r _ frameLE_pay_sum _ _ μ i _
-          wire_power (μ _ _ congrArg _) hq (ν x hw ..) ..: «T»
+          wire_power (k k congrArg _) hq (ν x hw ..) ..: «T»
           + S j S r S i X Leg.power L W C.err «w» r i atSite _ |>.FrameLE
         «T» <| S j S _ S _ boseCost G dist C.d F C.h j q) id «B» <| C.copies_sep n |>.add_right _
     rw [comap_id, comap_id, ← add_assoc, (by
@@ -284,7 +284,7 @@ theorem Near.val_bound (hw : C.Near q «w») (hq : OVal q) «M»
             localVal r i), plus, copiesLeg, ←
           Finset.sum_add_distrib]
     refine Leg.prod_mem_sum _ μ r _ load_net .. |>.mp J _
-    apply h j |>.comap _ |>.translate F hm j <| Leg.Closed.sum μ _ _ Leg.closed_power ..
+    apply h j |>.comap _ |>.translate F hm j <| Leg.Closed.sum k k Leg.closed_power ..
     intro i
     exact Finset.single_le_sum (μ i _ Leg.nonneg _) F Finset.mem_univ i
         <| Leg.mem_power ν x by
@@ -435,7 +435,7 @@ theorem transfer [Costs] [Nonempty «X»] [Nonempty Y]
   have affine t (ht : t ≤ d-h) :
       (r.shift F up t + c.comap snd).cost F A.prod «B» = b.cost A + A.drift F up t + c.cost «B»
   have free «w» hs := hd (show A.prod «B» |>.Typed I snd from hI.post _) «w» hs {up _}
-    <| by simpa  using show Local _s I h+t ≤ d from μ _ _ by linarith
+    <| by simpa  using show Local _s I h+t ≤ d from k k by linarith
   rw [← Costs.cost_shift _ hb, ← Costs.cost_prod _ _ F hb.shift _ hc,
     ← free _ <| sep' _, ← free _ <| hb.shift _ |>.prod hc, taps_singleton,
     up_add, ← shift_tap, comap_shift, add_right_comm, ← add_shift, eq, add_shift,
@@ -460,7 +460,7 @@ theorem transfer [Costs] [Nonempty «X»] [Nonempty Y]
   refine auxLemma _ _ F hc.add_right _ (sep_tap _ |>.add_right _) hr h J |>.trans J
   rw [comap_add, Leg.comap_atSite, Leg.comap_power hz,
     add_assoc, add_assoc, ← Leg.tap_atSite, ← Leg.atSite_add, ← Leg.atSite_add,
-    latch iz iy F Leg.closed_tap _ mk iy μ _ _ congrArg y]
+    latch iz iy F Leg.closed_tap _ mk iy k k congrArg y]
   let e := Equiv.prodCongrRight (σ <| z ·)
   let A' := A.prod <| .atom «S» Y
   rw [← Costs.cost_prod _ _ (hc.add_right _ |>.add_right _) <| sep_tap _ |>.add_right _,

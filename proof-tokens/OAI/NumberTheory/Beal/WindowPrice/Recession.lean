@@ -297,7 +297,7 @@ theorem recession {x y z : Test K A} : Test.Mix 1 1 x y z → X P.W v κ cost z 
       Read.Interp cap 1 2 F m.read L F (y.scale <| 2 * t⁻¹).read L <| r.read L
   induction h with
   | zero =>
-    use 0, μ _ _ ⟨0, by simp, k Read.interp_refl _ _,
+    use 0, k k ⟨0, by simp, k Read.interp_refl _ _,
       k Read.interp_refl _ _⟩
   | @run c a b H hab =>
     cases c with

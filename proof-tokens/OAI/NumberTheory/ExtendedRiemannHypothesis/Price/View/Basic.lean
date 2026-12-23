@@ -30,7 +30,7 @@ variable {«V»  : View «S» «X»} {s : «S»} {f : «X» → A}
   ⟨fun h _ hs _ _ «k» => h «k» hs, fun h _ _ _ «k» e => h _ e «k»⟩
 theorem has_copies {t } (hs : s ∈ t) (f : «X» → A) : copies t f |>.Has s f :=
   copies_le_iff.mp le_rfl _ hs
-@[simp] theorem has_const («V» : View «S» «X») s (a : A) : V.Has s k a := names _ _ _ rfl
+@[simp] theorem has_const («V» : View «S» «X») s (a : A) : V.Has s k a := k k k rfl
 theorem Has.copy_le (h : V.Has s f) : copy s f ≤ «V» := fun _ _ _ a e => h <| e ▸ a
 theorem copies_eq_sup (t : Finset «S») (f : «X» → A) : copies t f = t.sup (copy · f) := by
   ext ; grind [rel_copies, rel_finset_sup, rel_copy]
@@ -55,7 +55,7 @@ theorem map_sup («V» «W»: View «S» «X») (p : «S» → S') : («V» ⊔ 
 
 theorem map_join [Finite I] («V» : I → View «S» «X») (p : «S» → S') :
     V join «V» map p = join ν i «V» i |>.map p :=
-  ext names _ _ _ ⟨fun h i s e => h s e i, fun h s e i => h i s e⟩
+  ext k k k ⟨fun h i s e => h s e i, fun h s e i => h i s e⟩
 
 theorem map_finset_sup {«J» } (t : Finset «J») («V» : «J» → View «S» «X») (p : «S» → S') :
     V t.sup «V» map p = t.sup ν j «V» j |>.map p := by
@@ -76,4 +76,4 @@ end OAI.NumberTheory.ExtendedRiemannHypothesis.View
 
 namespace OAI.NumberTheory.Transcendence.Tensor.Layout
 variable {«S» «X» Y} [Finite «X»] 
-@[simp] theorem separates_view (L : Layout «S» «X») : L.view.Separates := μ _ _ L.separate
+@[simp] theorem separates_view (L : Layout «S» «X») : L.view.Separates := k k L.separate

@@ -2,6 +2,7 @@
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Sampling
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.FlexTopology
 import OAI.NumberTheory.Transcendence.Arith.Place.RelativeLemmas
+open scoped PointwiseFamily
 
 /-!
 # Global price, conditionally on the AH input
@@ -110,7 +111,7 @@ namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Price
 open OAI.NumberTheory.Transcendence  Arith Filter  IntermediateField
 variable {A : Type} [Field A] [CharZero A] [Algebra.IsAlgebraic ℚ A]
 namespace Tower
-variable {I : Type} {«F» : I → Type} [Q i Field F «F» i]
+variable {I : Type} {«F» : I → Type} [ΣK i Field «F»]
 /-- Every number field in A embeds eventually. -/
 def Grows («u» : Ultrafilter I) (φ : Q i A → «F» i)  :=
   ∀ {K : Type} [Field K] [NumberField K] (j : K →+* A),
@@ -140,7 +141,7 @@ lemma Grows.model : Grows «u» φ → Model «u» φ := by
     μ _ h h.2.2.1, μ x y aux .. |>.mono μ _ h h.2.2.2
 
 variable {K} [Field K] [NumberField K]
-  [Q i NumberField F «F» i]
+  [ΣK i NumberField «F»]
 
 /-- Stagewise thermal sample, place included. -/
 abbrev «Local» (p : ColdPrice K) t := Σ «w», p.Sample F .id K t «w»

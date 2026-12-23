@@ -64,7 +64,7 @@ theorem bounded v κ :
     E «M» ∀ L : ScaledModel v κ, |P.cost L δ| ≤ «M» := by
   choose «M» hM using P.read_bounded v κ δ
   use S s «M» s, ν L const_le («u» := L.U).mp J
-  rw [const_abs, cost_eq, abs_of_nonneg <| Finset.sum_nonneg μ _ _ Read.cost_nonneg _, map_sum]
+  rw [const_abs, cost_eq, abs_of_nonneg <| Finset.sum_nonneg k k Read.cost_nonneg _, map_sum]
   exact Finset.sum_le_sum μ s _ hM s L
 end OAI.NumberTheory.Beal.WindowPrice.Mux
 
@@ -110,7 +110,7 @@ variable {K} [Field K] [NumberField K] {«X»} {A : Env «X»}
 
 /-! ## Realizing the base reading by the taps in the rig. -/
 
-section BaseReading
+section -- BaseReading
 variable {ι} {«u» : Ultrafilter ι} {«C» : Series «u»}
 theorem realize_pi {α } [Fintype α] {«X» : α → ι → Type}
     [R j «k» Finite <| «X» j «k»] [R j «k» Nonempty <| «X» j «k»] {A : R j «k» Env _}
@@ -141,11 +141,11 @@ theorem realizes_base :
   simp only [rigTap, map_add, map_sum, TapList.body_pull, TapList.body_ask, up_zero,
     Body.comap_sum, Body.comap_comap, Body.comap_tap]
   rfl
-end BaseReading
+end -- BaseReading
 
 /-! ## Lifting the sensor mix. -/
 
-section Lift
+section -- Lift
 open NumberField
 /-! ## Reductions at one stage -/
 
@@ -210,11 +210,11 @@ theorem lift i :
   change Codes L «k» M _ F R.σ M F R.e _ _ _
   rw [map_mul, ← mul_assoc]
   exact V V hp _ mul Res auxLemma' mul <| hs _
-end Lift
+end -- Lift
 
 /-! ## Identification of the full transcript with the sensor rig. -/
 
-section Send
+section -- Send
 variable [Fintype «J»] [Fintype D] [Finite «X»] [Nonempty «X»] [Profiles]
 theorem send_full i :
     R.send i F R.full i =
@@ -255,22 +255,22 @@ theorem cost_full : V R.transcript R.full cost = outer L.u _ R.raw := by
     rw [R.av, Real.exp_lt_one_iff, neg_neg_iff_pos]
     exact div_pos (P.floorScore_pos S.pos R.ok.t_pos i |>.trans <| R.ok.score_gt ..)
         <| L.b_pos «k».1).symm
-end Send
+end -- Send
 
 /-! ## Accounting for pages in the sensor transmission. -/
 
-section PageCost
+section -- PageCost
 variable   
   [Fintype «J»]
 
 /-- Page floor cost. -/
 def pageBill (_R : S.Run «T» L) := S s const L.U w A.drift up G S.raiseBy «T» s
 
-end PageCost
+end -- PageCost
 
 /-! ## Accounting for noise and residual costs. -/
 
-section NoiseCost
+section -- NoiseCost
 variable [Fintype D]
 /-- Noise capacities (relative to seed floors). -/
 def space (f : P.Noise → ℝ → ℝ) := S «u» toll L «u».2.2.val G R.ear «u» F f «u»
@@ -298,7 +298,7 @@ theorem noises_ub {f } (hf : Q «u» Radial 0 <| f «u») :
   rwa [Probe.read_tap etype, Read.tap_zero,
     Probe.defect_tap_right <| L.tap_le_win_zero hr, Probe.cap_zero, len_win _ _ hr] at h
 
-end NoiseCost
+end -- NoiseCost
 
 /-! ## Bracket inequality from recovery and accounting. -/
 

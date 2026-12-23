@@ -150,7 +150,7 @@ theorem Digits.pull {z } (h : Digits «w» «S» «k» z) (f : τ → σ) :
 theorem Codec.Easy.pull {c : Codec α} {x } (h : c.Easy «w» «S» «k» x) (f : τ → σ) :
     c.Easy «w» F S.pull f «k» (x <| f ·) := ν i h i |>.pull f
 
-section Comp
+section -- Comp
 variable {c : Codec τ} {y}
 /-- Composition. -/
 theorem Bit.comp {b } (h : Bit «w» c.src «k» b) (g : c.Easy «w» «S» l y) :
@@ -165,9 +165,9 @@ theorem Digits.comp {z } (h : Digits «w» c.src «k» z) (g : c.Easy «w» «S�
     Digits «w» «S» B M c.len l «k» (z <| y ·) := ν i h i |>.comp g
 theorem Codec.Easy.comp {d : Codec α} {x } (h : d.Easy «w» c.src «k» x) (g : c.Easy «w» «S» l y) :
     d.Easy «w» «S» B M c.len l «k» (x <| y ·) := ν i h i |>.comp g
-end Comp
+end -- Comp
 
-section CompWord
+section -- CompWord
 variable [Finite I] {«u» : σ → I → Bool}
 theorem Bit.comp_word {b } (h : Bit «w» F coords I «k» b)
     (g : Q i Bit «w» «S» l («u» · i)) :
@@ -178,7 +178,7 @@ theorem Test.rewire {«P» } : Test «w» F coords I «k» «P» → (Q i Bit «
   by
   intro h g
   simpa using Test.comp (c := Codec.word I) h g
-end CompWord
+end -- CompWord
 
 /-- Derivations on an image can be performed without a promise; some
 totalization of their promised outputs is obtained. -/

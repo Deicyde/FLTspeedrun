@@ -129,7 +129,7 @@ lemma Compatible.relax [SupDistrib A] (hR : Compatible «R») {I : Type*}
 /-- Impose comparison `a ≤ b`. -/
 def impose («R» : A → A → Prop) a b x y   := E n «R» (x * b ^ n) <| y * (a ⊔ b) ^ n
 
-section Impose
+section -- Impose
 variable [SupDistrib A]
 lemma CancelOrder.imposed (hR : CancelOrder «R») a b : CancelOrder <| impose «R» a b := by
   use hR.relax _ _
@@ -160,7 +160,7 @@ lemma CancelOrder.of_both: CancelOrder «R» → impose «R» a b x y → impose
         hR.mul hn <| hR.of_le (le_sup_left : a ≤ a ⊔ b)
       simpa  [pow_succ', mul_comm, mul_assoc, mul_left_comm] using
         hR.mul hm <| hR.of_le (le_sup_right : b ≤ a ⊔ b)
-end Impose
+end -- Impose
 
 /-- Forbidden comparisons are directed in the following sense: for any two there
 is a third one implied by either, in any compatible preorder. -/

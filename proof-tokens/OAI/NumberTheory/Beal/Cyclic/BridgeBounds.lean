@@ -116,7 +116,7 @@ lemma padded_le band (narrow : band.hi ≤ 2 * band.lo) «F»
     L
     slot := ν τ .inl <| e _
     slot_eq := μ τ «k» by simpa [L] using hj ..
-    Ldummy := μ _ _ rfl
+    Ldummy := k k rfl
   }
   have hXi σ : b.Xi σ = gram σ «u»
   unfold Input.Xi

@@ -1,13 +1,14 @@
 -- Revised for ShortFLT9, adapted from OpenAI.
 import OAI.NumberTheory.Beal.ProbeCalculus.ProbeShift
+open scoped PointwiseFamily
 noncomputable section
 namespace OAI.NumberTheory.Beal.ProbeCalculus
 open OAI.NumberTheory.Beal.Cone Filter
   Classical
 variable {ι «u»} {L : Series «u»} {«W» : World L}
   {«X» Y : ι → Type}
-  {I «J» K a b c s t x y} [Q i Finite F «X» i] [Q i AddCommGroup F «X» i]
-  [Q i Finite F Y i] [Q i AddCommGroup F Y i]
+  {I «J» K a b c s t x y} [ΣK i Finite «X»] [ΣK i AddCommGroup «X»]
+  [ΣK i Finite Y] [ΣK i AddCommGroup Y]
 namespace Probe
 open World
 variable {«P» «Q»  : Probe L I «X»}
@@ -321,7 +322,7 @@ theorem le_partition {p } (h : I.Partition p) :
     «P» ≤ «Q» ↔ Local «J» p P.res «J» ≤ Q.res «J» := by
   simp  [← defect_eq_zero]
   rw [defect_partition _ _ h]
-  exact Finset.sum_eq_zero_iff_of_nonneg μ _ _ defect_nonneg _ _
+  exact Finset.sum_eq_zero_iff_of_nonneg k k defect_nonneg _ _
 
 theorem le_split (h : I.Split «J» K) : «P» ≤ «Q» ↔ P.res «J» ≤ Q.res «J» ∧ P.res K ≤ Q.res K := by
   rw [le_partition h.bisect.pair]

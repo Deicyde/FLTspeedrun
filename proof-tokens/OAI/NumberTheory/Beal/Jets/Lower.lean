@@ -51,7 +51,7 @@ def assemble (hC : Placed «Z» b «C») : Frame Z.series «P» b where
       (Eventually.of_forall ν j funext ν ω J)⟩
     change _ = listen «Z» b _ _ _ _
     rw [Finset.sum_apply, Finset.sum_apply, listen_sum]
-    exact Finset.sum_congr rfl μ _ _ mul_comm ..
+    exact Finset.sum_congr rfl k k mul_comm ..
   ghost_killed {s} hs I g := by
     rw [ghost, dite_eq_left hs, BProbe.pull_pull]
     let τ := reindex v |>.symm s.2

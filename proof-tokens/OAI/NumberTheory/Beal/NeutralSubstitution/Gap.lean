@@ -53,7 +53,7 @@ lemma RealizesRow.of_linearCombination {ι : Type} [Fintype ι] (x : ι → W.Va
 lemma RealizesRow.of_taps (σ : Gal(K/ℚ)) (hy : Q «k» W.HasTapMod c t 0 <| y «k»)
     (h : κ = 0 ∨ Q i v.abv F χ i ≤ 1) : RealizesRow «W» c D t χ <| σ • y := by
   apply RealizesRow.of_linearCombination _ χ _ (k D.window_up ..)
-      (ν i ScaledModel.RealizesProfile.up_of_exact G tapped_conj σ F hy i _) μ _ _ rfl
+      (ν i ScaledModel.RealizesProfile.up_of_exact G tapped_conj σ F hy i _) k k rfl
   intro i _ r hr
   rw [D.up_of_mem _ _ hr]
   refine add_le_of_nonpos_right J |>.trans
@@ -97,7 +97,7 @@ lemma realizesProfile_of_basis (hk : κ = 0) (b : Module.Basis F Fin 2 K _)
   let a i := b.repr G Pi.single «k» 1 i
   refine ScaledModel.RealizesProfile.linearCombination Finset.univ
     (ν i a i / V clearRow F b i d)
-    (μ i _ hy i) J (μ _ _ D.window_up .. |>.toRadial)
+    (μ i _ hy i) J (k k D.window_up .. |>.toRadial)
     (D.window_up ..).toRadial <| by simp
   intro j ω
   calc

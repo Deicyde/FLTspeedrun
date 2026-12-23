@@ -47,7 +47,7 @@ lemma tracks_finset_sup {D } (s : Finset D) {«F» : D → Strip b → BProbe «
   classical
   induction s using Finset.induction_on with
   | empty =>
-    use ν hc BProbe.ceil_bot hc.nonneg, k sup_idem _ |>.symm, μ _ _ BProbe.cool_bot
+    use ν hc BProbe.ceil_bot hc.nonneg, k sup_idem _ |>.symm, k k BProbe.cool_bot
       _
     intro _ _ _ _ _ _ _ _ _; exact Read.interp_refl _ _
   | insert d s _ ih =>
@@ -213,7 +213,7 @@ lemma high: s ≤ b.shifts → Project «Z» b (κ * p^s) .id
   by
   intro hs
   have ha : OVal κ * p^s := mul_pos hκ <| pow_pos w one_pos.trans prime_one_lt _ _
-  use ha, k Red.surj _, mk Shape.mul names _ _ _ map_mul F Red.mk _ ..
+  use ha, k Red.surj _, mk Shape.mul k k k map_mul F Red.mk _ ..
   intro I g «W» x hx hk
   exact Z.view_full ▸ Z.has_view_scalar_kernel G radial_strip ha g
     (energy_strip ha (k g.low)
@@ -225,7 +225,7 @@ lemma deep : «k» ≤ b.n → Project «Z» b (κ / p^ M 2 b.n) Res W.shape (Y 
       k V W.map F Red.mk p toAddMonoidHom := by
   intro hk
   have ha : OVal κ / p^ M 2 b.n := div_pos hκ <| pow_pos w one_pos.trans prime_one_lt _ _
-  use ha, k W.map_surj _ <| Red.surj _, mk Res W.mul_op names _ _ _ map_mul F W.map _ ..
+  use ha, k W.map_surj _ <| Red.surj _, mk Res W.mul_op k k k map_mul F W.map _ ..
   intro I g Ω x hx hz
   exact Z.view_full ▸ Z.has_view_witt_kernel G radial_strip ha g
     (energy_strip ha (k g.low) <| by
@@ -468,7 +468,7 @@ lemma has_main_mul (hx : Ω.Has X L I g raw x) (y : Q j «X» ..) :
       * r G basis «K» «k») <| hb «k»).congr
     <| Eventually.of_forall ν j funext ν ω J
   rw [proj_mul_left, Finset.sum_apply, Finset.sum_apply]
-  exact Finset.sum_congr rfl μ _ _ mul_comm ..
+  exact Finset.sum_congr rfl k k mul_comm ..
 
 lemma stable_main (z : Q j «X» ..) : X L I g pull (.mulLeft <| z ·) ≤ L I g :=
   BProbe.le_iff.mpr names _ _ hx BProbe.has_pull.mpr mk F hx.mono X L I g floor has_main_mul hx z

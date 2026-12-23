@@ -247,7 +247,7 @@ end
 
 variable {A «J»} {l : ℕ}
 namespace Run
-section Estimates
+section -- Estimates
 variable {x y}
 section
 variable (hl : l ≤ g.n 10000)
@@ -306,7 +306,7 @@ lemma band_apart : (band s g l).hi ≤ (band s g t).lo := by
   rw [s.band.len_eq] at h
   linear_combination h + separation  ht
 
-end Estimates
+end -- Estimates
 
 variable {r : Run s «C» D g ε} {x : Node K A «J»}
   [Fintype A] [DecidableEq A] [Fintype «J»] [IsGalois ℚ K]

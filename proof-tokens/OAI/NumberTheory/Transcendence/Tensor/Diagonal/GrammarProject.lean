@@ -1,5 +1,6 @@
 -- Revised for ShortFLT9, adapted from OpenAI.
 import OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarSpec
+open scoped PointwiseFamily
 
 /-!
 # Projections of soup languages
@@ -280,7 +281,7 @@ end Deck
 
 open Classical
 variable {I : Type} [Fintype I]
-  {«X» Y : I → Type} [Q i Fintype F «X» i] [Q i Fintype F Y i]
+  {«X» Y : I → Type} [ΣK i Fintype «X»] [ΣK i Fintype Y]
 theorem Grammar.sum_pi_fiber {«R» } [AddCommMonoid «R»]
     (π : Q i Y i → «X» i) (g : _ → «R») :
     S y g y = ∑ x : Q i «X» i, ∑ y : Q i {y // π i y = x i}, g (y · |>.1) := by

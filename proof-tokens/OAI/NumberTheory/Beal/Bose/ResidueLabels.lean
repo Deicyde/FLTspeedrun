@@ -21,7 +21,7 @@ variable {L} (h : Good L «P» x)
 include h
 theorem split : «P» = ∏ i, C «X» w «C» x i := by
   apply eq_of_monic_of_dvd_of_natDegree_le
-    (monic_prod_of_monic _ _ μ _ _ monic_X_sub_C _) h.monic
+    (monic_prod_of_monic _ _ k k monic_X_sub_C _) h.monic
     (prod_dvd_of_coprime G Pairwise.set_pairwise F pairwise_coprime_X_sub_C h.inj _
       μ i _ dvd_iff_isRoot.mpr <| h.root i)
   simp_all [h.deg]
@@ -35,8 +35,8 @@ theorem sep : Pairwise μ i j L.av (x i - x j) = 1 := by
   apply le_antisymm <| le j
   rw [← (by simpa [eval_prod] using e : ),← mul_prod_erase _ _ <| mem_erase.mpr mk hij.symm mem_univ
     j]
-  exact mul_le_of_le_one_right F L.av.nonneg _ <| prod_le_one₀ (μ _ _ L.av.nonneg _)
-    μ _ _ le _
+  exact mul_le_of_le_one_right F L.av.nonneg _ <| prod_le_one₀ (k k L.av.nonneg _)
+    k k le _
 
 theorem close {z } : L.av F P.eval z < 1 → E i L.av C z F x i = L.av F P.eval z := by
   intro hz
@@ -162,7 +162,7 @@ theorem extn_aux {i } {c : Fin m → L.R i} {«Z» : AddSubgroup _} (hz : E j c 
       Z.sub_mem b.property a.property
     grind
   let  := u.addCommGroup
-  use ⟨H.subtype.comp u.addEquiv.toAddMonoidHom⟩, μ _ _ rfl
+  use ⟨H.subtype.comp u.addEquiv.toAddMonoidHom⟩, k k rfl
 
 theorem sep_lift_red {i x y} : x ∈ L.S i → y ∈ L.S i → L.av C x y = 1 → L.av (L.lift i
     G L.red i x - L.lift i G L.red i y) = 1 :=

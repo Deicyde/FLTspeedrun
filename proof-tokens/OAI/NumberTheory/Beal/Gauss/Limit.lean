@@ -1,5 +1,6 @@
 -- Revised for ShortFLT9, adapted from OpenAI.
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.FlexTopology
+open scoped PointwiseFamily
 
 /-!
 ## Compactness of price sets
@@ -10,7 +11,7 @@ absolute values first, then apply the general convergence result in Price.Limit.
 namespace OAI.NumberTheory.Beal.Gauss
 open OAI.NumberTheory.ExtendedRiemannHypothesis OAI.NumberTheory.ExtendedRiemannHypothesis.Price
   Filter Topology
-variable {A} [Field A] {I} {«F» : I → Type} [Q i Field F «F» i]
+variable {A} [Field A] {I} {«F» : I → Type} [ΣK i Field «F»]
   {φ : Q i A → «F» i} {«S»} {«W» : Finset «S» → ℝ}
   {«w» : Q i AbsoluteValue F «F» i ℝ}
 theorem price_limit [Nonempty «S»] {«u» : Ultrafilter I} (m : Model «u» φ)

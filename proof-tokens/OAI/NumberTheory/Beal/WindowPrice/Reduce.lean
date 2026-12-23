@@ -68,7 +68,7 @@ lemma grow_mask (hs : J'.Bisect «J» «T») (hi : J' ≤ I) {t } : Z t → (R.l
   have hon {U } hu  : localVal.res U = Probe.tap F up t
   rw [← Probe.res_res _ hi hu, Probe.res_mask _ _ hi, Probe.res_tap _ hu]
   have hle : m «J» ≤ localVal :=
-    (Probe.focus_le_iff hl <| Probe.tap_le_mask hi μ _ _ by simp [ht]).mpr
+    (Probe.focus_le_iff hl <| Probe.tap_le_mask hi k k by simp [ht]).mpr
       V hon hs.left_le ge
   have len {U } hu  :
       V m U len = const «u» M M U.mass t w Real.log Nat.card «G»
@@ -112,7 +112,7 @@ def grow : Tap K <| A.prod <| Env.atom «T» <| ModO K a.m :=
       rw [a.typed e.1, e.2 <| s.right_le.trans hi],
     a.m⟩
 
-section Pull
+section -- Pull
 variable {Y} {«E» : Env Y} (t : Test K A)
 variable {f} (hf : E.Local A f)
 omit [NumberField K] in
@@ -135,9 +135,9 @@ lemma fee_left : (t.pull <| Env.local_fst («B» := «E»)).«fee» = t.fee := b
       T Finset.univ F Finset «X» ×ˢ T Finset.univ F Finset Y), Finset.expect_product]
   simp
   induction t using Test.induct2 <;> simp_all 
-end Pull
+end -- Pull
 
-section Steps
+section -- Steps
 variable [Profiles] [Finite «X»] [Nonempty «X»] («F» : Frame K)
   (t) (a : Tap K A)
 lemma ok_grow h [NeZero a.m]
@@ -197,7 +197,7 @@ lemma ok_exact h (ha : a.m = 0)
   refine .of_forall ν n lt_of_le_of_lt (hb.le F .cost _ F .cost _ ν L L.testPrice_le J) hx
   simp only [Test.read_add, Test.read_tap, Tap.read, ha]
   exact sup_le_sup_left G Read.tapMod_dvd a.typed F dvd_zero _ _
-end Steps
+end -- Steps
 
 def gaps (I «J» : Sector)  := (if J.lo = I.lo then 0 else 1) + if J.hi = I.hi then 0 else 1
 lemma grow_sector {I «J»}: «J» ≤ I → «J» ≠ I → ∃ J' «T» ,J'.Bisect «J» «T» ∧ J' ≤ I ∧ gaps I J'

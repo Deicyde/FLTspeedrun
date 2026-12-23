@@ -1,5 +1,6 @@
 -- Revised for ShortFLT9, adapted from OpenAI.
 import OAI.NumberTheory.Beal.JetBounds.Cover
+open scoped PointwiseFamily
 noncomputable section
 namespace OAI.NumberTheory.Beal
 open ProbeCalculus Cone Filter NumberField ProbeCalculus.BProbe
@@ -7,8 +8,8 @@ variable {ι } {«u» : Ultrafilter ι} {L : Series «u»}
   {p} {K : Type} [Field K]
   {I t}
 namespace ProbeCalculus.BProbe
-variable {«X» Y : ι → Type} [Q i AddCommGroup F «X» i] [Q i Finite F «X» i]
-  [Q i AddCommGroup F Y i] [Q i Finite F Y i]
+variable {«X» Y : ι → Type} [ΣK i AddCommGroup «X»] [ΣK i Finite «X»]
+  [ΣK i AddCommGroup Y] [ΣK i Finite Y]
 theorem exists_descend {«P» } (hp : P.Ceil t)
     f (hf : Q i Function.Surjective <| f i)
     (d : Q i «X» i →+ «X» i) : P.pull d = ⊥ → (R i x f i x = 0 → E z d i z = x) → ∃ «Q» :
@@ -57,12 +58,12 @@ theorem down_mulBy {m n } [NeZero m] [NeZero n] (hd : m ∣ n)
 end Jets
 
 namespace ProbeCalculus.BProbe
-variable {«X» Y : ι → Type} [Q i Finite F «X» i] [Q i AddCommGroup F «X» i]
-  [Q i Finite F Y i] [Q i Nonempty F Y i]
+variable {«X» Y : ι → Type} [ΣK i Finite «X»] [ΣK i AddCommGroup «X»]
+  [ΣK i Finite Y] [ΣK i Nonempty Y]
   (g : Q i Y i → «X» i)
 theorem read_finset_sup {α } («S» : Finset α) (p : α → BProbe L I «X») :
     V S.sup p read g = S.sup ν i p i |>.read g :=
-  through_sup (read · g) (μ _ _ Probe.read_sup etype ..) F read_bot g ..
+  through_sup (read · g) (k k Probe.read_sup etype ..) F read_bot g ..
 
 /-- Paying above a tap floor is equivalent to paying for the cooled probe. -/
 theorem raise_cool («P» : BProbe L I «X») : Z t → (P.cool t |>.read g).raise t =
@@ -190,7 +191,7 @@ theorem joint (y : ScaledModel.sweepTile v → 𝓞 K) (hy : Q z modO _ F y z = 
       intro i hi
       rw [jet, T.jet_cool _ _ _ _ hd, T.cap_two _  <| Nat.zero_le _,
         C.area_cool G inB i hi C.height le_rfl hd, max_eq_left <| sub_nonneg.mpr hd']
-      exact μ _ _ cool_le _ _
+      exact k k cool_le _ _
       intro i hi j hj h eq
       exact C.flat G inB i hi C.height le_rfl |>.onBand.disjoint
         (C.flat G inB j hj C.height le_rfl).onBand

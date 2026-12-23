@@ -340,7 +340,7 @@ theorem val_eq x :
   have hread j : A.group m F e j = A.emit .. := A.faithful.read hd ..
   simpa only [hread, A.load_emit] using hle
   unfold Soup.val
-  rw [A.faithful.tally A.term _ F A.Allowed x (μ _ _ True)
+  rw [A.faithful.tally A.term _ F A.Allowed x (k k True)
     (fun m h «k» hk => by
       let g := Jobs.fiber A.key m «k»
       have hg  := A.small.group x m h «k»

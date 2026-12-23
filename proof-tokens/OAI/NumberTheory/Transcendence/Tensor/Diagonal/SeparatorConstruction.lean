@@ -106,7 +106,7 @@ def Rule :=
   Q i Pick i W targets «G» p i (Ok «G» p «Q» f i <| targets «G» p i ·) <| f i
 theorem rule : ∃! f, Rule «G» p «Q» f := by
   cases isEmpty_or_nonempty <| Fin «M»
-  use id, isEmptyElim, μ _ _ funext isEmptyElim
+  use id, isEmptyElim, k k funext isEmptyElim
   let q := targets «G» p
   let «P» f i «k» := Ok «G» p «Q» f i <| q i «k»
   let «F» f i := (pick i F q i <| «P» f i).exists.choose
@@ -211,7 +211,7 @@ theorem fiberRoot (hn : Injective n) (hp : Led «G» n p) i : {v // p v = i} →
   use mk y hy.trans x.property, hy'.trans x.property, μ _ h Subtype.ext <| hn <| h.trans
     V hy'.trans x.property symm
 
-section aggregate
+section -- aggregate
 variable {«B»} («S» : SumScheme «M» «B»)
 section
 variable («G» : Map «V») (n p : «V» → Fin «M») («w» : «V» → ℕ)
@@ -235,7 +235,7 @@ theorem total (hn : Injective n) (hp : Led «G» n p) «w» {a} (ha : Checks «S
     _ (checks_iff .. |>.mp ha _) x |>.trans
   rw [← sum_filter]
   exact sum_subtype _ (by simp) «w» |>.symm
-end aggregate
+end -- aggregate
 
 /-- A system of equations for the headers. -/
 structure System «M» «B» (A St : Type) where
@@ -304,7 +304,7 @@ theorem compile: Injective n → Led «G» n p → (∃! h,Solution «R» «G» 
   have each i : ∃! b, onFiber «S» «G» n p «w» i b
   let localVal := {v // p v = i}
   cases isEmpty_or_nonempty localVal with
-  | inl  => use isEmptyElim, isEmptyElim, μ _ _ Subsingleton.elim ..
+  | inl  => use isEmptyElim, isEmptyElim, k k Subsingleton.elim ..
   | inr h =>
     obtain ⟨x⟩ := h
     apply S.valid _ _ _ (fiberRoot hn hp i x) F hp.part i _ (hw ·)

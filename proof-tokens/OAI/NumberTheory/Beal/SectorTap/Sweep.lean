@@ -125,7 +125,7 @@ theorem tap_floor_bound {ι «u» } L
 
 namespace Residual
 variable {«X» A : Type}
-section Moment
+section -- Moment
 variable [Fintype «X»]
 open scoped RealInnerProductSpace in
 /-- Flipping one summand cancels each off-diagonal expectation in the square. -/
@@ -142,7 +142,7 @@ theorem flip_sum (f : «X» → A → ℂ) (hf : Q a ∃ e : «X» ≃ «X», (Q
   intro x
   simp only [g, he, h x b hba, inner_neg_left, neg_neg]
   linarith
-end Moment
+end -- Moment
 
 variable {K} [Field K] [NumberField K] [Fintype A]
   {«B» : Matrix A A F 𝓞 K} {h «w» len}

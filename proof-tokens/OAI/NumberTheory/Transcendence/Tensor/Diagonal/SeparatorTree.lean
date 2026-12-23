@@ -227,7 +227,7 @@ theorem Totals.bound v : s v ≤ S «u» wt «u» := by
   intro v i hc ih
   rw [ht v] at ih
   have single : subpay .. ≤ S j subpay «G» p s v j :=
-    Finset.single_le_sum (μ _ _ Nat.zero_le _) <| Finset.mem_univ i
+    Finset.single_le_sum (k k Nat.zero_le _) <| Finset.mem_univ i
   grind [subpay]
 end
 

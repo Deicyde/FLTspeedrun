@@ -1,5 +1,6 @@
 -- Revised for ShortFLT9, adapted from OpenAI.
 import OAI.NumberTheory.Beal.ProbeCalculus.ReadLogic
+open scoped PointwiseFamily
 noncomputable section
 namespace OAI.NumberTheory.Beal.ProbeCalculus
 open OAI.NumberTheory.Beal.Cone 
@@ -8,7 +9,7 @@ variable {ι «u» } {L : Series «u»} {«W» : World L}
   {«X» Y «Z» : ι → Type}
   {A : Q i Env F «X» i} {«B» : Q i Env F Y i}
   {I} {a b c } 
-  {D : ι → Type} [Q i Finite F D i] [Q i Nonempty F D i]
+  {D : ι → Type} [ΣK i Finite D] [ΣK i Nonempty D]
   {H }  
   {Γ : Ctx L D}
 namespace Ctx
@@ -35,7 +36,7 @@ end Ctx
 
 namespace Read
 open Ctx
-variable [Q i Finite F «X» i] [Q i Nonempty F «X» i]
+variable [ΣK i Finite «X»] [ΣK i Nonempty «X»]
     {«R» «S» : Read L A} {b c : Q i Body F L.lab i F «X» i}
 
 def Realizes («R» : Read L A) (b : Q i Body F L.lab i <| «X» i)  :=
@@ -134,8 +135,8 @@ theorem Realizes.le («k» : S.Realizes c) (he : tail i «u» b i ≤ c i) : «R
   exact h.ub «k» <| he.mono k Body.frameLE_of_le
 end Read
 
-section Body
-variable [Q i Finite F Y i] [Q i AddCommGroup F Y i]
+section -- Body
+variable [ΣK i Finite Y] [ΣK i AddCommGroup Y]
   {b : Q i Body F L.lab i F Y i}
 abbrev ProbeRequest.ofBody : Valid L b → (Q i «X» i → Y i) → ProbeRequest L «X» :=
   ν h .«mk» _ <| Raw.ofBody h
@@ -146,7 +147,7 @@ theorem Read.realizes_mk_ofBody [Q i Finite <| «X» i] [Q i Nonempty <| «X» i
   rw [Ctx.eval_mk hx]
   simp
   exact Γ.inc_ofBody h _
-end Body
+end -- Body
 
 /-! ### Taps -/
 
@@ -162,11 +163,11 @@ theorem tapCode_eq {f : «X» → Y} {x x' } : tapCode f x = tapCode f x' ↔ f 
   exact ν h funext ν z by unfold tapCode; rw [h]
 end
 
-variable [Q i Finite F «X» i]
+variable [ΣK i Finite «X»]
 abbrev ProbeRequest.tap (s : ι → Plane) (f : Q i «X» i → Y i) : ProbeRequest L «X» :=
   ofBody F valid_tap s (tapCode <| f ·)
 
-variable [Q i Nonempty F «X» i]
+variable [ΣK i Nonempty «X»]
 def Read.tap (a : Plane) (f : Q i «X» i → Y i) : Read L A := «mk» A <| ProbeRequest.tap
     G Function.const _ a f
 
@@ -178,8 +179,8 @@ theorem sees_tap {f : Q i «X» i → Y i} :
   apply and_congr_right
   intro
   rw [supplies_tap]
-  use ν h h.of_factors <| .of_forall names _ _ _ tapCode_eq.mp, ν h h.of_factors <|
-    .of_forall names _ _ _ tapCode_eq.mpr
+  use ν h h.of_factors <| .of_forall k k k tapCode_eq.mp, ν h h.of_factors <|
+    .of_forall k k k tapCode_eq.mpr
 end World
 
 namespace Read
@@ -188,8 +189,8 @@ theorem realizes_tap a (f : Q i «X» i → Y i) :
   refine realizes_mk_ofBody .. |>.congr
     <| .of_forall k J
   simp
-  exact le_antisymm (Body.tap_mono _ _ μ _ _ tapCode_eq.mpr)
-    <| Body.tap_mono _ _ μ _ _ tapCode_eq.mp
+  exact le_antisymm (Body.tap_mono _ _ k k tapCode_eq.mpr)
+    <| Body.tap_mono _ _ k k tapCode_eq.mp
 
 @[simp] theorem tap_zero (f : Q i «X» i → Y i) : (tap 0 f : Read L A) = ⊥ := by
   apply ext
@@ -208,7 +209,7 @@ theorem cost_tap_atom a :
     ← Body.taps_union, Finset.singleton_union, Costs.cost_atom _ _ _ <| Finset.insert_nonempty ..]
   simp [Sector.w_pair]
 
-variable [Q i Finite F Y i] [Q i Nonempty F Y i]
+variable [ΣK i Finite Y] [ΣK i Nonempty Y]
   {f : Q i Y i → «X» i}
     (hf : tail i «u» V «B» i «Local» F A i F f i)
 include hf
@@ -264,7 +265,7 @@ theorem cost_raise («R» : Read L A) {t } : Z t → V R.raise t cost = R.cost +
   rw [eval_mk (hx.ext <| Γ.more_ext b : Γ.more b |>.Assigns A k id), (Ctx.ext (by
     funext; simp) <| by funext; simp [b,Γ,s,add_comm] : Γ.more b = V Γ.shift s more Γ.b), (by
     change Γ.shift s |>.At ..
-    simpa [at_shift] using hx.2.cool <| .of_forall μ _ _ by simpa [s] : Γ.shift s |>.Free
+    simpa [at_shift] using hx.2.cool <| .of_forall k k by simpa [s] : Γ.shift s |>.Free
       Γ.b).charge]
   exact Γ.inc_shift ..
 end Read
@@ -345,7 +346,7 @@ end Read
 end
 
 variable {ι} {«u» : Ultrafilter ι} {L : Series «u»}
-  {«X» Y : ι → Type} {A : Q i Env F «X» i} {a b c D} [Q i Finite F D i] [Q i Nonempty F D i] {Γ :
+  {«X» Y : ι → Type} {A : Q i Env F «X» i} {a b c D} [ΣK i Finite D] [ΣK i Nonempty D] {Γ :
       Ctx L D}
 /-- Keep the port, seed and wiring of a request, and install another valid body. -/
 abbrev ProbeRequest.rebody (p : ProbeRequest L «X»)
@@ -374,7 +375,7 @@ theorem Ctx.price_shift_mix (Γ : Ctx L D) {t : ℝ} : c = C 1 t • a + t • b
   rw [add_add_add_comm _, mix_eq]
 
 namespace Read
-variable [Q i Finite F «X» i] [Q i Nonempty F «X» i]
+variable [ΣK i Finite «X»] [ΣK i Nonempty «X»]
   {R₀ R₁ Rm S₀ S₁ Sm : Read L A} {t}
 /-- Interpolate the actual requests. The endpoints and interpolant share the same port,
 seed environment and wiring. Only the body changes. -/

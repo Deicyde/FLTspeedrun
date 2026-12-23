@@ -10,7 +10,7 @@ open Tensor
 open  
   Pointwise
 variable {K «S» S' I «X» : Type} [Field K]
-section ShortEntry
+section -- ShortEntry
 variable {x y : K} {a b}
 lemma ShortEntry.mono : ShortEntry a x → a ≤ b → ShortEntry b x :=
   names h g «k» ⟨h «k» |>.1, ν σ h «k» |>.2 σ |>.trans
@@ -41,9 +41,9 @@ lemma ShortEntry.sum [Fintype I] (f : I → K) (h : Q i ShortEntry a <| f i) :
     _ ≤ S _ eK a := norm_sum_le .. |>.trans <| Finset.sum_le_sum μ i _ h i «k» |>.2 σ
     _ = _ * _ := by simp
     _ ≤ _ := mul_le_mul_of_nonneg_right F card_le_rpow_bits I <| by positivity
-end ShortEntry
+end -- ShortEntry
 
-section DualBound
+section -- DualBound
 variable {A «B» : Set G Obj K «S»} {c b c' b' x}
 
 lemma Tests.zero A c b [Fintype «X»] (L : Layout «S» «X») :
@@ -121,7 +121,7 @@ lemma DualBound.trans (h : DualBound A c b x)
     (g : Local y A DualBound «B» c b' y) :
     DualBound «B» c B b b' x := fun «X» _ L t e => h _ _ _ e |>.trans μ _ hw g _ hw _ _ _ rfl
 
-end DualBound
+end -- DualBound
 
 /-! ### Alphabet combinatorics -/
 
@@ -279,11 +279,11 @@ lemma DualBound.mul {A «B» } {p q }
   exact Set.mul_mem_mul G hm _ hu <| hn _ hv
   intro f hf hw
   rw [Fintype.sum_prod_type]
-  apply pierce _ _ H s ha _ μ _ _ hf _
+  apply pierce _ _ H s ha _ k k hf _
   intro «u» hu
   rw [Finset.sum_comm]
   simp_rw [mul_comm _ <| s.val _]
-  apply pierce _ _ «G» _ G hb _ G hm _ hu _ μ _ _ hf _
+  apply pierce _ _ «G» _ G hb _ G hm _ hu _ k k hf _
   intro v hv
   have eq := hw («u»,v) <| Finset.mem_product.mpr mk hu hv
   rw [Fintype.sum_prod_type] at eq

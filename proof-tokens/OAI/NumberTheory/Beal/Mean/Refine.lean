@@ -21,7 +21,7 @@ theorem solve («S»: Set _): 0 ∈ «S» → (Local f «S» Local g «S» ∃ h
   }
   let «C» : PointedCone ℝ «V» := {
     carrier := {g | ∃ d : ℝ, ∀ t : ℝ, Z t → ∃ f ∈ «S», Q y f y ≤ t * g.val y + d}
-    zero_mem' := mk 0 μ _ _ receipt 0 hz by simp
+    zero_mem' := mk 0 k k receipt 0 hz by simp
     add_mem' := by
       rintro a b ⟨d,hd⟩ ⟨e,he⟩
       refine mk B d e μ t ht J
@@ -47,8 +47,8 @@ theorem solve («S»: Set _): 0 ∈ «S» → (Local f «S» Local g «S» ∃ h
       },
     {
         toFun := ν g g.val.val x
-        map_add' := μ _ _ rfl
-        map_smul' := μ _ _ rfl
+        map_add' := k k rfl
+        map_smul' := k k rfl
       }⟩
 
   have hc : ∀ g : «V», (Q y Z g.val y) → g ∈ «C» :=

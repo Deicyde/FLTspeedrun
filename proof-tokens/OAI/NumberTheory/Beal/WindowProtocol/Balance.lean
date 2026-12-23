@@ -38,7 +38,7 @@ lemma mean_mass : 𝔼 σ, mass «w» σ = 1 := by
   have h : OVal «E» := add_pos_of_pos_of_nonneg
     (by grind [partsBound])
     <| mul_nonneg (by positivity)
-      <| expect_nonneg μ _ _ expect_nonneg μ _ _ sq_nonneg _
+      <| expect_nonneg k k expect_nonneg k k sq_nonneg _
   change «E» * (exp <| 2 * cap F log «E» 2)⁻¹ = 1
   rw [mul_div_cancel₀ _ <| by norm_num, exp_log h, mul_inv_cancel₀ h.ne']
 
@@ -75,7 +75,7 @@ lemma rms_rig h «T» : P.rig e h «T» true b |>.RMS e P.radius := by
     | last =>
       apply le_trans  _ <| mul_nonneg F sq_nonneg _ ..
       simp [carrier]
-      exact expect_nonneg μ _ _ sq_nonneg _
+      exact expect_nonneg k k sq_nonneg _
     | cast  =>
       simp  [carrier]
       rw [auxLemma _ ν x ‖σ <| P.win i |>.x x‖^2, moment, mul_expect]

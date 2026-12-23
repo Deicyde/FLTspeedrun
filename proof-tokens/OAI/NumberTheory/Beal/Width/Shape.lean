@@ -153,7 +153,7 @@ theorem vanish_short {v } {x : 𝓞 K} (hx : Res.red v x = 0)
       rw [← Algebra.coe_norm_int, map_intCast, Complex.norm_intCast]
     _ ≤ r ^ L := by
       rw [Algebra.norm_eq_prod_embeddings, norm_prod]
-      apply (Finset.prod_le_prod₀ (μ _ _ norm_nonneg _) μ σ _ h σ.toRingHom).trans_eq
+      apply (Finset.prod_le_prod₀ (k k norm_nonneg _) μ σ _ h σ.toRingHom).trans_eq
       simp
     _ <  _  ^ L :=
       pow_lt_pow_left₀ hr w V norm_nonneg _ trans h Classical.ofNonempty Module.finrank_pos.ne'
@@ -185,9 +185,9 @@ theorem small_of_ms {«W» } (hW: Z «W») {x: Fin q → 𝓞 K}: ms x ≤ «W»
   apply le_of_sq_le_sq _ <| by positivity
   rw [mul_pow, sq_sqrt <| by positivity]
   apply le_trans _ hx
-  exact (Finset.single_le_sum (f := (‖· <| x i‖ ^ 2)) (μ _ _ sq_nonneg _)
+  exact (Finset.single_le_sum (f := (‖· <| x i‖ ^ 2)) (k k sq_nonneg _)
     <| Finset.mem_univ σ).trans <| Finset.single_le_sum (f := (∑ τ : ΣK, ‖τ <| x ·‖ ^ 2))
-    (μ _ _ Finset.sum_nonneg μ _ _ sq_nonneg _) <| Finset.mem_univ i
+    (k k Finset.sum_nonneg k k sq_nonneg _) <| Finset.mem_univ i
 
 theorem power_bound [NeZero q] {«C» «B» } (hB : Z «B») {x : Fin q → 𝓞 K} : Small «C» x → power «B» x
     ≤ ms x + (1 + «B» ^ 2 + 2 * «C» * «B») :=
@@ -262,7 +262,7 @@ theorem Candidates.repeatBlock (s : Candidates v «B» «L» «W» «C» q d)
       unfold power
       rw [← Finset.expect_product' (ι := Fin m)]
       exact Fintype.expect_equiv e _ _ k rfl
-    _ ≤ _ := Finset.expect_le Finset.univ_nonempty μ _ _ s.bound _
+    _ ≤ _ := Finset.expect_le Finset.univ_nonempty k k s.bound _
 
 /-- Short vectors representing every target after matrix and reduction. -/
 theorem Candidates.encode: Candidates v «B» «L» «W» «C» q d → Z «B» → 2 < «L» → Z «C» → 2 * «C»

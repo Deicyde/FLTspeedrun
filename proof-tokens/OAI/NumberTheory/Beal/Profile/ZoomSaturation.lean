@@ -2,6 +2,7 @@
 import OAI.NumberTheory.Beal.Profile.Definitions
 import OAI.NumberTheory.Beal.ScaledModel.Val
 import OAI.NumberTheory.Beal.Profile.Saturation
+open scoped PointwiseFamily
 noncomputable section
 namespace OAI.NumberTheory.Beal
 /-- Profile rules are derived directly from Bose, uniformly in the scaled model. -/
@@ -52,7 +53,7 @@ lemma tendsto_ν I «S» (hf : Integrable f logHaar) :
   unfold «ν» μShape
   let := Fintype.ofFinite S.D
   simp_rw [Measure.sum_fintype, integral_finsetSum_measure
-    μ _ _ hf.mono_measure <| Z.lab _ |>.bose.μ_le_logHaar _ _]
+    k k hf.mono_measure <| Z.lab _ |>.bose.μ_le_logHaar _ _]
   rw [mul_assoc, Nat.card_eq_fintype_card, ← nsmul_eq_mul, ← Finset.card_univ, ← Finset.sum_const]
   apply tendsto_finsetSum
   intro d _
@@ -199,7 +200,7 @@ lemma win_pull_scale (hf : Radial a f) {c d} : Z.Val c d → (Z.win I «S» a f)
   apply integral_le _ W cost_int _ h₁ h₂ <| (by
     let := Fintype.ofFinite S.D
     rw [«ν», μShape, Measure.sum_fintype]
-    exact integrable_finsetSum_measure.mpr μ _ _ hg.mono_measure
+    exact integrable_finsetSum_measure.mpr k k hg.mono_measure
         <| Z.lab i |>.bose.μ_le_logHaar _ _: Integrable g _).const_mul _
   intro r hr
   unfold g bend
@@ -243,7 +244,7 @@ end
 
 section
 variable {D : Cut} {h «T» «V»}
-  {«X» : Z.ι → Type} [Q j Finite F «X» j] [Q j Nonempty F «X» j]
+  {«X» : Z.ι → Type} [ΣK j Finite «X»] [ΣK j Nonempty «X»]
     {A : Q j Env F «X» j} {x}
 
 lemma read_win (hx : tail j Z.U V A j Typed I <| x j) :
@@ -353,7 +354,7 @@ theorem at_of_win (hl : tail i Z.u (Q x l i x ∈ V Z.lab i O) ∧
       obtain ⟨n, hn, rfl⟩ := hq
       exact_mod_cast one_lt_pow₀ v.resPrime.prop.one_lt hn.ne') hs
     have hr : Read.pack Z.u (ν i (Read.tap .. :
-      Read V Z.lab i series k Env.atom I «F»)) = Read.tap F up t _ := Read.pack_tap _ _ μ _ _ id
+      Read V Z.lab i series k Env.atom I «F»)) = Read.tap F up t _ := Read.pack_tap _ _ k k id
     rw [read_win «Z» <| Eventually.of_forall k Env.typed_atom, ← hr, Read.le_iff_ub_zero, ← (by
       rw [Asymptotic.pack_const, Asymptotic.mk_eq_const.mpr <| by
       simpa using tendsto_const_nhds.div_atTop Z.tendsto_b (a := A).const_mul _ |>.mul_const _,

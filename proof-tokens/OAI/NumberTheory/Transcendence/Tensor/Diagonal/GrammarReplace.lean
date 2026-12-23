@@ -105,8 +105,8 @@ end Desc
 
 variable (L) in
 theorem card_desc : Nat.card L.Desc ≤ u F Nat.card L.R^«cap» :=
-  finite_card_soup (μ _ _ Desc.ext) Desc.small |>.2
-instance : Finite L.Desc := finite_card_soup (μ _ _ Desc.ext) Desc.small |>.1
+  finite_card_soup (k k Desc.ext) Desc.small |>.2
+instance : Finite L.Desc := finite_card_soup (k k Desc.ext) Desc.small |>.1
 
 /-! ### Existence of decomposition -/
 

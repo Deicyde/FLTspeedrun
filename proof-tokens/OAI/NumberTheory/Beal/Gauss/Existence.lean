@@ -432,17 +432,17 @@ theorem valid (hs : Core «S») : S.Valid where
   bound := by
     intro «ν» «X» _ _ _ «T» v
     let := Fintype.ofFinite «X»
-    obtain ⟨c,hc⟩ : E c T.Arch i (μ _ _ 0) (k c) fun _ : Unit => k false
+    obtain ⟨c,hc⟩ : E c T.Arch i (k k 0) (k c) fun _ : Unit => k false
     choose «B» hB using fun t : «X» × T.gears.idx => torus_bound <| T.gears.coeff t.1 t.2
     obtain ⟨c,hc⟩ := Set.finite_range «B» |>.bddAbove
-    use c, names σ z hz ⟨μ _ _ c, J, by simp⟩
+    use c, names σ z hz ⟨k k c, J, by simp⟩
     intro _ x «k»
     rw [← norm_prod, ← map_prod]
     exact (hB (x,«k») σ z <| by simpa using hz).trans <| Real.exp_le_exp.mpr <| hc mk _ rfl
     use B c T.dim / v.place.weight
     intro «w» t ht
     let d : Params .. := .«mk» {v} t ht «w» (k «w») (k «w») 0 le_rfl
-    rw [← (by funext ; simp [Params.radius, d] : d.radius = μ _ _ 0)] at hc
+    rw [← (by funext ; simp [Params.radius, d] : d.radius = k k 0)] at hc
     rw [← mul_div_assoc, le_div_iff₀' v.place.weight_pos]
     unfold System.loss
     simpa [PolynomialFormula, d, System.coldPrice] using empirical_pf hs hc

@@ -67,7 +67,7 @@ lemma cash {n : ℕ} {x } {e c } : OVal n → HasSpanBound x B M n a e e (P.with
     filter_upwards [eventually_finset_mem_atTop <| issue n y j] with s hs
     exact Submonoid.subset_closure ⟨hs, hy, (hn.ne' · |>.elim)⟩
   obtain ⟨s, hs⟩ := key.exists
-  exact receipt s s.finite_toSet hs.mono G add_le_add_right le _ le μ _ _ id
+  exact receipt s s.finite_toSet hs.mono G add_le_add_right le _ le k k id
 
 variable [Finite «S»] {A : Alpha ..} (hf : A.Finite) (hb : R n x (n,x) ∈ A → PowerBound «P» x
     M n a ν i n * b i)

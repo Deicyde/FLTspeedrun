@@ -291,7 +291,7 @@ theorem iterates «G» n (hn : Function.Injective n)
         apply Nat.add_le_add
 
         rw [degree_coarsen, ← sum_filter]
-        exact Nat.mul_le_mul_left «Q» <| sum_le_sum μ _ _ sum_le_sum μ _ _ by split <;> omega
+        exact Nat.mul_le_mul_left «Q» <| sum_le_sum k k sum_le_sum k k by split <;> omega
         simp only [vol]
         rw [sum_comm]
         simp: load «G» (f <| localVal ·) «Q» i ≤ S j if f j = i then load «G» localVal «Q» j else 0)

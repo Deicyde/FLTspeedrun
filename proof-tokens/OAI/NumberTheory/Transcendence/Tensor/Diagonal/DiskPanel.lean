@@ -33,13 +33,13 @@ def runs («G» : Map «V») (t : «V» → Option F Fin b) (name : «V» → Fi
     simp [key,hd,he]
     omega
 
-section Criterion
+section -- Criterion
 variable («G» : Map «V»)  (name ) 
 def CountEq (r : Runs _ M 8 «M» b) :=
   Nat.card {d // r.root d = d} + Nat.card «V» =
     Nat.card {d // r.mark d ≠ none ∨ r.key d < r.key F G.flip d} + 1
 
-end Criterion
+end -- Criterion
 
 def count («P» : Port → Prop) := Nat.card <| Subtype «P»
 
@@ -57,7 +57,7 @@ def Verify [NeZero b] (e : Env <| Data «M» b) :=
   (e.self.1 ≠ none → code F e.nbr 0 = code (e.self,0)) ∧
   R «p» i mark e.self.1 «p» = some i → (nextLabel e «p»).2.2 = some u i
 
-section Data
+section -- Data
 variable («G» : Map «V») (t : «V» → Option F Fin b) (name : «V» → Fin «M»)
 def view : («V» → Tags «M» b) → «V» → Env G Data «M» b := ν c G.env ν x (t x,name x,c x)
 
@@ -122,7 +122,7 @@ theorem verify [Fintype «V»] [NeZero b] (hr : ∃! v, t v = some 0) (conn : G.
       smul_eq_mul,mul_one,Nat.card_eq_fintype_card]
     rfl : S v left _ = S v right _ + 1 ↔ CountEq «G» K)]
   tauto
-end Data
+end -- Data
 
 variable (N : NameScheme «M») («S» : SumScheme «M» 5)
 abbrev alphabet b := N.alphabet × Tags «M» b × S.alphabet × S.alphabet

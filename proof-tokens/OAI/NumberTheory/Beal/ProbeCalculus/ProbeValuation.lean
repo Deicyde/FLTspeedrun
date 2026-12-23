@@ -1,12 +1,13 @@
 -- Revised for ShortFLT9, adapted from OpenAI.
 import OAI.NumberTheory.Beal.ProbeCalculus.ProbeBasic
+open scoped PointwiseFamily
 noncomputable section
 namespace OAI.NumberTheory.Beal.ProbeCalculus
 open OAI.NumberTheory.Beal.Cone 
 variable {ι «u»} {L : Series «u»} {«W» : World L}
-  {«X» Y «C» : ι → Type} [Q i Finite F «C» i] [Q i Nonempty F «C» i]
-  {I «J» a b c x} [Q i Finite F «X» i] [Q i AddCommGroup F «X» i]
-  [Q i Finite F Y i] [Q i AddCommGroup F Y i]
+  {«X» Y «C» : ι → Type} [ΣK i Finite «C»] [ΣK i Nonempty «C»]
+  {I «J» a b c x} [ΣK i Finite «X»] [ΣK i AddCommGroup «X»]
+  [ΣK i Finite Y] [ΣK i AddCommGroup Y]
 namespace Raw
 /-- The context on a free sector-I port and seed, carrying the probe itself. -/
 @[simps]

@@ -2,6 +2,7 @@
 import OAI.NumberTheory.Beal.ProbeCalculus.Raise
 import OAI.NumberTheory.Beal.Sensor.Multiplexing
 import OAI.NumberTheory.Beal.Profile.Existence
+open scoped PointwiseFamily
 
 /-!
 # Listening lemmas
@@ -18,12 +19,12 @@ variable {ι «u»} {L : Series «u»}
   {«X» Y : ι → Type} {I} {A : Q i Env F «X» i}
 
 section
-variable [Q i Finite F Y i] [Q i AddCommGroup F Y i]
+variable [ΣK i Finite Y] [ΣK i AddCommGroup Y]
 theorem World.has_shift_neg {«W» : World L} {«P» : Probe L I Y} {a } {y : W.Val Y} :
     (W.shift <| -a).Has «P» y ↔ W.Has F P.shift a y := by
   rw [← has_shift , shift_shift, neg_add_cancel, shift_zero]
 
-variable [Q i Finite F «X» i] [Q i Nonempty F «X» i]
+variable [ΣK i Finite «X»] [ΣK i Nonempty «X»]
     {f t}
 
 theorem Probe.raise_read («P» : Probe L I Y) : (tail i «u» V A i Typed I <| f i) → Z t →
@@ -40,7 +41,7 @@ theorem Probe.ub_raise_read («P» «Q»: Probe L I Y) (hf : tail i «u» V A i 
   exact read_ub hf .. |>.sup_left _
 end
 
-variable [Q i Finite F «X» i] [Q i Nonempty F «X» i] {t}
+variable [ΣK i Finite «X»] [ΣK i Nonempty «X»] {t}
 theorem Read.cost_tap_drift [Costs] : Z t → (tap F up t k id : Read L A).cost =
       Asymptotic.mk «u» ν i A i |>.drift <| up t := by
   intro ht

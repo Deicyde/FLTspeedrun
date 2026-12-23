@@ -2,12 +2,13 @@
 import OAI.NumberTheory.Beal.PowerPrice.Zoom
 import OAI.NumberTheory.Beal.ScaledModel.Rate
 import OAI.NumberTheory.Beal.Gauss.LocalModel
+open scoped PointwiseFamily
 noncomputable section
 namespace OAI.NumberTheory.Beal.PowerPrice
 open Gauss Cone Degree OAI.NumberTheory.Transcendence.Arith Finset Asymptotic Filter Real
 variable {«S»} [Fintype «S»]
 
-  {A «B» } [Field A] [Field «B»] {ι : «S» → Type} [Q s Fintype F ι s]
+  {A «B» } [Field A] [Field «B»] {ι : «S» → Type} [ΣK s Fintype ι]
 namespace Rig
 variable {«X»} [Finite «X»] («R» : Rig A «X» ι)
   (p : PriceAt «B») (e z s) (a b : «S» → ℕ → ℝ)
@@ -74,8 +75,8 @@ theorem payable [CharZero A] [IsAlgClosed A] (v : FinPlace K) (h : P.Valid)
           ν j P.coldPrice .. - P.coldPrice ..
         from rfl,
       mk_sub,
-      auxLemma' v h (k 0) μ _ _ rfl,
-      auxLemma' v h (charges m α · ε) μ _ _ charges_zero ..]
+      auxLemma' v h (k 0) k k rfl,
+      auxLemma' v h (charges m α · ε) k k charges_zero ..]
   let L : Z.I → LocalModel P.B v.resPrime := Z.coldLab v |>.lab
   let z j := vars w «X» Z.b j P.arena <| wt «Q» <| Z.b j
   have hz j s i : V L j av W z j s i < exp (-_)
@@ -107,7 +108,7 @@ theorem payable [CharZero A] [IsAlgClosed A] (v : FinPlace K) (h : P.Valid)
   apply Eq.trans_le _ <| h.trans_eq <| congrArg (· + _) ..
   apply congrArg
   funext j
-  rw [«R» _ |>.restore _ _ _ s _ _ (μ _ _ rfl) F htop' j <| hf j]
+  rw [«R» _ |>.restore _ _ _ s _ _ (k k rfl) F htop' j <| hf j]
   rfl
   apply congrArg
   funext j

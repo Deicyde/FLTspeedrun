@@ -1,6 +1,7 @@
 -- Revised for ShortFLT9, adapted from OpenAI.
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Soft
 import OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Tensor
+open scoped PointwiseFamily
 
 /-!
 # Sum rules and labels
@@ -147,7 +148,7 @@ lemma val_le_of_entry_le {«T» b } (h : Q x logBot w v «T» x ≤ b) :
   simpa [«E», P.val_smul, P.val_delta] using h x
 
 open OAI.NumberTheory.Transcendence.Tensor Filter Topology
-variable {A : Type} [Field A] {I : Type*} {«F» : I → Type} [Q i Field F «F» i]
+variable {A : Type} [Field A] {I : Type*} {«F» : I → Type} [ΣK i Field «F»]
 /-- The ring laws hold eventually for each pair of elements. -/
 structure Model l (φ : Q i A → «F» i)  where
   zero : tail i l φ i 0 = 0

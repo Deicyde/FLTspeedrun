@@ -1,12 +1,13 @@
 -- Revised for ShortFLT9, adapted from OpenAI.
 import OAI.NumberTheory.Beal.ProbeCalculus.Constructors
+open scoped PointwiseFamily
 noncomputable section
 namespace OAI.NumberTheory.Beal.ProbeCalculus
 open OAI.NumberTheory.Beal.Cone Filter
 variable {ι «u»} {L : Series «u»}
   {«X» Y : ι → Type}
-  {«C» : ι → Type} [Q i Finite F «C» i] [Q i Nonempty F «C» i]
-  {D : ι → Type} [Q i Finite F D i] [Q i Nonempty F D i]
+  {«C» : ι → Type} [ΣK i Finite «C»] [ΣK i Nonempty «C»]
+  {D : ι → Type} [ΣK i Finite D] [ΣK i Nonempty D]
 section
 variable {Γ : Ctx L «C»} {Δ : Ctx L D}
   {s t f e}
@@ -18,8 +19,8 @@ def swap3 (A «B» «C» : Type) : (A × «B») × «C» ≃ (A × «C») × «B
   left_inv _ := rfl
   right_inv _ := rfl
 
-variable [Q i Finite F «X» i] [Q i AddCommGroup F «X» i]
-  [Q i Finite F Y i] [Q i AddCommGroup F Y i]
+variable [ΣK i Finite «X»] [ΣK i AddCommGroup «X»]
+  [ΣK i Finite Y] [ΣK i AddCommGroup Y]
   {«P» : Raw L «X»} {«Q» : Raw L Y}
 section
 variable («P» )
@@ -319,8 +320,8 @@ theorem ray_bound {«F» : (ι → ℝ) → Asymptotic «u»}
   intro t ht; linarith [h t ht]
   filter_upwards [eventually_ge_atTop _] with t ht; linarith [«k» t ht]
 
-variable [Q i Finite F «X» i] [Q i AddCommGroup F «X» i]
-  [Q i Finite F Y i] [Q i AddCommGroup F Y i]
+variable [ΣK i Finite «X»] [ΣK i AddCommGroup «X»]
+  [ΣK i Finite Y] [ΣK i AddCommGroup Y]
 theorem Ctx.price_mid (Γ₀ Γ₁ Γm : Ctx L «C») : Γ₀.A = Γm.A → Γ₁.A = Γm.A → (tail i «u» Body.Slide
     cap 1 2 F Γ₀.b i F Γ₁.b i <| Γm.b i) → Γm.price + Γm.price ≤ Γ₀.price + Γ₁.price :=
   by

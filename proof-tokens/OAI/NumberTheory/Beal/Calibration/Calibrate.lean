@@ -238,7 +238,7 @@ theorem polar :
                   apply le_of_eq
                   unfold lo hi testPrice
                   ring).mono le_rfl
-                  <| Finset.sup_le μ _ _ le_rfl : r.taps .. |>.UB
+                  <| Finset.sup_le k k le_rfl : r.taps .. |>.UB
                   ..).sup_left _|>.mono G sup_le_sup le_rfl J <| sup_le J le_rfl
               intro «W» x hx
               have ha := hx.assigns

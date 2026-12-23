@@ -1,6 +1,7 @@
 -- Revised for ShortFLT9, adapted from OpenAI.
 import OAI.NumberTheory.Beal.Cut
 import OAI.NumberTheory.Beal.JetBounds.Aligned
+open scoped PointwiseFamily
 
 namespace OAI.NumberTheory.Beal
 open ProbeCalculus    ProbeCalculus.BProbe
@@ -9,8 +10,8 @@ variable {ι } {«u» : Ultrafilter ι} {L : Series «u»}
 namespace ProbeCalculus.World
 variable {c : Cut} {«W» : World L}
 section
-variable {«X» Y } [Q i Finite F «X» i] [Q i AddCommGroup F «X» i]
-  [Q i Finite F Y i] [Q i AddCommGroup F Y i]
+variable {«X» Y } [ΣK i Finite «X»] [ΣK i AddCommGroup «X»]
+  [ΣK i Finite Y] [ΣK i AddCommGroup Y]
   {«P» «Q»} {«F» : BProbe L c.J Y}
   {x x' : W.Val «X»}
 /-- Supplied through a cut (focused with floor zero). -/
@@ -54,7 +55,7 @@ theorem supplies_finset_sup {α } {«S» : Finset α} {p }
   | insert _ _ _ ih => rw [Finset.sup_insert, supplies_sup, ih, Finset.forall_mem_insert]
 end
 
-variable {«X» } [Q i Finite F «X» i] [Q i CommRing F «X» i]
+variable {«X» } [ΣK i Finite «X»] [ΣK i CommRing «X»]
   {«P»} {x : W.Val «X»}
 theorem SuppliesAtCut.mul_const (hx : W.SuppliesAtCut c «P» x) (h : P.Stable) (d : Q i «X» i) :
     W.SuppliesAtCut c «P» μ i «w» d i * x i «w» := V hx.mono F h d image

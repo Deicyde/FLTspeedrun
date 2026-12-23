@@ -137,7 +137,7 @@ theorem sum_eq_denom (f : A → ℝ) : S x S.P.angle.ω * q * f x = S.denom * �
   rw [← Finset.mul_sum, ← Fintype.card_mul_expect, ← mul_assoc]
   rfl
 
-theorem h_nonneg : Z S.h := Finset.expect_nonneg μ _ _ Nat.cast_nonneg _
+theorem h_nonneg : Z S.h := Finset.expect_nonneg k k Nat.cast_nonneg _
 
 namespace Regular
 variable {«S» g ε} (hr : S.Regular g ε)
@@ -152,7 +152,7 @@ theorem h_le : S.h ≤ g.r 12000 :=
   Finset.expect_le Finset.univ_nonempty μ x _ V Nat.cast_le.mpr F hr.count x trans_eq <| g.cast_n _
 
 theorem avg_width_le : S.width ≤ g.r 510000 :=
-  Finset.expect_le Finset.univ_nonempty μ _ _ hr.width_le _
+  Finset.expect_le Finset.univ_nonempty k k hr.width_le _
 end Regular
 end State
 end OAI.NumberTheory.Beal.Calibration

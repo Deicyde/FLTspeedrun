@@ -66,7 +66,7 @@ theorem level_mem (hH : g.r 12000 ≤ H)
 end
 
 def padded n (t : s.Tags L) H   :=
-  t.initial n ⊔ (t.encoded n μ _ _ H).right _
+  t.initial n ⊔ (t.encoded n k k H).right _
 
 theorem padded_upper : s.Valid g → t.Valid n H → s.NoiseBound n L c e → g.r 12000 ≤ H →
     X t.padded n H cost ≤ V t.initial n cost + Asymptotic.const «u» F s.padding H :=
@@ -92,7 +92,7 @@ theorem padded_upper : s.Valid g → t.Valid n H → s.NoiseBound n L c e → g.
       exact ht.supply hy.2.1.1 (s.mem_labels.mpr <| hs.rebate j |>.active_C a
           F s.mem_labels.mp ha b h) hd i
   intro hs ht hb hH
-  have hLocal : (t.encoded n μ _ _ H).UB localVal <| Asymptotic.const «u»
+  have hLocal : (t.encoded n k k H).UB localVal <| Asymptotic.const «u»
       <| s.padding H
   rw [(by
     simp [Finset.mul_sum, padding, mul_assoc] : s.padding H =
@@ -134,7 +134,7 @@ theorem dither : s.Valid g → t.Valid n H → s.NoiseBound n L c e → g.r 1200
   obtain ⟨hz, hz'⟩ := sees_tap.mp hy.2.2
   exact add_sub_cancel_right _ (μ «k» «w» f _) ▸ hp.sub <| hasTapMod_of_at
     (hz.typed <| .of_forall k s.noise_typed .. |>.mono s.P.angle.mid_le)
-    F hz.zero.map _ F hz'.map _ μ _ _ by simpa using hs.depth a |>.trans hH
+    F hz.zero.map _ F hz'.map _ k k by simpa using hs.depth a |>.trans hH
   refine Read.cost_decouple J _
     <| hLocal.trans <| sup_le_sup le_sup_left le_rfl
   refine Read.le_iff.mpr names «W» y hy sees_right.mpr mk hy.assigns J

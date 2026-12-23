@@ -54,7 +54,7 @@ theorem pow_span [Finite «X»] {f : «X» → L.K} (hf : Q x L.av F f x ≤ 1)
       p.natDegree = Nat.card «X»)]
     apply Submodule.span_mono
     intro y hy
-    let : DecidableEq <| «X» → L.K := μ _ _ Classical.propDecidable _
+    let : DecidableEq <| «X» → L.K := k k Classical.propDecidable _
     obtain ⟨j,hj,rfl⟩ := Finset.mem_image.mp hy
     exact .intro ⟨j,Finset.mem_range.mp hj⟩ rfl : (Algebra.adjoin ..).toSubmodule ≤ Submodule.span
       ..) <| Algebra.adjoin .. |>.pow_mem G Algebra.self_mem_adjoin_singleton _ _ _
@@ -101,11 +101,11 @@ include h in
 theorem Closed.add_le {A «B» } (ha : A ≤ «M») (hb : «B» ≤ «M») :
     A + «B» ≤ «M» := add_le_add ha hb |>.trans h.le
 theorem Closed.sum {s } {A : I → Leg L «X»} : (Local i s V A i Closed) → (fee i  s A i).Closed :=
-  Finset.sum_induction _ _ (μ _ _ Closed.add) closed_zero
+  Finset.sum_induction _ _ (k k Closed.add) closed_zero
 include h in
 theorem Closed.sum_le {s } {A : I → Leg ..}
     (hle : Local i s A i ≤ «M») : fee i  s A i ≤ «M» :=
-  Finset.sum_induction _ (· ≤ «M») (μ _ _ h.add_le) M.nonneg hle
+  Finset.sum_induction _ (· ≤ «M») (k k h.add_le) M.nonneg hle
 
 theorem const_mem («M»: Leg ..) a (ha: L.av a ≤ 1): (fun _: «X» => a) ∈ M.space:=
     (funext k mul_one _: a • 1 = k a) ▸ L.smul_mem ha M.one

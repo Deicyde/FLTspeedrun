@@ -31,7 +31,7 @@ theorem rule [IsGalois ℚ K] [Profiles] [JetAPI K]
   have ht j := V s.band.width_pos.trans_le F hY.1 j le
   -- It suffices to take the discount slightly smaller.
   apply ge_of_tendsto <| (P.C_transfer.continuous_cost fun x y t _ =>
-      Test.Mix.refl .. |>.add <| Test.Mix.sum μ _ _ Test.Mix.sum μ _ _ .run <| le_of_eq
+      Test.Mix.refl .. |>.add <| Test.Mix.sum k k Test.Mix.sum k k .run <| le_of_eq
           <| by ring: Continuous ν d P.C.cost <| «T» + Y.taps
           d).continuousWithinAt  (s := Set.Iio s.band.width).tendsto.sub_const _ |>.add_const _
   filter_upwards [selection Y s frob «S» hpnt (μ v hv of_not_not (hv <| hS v ·))

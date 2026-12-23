@@ -71,7 +71,7 @@ theorem slice {b : Box H a} {v t} : b.Covers i v t → ∃ b' : Box H a, b'.Cove
   exact isClosed_iInter k isClosed_eq F b.continuous_av _ continuous_const
   refine receipt ⟨«S»,_, ν s b.good _, ν s b.upper _,
     k b.continuous_av _ |>.comp continuous_subtype_val,
-    μ _ _ b.continuous_price .. |>.comp continuous_subtype_val⟩ J ν s s.property
+    k k b.continuous_price .. |>.comp continuous_subtype_val⟩ J ν s s.property
   intro p
   obtain ⟨s,ha,hq⟩ := h p
   use mk s ν x ha _ |>.trans <| p.av_map x

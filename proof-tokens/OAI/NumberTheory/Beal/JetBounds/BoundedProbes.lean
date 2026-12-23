@@ -1,10 +1,11 @@
 -- Revised for ShortFLT9, adapted from OpenAI.
 import OAI.NumberTheory.Beal.ProbeCalculus.Push
+open scoped PointwiseFamily
 noncomputable section
 namespace OAI.NumberTheory.Beal.ProbeCalculus.Probe
 variable {ι «u»} {L : Series «u»} {I}
-  {«X» Y : ι → Type} [Q i Finite F «X» i] [Q i AddCommGroup F «X» i]
-  [Q i Finite F Y i] [Q i AddCommGroup F Y i]
+  {«X» Y : ι → Type} [ΣK i Finite «X»] [ΣK i AddCommGroup «X»]
+  [ΣK i Finite Y] [ΣK i AddCommGroup Y]
   {a b} {«P» : Probe L I «X»} 
   (f : Q i «X» i →+ Y i)
 /-- A probe free on all floor-tapped assignments in the kernel descends
@@ -33,18 +34,18 @@ structure BProbe {ι «u» } L I («X» : ι → Type)
 
 namespace BProbe
 variable {ι «u» } {L : Series «u»}
-  {I «J» K } {«X» Y «Z» : ι → Type} [Q i Finite F «X» i] [Q i AddCommGroup F «X» i]
-  [Q i Finite F Y i] [Q i AddCommGroup F Y i]
-  [Q i Finite F «Z» i] [Q i AddCommGroup F «Z» i]
+  {I «J» K } {«X» Y «Z» : ι → Type} [ΣK i Finite «X»] [ΣK i AddCommGroup «X»]
+  [ΣK i Finite Y] [ΣK i AddCommGroup Y]
+  [ΣK i Finite «Z»] [ΣK i AddCommGroup «Z»]
   {«P» «Q»  : BProbe L I «X»} {«F» «G» : BProbe L I Y}
   {«W» : World L} {x } 
   {κ : Type*} {s : Finset κ}
 /-! ## Lattice -/
 
-theorem raw_injective : Function.Injective (raw : BProbe L I «X» → _) := μ _ _ BProbe.ext
+theorem raw_injective : Function.Injective (raw : BProbe L I «X» → _) := k k BProbe.ext
 instance : PartialOrder <| BProbe L I «X» := PartialOrder.lift _ raw_injective
 theorem raw_le : P.raw ≤ Q.raw ↔ «P» ≤ «Q» := .rfl
-theorem raw_mono : Monotone (raw : BProbe L I «X» → _) := μ _ _ id
+theorem raw_mono : Monotone (raw : BProbe L I «X» → _) := k k id
 theorem le_iff :
     «P» ≤ «Q» ↔ ∀ («W» : World L) x, W.Has Q.raw x → W.Has P.raw x := Probe.le_iff
 instance : OrderBot <| BProbe L I «X» where
@@ -71,7 +72,7 @@ instance : Max <| BProbe L I «X» where
     simp_all [Probe.len_sup_add_len_inf, map_add, add_le_add]⟩
 
 instance : Lattice <| BProbe L I «X» :=
-  raw_injective.lattice _ raw_le .rfl (μ _ _ rfl) μ _ _ rfl
+  raw_injective.lattice _ raw_le .rfl (k k rfl) k k rfl
 @[simp] theorem raw_sup («P» «Q» : BProbe L I «X») : («P» ⊔ «Q»).raw = P.raw ⊔ Q.raw := rfl
 @[simp] theorem raw_inf («P» «Q» : BProbe L I «X») : («P» ⊓ «Q»).raw = P.raw ⊓ Q.raw := rfl
 theorem raw_finset_sup hne (p : κ → BProbe L I «X») :
@@ -235,7 +236,7 @@ theorem cap_tuple {α } [Fintype α] («Q» : α → BProbe L I «X») :
     (Finset.univ.sup ν i «Q» i |>.pull
       ν j Pi.evalAddMonoidHom _ i).«cap» =
       S i V «Q» i «cap» := by
-  apply le_antisymm <| cap_finset_sup_le .. |>.trans <| Finset.sum_le_sum μ _ _ cap_pull_le ..
+  apply le_antisymm <| cap_finset_sup_le .. |>.trans <| Finset.sum_le_sum k k cap_pull_le ..
   rw [← scale_le .., map_sum, scale_cap]
   simp_rw [scale_cap]
   rw [← Probe.len_pi ]
@@ -351,7 +352,7 @@ theorem cool_sup («P» «Q» : BProbe L I «X») t : («P» ⊔ «Q»).cool t =
 
 theorem cool_finset_sup (s : Finset κ) (p : κ → BProbe L I «X») t :
     V s.sup p cool t = s.sup ν i p i |>.cool t :=
-  through_sup (cool · t) (μ _ _ cool_sup ..) F cool_bot _ ..
+  through_sup (cool · t) (k k cool_sup ..) F cool_bot _ ..
 
 theorem cool_pull («F» : BProbe L I Y) (f : Q i «X» i →+ Y i) t :
     V F.pull f cool t = V F.cool t pull f := by

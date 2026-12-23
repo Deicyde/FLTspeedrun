@@ -32,7 +32,7 @@ structure Well (U : Kit ..) (K «w» «Z» n : ℕ)  where
 
 theorem Well.card {U : Kit b D} (h : Well U K «w» «Z» n) : Nat.card U.R ≤ eK  M u K «w» :=
   le_trans (Nat.card_le_card_of_injective (ν r mk r h.heat r)
-    μ _ _ congrArg Subtype.val) <| h.records K
+    k k congrArg Subtype.val) <| h.records K
 
 /-- Conditions needed for a round of surgery.
 
@@ -293,7 +293,7 @@ theorem socket_match : S.G.Match <| onPorts F socket «S» id := by
   intro
   simp [socket]
 
-theorem socket_inj : Injective <| onPorts F socket «S» id := μ _ _ congrArg Prod.fst
+theorem socket_inj : Injective <| onPorts F socket «S» id := k k congrArg Prod.fst
 theorem canonical r {m } : m ≠ 0 → Bal F socket «S» m → (m.map S.terminal).count F some r ≤ 1 → m
     = Multiset.tab id :=
   by
@@ -424,7 +424,7 @@ def volume q  (c : Q i L i |>.Cfg <| x i)  :=
   S i V L i mass q V c i rows
 def bill (c : Q i L i |>.Cfg <| x i)  := S i V L i cost V c i rows
 theorem size_le_volume {q } (hq : OVal q) (c : Q i L i |>.Cfg <| x i) :
-    S i (c i).rows.card ≤ volume q c := Finset.sum_le_sum μ _ _ Knit.card_le_mass _ hq _
+    S i (c i).rows.card ≤ volume q c := Finset.sum_le_sum k k Knit.card_le_mass _ hq _
 variable {U L : Q i Knit F b i D} (p : Q i V U i Proj F L i)
 theorem volume_proj q («u» : Q i U i |>.Cfg <| x i) :
     volume q (ν i p i |>.cfg <| «u» i) = volume q «u» := by simp [volume]

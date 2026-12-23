@@ -164,8 +164,8 @@ residue distinguishes that image. -/
 theorem HasTapMod.of_mul [NumberField K] {a : 𝓞 K}
     (hx : W.HasTapMod c d 0 μ i «w» a * x i «w») (ha : a ≠ 0) :
     W.HasTapMod c d 0 x where
-  typed := hx.typed.of_factors <| .of_forall names _ _ _ mul_left_cancel₀ ha
-  floor := hx.floor.of_factors <| .of_forall names _ _ _ mul_left_cancel₀ ha
+  typed := hx.typed.of_factors <| .of_forall k k k mul_left_cancel₀ ha
+  floor := hx.floor.of_factors <| .of_forall k k k mul_left_cancel₀ ha
   send {«G»} _ _ φ _ := by
     let p i := Ideal.span {a * Nat.card F «G» i}
     have (i ) : Finite <| 𝓞 K ⧸ p i
