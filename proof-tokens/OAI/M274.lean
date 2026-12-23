@@ -508,7 +508,7 @@ theorem sweepUpper K [Field K] [NumberField K] [IsGalois ℚ K]
     rates) (by rates) (by rates) hent) le_rfl
   rwa [← Asymptotic.const_le , map_add, L.const_testPrice, test, Test.read_add, (by
     simp  [Packet.taps, Packet.tap, Test.read_sum]
-    rfl : fee s.P.taps read L = s.raw L.series)]
+    rfl : (s.P.taps ..).read L = s.raw L.series)]
   rw [s.P.angle.omega_eq]
   have : Real.exp localVal ≤ g.r _ := g.exp_le_r <| by rates
   rates [hs.angle, hs.top, hs.count, hs.base, Real.exp_pos localVal]

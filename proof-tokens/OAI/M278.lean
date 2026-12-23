@@ -846,7 +846,7 @@ theorem calibration_of_selection: Selection s «C» → Polar s «C» → Taper 
       have := h.upper _ i
       rw [(by
         simp  [Move.charge, Move.idle, Act.idle_pred]
-        simp [Act.idle] : fee Move.idle charge «S» = 0)] at this
+        simp [Act.idle] : (Move.idle ..).charge «S» = 0)] at this
       change S.cost «C» B S.oldMarks F S.taps .idle ≤ _ at this
       unfold State.resNet at hl
       linear_combination this + hl + 7*herr + 5* V g.r_pos _ le

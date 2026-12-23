@@ -21,7 +21,7 @@ lemma fresh
     F hf e.1 <| e.2 h
   have hfst : tail _ u.toFilter (A.prod «B»).«Local» .. := .of_forall k Env.local_fst
   -- The old probe is invariant under noise.
-  have : fee P.read «left» _ =
+  have : (P.read ..).left _ =
       P.read k g
   apply Read.ext
   intro «W» z hz

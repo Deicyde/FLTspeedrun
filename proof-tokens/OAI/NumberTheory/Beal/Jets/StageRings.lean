@@ -105,7 +105,7 @@ section
 variable [DecidableEq <| Branch p K]
 lemma branch_det : X evaluation p K det ^ 2 = discr K := by
   have := Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two ℚ _
-    (fee arithBasis localizationLocalization ℚ F nonZeroDivisors ℤ K)
+    (arithBasis .. |>.localizationLocalization ℚ F nonZeroDivisors ℤ K)
     <| RingHom.equivRatAlgHom K ℂ_[p]
   rw [Algebra.discr_localizationLocalization, discr_eq_discr,
     eq_intCast _, map_intCast] at this

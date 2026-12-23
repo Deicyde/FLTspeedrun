@@ -165,7 +165,7 @@ theorem Clear.sum_amount {κ } (hk : OVal κ) «E» : «u» ≤ log J C E.lo κ 
   linarith [log_le_log ht0 ht.2.le]
   have : y ≤ «w»
   linarith [log_le_log D.pos ht.1]
-  rw [show fee primes filter _ = primes x y by
+  rw [show (primes ..).filter _ = primes x y by
     ext p
     rw [Finset.mem_filter, (by
       let localVal' := prime_pos p
