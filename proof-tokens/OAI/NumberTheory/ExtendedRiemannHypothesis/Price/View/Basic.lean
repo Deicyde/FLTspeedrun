@@ -31,7 +31,7 @@ variable {«V»  : View «S» «X»} {s : «S»} {f : «X» → A}
 theorem has_copies {t } (hs : s ∈ t) (f : «X» → A) : copies t f |>.Has s f :=
  by tauto
 @[simp] theorem has_const («V» : View «S» «X») s (a : A) : V.Has s k a := by tauto
-theorem Has.copy_le (h : V.Has s f) : copy s f ≤ «V» := k k k μ a e h <| e ▸ a
+theorem Has.copy_le : V.Has s f → copy s f ≤ «V» := ν h k k k μ a e h <| e ▸ a
 theorem copies_eq_sup (t : Finset «S») (f : «X» → A) : copies t f = t.sup (copy · f) := by
   ext ; grind [rel_copies, rel_finset_sup, rel_copy]
 

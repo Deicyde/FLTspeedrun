@@ -45,7 +45,7 @@ theorem payable [CharZero A] [IsAlgClosed A] (v : FinPlace K) (h : P.Valid)
   have auxLemma' v (h ) (f : ℕ → «S» → ℕ → ℝ)
     (hf : R n s f n s 0 = 0) :
     («mk» Z.U ν j P.coldPrice V «R» F Z.b j trial
-      <| extend _ G wt «Q» F Z.b j <| f <| Z.b j) =
+      <| extend _ G wt «Q» F Z.b j w f Z.b j) =
     «mk» Z.U ν j V «R» F Z.b j charge F P.lab G Z.cold v j P.arena.emb
       W vars w «X» Z.b j P.arena G wt «Q» F Z.b j <| f <| Z.b j
   simp_rw [← Rig.price_eq _ F P.generic_lab _ _ <| hf _]

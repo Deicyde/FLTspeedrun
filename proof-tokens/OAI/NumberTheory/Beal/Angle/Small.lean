@@ -62,7 +62,7 @@ lemma share {x y z r₁ r₂ r}: OVal η → «R» ≤ η/24 → «R» ≤ η^2/
 
 theorem exists_angle : OVal η → η ≤ 1/10 → ∃ g : Angle, g.η = η := by
   intro he he'
-  obtain ⟨«R»,hReq⟩ := @exists_eq ℝ <| B 1 η*(η^2/100)
+  obtain ⟨«R»,hReq⟩ := @exists_eq ℝ M B 1 η (η^2/100)
   have hR0 : OVal «R»
   nlinarith
   have hR' : «R» ≤ η^2/50

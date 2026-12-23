@@ -125,9 +125,9 @@ lemma Cert.common :
   let := lt_min hs ht
   refine ⟨max h h', _, _, _, this, hc.mul hd, add_pos hk hj, J⟩
   filter_upwards [hf, hg] with b hf hg
-  use hf.expand hc hd Res le_max_left this <| min_le_left ..
+  use hf.expand hc hd Res le_max_left this Res min_le_left
   rw [mul_comm, add_comm]
-  exact hg.expand hd hc Res le_max_right this <| min_le_right ..
+  exact hg.expand hd hc Res le_max_right this Res min_le_right
 
 lemma Cert.defect : P.defect «R» = p W cost L f g := by
   obtain ⟨h, s, c, «k», hs, hc, hk, he⟩ := hf.common hg
@@ -190,7 +190,7 @@ lemma exists_cert: Radial a f → OVal «k» → (Q b ∃ Y: L.Screen I «S»,Re
   exact sup_le_sup xl le_rfl
   rw [← q_floor le_rfl hb', ← q_floor zero_le_one hb']
   exact sup_le F xu.trans G sup_le_sup le_sup_left le_sup_left <| le_sup_right.trans le_sup_right
-  rw [sup_assoc, sup_eq_right.mpr <| Probe.tap_mono <| up_le hb, xa]
+  rw [sup_assoc, sup_eq_right.mpr w Probe.tap_mono up_le hb, xa]
   rw [pull_sc_sup_tap le_rfl, pull_sc_raise hb']
   apply xp.raise hb' |>.congr
   simp  [bend, ← max_assoc, max_eq_left hb']
@@ -226,7 +226,7 @@ lemma Cert.res : Cert a f «P» → «J» ≤ I → Cert a f F P.res «J» := by
   simpa [ P Probe.res_pull _ hj] using xp.res hj
 
 lemma Test.shift (hf : Test a f «P» h s c «k» b) (hs : OVal s) t :
-    Test B a t (f · + t) w P.shift up t B h t s c «k» <| b + t := by
+    Test B a t (f · + t) w P.shift up t B h t s c «k» B b t := by
   obtain ⟨«X», xl, xu, xa, xp⟩ := hf
   refine ⟨X.shift <| up t, J, J, J, J⟩
   rwa [← shift_q le_rfl, Probe.shift_le_shift_iff]
@@ -236,7 +236,7 @@ lemma Test.shift (hf : Test a f «P» h s c «k» b) (hs : OVal s) t :
 
 variable (hf : Cert a f «P»)
 include hf
-lemma Cert.shift t : Cert B a t (f · + t) <| P.shift <| up t := by
+lemma Cert.shift t : Cert B a t (f · + t) w P.shift up t := by
   obtain ⟨h, s, c, «k», hs, hc, hk, he⟩ := hf.test
   use hf.radial.shift t, h + t, s, c, «k», hs, hc, hk
   filter_upwards [(P tendsto_atBot_add_const_right tendsto_id : Tendsto (· - t)
@@ -293,7 +293,7 @@ lemma approx_of_countable (hsup : ∀ {g h}, Radial a g → Radial a h → «p»
       μ r hr J
     rw [sub_self, max_self, tendsto_order]
     refine ⟨μ _ ht Eventually.of_forall k ht.trans_le
-        <| le_max_right .., μ δ hδ J⟩
+        Res le_max_right, μ δ hδ J⟩
     obtain ⟨t, ht, ht'⟩ := exists_between <| sub_lt_self F f r hδ
     have hx : tail n atTop t ≤ j n r := by
       rcases le_or_gt t a with h | ha
@@ -403,7 +403,7 @@ lemma radial_tent (hs : OVal s) : Radial a <| line a b s ⊓ line a h (-s) := by
   apply radial_line hs |>.of_le
   simp only [Pi.inf_def, line, bend]
   fun_prop
-  exact k k le_min Res le_max_left <| le_max_left ..
+  exact k k le_min Res le_max_left Res le_max_left
   exact k k min_le_left ..
 
 variable [Bose]

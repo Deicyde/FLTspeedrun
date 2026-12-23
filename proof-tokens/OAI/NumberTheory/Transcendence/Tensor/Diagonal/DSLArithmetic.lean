@@ -26,7 +26,7 @@ def Low «w»  («S» : Signals σ) «k» n x   := Makes «w» «S» «k» <| lo
 
 namespace Low
 variable {x y : σ → ℤ}
-theorem mono (h : Low «w» «S» «k» n x) (hk : «k» ≤ l) : Low «w» «S» l n x := Makes.mono h hk
+theorem mono (h : Low «w» «S» «k» n x) : «k» ≤ l → Low «w» «S» l n x := ν hk Makes.mono h hk
 section
 variable (h : Low «w» «S» «k» n x)
 def after {«T» } (g : Makes «w» «T» l «S») := Makes.trans g h
@@ -34,7 +34,7 @@ def congr (he : Q s x s = y s) := funext he ▸ h
 theorem empty : Low «w» «S» «k» 0 x := by
   apply Makes.stop
   rintro _ ⟨i,_⟩; exact i.elim0
-theorem input (hx: lowBits n x ⊆ «S»): Low «w» «S» «k» n x:= Makes.stop
+theorem input : lowBits n x ⊆ «S» → Low «w» «S» «k» n x:= ν hx Makes.stop
     <| hx.trans Set.subset_union_left
 theorem const a : Low «w» «S» «k» n k a :=
   by
@@ -150,7 +150,9 @@ theorem mul: Low «w» «S» «k» n x → Low «w» «S» l n y → Low «w» �
     omega
 
 variable (t) {z : I → σ → ℤ}
-theorem sum (h : Local i t Low «w» «S» «k» n <| z i) :
+variable (h : Local i t Low «w» «S» «k» n <| z i)
+include h
+theorem sum :
     Low «w» «S» M t.card B «k» M 2 n n (∑ i ∈ t, z i ·) := by
   induction t using Finset.induction_on with
   | empty => exact const 0
@@ -162,7 +164,7 @@ theorem sum (h : Local i t Low «w» «S» «k» n <| z i) :
       simp [hj]).mono
     omega
 
-theorem prod (h : Local i t Low «w» «S» «k» n <| z i) :
+theorem prod :
     Low «w» «S» M t.card B «k» M M 3 n  n n (∏ i ∈ t, z i ·) := by
   induction t using Finset.induction_on with
   | empty => exact const 1
@@ -206,7 +208,7 @@ theorem sub n (bd : Q s (x s - y s).natAbs ≤ eK n) :
 include h g in
 theorem mul n (bd : Q s (x s * y s).natAbs ≤ eK n) :
     Digits «w» «S» M B n 2 B B «k» l   M 3 B n 2 ν s x s * y s := by
-  rw [Nat.mul_add, Nat.mul_add .., Nat.mul_comm _ <| 3*B n 2]
+  rw [Nat.mul_add, Nat.mul_add .., Nat.mul_comm _ M 3 B n 2]
   exact of_low w V h.low _ mul g.low _ bd
 
 theorem neg (h : Digits «w» «S» «k» x) n (bd : Q s V x s natAbs ≤ eK n) :
@@ -219,7 +221,7 @@ theorem lt n
     Test «w» «S» M B n 3 B B «k» l  3 ν s x s < y s := by
   have bd s : (x s - y s).natAbs ≤ eK  u n :=
     Int.natAbs_sub_le .. |>.trans <| X Nat.add_le_add F hx s F hy s trans <| by omega
-  apply (h.sub g _ bd <| n+2).test.congr
+  apply (h.sub g _ bd B n 2).test.congr
   intro s
   rw [testBit_hi F bd s <| by omega]
   simp
@@ -281,7 +283,7 @@ variable (h : NDigits «w» «S» «k» x)
 include h
 theorem cast : Digits «w» «S» «k» (x ·) := h
 
-theorem mono (hk : «k» ≤ l) : NDigits «w» «S» l x := h.cast.mono hk
+theorem mono : «k» ≤ l → NDigits «w» «S» l x := ν hk h.cast.mono hk
 end
 theorem const a : NDigits «w» «S» «k» k a := Digits.const _
 variable (h : NDigits «w» «S» «k» x) (g : NDigits «w» «S» l y)

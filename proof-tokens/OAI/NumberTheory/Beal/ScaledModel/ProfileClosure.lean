@@ -18,7 +18,7 @@ namespace OAI.NumberTheory.Beal
 open NumberField OAI.NumberTheory.Transcendence.Arith Cone ProbeCalculus Profile
 variable {K} [Field K] [NumberField K] {v : FinPlace K} {κ} (L : ScaledModel v κ)
 namespace ScaledModel.RealizesProfile
-variable {L «W» } {c x y f g}
+variable {L «W» c x y f g}
 theorem congr (hx : L.RealizesProfile «W» c f x) (h : tail j L.U x j = y j) :
     L.RealizesProfile «W» c f y :=
   receipt F hx.typed.congr h F hx.floor.congr h hx.has.congr <| h.mono μ _ hj by grind
@@ -29,24 +29,25 @@ theorem const (a : L.ι → 𝓞 K) : L.RealizesProfile «W» c f μ j _ a j :=
 section
 variable (hx : L.RealizesProfile «W» c f x)
 include hx
-theorem add (hy : L.RealizesProfile «W» c f y) :
-    L.RealizesProfile «W» c f <| x+y :=
+theorem add : L.RealizesProfile «W» c f y →
+    L.RealizesProfile «W» c f B x y :=
   by
+  intro hy
   use hx.typed.add hy.typed, hx.floor.add hy.floor
   simpa   using! hx.has.add hy.has
 
 theorem neg : L.RealizesProfile «W» c f <| -x :=
   .«mk» hx.typed.neg hx.floor.neg <| by simpa   using! hx.has.neg
 
-theorem sub (hy : L.RealizesProfile «W» c f y) :
-    L.RealizesProfile «W» c f <| x-y := sub_eq_add_neg x y ▸ hx.add hy.neg
+theorem sub : L.RealizesProfile «W» c f y →
+    L.RealizesProfile «W» c f C x y := ν hy sub_eq_add_neg x y ▸ hx.add hy.neg
 end
 theorem sum {ι s } {x : ι → W.Val _} : (Local i s L.RealizesProfile «W» c f <| x i) →
     L.RealizesProfile «W» c f fee i  s x i :=
   P Finset.sum_induction (k k RealizesProfile.add) zero
 
 variable [WindowLaws L]
-variable (hx : L.RealizesProfile «W» c f x) (hf : Radial 0 f)
+  (hx : L.RealizesProfile «W» c f x) (hf : Radial 0 f)
 include hx hf in
 theorem mono (hg : Radial 0 g)
     (h : Q r OVal r → g r ≤ f r) : L.RealizesProfile «W» c g x :=

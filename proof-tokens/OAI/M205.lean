@@ -41,7 +41,7 @@ lemma seq_zero x : P coeffMonoidHom 0 G seq p x = x.untilt :=
 lemma seq_dvd {x y : Perfection F OC p p} : ‖P coeffMonoidHom 0 y‖ ≤ ‖P coeffMonoidHom 0 x‖ →
     x ∣ y :=
   by
-  intro h
+  intro
   let := coeffMonoidHom F OC p p
   have hi i : this i x ∣ this i y
   apply dvd_iff_norm_le.mpr
@@ -68,7 +68,7 @@ lemma surj_untilt z : ∃ x : «B» p, x.untilt = z := by
     <| by rw [one_pow, ← norm_pow, ha]; exact x.property, Subtype.ext ha
   choose f hf using H
   obtain ⟨x, hx⟩ := seq p |>.surjective ⟨(f^[·] z), by
-    intro i
+    intro
     dsimp only
     rw [Function.iterate_succ_apply', hf]⟩
   use x
@@ -76,12 +76,13 @@ lemma surj_untilt z : ∃ x : «B» p, x.untilt = z := by
 
 lemma adic_dvd {«R»} [CommRing «R»] c [IsAdicComplete (Ideal.span {c}) «R»]
     (N : Ideal «R») {x} (hx : x ∈ N) (h : Local y N E a ∃ z ∈ N, y - a * x = c * z)
-    y (hy : y ∈ N) : x ∣ y := by
+    y : y ∈ N → x ∣ y := by
+  intro hy
   let f  := LinearMap.toSpanSingleton «R» N mk x hx
   let localVal := Ideal.span {c}
   have : IsHausdorff localVal N
   refine AdicCompletion.of_injective_iff.mp names a b hab N.injective_subtype J
-  apply AdicCompletion.of_injective <| localVal
+  apply AdicCompletion.of_injective localVal
   rw [← AdicCompletion.map_of, ← AdicCompletion.map_of, hab]
   obtain ⟨a, ha⟩ := (by
     apply surjective_of_mkQ_comp_surjective (I := localVal)
@@ -104,8 +105,9 @@ lemma diff x : ‖θ p x - V constantCoeff x untilt‖ ≤ ‖(p.val : ℂ_[p])�
       PreTilt.mk_untilt_eq_coeff_zero, constantCoeff_apply, sub_self] : T p.val F OC p ∣
         fontaineTheta _ p x - V constantCoeff x untilt)
 
-lemma ker {«u» : «B» p} (hu : (u.untilt : ℂ_[p]) = p.val) x (hx : θ p x = 0) :
+lemma ker {«u» : «B» p} (hu : (u.untilt : ℂ_[p]) = p.val) x : θ p x = 0 →
     p.val - WittVector.teichmuller p «u» ∣ x := by
+  intro hx
   let  := p.val - WittVector.teichmuller p «u»
   have hξ : θ p this = 0
   simp [this, θ_t, hu]
@@ -203,7 +205,7 @@ lemma dual_surj [IsDomain «S»] (f: «S» →+* K) «u»: Function.Surjective f
   obtain ⟨L, hL⟩ := V retractionKerCotangentToTensorEquivSection surj symm
     mk _ AlgHom.ext <| Algebra.FormallySmooth.liftOfSurjective_apply _ g
         (Function.Surjective.of_comp
-    (g := Ideal.Quotient.mk _) <| surj) (by
+    (g := Ideal.Quotient.mk _) surj) (by
     use 2
     rw [AlgHom.ker_kerSquareLift, Ideal.cotangentIdeal_square]; rfl : IsNilpotent <| RingHom.ker
       g.toRingHom)
@@ -366,7 +368,7 @@ lemma D_mul x y : ‖F.D M x y - x * F.D y - y * F.D x‖ ≤ ‖x‖ * ‖y‖ 
 end Fontaine
 open Filter MeasureTheory Spectral Profile
 section
-def density (f : Flag) «u»   := min f.w <| min C cap M 2 f.c «u» f.w <| f.d / «u»
+def density (f : Flag) «u»   := min f.w <| min C cap M 2 f.c «u» f.w cap f.d «u»
 variable {p D }
 
 structure Design (b : Budget p) D (f : Flag) A U «Z» H «B» where
@@ -445,9 +447,9 @@ theorem ample_ge p «E» m n :
   receipt _ F eventually_ge_atTop («E»,m,n) le_rfl
 def ample_energy p «E» := ample_ge p «E» 0 0 |>.mono μ _ h h.1
 
-theorem ample_rect p D {t } (ht : Z t) :
+theorem ample_rect p D {t } : Z t →
     tail b F ample p (Strip.rect b D t).Flat D t :=
-  ample_energy .. |>.mono k Strip.rect_flat ht
+  ν ht ample_energy .. |>.mono k Strip.rect_flat ht
 
 /-- Pointwise optimization: second-layer profile fitting under all
 three constraints. After the extra first-layer profile has been paid
@@ -455,7 +457,7 @@ for, it contributes exactly the spectral gain density plus a shift. -/
 theorem Design.optimum {a «w» c d z : ℝ} : Z «w» → «w»/2 ≤ a → Z c → Z z → Z z+d → let l := a -
     «w»/2
     let h := a + «w»/2
-    let «u» := max l <| h-c
+    let «u» := max l C h c
     let := «u» + z + min «w» G min C M 2 c  «w» d
     Z this ∧ this ≤ h + z ∧ this ≤ l + B z c ∧ this ≤ «u» + B z d := by
   -- With each linear bound exposed this is linear arithmetic.
@@ -657,7 +659,7 @@ theorem exists_clearing s v («P» : Prism v.resPrime K) :
   rw [← map_mul, Flag.slope, mul_div_cancel₀ _ this]
   simp [cold, Flag.cross, «k», f]
   obtain ⟨r, x, nr, hr, wr, hx, hdx, er, ex⟩ := auxLemma s ..
-  have hx'  := hx.trans <| exp_le_one_iff.mpr <| neg_nonpos.mpr V s.flag v c_nonneg
+  have hx'  := hx.trans w exp_le_one_iff.mpr neg_nonpos.mpr V s.flag v c_nonneg
   obtain ⟨y, hp, hy⟩ := NormedField.exists_norm_lt ℂ_[v.resPrime]
     <| lt_min F exp_pos V s.flag v d <| one_div_pos.mpr <| show OVal 1 + ‖P.D r‖ from by positivity
   have .intro hys hyr := le_min_iff.mp hy.le
@@ -847,7 +849,7 @@ theorem row_le x y : Q.pull (C.row f g x y) ≤ X C.star x «Q» pull f ⊔ X C.
   apply pull_add_le
 
 theorem row_star x y a :
-    X C.star a «Q» pull (C.row f g x y) = Q.pull (C.row f g M a x <| a*y) := by
+    X C.star a «Q» pull (C.row f g x y) = Q.pull (C.row f g M a x M a y) := by
   rw [star, pull_pull]
   apply pull_congr
   filter_upwards [C.mul a x, C.mul a y]
@@ -857,9 +859,9 @@ theorem row_mod {x y x' y' a } : C.star a «Q» = ⊥ → a ∣ x-x' → a ∣ y
     ≤ Q.pull (C.row f g x' y') :=
   by
   intro h hx hy
-  have := C.row_le f g «Q» C x x' <| y-y'
+  have := C.row_le f g «Q» C x x' C y y'
   rw [C.kill_dvd h hx, C.kill_dvd h hy] at this
-  have : Q.pull (C.row f g x y) ≤ Q.pull (C.row f g C x x' <| y-y') ⊔
+  have : Q.pull (C.row f g x y) ≤ Q.pull (C.row f g C x x' C y y') ⊔
       Q.pull (C.row f g x' y')
   refine pull_congr _ J |>.trans_le <| P pull_add_le _
   filter_upwards [C.add C x x' x', C.add C y y' y'] with i this «k» z
@@ -1042,7 +1044,7 @@ theorem covers {«Q» : BProbe L I k Coord s b} f {t } : Z t → listen t f ≤ 
   exact X pull_mono _ F V le_tap ht mpr G hr.pull ht _ trans h
 
 def want I U D τ   :=
-  (T.jet I W branch v 0 τ 2 <| Strip.rect b D U).pull <| lit «T» <| entry <| s.slot τ
+  (T.jet I W branch v 0 τ 2 <| Strip.rect b D U).pull <| lit «T» w entry s.slot τ
 
 def marker s I U :=
   Finset.univ.sup <| want (s := s) «T» I U s.band
@@ -1151,7 +1153,7 @@ theorem eventually_gain [IsGalois ℚ K] «P» : V s.flag v «w» /2 ≤ A →
   refine P T.C.star_sum _ |>.trans <| Finset.sup_le μ σ _ J
   apply le_trans _ <| T.le_envelope c I g σ
   rw [Frame.jet, ← Coeff.star_mul]
-  exact T.C.star_anti (T.stable_block I 0 2 g) <| dvd_mul_right ..
+  exact T.C.star_anti (T.stable_block I 0 2 g) Res dvd_mul_right
   filter_upwards [Design.eventually v.resPrime D _ hA c.nonneg c.shift H hB] with U h
   filter_upwards [h] with b hd
   obtain ⟨«R»⟩ := hd
@@ -1256,7 +1258,7 @@ lemma kernel x : F.ev s σ x = 0 ↔ F.eta s σ ∣ x := by
   rwa [h]
   right
   rw [map_prod]
-  exact Finset.prod_eq_zero (Finset.mem_erase.mpr mk h Finset.mem_univ _) <| F.ev_eta ..
+  exact Finset.prod_eq_zero (Finset.mem_erase.mpr mk h Finset.mem_univ _) Res F.ev_eta
   obtain ⟨y,hy⟩ := F.xi_dvd s _ h
   use y, mul_cancel_right_mem_nonZeroDivisors this.2 |>.mp <| by rw [hy, hc, mul_right_comm]
   rintro ⟨_,rfl⟩
@@ -1274,8 +1276,8 @@ lemma ev_eta_ne {s t} {σ τ : Branch p K} : (s,σ) ≠ (t,τ) → F.ev s σ G F
   by_cases hs : s = t
   subst t
   refine hne <| Prod.ext rfl <| branch_ext ν x sub_eq_zero.mp J
-  simpa  [ F.ev_test s] using vanish <| F.test_dvd ..
-  have := vanish <| F.eta_dvd ..
+  simpa  [ F.ev_test s] using vanish Res F.test_dvd
+  have := vanish Res F.eta_dvd
   rw [xi, F.ev_incl] at this
   exact F.atShift_ξ_ne hs this
 
@@ -1423,7 +1425,7 @@ def prism : Prism p K := ⟨_,
         simpa [ F.ev_succ_test s] using lt_of_le_of_lt W F.norm_ev_le_of_dvd _ _ Res F.test_dvd
             this :
           Match ..).overlap hm
-      simpa [← F.norm_ev_xi_succ s τ] using F.norm_ev_le_of_dvd _ _ <| F.eta_dvd ..⟩
+      simpa [← F.norm_ev_xi_succ s τ] using F.norm_ev_le_of_dvd _ _ Res F.eta_dvd⟩
 
 lemma lifts : F.prism K |>.Lifts where
   lift m A «B» _ _ hp c o f := by
@@ -1650,7 +1652,7 @@ theorem by_taps : Z d → Z U → V s.flag v «w» /2 ≤ A → (Q i W.HasTapMod
 /-! ## Markers -/
 
 theorem by_marker [Profiles] (h : Ready «T») : Z d → Z U → G (Strip.rect b s.band
-    <| d+U).Flat s.band B d U → (Q i W.HasTapMod c d 0 <| x i) →
+    B d U).Flat s.band B d U → (Q i W.HasTapMod c d 0 <| x i) →
     (Q τ L.Feeds «W» c ⟨τ, s.band.scale κ h.pos⟩ B d U <| x <| .inl <| s.slot τ) → Gets «W» c d
     (meet «T» s c.J A U) W reduceTuple _ «W» x :=
   by
@@ -1737,7 +1739,7 @@ theorem flagOverlap [IsGalois ℚ K] (lower : Lower K)
   obtain ⟨«Q», hq, ceil⟩ := descend  (I := c.J) «T» hu he.le bd
   let «R» := Q.pull <| FlagOverlap.lower dvd
   have : gain s v A .. ≤ R.cap
-  rw [P cap_pull <| surj_lower .., ← cap_pull F FlagOverlap.lower bd «Q» <| surj_lower .., hq]
+  rw [P cap_pull Res surj_lower, ← cap_pull F FlagOverlap.lower bd «Q» Res surj_lower, hq]
   exact price ..
   have via {«W» x }
       (hx : Q i W.HasTapMod c d 0 <| x i) :

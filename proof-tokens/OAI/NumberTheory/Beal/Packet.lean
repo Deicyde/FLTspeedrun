@@ -64,7 +64,7 @@ end Leaf
 
 namespace Stage
 variable («S» : Stage K q)
-variable (x y : Fin q → 𝓞 K)
+  (x y : Fin q → 𝓞 K)
 /-- Twisted cyclic convolution. -/
 def mul («k» : Fin q)  :=
   S i S j if i.val + j.val = k.val then x i * y j
@@ -110,7 +110,7 @@ end
 theorem typed_row [Fintype A] «u» i : P.env.Typed P.angle.all <| P.row «u» i :=
   P.typed _
 variable [NumberField K] [Fintype A]
-variable (a ) (s : Slot K)
+  (a ) (s : Slot K)
 def markerWin b i   :=
   Win.marker _ (ν x s.σ⁻¹ • P.sig ..)
     <| P.typed_sig a b i |>.post _

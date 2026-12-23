@@ -118,8 +118,8 @@ structure Raw (L: Series «u») («X»: ι → Type) [Each Finite «X»] [Each A
 attribute [instance] Raw.fin Raw.grp
 section
 variable [Each Finite «X»] [Each AddCommGroup «X»]
-theorem valid_sep {b : Q i Body _ <| «X» i} (h : Valid L b) : tail i «u» V b i Sep :=
-  h _ one_pos |>.mono μ _ g g.sep
+theorem valid_sep {b : Q i Body _ <| «X» i} : Valid L b → tail i «u» V b i Sep :=
+  ν h h _ one_pos |>.mono μ _ g g.sep
 theorem Raw.sep («P» : Raw L «X») : tail i «u» V P.b i Sep := valid_sep P.valid
 
 /-- Seed context: attach on port zero. -/
@@ -217,7 +217,7 @@ theorem prod_ext_left : Γ.Ext F Γ.prod Δ k Prod.fst :=
   ⟨Eventually.of_forall k Env.local_fst, Eventually.of_forall k .intro _ rfl⟩
 theorem prod_ext_right : Δ.Ext F Γ.prod Δ k Prod.snd :=
   ⟨Eventually.of_forall k Env.local_snd,
-    Eventually.of_forall k .intro _ <| add_comm ..⟩
+    Eventually.of_forall k .intro _ Res add_comm⟩
 
 theorem iso_swap :
     Γ.prod Δ |>.Iso F Δ.prod Γ k Equiv.prodComm .. := ⟨Eventually.of_forall k k k k
@@ -234,9 +234,12 @@ theorem more_ext (Γ : Ctx ..) (b : Q i Body F L.lab i <| «C» i) : Γ.Ext F Γ
 
 /-! ### Shifting -/
 
-@[simp] theorem shift_zero (Γ : Ctx L «C») : Γ.shift 0 = Γ := Ctx.ext rfl <| funext k by simp
-theorem shift_shift (Γ : Ctx L «C») s t : V Γ.shift s shift t = Γ.shift B s t :=
+section
+variable (Γ : Ctx L «C»)
+@[simp] theorem shift_zero : Γ.shift 0 = Γ := Ctx.ext rfl <| funext k by simp
+theorem shift_shift s t : V Γ.shift s shift t = Γ.shift B s t :=
   Ctx.ext rfl <| funext k by simp
+end
 theorem Ext.shift (h : Γ.Ext Δ f) s : Γ.shift s |>.Ext F Δ.shift s f := by
   use h.local'
   filter_upwards [h.more] with i hi
@@ -265,12 +268,13 @@ theorem Iso.price : Γ.Iso Δ e → Δ.price = Γ.price := by
   filter_upwards [h.env, h.body, Γ.sep] with i hi hb hs
   exact hb ▸ Costs.cost_iso hi hs
 
-theorem price_prod (Γ : Ctx L «C») (Δ : Ctx L D) :
+variable (Γ : Ctx L «C»)
+theorem price_prod (Δ : Ctx L D) :
     V Γ.prod Δ price = Γ.price + Δ.price := by
   apply Asymptotic.mk_congr
   filter_upwards [Γ.sep, Δ.sep] with i hg hd using Costs.cost_prod _ _ hg hd
 
-theorem price_shift (Γ : Ctx L «C») s :
+theorem price_shift s :
     V Γ.shift s price = Γ.price + Asymptotic.mk «u» ν i Γ.A i |>.drift <| s i :=
       Asymptotic.mk_congr <| Γ.sep.mono μ _ h Costs.cost_shift _ h _
 end Ctx
@@ -351,7 +355,7 @@ theorem price_le_more (Γ : Ctx ..) (b : Q i Body F L.lab i <| «C» i) : Γ.pri
   price_mono rfl <| Eventually.of_forall k Body.le_add ..
 theorem Free.mono : Γ.Free b → (tail i «u» c i ≤ b i) → Γ.Free c := by
   intro h «k» D _ _ Δ f e
-  refine le_antisymm G le_trans J V h e le <| P price_le_more
+  refine le_antisymm G le_trans J V h e le P price_le_more
   exact price_mono rfl <| k.mono μ _ hi add_le_add le_rfl <| Body.comap_mono hi _
 
 theorem Free.congr (h : Γ.Free b) («k» : tail i «u» b i = c i) : Γ.Free c :=
@@ -387,7 +391,8 @@ theorem At.of_factors (h : tail i «u» R a b x i a = x i b → y i a = y i b) :
     Γ.At s y := Free.mono hx <| h.mono k P Body.tap_mono
 theorem At.map (f : Q i «X» i → Y i) : Γ.At s μ i c f i <| x i c :=
   hx.of_factors <| Eventually.of_forall k k k congrArg _
-theorem At.pair (hy : Γ.At s y) : Γ.At s μ i c (x i c, y i c) := by
+theorem At.pair : Γ.At s y → Γ.At s μ i c (x i c, y i c) := by
+  intro hy
   simpa  [At, Body.tap_pair, free_add] using And.intro hx hy
 end
 
@@ -407,13 +412,13 @@ theorem free_taps_of_at {«T» : ι → Finset Plane}
   let y i := x i ∘ f i
   let b i := Body.tap F L.lab i F s i <| y i
   simp
-  refine le_antisymm G le_trans J V Free.price F hx.ext e le <| P price_le_more
+  refine le_antisymm G le_trans J V Free.price F hx.ext e le P price_le_more
   let c i := Body.taps F L.lab i F «T» i <| y i
   apply (price_mono (Γ := Δ.more c) (Δ := Δ.more b |>.more c) rfl
     <| .of_forall k add_le_add Res Body.le_add le_rfl).trans_eq
   apply Asymptotic.mk_congr
   filter_upwards [Δ.more b |>.sep, hi, h, e.local'] with i hd hi h he
-  apply Costs.cost_taps_eq hd F hi.comp he <| Finset.singleton_nonempty <| s i
+  apply Costs.cost_taps_eq hd F hi.comp he w Finset.singleton_nonempty s i
   change Δ.b i + b i + P Body.taps F y i ≤ _
   simp [b, add_assoc]
   simpa
@@ -435,7 +440,7 @@ theorem At.cool : Γ.At s x → (tail i «u» Q r temp r F t i ≤ temp r F s i)
 
 theorem at_body (h : tail i «u» Γ.b i + Body.tap _ F s i F x i ≤ Γ.b i) : Γ.At s x := by
   intro D _ _ Δ f e
-  refine le_antisymm G price_mono rfl J <| P price_le_more
+  refine le_antisymm G price_mono rfl J P price_le_more
   filter_upwards [h, e.more] with i hi hm
   obtain ⟨b,hb⟩ := hm
   rw [more_b,hb,add_right_comm,← Body.comap_add]

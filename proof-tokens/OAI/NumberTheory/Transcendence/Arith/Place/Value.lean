@@ -54,7 +54,7 @@ lemma abv_eq_val x : v.abv x = v.valToReal G v.valuation K x := by
     zpow_mul, zpow_natCast, step_pow_deg, NNReal.coe_natCast]
 
 lemma abv_eq_step {x } : x ≠ 0 → v.abv x = v.step ^ log G v.valuation K x := by
-  intro hx
+  intro
   rw [abv_eq_val, ← valToReal_exp, exp_log <| by simpa]
 
 lemma abv_eq_step_zpow_iff x n : v.abv x = v.step ^ n ↔ v.valuation K x = exp n := by
@@ -116,8 +116,8 @@ def valuationOf {«w» : AbsoluteValue «R» ℝ} (hw : IsNonarchimedean «w») 
     exact hw ..
 
 lemma abv_le_one_of_isIntegral {«w» : AbsoluteValue «R» ℝ} (hw : IsNonarchimedean «w»)
-    {x } (hx : IsIntegral ℤ x) : «w» x ≤ 1 :=
-  (Valuation.integer.integers <| valuationOf hw).isIntegral_iff_v_le_one.mp hx.tower_top
+    {x } : IsIntegral ℤ x → «w» x ≤ 1 :=
+  ν hx (Valuation.integer.integers <| valuationOf hw).isIntegral_iff_v_le_one.mp hx.tower_top
 
 namespace FinPlace
 variable (v : FinPlace K)
@@ -230,9 +230,9 @@ lemma eventually_one {x } : x ≠ 0 → ∀ᶠ v : Place K in cofinite, v.abv x 
   apply pow_left_inj₀ (fin «w» |>.abv.nonneg _) zero_le_one w.deg_pos.ne' |>.mp
   rwa [abv_fin, w.abv_pow_deg, one_pow]
 
-lemma hasFiniteMulSupport {x } (hx : x ≠ 0) :
+lemma hasFiniteMulSupport {x } : x ≠ 0 →
     Function.HasFiniteMulSupport fun v : Place K => v.abv x :=
-  eventually_cofinite.mp <| eventually_one hx
+  ν hx eventually_cofinite.mp <| eventually_one hx
 
 lemma eventually_log x : ∀ᶠ v : Place K in cofinite, Real.log F v.abv x = 0 := by
   by_cases hx : x = 0

@@ -21,7 +21,9 @@ namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal.Map.Euler
 open Function Module
   Classical
 variable {n}
-theorem cycle_induction [NeZero n] {«P» : Fin n → Prop} (base : «P» 0)
+section
+variable [NeZero n]
+theorem cycle_induction {«P» : Fin n → Prop} (base : «P» 0)
     (step : Q i «P» i → «P» u i) i : «P» i := by
   obtain _|n := n
   exact Fin.elim0 i
@@ -30,7 +32,7 @@ theorem cycle_induction [NeZero n] {«P» : Fin n → Prop} (base : «P» 0)
     simpa  using step j.castSucc) i
 
 /-- A single linear choice of potential works for all balanced inputs. -/
-theorem linear_potential [NeZero n] {«X» : Type} [AddCommMonoid «X»] [Module ℚ «X»]
+theorem linear_potential {«X» : Type} [AddCommMonoid «X»] [Module ℚ «X»]
     (z : Fin n → «X» →ₗ[ℚ] ℚ) :
     ∃ c : Fin n → «X» →ₗ[ℚ] ℚ, Q x S i z i x = 0 → Q i c u i x - c i x = z i x := by
   obtain _|n := n
@@ -46,12 +48,13 @@ theorem linear_potential [NeZero n] {«X» : Type} [AddCommMonoid «X»] [Module
   exact sub_eq_zero.mpr <| Equiv.sum_comp F Equiv.addRight 1 (this · x)
   grind [Fin.sum_univ_castSucc]
 
-theorem potential_exists [NeZero n] (x : Fin n → ℚ) : S i x i = 0 → ∃ c : Fin n → ℚ, Q i c
+theorem potential_exists (x : Fin n → ℚ) : S i x i = 0 → ∃ c : Fin n → ℚ, Q i c
     u i - c i = x i :=
   by
   intro h
   obtain ⟨c,hc⟩ := linear_potential (LinearMap.proj : Fin n → _ )
   use (c · x), hc x h
+end
 
 theorem area_aux (x y c : Fin _ → ℚ)
     (hc : ∀ i : Fin n, c i.succ - c i.castSucc = x i.castSucc) :
@@ -93,7 +96,8 @@ variable {b} (n : Net «V» b)
 def boundary  := List.ofFn n.t
 theorem mem i : n.t i ∈ n.boundary := by simp [boundary]
 theorem nodup : n.boundary.Nodup := List.nodup_ofFn.mpr n.inj
-theorem fixed_of_mem d (hd : d ∈ n.boundary) : n.g.flip d = d := by
+theorem fixed_of_mem d : d ∈ n.boundary → n.g.flip d = d := by
+  intro hd
   obtain ⟨i,rfl⟩ := List.mem_ofFn.mp hd
   exact n.fixed i
 
@@ -139,7 +143,7 @@ def toFlow {x : Dart «V» → ℚ} (hx : n.g.Flow n.boundary x) : LinearMap.ker
 def D [NeZero b] : n.C →ₗ[ℚ] LinearMap.ker n.B × ℚ where
   toFun c := (n.toFlow <| (by
     constructor
-    intro v
+    intro
     unfold deriv
     simp
     exact sub_eq_zero.mpr <| Equiv.sum_comp _ ν p c.val _
@@ -207,8 +211,9 @@ theorem range_single [NeZero b] v : E z n.B z = single v := by
 section Area
 variable [Fintype «V»]
 theorem totalFormula {«G» : Map «V»} {l }
-    x y c (hc : deriv c = x) (hy : G.Flow l y) :
+    x y c : deriv c = x → G.Flow l y →
     totalArea G pair x y = S d (2*c d + x d)*y d := by
+  intro hc hy
   rw [totalArea_eq, Fintype.sum_prod_type]
   apply Finset.sum_congr rfl
   intro v _
@@ -220,8 +225,9 @@ theorem boundarySum {y : Dart «V» → ℚ} : n.g.Flow n.boundary y → S i y F
   simpa [boundary, List.sum_ofFn] using hy.boundary_sum n.nodup n.fixed_of_mem
 
 theorem outerFormula [NeZero b] (x y : Dart «V» → ℚ) (z : Fin b → ℚ)
-    (hz : Q i z u i - z i = x F n.t i) (hy : n.g.Flow n.boundary y) :
+    (hz : Q i z u i - z i = x F n.t i) : n.g.Flow n.boundary y →
     area (n.boundary.map ν d (x d,y d)) = S i B M 2  F z i w x n.t i*y F n.t i := by
+  intro hy
   rw [boundary, List.map_ofFn]
   exact P area_formula _ hz <| n.boundarySum hy
 
@@ -313,7 +319,7 @@ theorem disk_iff : n.g.Disk n.boundary ↔ Surjective n.D ∧ ∀ c : n.C, n.Fol
     Prod.fst <| hu.neg d hd⟩ : n.g.Flow n.boundary («u» · |>.1)),0)
   have : deriv c.val = («u» · |>.1) := congrArg (·.1.val.val) hc
   simpa  [this] using auxLemma' c F hf c ⟨by
-    intro v
+    intro
     rw [← Prod.snd_sum,hu.sum]; rfl, μ d hd congrArg Prod.snd <| hu.neg d hd⟩
 end Area
 
@@ -388,8 +394,8 @@ theorem best : ∃ e ∈ r.orbit d, Local f F r.orbit d r.key e ≤ r.key f := b
 
 def root := r.best d |>.choose
 theorem mem : E i r.step^[i] d = r.root d := (r.best d).choose_spec.1
-theorem optimal e (h : e ∈ r.orbit d) : r.key F r.root d ≤ r.key e :=
-  r.best d|>.choose_spec.2 e h
+theorem optimal e : e ∈ r.orbit d → r.key F r.root d ≤ r.key e :=
+  ν h r.best d|>.choose_spec.2 e h
 
 theorem root_step : r.root F r.step d = r.root d := by
   apply r.inj
@@ -446,12 +452,12 @@ theorem bounded : r.distance d < «M» := by
     omega : Injective f)
 
 def label  : Label «M» b := (r.key <| r.root d, mk _ r.bounded d, r.mark <| r.root d)
-theorem valid : Check F r.key d F r.mark d F r.label d <| r.label <| r.perm d := by
+theorem valid : Check F r.key d F r.mark d F r.label d w r.label r.perm d := by
   unfold label
   constructor
   exact P r.optimal <| .intro 0 rfl
   intro e
-  have := r.inj <| e
+  have := r.inj e
   use Nat.find_eq_zero _ |>.mpr this.symm, congrArg _ this
   intro e
   have  := by_contra ((e <| congrArg _ ·) <| r.root_stop d ·)
@@ -463,7 +469,7 @@ theorem valid : Check F r.key d F r.mark d F r.label d <| r.label <| r.perm d :=
         r.distance d = u w r.distance r.step d)
   intro this; simp [r.root_next d this]
 
-theorem unique l (h : Q d Check F r.key d F r.mark d F l d <| l <| r.perm d) :
+theorem unique l (h : Q d Check F r.key d F r.mark d F l d w l r.perm d) :
     l = r.label := by
   have hs := r.valid
   have key_le d : (l d).1 ≤ r.key ..

@@ -113,7 +113,7 @@ def grow : Tap K <| A.prod <| Env.atom «T» <| ModO K a.m :=
 
 section Pull
 variable {Y} {«E» : Env Y} (t : Test K A)
-variable {f} (hf : E.Local A f)
+  {f} (hf : E.Local A f)
 omit [NumberField K] in
 lemma all_pull p :
     V t.pull hf All p ↔ t.All ν «w» p <| w.pull hf := by

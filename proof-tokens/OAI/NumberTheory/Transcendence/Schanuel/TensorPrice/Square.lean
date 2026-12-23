@@ -42,7 +42,7 @@ lemma mask_iso {a b r s : Raw K «S»} : Mask a b → s.obj = b.obj → r.obj = 
   obtain ⟨f, hf, vf⟩ := Raw.iso_of hs hz
   obtain ⟨«k», hk, h01, val⟩ := h
   use ν x «k» (e x.1, f x.2), hk.pull fun i _ _ h => mk G he i h.1 hf i h.2, ν x h01 _
-  intro x
+  intro
   rw [vf,val, finsum_eq_sum_of_fintype,finsum_eq_sum_of_fintype]
   simpa only [ve] using e.sum_comp _ |>.symm
 
@@ -203,10 +203,10 @@ lemma plane [NoCrossing] K [Field K] [CharZero K] :
       refine AsymptoticOrder.buy
         (P AsymptoticOrder.of_prices F Set.finite_singleton _ J
         (Set.finite_singleton _ |>.insert _) F live K J) rfl
-      use cross K, rfl, mul_ne_zero auxLemma <| auxLemma
+      use cross K, rfl, mul_ne_zero auxLemma auxLemma
       rintro p _ rfl 
       have pair a b c d : p _ = p.d a b + p.d c d :=
-        p.mul auxLemma <| auxLemma
+        p.mul auxLemma auxLemma
       have : p F cross K ≤ max w p Side₁ K w p Side₂ K
       simpa only [Raw.prod_obj, pair] using le_of_not_gt (h p ⟨0,2,1,3,·⟩)
       rcases le_max_iff.mp this with this|this

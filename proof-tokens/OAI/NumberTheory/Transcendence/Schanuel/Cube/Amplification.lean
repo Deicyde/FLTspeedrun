@@ -69,7 +69,10 @@ lemma tiles_real r b : # G grid ι G N r b = N r b * T W «J» ι r b ℝ := by
   rw [← Fintype.card_coe]
   exact_mod_cast tiles ..
 
-lemma Ready.lower (ok : Ready c A r) (q : Price K <| Sites ..) (h : c.Near <| q.pull Sum.inl) :
+section
+variable (ok : Ready c A r)
+include ok
+lemma Ready.lower (q : Price K Res Sites) (h : c.Near <| q.pull Sum.inl) :
     «J» ι r b * C B w baseline c.ref r F c.price c.T 1 ≤
       q (scaffold ..).obj + ∑ x : Tile .., q (device K ι r b |>.place x c.T) := by
   have auxLemma _ _ : w c.Near q.pull Sum.inl →
@@ -128,7 +131,7 @@ lemma Ready.lower (ok : Ready c A r) (q : Price K <| Sites ..) (h : c.Near <| q.
   linarith
   positivity
 
-lemma Ready.good (ok : Ready c A r) b : Good F c.outline r c.v c.T c.L <| device K ι r b where
+lemma Ready.good b : Good F c.outline r c.v c.T c.L <| device K ι r b where
   sparse := sparse ..
   rough
   lower := ok.lower
@@ -156,6 +159,7 @@ lemma Ready.good (ok : Ready c A r) b : Good F c.outline r c.v c.T c.L <| device
     intro x «W» hW
     rw [tile_fill]
     exact good x.val |>.2 «W» hW
+end
 
 lemma wins (c : Challenge K ι) : c.Won := by
   obtain ⟨_, r, ok⟩ : ∃ A r, Ready c A r
@@ -171,7 +175,7 @@ lemma wins (c : Challenge K ι) : c.Won := by
     <| (lim floor <| by fun_prop).eventually <| le_mem_nhds (by simp [floor]; norm_num : c.price c.T
       - 3/4 < floor 0)).exists
   refine ⟨this, _, J, J, J, hs, hc⟩
-  exact (sum_nonneg μ «W» _ nn «W»).trans <| le_max_left ..
+  exact (sum_nonneg μ «W» _ nn «W»).trans Res le_max_left
   intro «X» p f g «W» hW
   exact move .. |>.trans <| add_le_add le_rfl <| mul_le_mul_of_nonneg_left
     F X single_le_sum (μ x _ nn x) hW trans Res le_max_left
@@ -183,7 +187,7 @@ lemma wins (c : Challenge K ι) : c.Won := by
   obtain ⟨b, hb⟩ := Batch.exists_ge t
   use device K ι r b
   constructor
-  exact hb.trans <| n_le_N ..
+  exact hb.trans Res n_le_N
   exact ok.good b
 end Challenge
 

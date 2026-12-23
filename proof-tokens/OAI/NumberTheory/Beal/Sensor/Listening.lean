@@ -43,8 +43,8 @@ end
 variable [Each Finite «X»] [Each Nonempty «X»] {t}
 theorem Read.cost_tap_drift [Costs] : Z t → (tap F up t k id : Read L A).cost =
       Asymptotic.mk «u» ν i A i |>.drift <| up t := by
-  intro ht
-  rw [← zero_add <| P Asymptotic.mk, ← cost_bot  (A := A), ← (by
+  intro
+  rw [← zero_add P Asymptotic.mk, ← cost_bot  (A := A), ← (by
     refine le_bot_iff.mp <| le_iff.mpr names «W» x hx J
     exact W.sees_tap.mpr ⟨hx.assigns,hx.assigns.zero.cool <| by simp_all⟩: (tap
         (-up t) k id: Read L A) = ⊥),
@@ -68,10 +68,11 @@ theorem has_auto_apart : W.Typed I x → W.At F up a x → I ≤ c.I → c.J.Apa
   rw [ScaledModel.view, P Probe.res_focus_apart c.le hi ha]
   apply World.has_tap.mpr <;> simp_all
 
-theorem has_full_iff [L.WindowLaws] {p : Finset Sector} (hp : I.Partition p)
-    (hne : Nonempty ↥p) (hf : Radial a f) :
-    W.Has (L.win I .id a f) x ↔
-    ∀ «J» : p, W.Has (L.view ⟨I,«J»,hp.le J.property⟩ .id a f) x := by
+theorem has_full_iff [L.WindowLaws] {p : Finset Sector} (hp : I.Partition p) :
+    Nonempty ↥p → Radial a f →
+    (W.Has (L.win I .id a f) x ↔
+    ∀ «J» : p, W.Has (L.view ⟨I,«J»,hp.le J.property⟩ .id a f) x) := by
+  intro hne hf
   refine ⟨μ h «J» h.mono <| L.view_le_win hf, ν h J⟩
   let «P» («J» : p) : Probe L.series I L.R := L.view ⟨I,«J»,hp.le J.property⟩ .id a f
   have hu : W.Has G Finset.univ.sup' Finset.univ_nonempty «P» x := World.has_sup'.mpr μ «J» _ h «J»
@@ -83,10 +84,11 @@ theorem has_full_iff [L.WindowLaws] {p : Finset Sector} (hp : I.Partition p)
 variable [L.WindowLaws] {«u» d}
 /-- Assuming the floor, listening on the input is equivalent to hearing
 on the output. -/
-theorem has_mul_iff (hf : Radial 0 f)
-    (ha : Z a) (hu : L.Val «u» d) (hx : W.Typed c.I x) (ht : W.At F up a x) :
-    W.Has (L.view c .id 0 f) (μ «k» «w» «u» «k» * x «k» «w») ↔
-      (W.shift <| -up a).Has (L.view c .id 0 <| listen a d f) x := by
+theorem has_mul_iff : Radial 0 f →
+    Z a → L.Val «u» d → W.Typed c.I x → W.At F up a x →
+    (W.Has (L.view c .id 0 f) (μ «k» «w» «u» «k» * x «k» «w») ↔
+      (W.shift <| -up a).Has (L.view c .id 0 <| listen a d f) x) := by
+  intro hf ha hu hx ht
   have : W.At F up 0 x
   apply ht.cool
   simp_all

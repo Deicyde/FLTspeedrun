@@ -48,7 +48,7 @@ theorem tintMask [DecidableEq «X»] (f : I → «X» → ℂ)
       Finset.sum_congr rfl μ y hy by rw [ite_eq_right <| by grind]
     simp_rw [eq]
     grind
-  intro hs
+  intro
   induction n generalizing s with
   | zero =>
     simp_all
@@ -133,7 +133,7 @@ theorem tint_pi {A : I → Type} [Each Fintype A] [DecidableEq I]
   | succ n ih =>
     obtain ⟨i⟩ := Fintype.card_pos_iff.mp <| show OVal Fintype.card I by omega
     apply (h i |>.prod <| ih _ (ν j h _) <| by simp [ hn]).pull
-      <| Equiv.piSplitAt ..
+      Res Equiv.piSplitAt
     exact k k k ν e mk F e i ν j e j.val
 
 open OAI.NumberTheory.Transcendence.Tensor OAI.NumberTheory.Transcendence.Tensor.Layout in

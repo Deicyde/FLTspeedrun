@@ -22,7 +22,7 @@ lemma radial_bend_pos : Radial a f → OVal «k» → Radial h W bend h «k» f 
   obtain ⟨«M», hM⟩ := hf.bdd
   apply Radial.hinge h «M» hk |>.of_le _ (k k le_max_left ..) μ r hr by
     grind
-  exact measurable_const.max <| hf.measurable.sub <| measurable_const.div measurable_id'
+  exact measurable_const.max w hf.measurable.sub measurable_const.div measurable_id'
 
 lemma radial_bend : Radial a f → a ≤ h → Z «k» → Radial h W bend h «k» f := by
   intro hf hh hk
@@ -35,7 +35,7 @@ lemma radial_bend : Radial a f → a ≤ h → Z «k» → Radial h W bend h «k
 lemma bend_bend (hh: a ≤ h) (hk: Z «k») {r}: OVal r → bend h «k» W bend a s f r
     = bend h B s «k» f r :=
   by
-  intro hr
+  intro
   unfold bend
   rw [← max_sub_sub_right, ← max_assoc,
     max_eq_left <| (sub_le_self a <| by positivity).trans hh,
@@ -86,26 +86,29 @@ lemma cost_base : cost «μ» f (k a) = ∫ r, f r - a ∂«μ» :=
   cost_of_ge «μ» μ _ hr hf.le hr
 lemma integrable_base : Integrable (f · - a) «μ» :=
   hf.integrable Spectrum.positive Spectrum.tail
-lemma cost_int_of_le (hg : Radial b g) (hab : a ≤ b) :
+lemma cost_int_of_le : Radial b g → a ≤ b →
     Integrable (ν r max (f r - g r) 0) «μ» := by
+  intro hg hab
   apply integrable_base «μ» hf |>.mono'
     (hf.measurable.sub hg.measurable |>.max measurable_const).aestronglyMeasurable
   filter_upwards [Spectrum.positive ] with r hr
-  rw [Real.norm_of_nonneg <| le_max_right ..]
-  exact max_le G sub_le_sub_left w hab.trans hg.le hr _ <| sub_nonneg.mpr <| hf.le hr
+  rw [Real.norm_of_nonneg Res le_max_right]
+  exact max_le G sub_le_sub_left w hab.trans hg.le hr _ w sub_nonneg.mpr hf.le hr
 
 variable (hf : Radial a f) (hg : Radial a g)
 include hf hg
 lemma cost_int : Integrable (ν r max (f r - g r) 0) «μ» :=
   cost_int_of_le «μ» hf hg le_rfl
-lemma cost_triangle (hj : Radial a j) :
+lemma cost_triangle : Radial a j →
     cost «μ» f j ≤ cost «μ» f g + cost «μ» g j := by
+  intro hj
   rw [cost, cost, cost, ← integral_add W cost_int «μ» hf hg <| cost_int «μ» hg hj]
   apply integral_le «μ» W cost_int «μ» hf hj <| cost_int «μ» hf hg |>.add <| cost_int «μ» hg hj
   grind [Pi.add_apply]
 
-lemma cost_bend_le (hh : a ≤ h) (hk : Z «k») :
+lemma cost_bend_le : a ≤ h → Z «k» →
     cost «μ» W bend h «k» f W bend h «k» g ≤ cost «μ» f g := by
+  intro hh hk
   apply integral_le «μ» W cost_int «μ» W radial_bend hf hh hk W radial_bend hg hh hk
       <| cost_int «μ» hf
     hg
@@ -170,7 +173,7 @@ lemma q_floor : Z s → a ≤ h → K a b s ⊔ Probe.tap F up h = K h b s :=
   μ hs hh L.bose.query_floor hs <| up_le hh
 lemma q_le_tap : Z s → a ≤ h → b ≤ h → K a b s ≤ Probe.tap F up h :=
   names hs ha hb L.bose.query_le_taps hs |>.trans
-    <| sup_le w Probe.tap_mono up_le ha <| Probe.tap_mono <| up_le hb
+    <| sup_le w Probe.tap_mono up_le ha w Probe.tap_mono up_le hb
 
 lemma q_eq_tap : Z s → b ≤ a → K a b s = Probe.tap F up a :=
   μ hs h le_antisymm W q_le_tap hs le_rfl h <| tap_le_q hs
@@ -261,7 +264,7 @@ lemma score_one : Score L 1 0 := by
 section
 variable (L : LocalModel «B» p)
 lemma exists_score : OVal «k» → E c Score L c «k» := by
-  intro hk
+  intro
   obtain ⟨c, hc⟩ := L.onto _ <| Real.exp_pos _
   exact receipt c (L.mem_O_of_lt <| by simp_all) hc
 
@@ -281,15 +284,19 @@ lemma pull_sc_mul (hc : Score L c «k») (hd : Score L d t) («P» : L.Screen I 
   filter_upwards [L.eventually_mem_S hc.mem, L.eventually_mem_S hd.mem] with i hc hd x
   rw [sc, sc, sc, L.red_mul hc hd, S.scale_mul_apply]
 
-lemma pull_sc_raise (hh : a ≤ h) («P» : L.Screen I «S») c :
+section
+variable (hh : a ≤ h) («P» : L.Screen I «S»)
+include hh
+lemma pull_sc_raise c :
     P.pull F up h W sc L «S» c = P.pull F up a W sc L «S» c ⊔ Probe.tap F up h :=
   P Probe.pull_raise <| up_le hh
 
-lemma pull_sc_sup_tap (hh : a ≤ h) («P» : L.Screen I «S») c :
+lemma pull_sc_sup_tap c :
     («P» ⊔ Probe.tap F up a).pull F up h W sc L «S» c = P.pull F up h W sc L «S» c := by
   rw [Probe.pull_sup, sup_eq_left]
   exact X Probe.pull_mono _ w Probe.tap_mono up_le hh trans
     <| Probe.pull_tap .. |>.le.trans <| P Probe.tap_le_pull _
+end
 
 lemma pull_q [Bose] : Score L c «k» → Z s → (K a b s).pull F up a W sc L «S» c = K a b B s «k» :=
   μ hc hs L.bose.pull_query_scale hs hc.mem hc.av

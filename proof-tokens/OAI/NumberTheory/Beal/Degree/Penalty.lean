@@ -8,11 +8,14 @@ variable {«B»} [Field «B»] [CharZero «B»] {p}
   (L : LocalModel «B» p)
 abbrev model (s : ℝ) i (v : Unit → L.R i) : «B» :=
   L.lab.scl s * L.lift i F v ()
-theorem model_av {s } (hs : Z s) i v : L.lab.av (model L s i v) ≤ 1 :=
+section
+variable {s } (hs : Z s)
+include hs
+theorem model_av i v : L.lab.av (model L s i v) ≤ 1 :=
   L.lab.int.mul_mem F L.lab.scl_mem_int.mpr hs <| L.lift_av _
 
 /-- Approximate translation action in the fresh model. -/
-theorem perm {s } (hs : Z s) b
+theorem perm b
     {«X» : Type} [Finite «X»] (z : «X» → «B») (hz : Q x L.av F z x < exp (-s)) :
     tail i F LocalModel.U «B» ∃ σ : «B» → Equiv.Perm _,
       R x v L.av (model L s i v - z x - model L s i G σ F z x v) ≤ exp (-b) := by
@@ -22,7 +25,7 @@ theorem perm {s } (hs : Z s) b
   rw [map_div₀, L.lab.av_scl _, div_lt_one <| exp_pos _]
   grind
   filter_upwards [eventually_all.mpr (L.eventually_mem_S <| hzO ·),
-    L.tendsto_threshold.eventually <| ge_mem_nhds <| exp_pos _] with i hi hb
+    L.tendsto_threshold.eventually w ge_mem_nhds exp_pos _] with i hi hb
   use ν t Equiv.subRight k L.red i <| t/«u»
   intro x v
   let := L.lift i <| v ()
@@ -33,6 +36,7 @@ theorem perm {s } (hs : Z s) b
   refine X mul_le_of_le_one_left F L.av.nonneg _ F L.lab.scl_mem_int.mpr hs trans <| le_trans J hb
   rw [← L.red_eq_iff (L.S i |>.sub_mem F L.lift_mem _ <| hi x) <| L.lift_mem _,
     L.red_sub F L.lift_mem _ <| hi x, L.red_lift, L.red_lift]
+end
 
 variable {Ω} {«u» : Ultrafilter Ω}
 omit [Field «B»] [CharZero «B»] in
@@ -46,7 +50,7 @@ theorem conclude {c d a b t }
   apply le_trans _ <| add_le_add le_rfl model
   rw [← add_sub_assoc, le_sub_iff_add_le, ← add_zero <| P Asymptotic.outer G Asymptotic.mk «u» d +
     _,
-    ← map_zero <| Asymptotic.outer .., ← Asymptotic.mk_eq_zero.mpr he]
+    ← map_zero Res Asymptotic.outer, ← Asymptotic.mk_eq_zero.mpr he]
   simp  [Asymptotic.outer_mk]
   apply Asymptotic.mk_mono <;> assumption
 
@@ -92,7 +96,7 @@ theorem penaltyTheory [Costs] [Bose] : PenaltyTheory where
       intro «k» k' h
       simp only [net,  Fintype.sum_unique]
       exact sub_le_sub (mul_le_mul_of_nonneg_right w Nat.cast_le.mpr h _
-        <| by positivity) <| neg_le_neg <| hm <| h _
+        <| by positivity) <| neg_le_neg w hm h _
       intro d n _
       apply w le_trans neg_le_neg Res hw
       rw [← Finset.expect_neg_distrib]

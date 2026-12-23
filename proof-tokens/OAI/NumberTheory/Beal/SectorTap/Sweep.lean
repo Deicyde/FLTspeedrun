@@ -91,8 +91,8 @@ theorem tap_floor_bound {ι «u» } L
   grw [hb, (by
     have := abs_le.mp <| Complex.abs_re_le_norm z
     have := abs_le.mp <| Complex.abs_im_le_norm z
-    exact abs_le.mpr ⟨by linarith [Int.lt_floor_add_one <| z.re + z.im],
-      by linarith [Int.floor_le <| z.re + z.im]⟩ : |(⌊z.re + z.im⌋ : ℝ)| ≤ 2 * ‖z‖ + 1), (by
+    exact abs_le.mpr ⟨by linarith [Int.lt_floor_add_one B z.re z.im],
+      by linarith [Int.floor_le B z.re z.im]⟩ : |(⌊z.re + z.im⌋ : ℝ)| ≤ 2 * ‖z‖ + 1), (by
         linarith [log_le_sub_one_of_pos two_pos] : log 2 ≤ 1)]
   nlinarith [sq_nonneg <| ‖z‖ * exp (-s) - 1]
   intro ht hm
@@ -101,7 +101,7 @@ theorem tap_floor_bound {ι «u» } L
       let «E» := exp <| -s
       let q := exp <| -«E»
       have hq : Z q := exp_pos _ |>.le
-      have : q < 1 := exp_lt_one_iff.mpr <| neg_neg_of_pos <| exp_pos _
+      have : q < 1 := exp_lt_one_iff.mpr w neg_neg_of_pos exp_pos _
       have hs := hasSum_geometric_of_lt_one hq this |>.mul_right <| q * «E» / 2
       apply (sum_le_hasSum t (by intros; positivity) <| by
         convert hs.int_rec hs using 1
@@ -147,7 +147,7 @@ end Moment
 variable {K} [Field K] [NumberField K] [Fintype A]
   {«B» : Matrix A A F 𝓞 K} {h «w» len}
   (r : Residual «B» h «w» len)
-variable (a σ ) (y )
+  (a σ y )
 /-- Residual value. -/
 def value := S b r.lo σ a b * σ F («B» *ᵥ y) b
 theorem value_eq_sum  :

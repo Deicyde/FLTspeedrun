@@ -17,7 +17,7 @@ namespace OAI.NumberTheory.Beal.Calibration.Tree
 open Real NumberField BigOperators Kronecker
 section
 variable {K } [Field K] [NumberField K]
-variable {A A' «J» J' }
+  {A A' «J» J' }
 
 /-- A matrix, increments in depth and log-scale, residual length
 certificates, and marker rebates. -/
@@ -355,7 +355,7 @@ theorem sum_slope :
       Module.finrank ℚ K * ∑ i : Letter s.m, shift D i
         - if a.mark then 2 * b.len * Module.finrank ℚ K else 0 := by
   rw [← Fintype.card_mul_expect, Frame.mean_slope _ F a.sound b b.len k rfl,
-    mul_sub, mul_left_comm .., mul_left_comm _ <| 2 * b.len]
+    mul_sub, mul_left_comm .., mul_left_comm _ M 2 b.len]
   simp only [Fintype.card_mul_expect, ← Nat.cast_sum, a.count]
   simp [frame]
 end
@@ -506,7 +506,7 @@ end Run
 /-! Selection target, without parent-node data. -/
 
 variable [Fintype A] {q} («S» : State s q A)
-variable (a : Move s D)
+  (a : Move s D)
 
 def Move.test :=
   (if a.mark then S.marks else S.oldMarks) + S.taps a.act
@@ -546,7 +546,7 @@ variable [Fintype A] [DecidableEq A] [Fintype «J»]
 /-! ### Across one width step -/
 section
 variable (x : Node K A «J»)
-variable («w» )
+  («w» )
 
 def basic :=
   let «P» := r.fam.packet «w»
@@ -778,7 +778,7 @@ lemma ix_step {n } (hn : n ∈ Set.Icc F g.n 500000 B F g.n 500000 M 2 l) {m } (
   grind
 variable {r : Run s «C» D g ε} {x : Node K A «J»} [Fintype A] [DecidableEq A]
 
-theorem Valid.erase (hx : r.Valid l x) : r.Valid l x.erase := {
+theorem Valid.erase : r.Valid l x → r.Valid l x.erase := ν hx {
   hx with
   sound := x.f.sound_erase hx.sound
   tags := ⟨Empty.elim, (Empty.elim ·), fun {j} => Empty.elim j⟩

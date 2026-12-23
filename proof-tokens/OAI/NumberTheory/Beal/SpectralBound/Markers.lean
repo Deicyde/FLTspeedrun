@@ -31,7 +31,7 @@ omit [Fintype A] in
 theorem length_limit (hl : Z l) (o : Slot K) : o.band.len = s.band.len →
     V S.P.angle.leaf o.band len * l ≤ limit «S» l :=
   by
-  intro hlen
+  intro
   apply mul_le_mul_of_nonneg_right _ hl
   grind [S.P.angle.leaf_len_le]
 
@@ -65,7 +65,7 @@ theorem bound [Nonempty A] :
   rw [State.cost, div_le_iff₀' hr.denom_pos, ← Asymptotic.const_le, L.const_testPrice]
   have ub := Afford.sum ν j Afford.many ν b (by
     rw [mul_add]
-    refine Afford.trans F Afford.attach J <| h.live_cost ..
+    refine Afford.trans F Afford.attach J Res h.live_cost
     rw [← Multiset.card_coe, ← nsmul_eq_mul, ← Finset.card_univ, ← Finset.sum_const,
       ← Finset.sum_sub_distrib, Finset.mul_sum]
     exact Afford.sum <| ν o by
@@ -105,7 +105,7 @@ end Plan
 end Cell
 
 open Cell
-variable {z m } {H } [IsGalois ℚ K] (L : ScaledModel v S.κ) [L.WindowLaws]
+variable {z m H } [IsGalois ℚ K] (L : ScaledModel v S.κ) [L.WindowLaws]
 section Far
 variable [JetAPI K]
 

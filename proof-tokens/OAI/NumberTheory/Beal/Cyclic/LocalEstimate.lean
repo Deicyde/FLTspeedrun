@@ -106,7 +106,7 @@ theorem witness_inactive {q m } (hq : 1 < q) : Root «w» → z ^ 2 ≠ 1 → W 
   grind
 
 open Real
-variable {b x «M» } {«F»}
+variable {b x «M» «F»}
 namespace TargetRow
 variable (h : TargetRow «w» x b «F» «M»)
 include h in
@@ -116,9 +116,10 @@ theorem cross_eq z :
   ring
 
 include h in
-theorem pivot_err (hw : Root «w») {t } (hz : JBound C z x t <| t - 1) :
-    JBound C F F.pivot G row «w» z «M» t <| t - 1 := by
-  have hi i : JBound (F.β i : PadicAlgCl p) 0 <| 0 - 1
+theorem pivot_err (hw : Root «w») {t } : JBound C z x t C t 1 →
+    JBound C F F.pivot G row «w» z «M» t C t 1 := by
+  intro hz
+  have hi i : JBound (F.β i : PadicAlgCl p) 0 C 0 1
   apply JBound.intCast _ |>.mono le_rfl
   norm_num
   have := hw.loss.bound.mul_loss <| hi 0
@@ -152,7 +153,7 @@ theorem active_slope (hw : Root «w») {m } : W JExact (z ^ 2 - ε b) m C m 1 �
   intro hz ht hne
   obtain ⟨x', F', M', h, hx⟩ := ((by
     have auxLemma {«M» : PadicAlgCl p} {r δ }
-      (h : JExact «M» r <| r - 1) (hr : r ≤ δ) : Content «M» ..
+      (h : JExact «M» r C r 1) (hr : r ≤ δ) : Content «M» ..
     use h.mono <| by linarith
     exact_mod_cast h.pow_loss 2
     intro hz hm

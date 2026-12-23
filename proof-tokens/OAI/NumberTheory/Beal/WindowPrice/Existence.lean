@@ -12,8 +12,8 @@ variable {ι } (p : Mean ι) (b : ι → TestPrice K)
 def mean : TestPrice K where
   cost t := p ν i b i |>.cost t
 
-variable [pr : Profiles] [NumberField K] {v κ } {b}
-variable (h : Q i V b i At v κ)
+variable [pr : Profiles] [NumberField K] {v κ b}
+  (h : Q i V b i At v κ)
 include h in
 lemma cost_bdd {«X» } [Finite «X»] [Nonempty «X»] {A : Env «X»} (t : Test K A) :
     Bdd ν i b i |>.cost t := by

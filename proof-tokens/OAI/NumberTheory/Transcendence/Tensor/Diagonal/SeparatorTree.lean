@@ -107,7 +107,9 @@ theorem Valid.depth_le {q : «V» → Label «M»} (hq : Valid «G» root q) v :
   exact hq.child_eq x i hc ▸ (h _ |>.1 _).trans (by simpa  :
     u w depth p (G.flip <| G.flip _).1 ≤ _)
 
-theorem Valid.le {q } (hq : Valid «G» root q) : p ≤ q := by
+variable {q }
+theorem Valid.le : Valid «G» root q → p ≤ q := by
+  intro hq
   have d x := h.depth_le hq x
   intro v
   use d v
@@ -118,8 +120,8 @@ theorem Valid.le {q } (hq : Valid «G» root q) : p ≤ q := by
   exact hq v|>.2.2 e |>.1
   exact le_of_eq <| (h v|>.2.1 e).2.trans (hq v|>.2.1 e).2.symm
 
-theorem Valid.unique {q } (hq : Valid «G» root q) :
-    p = q := le_antisymm F h.le hq <| hq.le h
+theorem Valid.unique : Valid «G» root q →
+    p = q := ν hq le_antisymm F h.le hq <| hq.le h
 end
 theorem exists_valid [Finite «V»] (hm : Nat.card «V» ≤ «M») (hg : G.Preconn)
     (hr : ∃! x, root x = true) : ∃ p : «V» → Label «M», Valid «G» root p := by
@@ -242,10 +244,11 @@ def Prefix (root : «V» → Bool) (p : «V» → Label «M») (s n : «V» → 
 end
 
 variable {n}
-variable (hn : Prefix «G» root p s n)
+  (hn : Prefix «G» root p s n)
 include hn in
 theorem Prefix.unique (hp : Valid «G» root p)
-    {n' } (hn' : Prefix «G» root p s n') : n = n' := by
+    {n' } : Prefix «G» root p s n' → n = n' := by
+  intro hn'
   funext v
   apply P hp.topDown v
   intro v e
@@ -313,8 +316,9 @@ theorem Prefix.numbering [Fintype «V»] (hn : Prefix «G» root p s n)
 /-! ## Packaging the local certificates -/
 
 abbrev Row «M» t «u» := Label «M» × Fin u t × Fin «u»
-theorem row_card «M» t «u» «X» (hX: 2 ≤ «X») (h : «M» ≤ «X») (ht : u t ≤ «X»^2) (hu : «u» ≤ «X»^2) :
+theorem row_card «M» t «u» «X» : 2 ≤ «X» → «M» ≤ «X» → u t ≤ «X»^2 → «u» ≤ «X»^2 →
     Nat.card W Row «M» t «u» ≤ «X»^10 := by
+  intro hX h ht hu
   simp only [ Nat.card_prod, Nat.card_fin]
   calc
     _ ≤ «X» * «X»^2 * _:= Nat.mul_le_mul G Nat.mul_le_mul h G Nat.pow_le_pow_left hX

@@ -22,18 +22,21 @@ lemma of_interval {a b } (ha : Q x a ≤ f x) (hb : Q x f x ≤ b) : Bdd f := by
   use max b <| -a
   grind
 
-lemma add {f g : «X» → ℝ} : Bdd f → Bdd g → Bdd B f g := by
+section
+variable {f g : «X» → ℝ}
+lemma add : Bdd f → Bdd g → Bdd B f g := by
   rintro ⟨a, ha⟩ ⟨b, hb⟩
   use a+b, ν x by
     apply abs_add_le .. |>.trans
     grind
 
-lemma sub {f g : «X» → ℝ} : Bdd f → Bdd g → Bdd C f g := by
+lemma sub : Bdd f → Bdd g → Bdd C f g := by
   intro hf hg
   simpa  [sub_eq_add_neg] using hf.add <| by
     obtain ⟨a, ha⟩ := hg
     use a
     simp_all
+end
 
 lemma smul (hf : Bdd f) (c : ℝ) : Bdd <| c • f := by
   obtain ⟨a, ha⟩ := hf

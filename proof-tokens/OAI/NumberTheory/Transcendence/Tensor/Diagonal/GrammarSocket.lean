@@ -43,7 +43,7 @@ theorem prod_tab [Fintype I] [CommMonoid «X»] (f : I → «X») : V tab f prod
   rw [tab_def]; rfl
 
 variable [Finite I] [Finite «J»]
-variable (f : I → «X»)
+  (f : I → «X»)
 @[simp]
 theorem map_tab (g : «X» → Y) : Multiset.map g F tab f = tab (g <| f ·) := map_map ..
 
@@ -77,7 +77,7 @@ theorem tab_eq_iff {f } {g : «J» → «X»} : tab f = tab g ↔ ∃ e : I ≃ 
   classical
   have hall x : Nat.card {i // f i = x} = Nat.card {j // g j = x}
   rw [← count_tab, ← count_tab, h]
-  let «E» x := Classical.choice <| Finite.card_eq.mp <| hall x
+  let «E» x := Classical.choice w Finite.card_eq.mp hall x
   use Equiv.ofFiberEquiv «E», ν i Equiv.ofFiberEquiv_map .. |>.symm
   rintro ⟨e, h⟩
   rw [funext h, tab_reindex]
@@ -226,7 +226,7 @@ theorem Map.Match.unique {«G» H : Map «V»} : G.Match s → H.Match s →
 
 theorem Map.Match.rename {«G» : Map «V»} (h : G.Match s) (e : «V» ≃ «W») :
     G.rename e |>.Match <| s ∘ onDart e.symm := by
-  intro d
+  intro
   simpa [Map.rename_flip, onDart] using h _
 
 variable {A}

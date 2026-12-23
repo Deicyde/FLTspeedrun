@@ -185,7 +185,7 @@ abbrev Raw.ofBody (hb : Valid L b) : Raw L «X» where
   addB _ := additiveEnv_atom _
   b i := b i |>.comap Prod.fst
   valid := valid_comap hb (k k k rfl)
-    k k k ν e Prod.ext e <| Subsingleton.elim ..
+    k k k ν e Prod.ext e Res Subsingleton.elim
 abbrev Raw.tap (s : ι → Plane) : Raw L «X» := ofBody <| valid_tap s
 
 abbrev Raw.shift («P» : Raw L «X») s   :=
@@ -348,7 +348,7 @@ theorem inc_prod_right Δ «P»
 
 theorem inc_prod_left  (Δ : Ctx L D) «P» (x : Q i «C» i → «X» i) :
     V Γ.prod Δ inc «P» (μ i p x i p.1) = Γ.inc «P» x :=
-  (Δ.iso_swap Γ |>.inc «P» μ i p x i p.2).trans <| inc_prod_right ..
+  (Δ.iso_swap Γ |>.inc «P» μ i p x i p.2).trans Res inc_prod_right
 
 theorem inc_zero («P» : Raw L «X») : Γ.inc «P» 0 = 0 := by
   have   : Γ.att «P» 0 = Γ.prod P.seed
@@ -376,7 +376,7 @@ theorem Supplies.inc_att «Q» (y : Q i «C» i → Y i) :
 
 theorem Supplies.att :
     X Γ.att «P» x Supplies «Q» (μ i p y i p.1) ↔ Γ.Supplies «Q» y := by
-  refine mk J ν «k» k.ext <| Γ.att_ext ..
+  refine mk J ν «k» k.ext Res Γ.att_ext
   intro «k» D _ _ Δ f he
   have := «k» <| (by
     use he.local'.mono fun _ hi _ _ _ e => mk F hi e.1 e.2
@@ -395,14 +395,14 @@ def shearEquiv {U «V» : Type} [AddCommGroup «V»] (f : U → «V») : U × «
   toFun p := (p.1, f p.1 - p.2)
   invFun p := (p.1, f p.1 - p.2)
   left_inv _ := Prod.ext rfl <| sub_sub_cancel ..
-  right_inv _ := Prod.ext rfl <| sub_sub_cancel ..
+  right_inv _ := Prod.ext rfl Res sub_sub_cancel
 namespace Ctx
 /-- A valid body is free once present. -/
 theorem free_valid {b } : Valid L b → (tail i «u» E d Γ.b i = d + V b i comap F x i) →
     Γ.Free ν i b i |>.comap <| x i :=
   by
   intro hv h D _ _ Δ f e
-  refine le_antisymm G price_le_of_fle rfl J <| P price_le_more
+  refine le_antisymm G price_le_of_fle rfl J P price_le_more
   have := weak hv |>.idem.comap x |>.comap f
   intro ε hε
   filter_upwards [h, e.more, this ε hε] with i hi he this
@@ -455,7 +455,7 @@ theorem Occurs.inc_sub_le x' :
 theorem Occurs.inc_sub x' : Γ.inc «P» C x x' = Γ.inc «P» x' :=
   by
   apply le_antisymm <| h.inc_sub_le x'
-  simpa   using h.inc_sub_le <| x-x'
+  simpa   using h.inc_sub_le C x x'
 end
 
 theorem Occurs.supplies : Γ.Occurs «P» x → Γ.Supplies «P» x := by
@@ -485,7 +485,7 @@ theorem Supplies.inc_add x' :
     Γ.inc «P» B x x' = Γ.inc «P» x' := by
   simpa   using V h.inc_sub C 0 x' trans <| Γ.supplies_const «P» 0 |>.inc_sub x'
 
-theorem Supplies.add (h' : Γ.Supplies «P» x') : Γ.Supplies «P» <| x+x' := fun D _ _
+theorem Supplies.add : Γ.Supplies «P» x' → Γ.Supplies «P» B x x' := ν h' fun D _ _
   Δ f e => h.ext e |>.inc_add _ |>.trans V h'.ext e inc
 
 theorem Supplies.neg : Γ.Supplies «P» <| -x := by
@@ -642,7 +642,7 @@ theorem inc_prod_shift_le (Γ : Ctx ..) Δ («P» : Raw L «X») (z : Q i «C» 
         Body.le_add _ le_rfl _
           le_rfl : (Γ.prod this |>.att ..).price ≤
               (Γ'.prod this |>.att «P» z).price) le_rfl le_rfl |>.trans
-    rw [← zero_add <| Γ'.price - _, ← (hs (Eventually.of_forall ν i hI i |>.post _)
+    rw [← zero_add C Γ'.price _, ← (hs (Eventually.of_forall ν i hI i |>.post _)
         <| V V (at_body <| Eventually.of_forall k by simp
             [Γ',add_assoc]: Γ'.At _ k id).ext F Γ'.prod_ext_left this pair w ht.ext
             Γ'.prod_ext_right this map z :
@@ -854,7 +854,7 @@ def Projection.root : Projection Args Y where
     obtain ⟨r,hr⟩ := exists_surjective_nat _ |>.choose_spec y
     use k r, hr
   supp := {.root}
-  dep i _ _ e := congrArg V exists_surjective_nat _ choose <| e <| Finset.mem_singleton_self _
+  dep i _ _ e := congrArg V exists_surjective_nat _ choose w e Finset.mem_singleton_self _
 
 /-- Add a fresh variable to the chart projection. -/
 def Projection.fresh a (ha : a ∉ p.supp) :
@@ -870,7 +870,7 @@ def Projection.fresh a (ha : a ∉ p.supp) :
     simpa  [letter]
   supp := insert a p.supp
   dep i _ _ e := Prod.ext (p.dep i μ _ h e <| Finset.mem_insert_of_mem h)
-    <| congrArg V exists_surjective_nat _ choose <| e <| Finset.mem_insert_self ..
+    <| congrArg V exists_surjective_nat _ choose F e Res Finset.mem_insert_self
 end Saturation
 /-! ### Charts and one-step extensions -/
 namespace Saturation
@@ -904,7 +904,7 @@ variable {c   : Chart L}
 theorem Edge.addr_injective : Function.Injective <| Edge.addr (c := c) := by
   rintro ⟨t,x,_,a,_,hx⟩ ⟨t',x',_,a',_,hx'⟩ h
   obtain rfl : a = a' := h
-  obtain rfl : t = t' := congrArg Sigma.fst <| Option.some.inj <| hx.symm.trans hx'
+  obtain rfl : t = t' := congrArg Sigma.fst w Option.some.inj hx.symm.trans hx'
 
   obtain rfl : x = x' := by
     funext i b
@@ -1038,8 +1038,8 @@ namespace World
 instance («W» : World L) : W.charts.NeBot := by unfold charts; infer_instance
 variable {«W» : World L}
 
-theorem eventually_ge {c } (hc : W.root ≤ c) : tail d W.charts c ≤ d :=
-  eventually_ge_atTop (.«mk» c hc : Set.Ici W.root)
+theorem eventually_ge {c } : W.root ≤ c → tail d W.charts c ≤ d :=
+  ν hc eventually_ge_atTop (.«mk» c hc : Set.Ici W.root)
 theorem eventually_root_le («W» : World L) : tail c W.charts W.root ≤ c := eventually_ge le_rfl
 end World
 end
@@ -1065,8 +1065,8 @@ theorem Adm.of_factors (h : tail i «u» R «w» v x i «w» = x i v → y i «w
 theorem Adm.map (f : Q i «X» i → Y i) : W.Adm μ i «w» f i <| x i «w» :=
   hx.of_factors <| .of_forall names i _ _ congrArg _
 
-theorem Adm.pair (hy : W.Adm y) : W.Adm μ i «w» (x i «w», y i «w») :=
-  hx.and hy |>.mono μ _ hc hc.1.and hc.2 |>.mono names _ h ω Prod.ext F h.1 ω <| h.2 ω
+theorem Adm.pair : W.Adm y → W.Adm μ i «w» (x i «w», y i «w») :=
+  ν hy hx.and hy |>.mono μ _ hc hc.1.and hc.2 |>.mono names _ h ω Prod.ext F h.1 ω <| h.2 ω
 end
 
 theorem adm_pi {κ : Type} [Finite κ] {«X» : κ → ι → Type} {x : W.Val ν i Q j «X» j i} :
@@ -1124,8 +1124,9 @@ theorem Known.congr (h : tail i «u» x i = x' i) : W.Known «k» x' :=
 theorem Known.map (f : Q i «X» i → Y i) : W.Known «k» μ i «w» f i <| x i «w» :=
   hx.of_factors <| .of_forall names i _ _ congrArg _
 
-theorem Known.pair (hy : W.Known «k» y) :
+theorem Known.pair : W.Known «k» y →
     W.Known «k» μ i «w» (x i «w», y i «w») := by
+  intro hy
   use hx.1.pair hy.1, hx.2.and hy.2 |>.mono μ _ hc J
   cases «k»
   exact hc.1.and hc.2 |>.mono fun _ h _ _ r => Prod.ext F h.1 r <| h.2 r
@@ -1201,7 +1202,7 @@ theorem transition (h : c ≤ d) : Nonempty <| Transition c d := by
     refine ⟨_, μ i ω J, g.ext.trans k.ext, J⟩
     rw [k.map, g.map]
     intro _ _ _ «P» x
-    exact (k.supplies «P» μ i t x ..).trans <| g.supplies ..
+    exact (k.supplies «P» μ i t x ..).trans Res g.supplies
 
 theorem Transition.eval_lift (g : Transition ..) (x : Q i c.C i → «X» i) :
     d.eval F c.lift x = μ i t x i <| g.f i t := by
@@ -1213,7 +1214,7 @@ theorem lift_adm (hc : W.root ≤ c) (x : Q i c.C i → «X» i) : W.Adm <| c.li
   intro d hd
   obtain ⟨g⟩ := transition hd
   rw [Chart.Recovers, g.eval_lift]
-  exact .of_forall μ i ω congrArg _ <| g.map ..
+  exact .of_forall μ i ω congrArg _ Res g.map
 variable {x : Q i c.C i → «X» i}
 section
 variable (hc : W.root ≤ c)
@@ -1252,7 +1253,7 @@ variable {Γ : Ctx L «C»} {x : Q i «C» i → «X» i}
 theorem generic_assigns (h : Γ.Assigns A x) :
     ofCtx Γ |>.Assigns A μ i ω x i <| generic Γ i ω :=
   assigns_iff.mpr
-    ⟨lift_local   le_rfl <| h.1,
+    ⟨lift_local   le_rfl h.1,
       lift_at   le_rfl <| by rw [ctx_ofCtx]; exact h.2⟩
 
 theorem generic_supplies [Each Finite «X»] [Each AddCommGroup «X»] {«P» } :
@@ -1354,7 +1355,7 @@ theorem free_sum {κ : Type} [Fintype κ] {b : κ → Q i Body ..} :
 variable [Each Finite «X»] [Each AddCommGroup «X»]
   [Each Finite Y] [Each AddCommGroup Y]
   {«P» «Q»}
-variable (h : W.Supplies «P» x)
+  (h : W.Supplies «P» x)
 
 include h in
 theorem Supplies.congr (he : tail i «u» x i = x' i) : W.Supplies «P» x' :=
@@ -1370,8 +1371,8 @@ theorem Supplies.neg : W.Supplies «P» <| -x :=
   mk F h.1.map _ h.2.mono μ _ hc hc.neg
 
 include h in
-theorem Supplies.add (h' : W.Supplies «P» x') : W.Supplies «P» <| x+x' :=
-  ⟨h.1.pair h'.1 |>.map μ _ z z.1 + z.2,
+theorem Supplies.add : W.Supplies «P» x' → W.Supplies «P» B x x' :=
+  ν h' ⟨h.1.pair h'.1 |>.map μ _ z z.1 + z.2,
     h.2.and h'.2 |>.mono μ _ hc hc.1.add hc.2⟩
 
 theorem supplies_shift : V W.shiftSeq s Supplies F P.shift s x ↔ W.Supplies «P» x := by

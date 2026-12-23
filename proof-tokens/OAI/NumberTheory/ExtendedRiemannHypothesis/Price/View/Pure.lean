@@ -53,7 +53,7 @@ theorem pure_eq [CommMonoidWithZero K] [DecidableEq Y] (hs : W.Separates)
   constructor
   intro i x y e
   simp  [(⟨(W.trans w W.symm hf e <| W.trans · <| hg e),
-     (W.trans F hf e <| W.trans · <| W.symm <| hg e)⟩ : W.rel .. ↔ W.rel ..)]
+     (W.trans F hf e <| W.trans · w W.symm hg e)⟩ : W.rel .. ↔ W.rel ..)]
   intro x
   simp  [ Finset.prod_boole, (by
     use ν h hs ν i J

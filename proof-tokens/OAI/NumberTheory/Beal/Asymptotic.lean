@@ -66,13 +66,13 @@ def rep x   := mk_surjective «u» x |>.choose
 theorem mk_rep x : «mk» «u» x.rep = x := mk_surjective .. |>.choose_spec
 def Pre («u» : Ultrafilter ι) (f g : ι → ℝ)  :=
   Q ε OVal ε → tail i «u» f i ≤ g i + ε
-theorem pre_eq (h : «mk» «u» f = «mk» «u» g) : Pre «u» f g :=
-  μ _ hε V V mk_eq.mp h eventually F ge_mem_nhds hε mono k sub_le_iff_le_add'.mp
+theorem pre_eq : «mk» «u» f = «mk» «u» g → Pre «u» f g :=
+  ν h μ _ hε V V mk_eq.mp h eventually F ge_mem_nhds hε mono k sub_le_iff_le_add'.mp
 
 theorem pre_ev (h : f ≤ᶠ[«u»] g) : Pre «u» f g :=
   μ _ hε h.mono μ _ hi hi.trans <| le_add_of_nonneg_right hε.le
-theorem Pre.trans {«k» } (h : Pre «u» f g) (h' : Pre «u» g «k») : Pre «u» f «k» := by
-  intro ε hε
+theorem Pre.trans {«k» } (h : Pre «u» f g) : Pre «u» g «k» → Pre «u» f «k» := by
+  intro h' ε hε
   filter_upwards [h _ <| half_pos hε, h' _ <| half_pos hε] with i hi hi'
   linarith
 
@@ -177,8 +177,8 @@ theorem const_st : const «u» a ≤ x → x ≤ const «u» b → const «u» F
   use c, mk_eq_const.mpr hc
   simp
 
-theorem const_st_of_nonneg (hx : Z x) (hx' : x ≤ const «u» b) :
-    const «u» F st x = x := const_st  (by simpa ) hx'
+theorem const_st_of_nonneg : Z x → x ≤ const «u» b →
+    const «u» F st x = x := μ hx hx' const_st  (by simpa ) hx'
 theorem const_mul a b : const «u» M a b = a • const «u» b := rfl
 theorem mk_add f g : «mk» «u» (ν i f i + g i) = «mk» «u» f + «mk» «u» g := rfl
 theorem mk_sub f g : «mk» «u» (ν i f i - g i) = «mk» «u» f - «mk» «u» g := rfl

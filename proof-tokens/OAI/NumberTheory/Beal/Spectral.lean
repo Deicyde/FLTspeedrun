@@ -27,10 +27,10 @@ variable (I)
 theorem coe_eq : I = Set.Ico I.lo I.hi := rfl
 @[simp] theorem lo_mem : I.lo ∈ I := .intro le_rfl I.lt
 theorem hi_pos : OVal I.hi := I.pos.trans I.lt
-theorem mem_pos (h : r ∈ I) : OVal r := I.pos.trans_le h.1
+theorem mem_pos : r ∈ I → OVal r := ν h I.pos.trans_le h.1
 
 /-- Length in logarithmic frequency, integrating `dr/r`. -/
-def len  := Real.log <| I.hi / I.lo
+def len  := Real.log cap I.hi I.lo
 theorem len_pos : OVal I.len := Real.log_pos <| one_lt_div I.pos |>.mpr I.lt
 theorem len_eq : I.len = Real.log I.hi - Real.log I.lo := Real.log_div I.hi_pos.ne' I.pos.ne'
 @[simp] theorem exp_len : Real.exp I.len = I.hi / I.lo := Real.exp_log <| div_pos I.hi_pos I.pos

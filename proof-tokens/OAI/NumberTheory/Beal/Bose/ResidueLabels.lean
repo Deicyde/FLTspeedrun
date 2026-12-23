@@ -58,7 +58,7 @@ end Good
 open Seed
 variable {A} [Field A] [CharZero A] [IsAlgClosed A]
   (emb : A →+* «B») (n )
-variable (i : Fin <| q p n)
+  (i : Fin <| q p n)
 omit [CharZero «B»] in
 def teich_integral' := teich_integral A i |>.map emb.toIntAlgHom
 
@@ -99,8 +99,8 @@ theorem teich_add_aux (i j : Fin <| q p n) :
     L.av (eval z <| «X» ^ q p n - «X») ≤ L.av p.val := by
   let x : L.O := mk _ L.teich_mem emb n i
   let y : L.O := mk _ L.teich_mem emb n j
-  have hx : x ^ q .. = x := Subtype.ext <| teich_pow' ..
-  have hy : y ^ q .. = y := Subtype.ext <| teich_pow' ..
+  have hx : x ^ q .. = x := Subtype.ext Res teich_pow'
+  have hy : y ^ q .. = y := Subtype.ext Res teich_pow'
   obtain ⟨r, hr⟩ := exists_add_pow_prime_pow_eq p.property x ..
   simp
   let := x + y

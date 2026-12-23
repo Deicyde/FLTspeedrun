@@ -62,7 +62,7 @@ lemma absNorm_eq : Ideal.absNorm v.asIdeal = v.resPrime.val ^ v.f :=
   Ideal.absNorm_pow_inertiaDeg .. |>.symm
 lemma isNonarchimedean' : IsNonarchimedean (v.mathlib.val · ^ (v.deg : ℝ)⁻¹) := by
   intro x y
-  rcases le_max_iff.mp <| v.mathlib.add_le .. with h | h
+  rcases le_max_iff.mp Res v.mathlib.add_le with h | h
   exact le_max_of_le_left <| Real.rpow_le_rpow F v.mathlib.val.nonneg _ h <| by positivity
   exact le_max_of_le_right <| Real.rpow_le_rpow F v.mathlib.val.nonneg _ h <| by positivity
 

@@ -72,7 +72,7 @@ theorem disk_free (hR : OVal «R») (hL : OVal L)
         ≤ 16
         * L / «R» :=
   by
-  intro hz
+  intro
   have : DifferentiableOn ℂ F logDeriv f _ := hf.deriv isOpen_ball |>.div hf hn
   obtain ⟨g,hc0,hg⟩ := this.isExactOn_ball.with_val_at c 0
   have hgd : DifferentiableOn .. :=
@@ -224,7 +224,7 @@ lemma eventually_large : tail L atTop Large L := by
 variable {c : ℂ}
 
 lemma disk_re {z r } : z ∈ ball c r → c.re - r < z.re := by
-  have := re_le_norm <| c-z
+  have := re_le_norm C c z
   grind [sub_re, dist_eq, dist_comm, mem_ball]
 
 lemma disk_Fdiff : 1 < c.re → DifferentiableOn ℂ «F» G ball c cap 1 2 :=
@@ -291,7 +291,7 @@ lemma zero_far {z } : 1/2 ≤ z.re → «F» z = 0 → 1/2 ≤ ‖z-1‖ := by
     [zero_re]
   simp at this
   linarith [mul_le_mul_of_nonneg_left ((growth_floorErr.norm_lap <| by positivity).trans <| show
-    1/C z.re 0 ≤ 2 from (div_le_iff₀ <| by linarith).mpr <| by linarith) <| norm_nonneg <| z-1]
+    1/C z.re 0 ≤ 2 from (div_le_iff₀ <| by linarith).mpr <| by linarith) <| norm_nonneg C z 1]
 variable (h : Large L)
 include h
 
@@ -307,7 +307,7 @@ lemma zero_free {ρ } : 1 - 100 * width L ≤ ρ.re → |ρ.im| ≤ 2 * height L
   have  := le_of_not_gt (F_ne · he)
   let t := ρ.im
   have ht' : 1/4 ≤ |t|
-  have := norm_le_abs_re_add_abs_im <| ρ-1
+  have := norm_le_abs_re_add_abs_im C ρ 1
   rw [sub_re,one_re,abs_of_nonpos <| by linarith,sub_im,one_im,sub_zero] at this
   linarith [zero_far (by linarith) he]
   let σ := 1 + 1000 * width L
@@ -369,7 +369,7 @@ theorem D_strip {z } : 1 - width L ≤ z.re → z.re ≤ 1 + width L → |z.im| 
   linarith
   have hn «w» (hw : «w» ∈ ball c M 8 F width L) : «F» «w» ≠ 0
   apply zero_free h <| by linarith [disk_re hw]
-  have := abs_im_le_norm <| «w»-c
+  have := abs_im_le_norm C «w» c
   rw [sub_im, ← dist_eq] at this
   grind [ mem_ball]
   use D_diff (by linarith) <| hn z <| mem_ball.mpr <| by linarith
@@ -431,7 +431,7 @@ lemma u_apply {x } σ : Z x → «u» σ x = smooth x * exp (-σ*x) := by
   ring_nf
 
 lemma lap_one {s } : OVal s.re → lap (k 1) s = 1/s := by
-  intro hs
+  intro
   simp only [lap, ofReal_one,one_mul]
   rw [integral_exp_mul_complex_Ioi <| by simp_all,
     ofReal_zero,mul_zero,exp_zero,neg_div_neg_eq]
@@ -471,7 +471,7 @@ lemma integrand_norm x s : ‖integrand x s‖ = Real.exp M C s.re 1 x * ‖kern
 
 include h h₂ in
 lemma integrand_int x : Integrable (integrand x ⟨σ,·⟩) :=
-  (kernel_int h h₂ |>.norm.const_mul <| Real.exp <| C σ 1*x).mono'
+  (kernel_int h h₂ |>.norm.const_mul <| Real.exp M C σ 1 x).mono'
     (line_cont σ |>.sub continuous_const |>.mul continuous_const |>.cexp.mul
       <| kernel_cont h).aestronglyMeasurable
     <| Eventually.of_forall k integrand_norm .. |>.le
@@ -666,7 +666,7 @@ lemma desmooth {d «B»}: OVal d → (Local t G Set.Icc C x d B x d |smooth t| �
   intro hd hb
   have e a b : ∫ t in a..b, error t = smooth b - smooth a :=
     eq_sub_iff_add_eq'.mpr
-      <| intervalIntegral.integral_add_adjacent_intervals Res error_ii <| error_ii ..
+      <| intervalIntegral.integral_add_adjacent_intervals Res error_ii Res error_ii
   have : x ≤ x+d
   linarith
   apply abs_le.mpr

@@ -71,7 +71,7 @@ instance : Finite <| Seed b := by unfold Seed; infer_instance
 instance : Nonempty <| Seed b := by unfold Seed; infer_instance
 local instance (b ) : Fintype <| Index b := Fintype.ofFinite _
 variable (A) [Field A] [CharZero A] [IsAlgClosed A]
-variable (x : Seed b)
+  (x : Seed b)
 /-- Seed value, a root of unity. -/
 def value := ∏ p, slot A F x p
 theorem value_eq [Fintype <| Index b] : value A x = ∏ p, slot A F x p := by

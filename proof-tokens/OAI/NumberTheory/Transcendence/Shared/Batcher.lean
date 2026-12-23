@@ -30,7 +30,7 @@ def partner j x   := x ^^^ eK j
 theorem partner_split j site h {off } : off < eK h → partner j B M site eK h off =
       (site ^^^ eK j / eK h) * eK h + (off ^^^ eK j % eK h) := by
   intro ho
-  rw [← Nat.div_add_mod' Res partner <| eK h]
+  rw [← Nat.div_add_mod' Res partner eK h]
   simp  [partner, Nat.xor_div_two_pow, Nat.xor_mod_two_pow, (by
     rw [Nat.mul_comm site, Nat.mul_add_div <| Nat.two_pow_pos h, Nat.div_eq_of_lt ho, Nat.add_zero]
       : B M site eK h off / eK h = site), Nat.mul_add_mod_of_lt ho]
@@ -39,21 +39,24 @@ section
 variable (site) {h j off } (ho : off < eK h)
 include ho
 /-- The low bit belongs to the offset, so every comparator is internal to its site. -/
-theorem partner_local (hj : j < h) :
+theorem partner_local : j < h →
     partner j B M site eK h off = site * eK h + partner j off := by
+  intro hj
   have : eK j < eK h := Nat.pow_lt_pow_right (by decide) hj
   rw [partner_split j site h ho]
   simp [Nat.div_eq_of_lt this, Nat.mod_eq_of_lt this, partner]
 
 /-- A high bit changes the site and leaves every within-site offset unchanged. -/
-theorem partner_cross (hj : h ≤ j) :
+theorem partner_cross : h ≤ j →
     partner j B M site eK h off = partner C j h site * eK h + off := by
+  intro hj
   rw [partner_split j site h ho]
   simp [Nat.pow_div hj _, Nat.mod_eq_zero_of_dvd <| pow_dvd_pow 2 hj, partner]
 end
 
 /-- The partner of a lower-half index lies at the same offset in the upper half. -/
-theorem partner_lo {j i } (hi : i < eK j) : partner j i = i + eK j := by
+theorem partner_lo {j i } : i < eK j → partner j i = i + eK j := by
+  intro hi
   simpa [partner, Nat.add_comm] using partner_cross 0 hi <| le_refl j
 
 variable {α} [LinearOrder α]
@@ -63,7 +66,7 @@ structure Layer b where
   lt : j.val < a
 
 variable {b}
-def xorBit (j : Fin b) (i : Fin <| eK b) : Fin <| eK b := mk _ Nat.xor_lt_two_pow i.isLt
+def xorBit (j : Fin b) (i : Fin eK b) : Fin eK b := mk _ Nat.xor_lt_two_pow i.isLt
     <| Nat.pow_lt_pow_right (by decide) j.isLt
 def Layer.minSel (l : Layer b) (i : ℕ)  := i.testBit l.j == i.testBit l.a
 def advance : Wires b α → Layer b → Wires b α := names x l i let a := x i
@@ -99,16 +102,16 @@ theorem sort_perm : V List.ofFn F sort x Perm <| List.ofFn x := by
   | nil => exact .refl _
   | cons l ls ih => exact ih _ |>.trans <| (by
     let := xorBit l.j
-    have pinv i : this F this i = i := Fin.ext <| partner_partner ..
+    have pinv i : this F this i = i := Fin.ext Res partner_partner
     have flip i : l.minSel F this i = ! l.minSel i
     simp [this, Layer.minSel, xorBit, l.lt.ne]
     cases i.val.testBit l.j <;> cases i.val.testBit l.a <;> rfl
     let f i := if advance x l i = x i then i else this i
     have pair i (hi : advance .. ≠ x i) :
         advance x l i = x F this i ∧ advance x l F this i ≠ x F this i
-    change (if l.minSel i then min _ <| x <| this i else max _ <| x <| this i) ≠ _ at hi
+    change (if l.minSel i then min _ w x this i else max _ w x this i) ≠ _ at hi
     simp  [advance, show xorBit l.j = this by rfl]
-    rcases le_total F x i <| x <| this i  <;> cases he : l.minSel i <;>
+    rcases le_total F x i w x this i  <;> cases he : l.minSel i <;>
       simp_all <;> exact Ne.symm hi
     have : Function.Involutive f
     intro
@@ -130,7 +133,7 @@ shorter blocks, independently of its starting position.
 def pulse (width shift ones i : ℕ)  := decide <| B i shift % width < ones
 theorem opposite_residues x {n } : OVal n → x % M 2 n = x % n ∧ B x n % M 2 n = x % n + n ∨
     x % M 2 n = x % n + n ∧ B x n % M 2 n = x % n := by
-  intro hn
+  intro
   let r := x % M 2 n
   have : r < 2 * n
   apply Nat.mod_lt
@@ -154,8 +157,6 @@ theorem opposite_residues x {n } : OVal n → x % M 2 n = x % n ∧ B x n % M 2 
 
 def ordered b  (up : Bool) «k» i   :=
   if up then decide <| eK b - «k» ≤ i else decide <| i < «k»
-theorem min_bool x y : min x y = (x && y) := rfl
-theorem max_bool x y : max x y = (x || y) := rfl
 
 theorem leftBase «k» site : 2 * site * eK «k» = site * eK u «k» := by grind
 theorem rightBase «k» site : u M 2 site * eK «k» = site * eK u «k» + eK «k» := by grind
@@ -181,7 +182,7 @@ theorem strides_fold a «k» h ha site x
     cases up <;> simp [ordered, pulse] <;> omega
   | succ «k» ih =>
     let small := t - eK «k»
-    let large := min t <| eK «k»
+    let large := min t eK «k»
     have bit i hi  : (site * eK  u «k» + i).testBit «k» = i.testBit «k»
     rw [Nat.mul_comm site, Nat.testBit_two_pow_mul_add _ hi, ite_eq_left <| Nat.lt_succ_self _]
     intro i hi
@@ -274,7 +275,7 @@ theorem sort_monotone : Monotone <| sort x := by
   simpa [layers, ordered] using hbits _ t.isLt
   grind
 
-def logbook (i : Fin <| u V layers b length)  :=
+def logbook (i : Fin u V layers b length)  :=
   layers b |>.take i |>.foldl advance x
 @[simp] theorem logbook_first : logbook x 0 = x := rfl
 @[simp] theorem logbook_last :

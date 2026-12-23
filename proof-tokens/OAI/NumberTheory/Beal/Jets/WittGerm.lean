@@ -49,7 +49,7 @@ lemma cast_zero {n : ℕ} (h : Q i T n F «X» i = 0) :
   simpa  using Eventually.of_forall h
 
 variable {Y : ι → Type} [Each CommRing Y]
-variable (f : Q i «X» i →+* Y i)
+  (f : Q i «X» i →+* Y i)
 def map : GermRing «u» «X» →+* GermRing «u» Y :=
   Ideal.Quotient.lift _ («mk» «u» |>.comp <| RingHom.pi ν i f i |>.comp <| Pi.evalRingHom ..)
     μ _ hx eq_zero.mpr <| hx.mono μ i hi congrArg F f i hi |>.trans <| map_zero _

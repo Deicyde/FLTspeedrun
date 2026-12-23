@@ -5,7 +5,7 @@ namespace OAI.NumberTheory.Beal.Calibration
 open WindowPrice Spectral Matrix NumberField OAI.NumberTheory.Transcendence.Arith
   Kronecker  BigOperators
 variable {K} [Field K] [NumberField K]
-variable (s : Input K) {«M»} [AddCommGroup «M»]
+  (s : Input K) {«M»} [AddCommGroup «M»]
 def cipherVal [Module F 𝓞 K «M»] (x : Coord s.m → «M») i   :=
   x F .inl i - S j s.L i j • x F .inr j
 def flagVal v  (x : Coord s.m → «M») i   :=

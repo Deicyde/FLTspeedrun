@@ -148,7 +148,7 @@ variable (a) («P» : BProbe L I «X»)
 theorem cap_star : X C.star a «P» «cap» = P.cap - C.loss a «P» :=
   sub_sub_cancel .. |>.symm
 theorem cap_ker : X C.ker a «P» «cap» = C.loss a «P» := by
-  rw [loss, ← defect_bot <| C.star ..]
+  rw [loss, ← defect_bot Res C.star]
   apply scale_inj ..
   rw [map_sub, scale_cap, scale_cap, scale_defect]
   exact P Probe.len_transfer le_rfl
@@ -168,8 +168,8 @@ theorem cap_ker_sup {A}: A = C.ker a «P» → «Q» ≤ «P» → (A ⊔ «Q»)
 theorem loss_of_kill : C.star a «P» = ⊥ → C.loss a «P» = P.cap := by
   intro h
   simp [loss, h]
-theorem loss_eq_defect a (h : P.Stable) : C.loss a «P» = P.defect G C.star a «P» :=
-  V defect_of_ge G C.star_le h a symm
+theorem loss_eq_defect a : P.Stable → C.loss a «P» = P.defect G C.star a «P» :=
+  ν h V defect_of_ge G C.star_le h a symm
 theorem loss_mul_eq a b («P» : BProbe L I «X») :
     C.loss M a b «P» = C.loss a «P» + C.loss b G C.star a «P» := by
   rw [loss, loss, loss, star_mul, sub_add_sub_cancel]
@@ -217,7 +217,7 @@ theorem ker_pow : i ≤ n → C.ker (x^i) «P» = C.star (x^ C n i) «P» := by
   symm
   refine eq_of_cap_le (C.le_ker.mpr mk G C.star_le h.stable _ J) J
   rw [← star_mul, ← pow_add, Nat.sub_add_cancel hi, h.nilp]
-  rw [cap_ker, cap_star, h.loss_pow_eq hi, h.loss_pow_eq <| Nat.sub_le ..,
+  rw [cap_ker, cap_star, h.loss_pow_eq hi, h.loss_pow_eq Res Nat.sub_le,
     Nat.cast_sub hi, h.rank, sub_mul, sub_sub_cancel]
 
 /-- A single layer lies in the image, so the losses of its factors add. -/
@@ -318,7 +318,7 @@ variable {«X» Y : ι → Type} [Each Finite «X»] [Each AddCommGroup «X»]
   {«P» : Strip b → BProbe L I «X»}
 theorem pull (h : Curved «P») (e : Q i Y i →+ «X» i) : Curved ν g «P» g |>.pull e := by
   intro t f g «k» hc «Z» _ _ z
-  change Read.Interp t Res read Res read <| read ..
+  change Read.Interp t Res read Res read Res read
   rw [read_pull, read_pull, read_pull]
   exact h hc _
 
@@ -400,11 +400,11 @@ theorem cap_ghost {s } (hs : s.1 ≤ b.shifts) g :
     (ν g T.cap_ghost_le hs .. |>.trans_eq V one_mul _ symm)
     (fun g _ _ hd hf _ => one_mul _ |>.trans_le <| T.le_cap_ghost hs I g hd hf) g
 
-theorem F_cool g (ht : Z t) : X T.F I g cool t = T.F I F g.cool t :=
-  T.cool_F I ht k k g.cool_apply ht _
+theorem F_cool g : Z t → X T.F I g cool t = T.F I F g.cool t :=
+  ν ht T.cool_F I ht k k g.cool_apply ht _
 theorem star_F {c } s (hc : P.isTeich c) (hn : c ≠ 0) g :
     T.C.star c G T.F I g = T.F I F g.tilt G P.w s c :=
-  T.teich I s hc hn k g.tilt_apply <| P.w_nonneg ..
+  T.teich I s hc hn k g.tilt_apply Res P.w_nonneg
 
 /-- Literal map (additively). -/
 def lit i : ModO K (p.val ^ b.n) →+ T.X i := T.literal i |>.toAddMonoidHom

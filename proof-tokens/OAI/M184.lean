@@ -18,10 +18,10 @@ variable {K «X» «J» D } [Field K] [NumberField K]
 section
 open  Classical
 variable [Finite «X»]
-variable (σ : K →+* ℂ)
+  (σ : K →+* ℂ)
 
 /-- Log radius of all noises in a slot. -/
-def rad i  (j : Fin <| u N)  :=
+def rad i  (j : Fin u N)  :=
   log G prob F P.base i j/2 - V P.win i rms - log ‖σ V P.win i d‖
 
 def radius i (t : P.Term i)  :=
@@ -43,7 +43,7 @@ lemma mean_mass : 𝔼 σ, mass «w» σ = 1 := by
     (by grind [partsBound])
     <| mul_nonneg (by positivity)
       <| expect_nonneg k k expect_nonneg k k sq_nonneg _
-  change «E» * (exp <| 2 * cap F log «E» 2)⁻¹ = 1
+  change «E» * (exp M 2 cap F log «E» 2)⁻¹ = 1
   rw [mul_div_cancel₀ _ <| by norm_num, exp_log this, mul_inv_cancel₀ this.ne']
 
 variable [Nonempty «X»] [Fintype «J»] [Fintype D] {b} [idx : Fintype F P.Assign b]
@@ -66,7 +66,7 @@ lemma rms_rig h «T» : P.rig e h «T» true b |>.RMS e P.radius := by
     have : OVal ‖σ V P.win i d‖
     simp [P.win i |>.ne]
     rw [rad, mul_sub, mul_sub, mul_div_cancel₀ _ <| by norm_num,
-      exp_sub, exp_sub, exp_log <| prob_pos .., two_mul <| log _, exp_add,  sq, exp_log this,
+      exp_sub, exp_sub, exp_log Res prob_pos, two_mul <| log _, exp_add,  sq, exp_log this,
       div_mul_cancel₀ _ <| by positivity]
     have auxLemma σ  :
       𝔼 x : P.Assign b, ‖σ <| P.carrier true i j x.1‖^2 ≤
@@ -89,7 +89,7 @@ lemma rms_rig h «T» : P.rig e h «T» true b |>.RMS e P.radius := by
     let «w» := P.win i
     let d := ‖τ w.d‖
     let r := exp <| 2*P.rad τ i j
-    let := exp <| 2*B W P.rad τ i j w.tau
+    let := exp M 2 B W P.rad τ i j w.tau
     rw [Fintype.sum_option]
     refine le_trans (b := this * _ + partsBound w.cut * (r * d^2))
       G add_le_add (mul_le_mul_of_nonneg_left (auxLemma τ ..) <| by positivity) J J
@@ -151,7 +151,7 @@ lemma payable {«V» } (hc : P.Covered «V»)
   have := expect_le_expect (s := univ) μ σ _ (by
     have auxLemma «B» N c d  (hk : OVal κ) α :
       κ * PowerPrice.rate α -
-        ∑ j : Fin <| u N, prob «B» j * M κ B α C C cap F log G prob «B» j  2 c d ≤
+        ∑ j : Fin u N, prob «B» j * M κ B α C C cap F log G prob «B» j  2 c d ≤
           κ * B B B w psi ratio «B» c d cap F exp (-2*α)  2
     simp only [mul_left_comm .., ← mul_sum]
     rw [← mul_sub]
@@ -176,7 +176,7 @@ lemma payable {«V» } (hc : P.Covered «V»)
         linear_combination (norm:= grind [le_of_eq]) ratio «B» * ih: log C 1 F ratio «B»
             + ratio «B»
             * log F ratio «B» / C 1  F ratio «B» ≤
-        ∑ j : Fin <| u N, prob «B» j * log G prob «B» j) / 2
+        ∑ j : Fin u N, prob «B» j * log G prob «B» j) / 2
     rw [offset, «fee», duesInf, mul_assoc .., sum_mul]
     simp  [P mul_sum κ, ← sum_add_distrib, ← sum_sub_distrib]
     apply sum_le_sum
@@ -203,7 +203,7 @@ variable {K «X» «J» D} [Field K] [NumberField K] [Finite «X»] [Nonempty «
 
 variable {v : FinPlace K} {κ}
   (h δ β live)
-variable (e) (L : ScaledModel v κ) (a : Arena «F» L.B)
+  (e) (L : ScaledModel v κ) (a : Arena «F» L.B)
 
 lemma bid_scale [Costs] {g } hg (b : L.I → ℝ) «T» :
     P.bid h δ β live e G L.scale g hg F a.scale g b «T» =

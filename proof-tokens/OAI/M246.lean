@@ -43,16 +43,16 @@ variable {A} [Field A] {I} {«F» : I → Type} [Each Field «F»]
 
 theorem price_limit [Nonempty «S»] {«u» : Ultrafilter I} (m : Model «u» φ)
     (hbdd : Q x E b tail i «u» «w» i G φ i x ≤ b) («P» : Q i Price «W» <| «w» i) :
-    E v ∃ «Q» : Price «W» v, (Q x Tendsto (ν i «w» i <| φ i x) «u» <| 𝓝 <| v x) ∧
+    E v ∃ «Q» : Price «W» v, (Q x Tendsto (ν i «w» i <| φ i x) «u» w 𝓝 v x) ∧
       Converges «u» φ («P» · |>.toFlexPrice) Q.toFlexPrice := by
-  have ha x : E a Tendsto (ν i «w» i <| φ ..) «u» <| 𝓝 a
+  have ha x : E a Tendsto (ν i «w» i Res φ) «u» <| 𝓝 a
   obtain ⟨b,hb⟩ := hbdd x
   obtain ⟨a,_,ha⟩ := isCompact_Icc.ultrafilter_le_nhds
     (u.map («w» · _)) <| le_principal_iff.mpr <| hb.mono μ i hi ⟨«w» i |>.nonneg _,hi⟩
   use a, ha
   choose f hf using ha
   obtain ⟨v, hv⟩ := m.av_of_tendsto hf
-  have tr x : Tendsto (ν i «w» i <| φ i x) «u» <| 𝓝 <| v x
+  have tr x : Tendsto (ν i «w» i <| φ i x) «u» w 𝓝 v x
   grind
   obtain ⟨«Q», hQ⟩ := m.price_limit_of_tendsto tr «P»
   use v, «Q»
@@ -287,7 +287,7 @@ def unitTest (i : K →+* A) : Test i :=
 def Test.prod (r q : Test i) : Test i :=
   ⟨_, r.L.prod q.L, _, tmul_ne_zero r.ne q.ne, k r.int _ |>.mul <| q.int _,
     r.M + q.M, by
-      intro σ
+      intro
       simp only [tmul,map_mul,norm_mul,Fintype.sum_prod_type, ← Finset.mul_sum,
         ← Finset.sum_mul,Pi.add_apply,Real.exp_add]
       apply mul_le_mul F r.arch _ F q.arch _ _ V Real.exp_pos _ le
@@ -304,7 +304,7 @@ theorem nonneg s : Z b.loss r s :=
   sub_nonneg.mpr <| b.upper s r.L r.int
 
 theorem continuous_loss : Continuous <| b.loss r :=
-  continuous_const.sub <| b.continuous_price ..
+  continuous_const.sub Res b.continuous_price
 
 theorem loss_prod  (r q : Test i) s :
     b.loss F r.prod q s = b.loss r s + b.loss q s := by
@@ -522,7 +522,7 @@ end
 section
 open Matrix
 variable {A : Type} [Field A] {v : AbsoluteValue A ℝ}
-variable {D : Type} [Fintype D] [DecidableEq D]
+  {D : Type} [Fintype D] [DecidableEq D]
 
 theorem matrix {«S» : Set _} {r : D → ℝ} (hr : Q d OVal r d)
     {«C» } (hb : Local x «S» Q d v F x d ≤ «C»)
@@ -745,7 +745,7 @@ theorem extending : Extending T arena G Arena A «B» := by
   obtain ⟨«u»,hu⟩ : ∃ «u» : Ultrafilter <| Vars → Aˣ,
     ∀ {«ν» } (e : «ν» → Vars), Function.Injective e →
       Orthogonal v «u» (fun (i : Vars → Aˣ) j => i <| e j) _
-  let f (i : Vars → Aˣ) j := Real.log <| v <| i j
+  let f (i : Vars → Aˣ) j := Real.log w v i j
   have : DenseRange f := DenseRange.piMap k vd
   obtain ⟨«u»,hu,hgen⟩ := generic this radius
   use «u»
@@ -794,7 +794,7 @@ theorem extending : Extending T arena G Arena A «B» := by
   have b y := hg y vf this φ m ev
   obtain ⟨z,«Q»,hz,hQ⟩ := price_limit m (ν y mk _ b y) k «P»
   have emb y  :=
-    V ev F «C» y mono μ i hi hi.trans <| eval_C ..
+    V ev F «C» y mono μ i hi hi.trans Res eval_C
   have eq {«X» } [Finite «X»] L («T» : «X» → A) :
       Q.real L _ = P.real L «T»
   apply tendsto_nhds_unique_of_eventuallyEq (hQ.real m ..) tendsto_const_nhds
@@ -803,7 +803,7 @@ theorem extending : Extending T arena G Arena A «B» := by
   have gen s n : z G a.var s n = Real.exp (-s)
   apply tendsto_nhds_unique_of_eventuallyEq F hz _ <| this.variable_lim (s,n)
   filter_upwards [ev _] with i hi
-  exact congrArg v <| hi.trans <| eval_X ..
+  exact congrArg v F hi.trans Res eval_X
   have onto b hb : E y z y = b :=
     mk G a.var _ 0 by rw [gen,neg_neg,Real.exp_log hb]
   use .«mk» z «Q» onto,receipt J gen J,ν y le_of_tendsto F hz y
@@ -835,7 +835,7 @@ include hs
 theorem empirical_pf (h : T.Arch i d.radius «M» sign) :
     PolynomialFormula «S» d («M» · + T.dim) F T.price S.arena <| S.coldPrice «T» d.w := by
   apply pf_eps _
-  intro σ
+  intro
   simpa using (tendsto_nhdsWithin_of_tendsto_nhds tendsto_id : Tendsto (fun ε : ℝ => ε) _ <| 𝓝
     0).const_add 1 |>.mul_const _ |>.add_const T.dim
   intro ε hε

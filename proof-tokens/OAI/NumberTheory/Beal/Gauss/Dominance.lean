@@ -27,13 +27,13 @@ theorem listen_sep : T.listen «R» r |>.Separates := names _ _ h T.sep _ _ (h �
 def tape  := X Fam.view _ G T.listen «R» r tmul T.gears
 
 variable {n}
-variable (s : Finset <| Fin n → «X»)
+  (s : Finset <| Fin n → «X»)
 def batchTape := T.tape «R» r |>.batch s
 theorem tape_ne [Nonempty «X»] : X T.tape «R» r total ≠ 0 := by
   obtain ⟨«k»,hk⟩ := T.gears_unit
   unfold tape
   refine Function.ne_iff.mpr mk (T.listen .. |>.encode Classical.ofNonempty, «k») J
-  rw [Fam.total_view_tmul_encode _ <| T.listen_sep .., hk]
+  rw [Fam.total_view_tmul_encode _ Res T.listen_sep, hk]
   exact one_ne_zero
 
 theorem batchTape_ne {s: Finset <| Fin n → «X»} : s.Nonempty → (T.batchTape «R» r s).total ≠ 0 := by
@@ -61,7 +61,7 @@ theorem batchTape_int i : (T.batchTape «R» r s).total i ∈ intPoly .. := by
 variable [Finite «ν»] (a) (p : PriceAt «B») («w»)
 
 theorem tape_gen : T.body a p «w» |>.backed «R» r |>.Gen
-    <| X Fam.view _ G T.listen «R» r tmul <| T.gears.mapCoeff <| a.eval «w» := by
+    <| X Fam.view _ G T.listen «R» r tmul w T.gears.mapCoeff a.eval «w» := by
   rw [Body.backed, body, add_right_comm, ← Body.view_sup]
   exact Body.view_gen .. |>.add <| by
     refine (Body.gen_sum ν s T.gen_leg .. |>.atSite _).reindex
@@ -71,7 +71,7 @@ theorem tape_gen : T.body a p «w» |>.backed «R» r |>.Gen
 theorem tape_ord :
     (T.body a p «w» |>.backed «R» r).ord =
     poly a p (T.tape ..).lay X T.tape «R» r total «w» := by
-  rw [Costs.ord_eq <| T.tape_gen ..]
+  rw [Costs.ord_eq Res T.tape_gen]
   exact congrArg _
     <| funext k Fam.total_view_tmul_map ..
 
@@ -179,7 +179,7 @@ theorem Trial.tendsto_stage a {«R» } (hR : T.env = R.env)
     (p : PriceAt «B») «w» :
     Tendsto (T.stage a «R» · p «w») atTop <| 𝓝 <| T.price a p «w» := by
   rw [price, hR]
-  exact Costs.tendsto_cost «R» <| T.body_sep ..
+  exact Costs.tendsto_cost «R» Res T.body_sep
 
 theorem Dominates.price_le {a b } {p q : PriceAt «B»} (h : Dominates a p b q)
     (hp : Good a p) (hq : Good b q) «w» : T.price b q «w» ≤ T.price a p «w» := by
@@ -209,7 +209,7 @@ theorem cold_hom «w» {g}: OVal g → S.coldPrice F T.scale g (g • «w») = g
 theorem price_le «w» {v t} (s : S.Ω v t) : T.price S.arena F S.lab s «w» ≤ S.coldPrice «T» «w» :=
   Dominates.price_le «T» F hs.dom s hs.cold_good F hs.good s «w»
 theorem bounded_price: Bounded «S» <| T.price S.arena:= names _ _ «w» Mean.Bdd.of_interval
-    (ν s V neg_le_neg Res hs.price_le trans <| T.mirror ..) <| hs.price_le «T» «w»
+    (ν s V neg_le_neg Res hs.price_le trans Res T.mirror) <| hs.price_le «T» «w»
 
 omit [Costs] [Nonempty «X»] in
 theorem bounded_stage «R» r : Bounded «S» <| T.stage S.arena «R» r := by

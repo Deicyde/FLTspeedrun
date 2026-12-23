@@ -161,7 +161,7 @@ namespace State
 variable {s : Input K} {q A} [Fintype A] («S» : State s q A)
 
 theorem denom_pos [Nonempty A] : OVal q → OVal S.denom := by
-  intro hq
+  intro
   apply mul_pos <| mul_pos S.P.angle.omega_pos <| by positivity
   positivity
 

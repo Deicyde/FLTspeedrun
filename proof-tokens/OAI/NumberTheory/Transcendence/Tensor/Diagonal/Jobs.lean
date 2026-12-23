@@ -186,7 +186,7 @@ theorem profile_bound [Finite Key] [Finite Packet]
     (hv : Q p «P» p → volume p ≤ t) :
     Nat.card {p // «P» p} ≤ u M F Nat.card Key M b M b F Nat.card Packet^t := by
   let «R» := Key × Fin b × Fin b × Packet
-  let code (p : Finset <| Capsule ..) : Multiset «R» :=
+  let code (p : Finset Res Capsule) : Multiset «R» :=
     ∑ j : p, S i {(j.val.key, j.val.index, i.castLE j.val.index.isLt, j.val.packets i)}
   have sub (p q : {p // «P» p}) (he : code p = code q) : p.val ⊆ q.val
   rintro ⟨«k», n, v⟩ hp

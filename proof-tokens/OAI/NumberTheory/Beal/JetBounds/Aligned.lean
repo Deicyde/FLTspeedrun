@@ -12,7 +12,7 @@ section
 variable {I}
 section Reduction
 variable {m n : ℕ}
-variable (h : m ∣ n)
+  (h : m ∣ n)
 /-- Residue ring reduction. -/
 def reduce : ModO K n →+* ModO K m := by
   apply ModO.lift <| modO m
@@ -73,7 +73,7 @@ theorem threshold_pos p m : OVal threshold p m :=
 variable [NumberField K] {b } {«P» : Prism p K} {g : Strip b}
 namespace Frame
 variable («T» : Frame L «P» b) (I)
-variable (m d : ℕ)
+  (m d : ℕ)
 theorem teich_p_pow g :
     T.C.star (P.teich m p.val^d) G T.F I g =
       T.F I F g.tilt M d G threshold p m := by
@@ -102,9 +102,9 @@ theorem kill_p_sub_xi : T.C.star C p.val F P.xi m G T.F I g = ⊥ := by
   rw [P.xi_def]
   simpa using T.kill_teich_p_pow I m 1 <| by simpa
 
-theorem star_p {A } (ha : A ≤ T.F I g) :
+theorem star_p {A } : A ≤ T.F I g →
     T.C.star p.val A = T.C.star F P.xi m A :=
-  T.C.star_congr <| T.C.kill_down ha <| T.kill_p_sub_xi I hl
+  ν ha T.C.star_congr <| T.C.kill_down ha <| T.kill_p_sub_xi I hl
 end
 
 /-! ## Nilpotence -/
@@ -151,7 +151,7 @@ theorem lit_xi_pow (hd : Period p D) (hf : g.Flat D t) (hl : g.Low <| threshold 
     X T.C.star (P.xi m ^ i) G T.F I g pull T.lit =
       V tap t pull F down G pow_dvd_pow p.val (by omega : j ≤ b.n) := by
   have : (T.F ..).pull T.lit = tap t := T.saturate I _ hd hf
-  rw [← T.C.star_congr <| T.C.kill_dvd G T.kill_p_sub_xi I hl <| sub_dvd_pow_sub_pow .., ←
+  rw [← T.C.star_congr <| T.C.kill_dvd G T.kill_p_sub_xi I hl Res sub_dvd_pow_sub_pow, ←
     Nat.cast_pow, ← map_natCast P.of, T.lit_star, this]
   apply tap_mul hf.1
   rw [h, pow_add]
@@ -303,19 +303,26 @@ theorem jet_teich s j {z } (hz : P.isTeich z) (hn : z ≠ 0) g :
     T.C.star z (T.jet I s j g) = T.jet I s j F g.tilt G P.w s z := by
   rw [jet, Coeff.star_swap, T.block_teich I _ _ s hz hn, jet]
 
-theorem jet_eq_ker (hs : s.1 ≤ b.shifts) (hj : j ≤ 2) g :
+section
+variable (hs : s.1 ≤ b.shifts) (hj : j ≤ 2)
+include hs hj
+theorem jet_eq_ker g :
     T.jet I s j g = T.C.ker (P.eta s ^ j) G T.F I g := by
   rw [jet, block, ← Coeff.star_mul]
   exact (T.full I hs g |>.ker_factor b.big F hj.trans b.big <| P.coeta_mul s).symm
 
-theorem kill_jet (hs : s.1 ≤ b.shifts) (hj : j ≤ 2) g :
+theorem kill_jet g :
     T.C.star (P.eta s ^ j) (T.jet I s j g) = ⊥ := by rw [T.jet_eq_ker I hs hj, Coeff.kill_ker]
+end
 def star_congr hs hj  {a c }
     (hd : P.eta s ^ j ∣ a - c) g := T.C.star_congr <| T.C.kill_dvd (T.kill_jet I hs hj g) hd
 
-theorem one_eq_ker (hs : s.1 ≤ b.shifts) g :
+section
+variable (hs : s.1 ≤ b.shifts)
+include hs
+theorem one_eq_ker g :
     T.jet I s 1 g = T.C.ker F P.eta s G T.F I g := by rw [T.jet_eq_ker I hs <| by decide, pow_one]
-theorem one_eq_ghost (hs : s.1 ≤ b.shifts) g : T.jet I s 1 g = T.ghost s I g := by
+theorem one_eq_ghost g : T.jet I s 1 g = T.ghost s I g := by
   have auxLemma (hs : s.1 ≤ b.shifts) g :
     T.ghost s I g = T.C.ker F P.eta s G T.F I g
   obtain ⟨m, σ⟩ := s
@@ -330,11 +337,12 @@ theorem one_eq_ghost (hs : s.1 ≤ b.shifts) g : T.jet I s 1 g = T.ghost s I g :
     ← P.xi_eq_prod, T.loss_xi I hs]
   rw [T.one_eq_ker I hs, auxLemma hs]
 
-theorem kill_one (hs : s.1 ≤ b.shifts) g : T.C.star F P.eta s (T.jet I s 1 g) = ⊥ := by
+theorem kill_one g : T.C.star F P.eta s (T.jet I s 1 g) = ⊥ := by
   rw [T.one_eq_ker I hs, Coeff.kill_ker]
 
-theorem cap_one (hs : s.1 ≤ b.shifts) g : (T.jet I s 1 g).«cap» = g.area := by
+theorem cap_one g : (T.jet I s 1 g).«cap» = g.area := by
   rw [T.one_eq_ghost I hs, T.cap_ghost I hs]
+end
 
 theorem cap_mixed : s.1 ≤ b.shifts → g ≤ f → (T.jet I s 1 f ⊔ T.jet I s 2 g).«cap» = f.area
     + g.area :=
@@ -343,10 +351,12 @@ theorem cap_mixed : s.1 ≤ b.shifts → g ≤ f → (T.jet I s 1 f ⊔ T.jet I 
   rw [T.C.cap_ker_sup W T.one_eq_ker I hs f <| P P T.jet_le |>.trans <| T.F_mono I hg,
     cancel, T.cap_one I hs, T.cap_one I hs, add_comm]
 
-theorem cap_two (hs : s.1 ≤ b.shifts) g : (T.jet I s 2 g).«cap» = 2 * g.area := by
+variable (hs : s.1 ≤ b.shifts)
+include hs
+theorem cap_two g : (T.jet I s 2 g).«cap» = 2 * g.area := by
   rw [two_mul, ← T.cap_mixed I hs le_rfl, sup_eq_right.mpr <| P T.one_le_two _]
 
-theorem cap_jet (hs : s.1 ≤ b.shifts) (hj : j ≤ 2) g :
+theorem cap_jet (hj : j ≤ 2) g :
     (T.jet I s j g).«cap» = j * g.area := by
   interval_cases j
   simp [by simpa using T.kill_jet I hs (by decide : Z 2) g]
@@ -354,17 +364,17 @@ theorem cap_jet (hs : s.1 ≤ b.shifts) (hj : j ≤ 2) g :
   rw [T.cap_two I hs, Nat.cast_ofNat]
 
 /-- First-layer pull sees the valuation of a coefficient. -/
-theorem one_scalar (hs : s.1 ≤ b.shifts) {a } (ha : P.ev s a ≠ 0) g :
+theorem one_scalar {a } (ha : P.ev s a ≠ 0) g :
     T.C.star a (T.jet I s 1 g) = T.jet I s 1 F g.tilt G P.w s a := by
   let z := P.teich s.1 <| P.ev s a
-  have : P.ev s z = P.ev s a := P.ev_teich _ s.2 _ <| P.norm_ev_le_one ..
+  have : P.ev s z = P.ev s a := P.ev_teich _ s.2 _ Res P.norm_ev_le_one
   rw [T.star_congr I hs (by decide) <| by rw [pow_one, ← P.ker, map_sub, this, sub_self],
       T.jet_teich
     I _ _ Res P.isTeich_teich (ν h by
     apply ha
     rw [← this, h, map_zero] : z ≠ 0), (by rw [Prism.w, this, Prism.w] : P.w .. = P.w s a)]
 
-theorem le_cap_star_jet (hs : s.1 ≤ b.shifts) (hj : j ≤ 2)
+theorem le_cap_star_jet (hj : j ≤ 2)
     {a } (ha : P.ev s a ≠ 0) g :
     j * V g.tilt G P.w s a area ≤ (T.C.star a <| T.jet I s j g).«cap» := by
   rw [← T.cap_one I hs, ← T.one_scalar I hs ha]
@@ -377,7 +387,7 @@ theorem le_cap_star_jet (hs : s.1 ≤ b.shifts) (hj : j ≤ 2)
   refine add_le_add le_rfl <| cap_mono <| T.C.le_ker.mpr mk G T.C.star_mono _ W T.one_le_two _ _ _ J
   rw [Coeff.star_swap, T.kill_one I hs, Coeff.star_bot]
 
-theorem jet_unit (hs : s.1 ≤ b.shifts) (hj : j ≤ 2) {a } (ha : ‖P.ev s a‖ = 1) g :
+theorem jet_unit (hj : j ≤ 2) {a } (ha : ‖P.ev s a‖ = 1) g :
     T.C.star a (T.jet I s j g) = T.jet I s j g := by
   apply eq_of_cap_le <| T.C.star_le (T.stable_jet I _ _ _) _
   apply le_trans _ <| T.le_cap_star_jet I hs hj (norm_ne_zero_iff.mp <| ha.symm ▸ one_ne_zero) g
@@ -391,8 +401,8 @@ namespace Strip
 open Profile MeasureTheory
 /-- Supported on the band with at least the given energy there. -/
 def High (g : Strip b) D t   := g.On D ∧ Local r D t ≤ r * g r
-theorem High.mono (h : g.High D t) {v } (hle : v ≤ t) : g.High D v :=
-  mk h.1 μ r hr hle.trans <| h.2 r hr
+theorem High.mono (h : g.High D t) {v } : v ≤ t → g.High D v :=
+  ν hle mk h.1 μ r hr hle.trans <| h.2 r hr
 theorem High.tilt {v } : G g.High D B v t → Z t → V g.tilt t High D v := by
   intro h ht
   use h.1.of_le <| g.tilt_le t
@@ -410,8 +420,9 @@ theorem On.area_sub (hf : f.On D) :
     g.area - f.area = ∫ r in D, g r - f r ∂logHaar := by
   rw [h.area_eq, hf.area_eq, integral_sub g.integral.integrableOn f.integral.integrableOn]
 
-theorem area_sub_tilt_le (ht : Z t) : g.area - V g.tilt t area ≤ t * D.width := by
-  rw [h.area_sub <| h.of_le <| g.tilt_le t, ← D.integral_inv, ← integral_const_mul]
+theorem area_sub_tilt_le : Z t → g.area - V g.tilt t area ≤ t * D.width := by
+  intro ht
+  rw [h.area_sub w h.of_le g.tilt_le t, ← D.integral_inv, ← integral_const_mul]
   apply setIntegral_mono_on V g.integral.sub V g.tilt t integral integrableOn
     F D.integrable_inv.const_mul _ D.measurableSet
   intro r hr
@@ -422,7 +433,7 @@ end
 
 theorem area_sub_tilt_eq : g.High D t → Z t → g.area - V g.tilt t area = t * D.width := by
   intro h ht
-  rw [h.1.area_sub <| h.1.of_le <| g.tilt_le t, ← D.integral_inv, ← integral_const_mul]
+  rw [h.1.area_sub w h.1.of_le g.tilt_le t, ← D.integral_inv, ← integral_const_mul]
   refine setIntegral_congr_fun D.measurableSet μ r hr J
   rw [tilt_apply g ht <| D.mem_pos hr, max_eq_right <| sub_nonneg.mpr
     <| V div_le_iff₀' F D.mem_pos hr mpr <| h.2 r hr, sub_sub_cancel, div_eq_mul_inv]
@@ -492,7 +503,7 @@ theorem loss_joint_of : (Local i «S» (σ i).1 ≤ b.shifts) → 1 ≤ j → j 
   obtain ⟨c, hc, eq, star⟩ : E c _ ∧
     P.charge j «S» σ a + P.charge j «S» σ c = j * (S.card * P.charge ..) ∧
     Q g T.C.star M a c (T.joint I j «S» σ g) =
-      T.joint I j «S» σ (g.tilt <| P.charge ..)
+      T.joint I j «S» σ (g.tilt Res P.charge)
   obtain ⟨z, c, hz, hn, hw, hd⟩ := P.common_teich «S» σ j a ha
   have dvd i hi : P.eta F σ i ^ j ∣ z - a*c :=
     pow_dvd_pow_of_dvd G Finset.dvd_prod_of_mem (ν i P.eta _) hi j |>.trans hd
@@ -523,7 +534,7 @@ theorem loss_joint_of : (Local i «S» (σ i).1 ≤ b.shifts) → 1 ≤ j → j 
   calc
     _ = T.C.loss _ Res T.joint := by
       rw [← mul_add, eq, Coeff.loss, star,
-        «cap» _ <| hg.mono <| le_add_of_nonneg_right this, «cap» _ <| hg.tilt this,
+        «cap» _ w hg.mono le_add_of_nonneg_right this, «cap» _ <| hg.tilt this,
         sub_sub_sub_cancel_right, ← mul_sub, ← mul_sub,
         Strip.area_sub_tilt_eq w hg.mono le_add_of_nonneg_left ht this]
       ring
@@ -553,7 +564,7 @@ theorem cap_joint : (Local i «S» (σ i).1 ≤ b.shifts) → Set.InjOn σ «S»
     rw [split, T.C.cap_ker_sup (T.jet_eq_ker I this hj g) <| P P T.joint_le _,
       T.cap_jet I this hj, Coeff.cap_star,
       T.loss_joint_of I shifts hj₀ hj G mul_nonneg F sq_nonneg _ Res P.contacts_nonneg ih' nz hg,
-      ih' _ <| w hg.mono le_add_of_nonneg_right Res P.charge_nonneg,
+      ih' _ w hg.mono le_add_of_nonneg_right Res P.charge_nonneg,
       Finset.card_insert_of_notMem (lt_irrefl _ <| hx x ·), Nat.cast_add]
     ring
 
@@ -565,5 +576,5 @@ theorem cap_star_joint : (Local i «S» (σ i).1 ≤ b.shifts) → Set.InjOn σ 
   intro hs inj hj₀ hj ha hg
   rw [Coeff.cap_star, T.loss_joint_of I hs hj₀ hj G mul_nonneg F sq_nonneg _ Res P.contacts_nonneg
     (k T.cap_joint I hs inj hj₀ hj) ha hg, T.cap_joint I hs inj hj₀ hj
-      <| w hg.mono le_add_of_nonneg_right Res P.charge_nonneg,
+      w hg.mono le_add_of_nonneg_right Res P.charge_nonneg,
     mul_add, sub_add_eq_sub_sub]

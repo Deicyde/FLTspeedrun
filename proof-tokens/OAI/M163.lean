@@ -193,7 +193,7 @@ theorem Trial.price_scale [Finite «ν»] («T» : Trial A «ν» «X») a (p : 
     exact MatchBody.view T.tap |>.add
       ⟨_, Body.gen_sum ν s T.gen_leg .. |>.atSite _,
         Body.gen_sum ν s T.gen_leg .. |>.atSite _⟩ : MatchBody _ <| T.body a p <| g •
-          «w»).cost_scale Res T.body_sep <| T.body_sep .., (by
+          «w»).cost_scale Res T.body_sep Res T.body_sep, (by
     simp only [body, Body.add_map, Body.sum_map, Body.map_view, Leg.map_atSite]; rfl : (T.body
       ..).map _ = (T.scale g).body ..)]
   rfl
@@ -230,7 +230,7 @@ variable {A «B» «ν»} [Field A] [Field «B»] [Finite «ν»] [Costs] [Nonem
   («T» : Trial A «ν» «X») (a) (p : PriceAt «B») («w»)
 
 theorem Trial.view_le_price : X view p.lab T.tap cost T.env ≤ T.price a p «w» :=
-  Costs.cost_mono _ (sep_view k k P T.sep) Res T.body_sep <| Body.le_add ..
+  Costs.cost_mono _ (sep_view k k P T.sep) Res T.body_sep Res Body.le_add
 
 theorem Trial.mirror : - (T.scale <| -1).price a p «w» ≤ T.price a p «w» := by
   have := slide_view p.lab T.tap id ((-1:ℝ) • ·) <| 1/2
@@ -240,12 +240,12 @@ theorem Trial.mirror : - (T.scale <| -1).price a p «w» ≤ T.price a p «w» :
     use μ h hz T.sep _ _ (h · hz.symm)
     intro h c hz
     rw [show x = y from h hz.symm] : T.tap.map (k T 0 Plane) = .copy 0 id)] at this
-  change P Slide G view _ V T.scale _ tap <| Body.tap .. at this
+  change P Slide G view _ V T.scale _ tap Res Body.tap at this
   have := Costs.cost_slide T.env this (by norm_num)
     (sep_view k k P T.sep)
     (sep_view k k T.scale _ |>.sep _ _) <| sep_tap _
   rw [Costs.cost_tap_zero] at this
   refine (neg_le_neg <| T.scale _ |>.view_le_price ..).trans
-    <| le_trans J <| T.view_le_price ..
+    <| le_trans J Res T.view_le_price
   rw [show V T.scale _ env = T.env from rfl]
   linarith

@@ -17,7 +17,7 @@ open scoped Topology
 variable {K } [Field K] [NumberField K] {v : FinPlace K} {κ }
   («Z» : ScaledModel v κ)
   {I «J» «S» a b f g }
-variable (i )
+  (i )
 /-- Profile in physical frequencies. -/
 abbrev phys (f : ℝ → ℝ) r   := f <| Z.b i * r
 def radial (hf : Radial a f) i := hf.dilate <| Z.b_pos i
@@ -86,7 +86,8 @@ lemma win_raise (hab : a ≤ b) :
   unfold frame
   rw [raster_const, raster_raise W radial «Z» hf i hab]
 
-lemma win_res (h : «J» ≤ I) : (Z.win I «S» a f).res «J» = Z.win «J» «S» a f := by
+lemma win_res : «J» ≤ I → (Z.win I «S» a f).res «J» = Z.win «J» «S» a f := by
+  intro h
   rw [win, ← P Probe.pack_res h]
   exact Probe.pack_congr <| .of_forall ν i raster_res W radial «Z» hf i h
 
@@ -158,20 +159,23 @@ lemma win_pull_unary_le :
   refine Probe.pack_mono <| .of_forall ν i J
   simpa  [frame, phys_dilate] using H.raster_pull_unary_le hm hn W radial «Z» hf i g
 
-lemma win_pull_unary (hg : g.Reflects) :
+lemma win_pull_unary : g.Reflects →
     (Z.win I «T» a f).pull F up a (k g.f) =
       Z.win I «S» a (f <| n / m * ·) := by
+  intro hg
   rw [pull, win]
   refine Probe.pack_congr <| .of_forall ν i J
   simpa  [frame, phys_dilate] using H.raster_pull_unary hm hn W radial «Z» hf i g hg
 end
 
+variable (hf : Radial a f)
+include hf
 /-- Plugging a constant coefficient (which may vary with the index) into a bilinear operation. -/
-lemma win_pull_bilin_le (hf : Radial a f) (g : Shape.Bilin ..) (c : Q j S.X _) :
+lemma win_pull_bilin_le (g : Shape.Bilin ..) (c : Q j S.X _) :
     (Z.win I «V» a f).pull F up a (g.f <| c ·) ≤ Z.win I «T» a f := by
   rw [pull]
   exact Probe.pack_mono <| .of_forall ν i H.raster_pull_bilin_le W radial «Z» hf i g _
-lemma win_pull_scale (hf : Radial a f) {c d} : Z.Val c d → (Z.win I «S» a f).pull F up a
+lemma win_pull_scale {c d} : Z.Val c d → (Z.win I «S» a f).pull F up a
     (S.scale <| c ·) =
       Z.win I «S» a ν r max a <| f r - d / r := by
   have auxLemma _ {«k» l }
@@ -283,7 +287,7 @@ lemma assign (hf : Radial a f) (ha : Z a) {x } : W.Has (Z.win I «S» a f) x →
   by
   intro hx
   rw [World.assigns_atom, ← World.has_tap, ← up_zero]
-  exact hx.mono <| V Probe.tap_mono F up_le ha trans <| tap_le_win  hf
+  exact hx.mono w V Probe.tap_mono F up_le ha trans tap_le_win hf
 variable {«u» v'} (hf : Radial «u» f) (hg : Radial v' g) (hh : Radial a h)
     (hu : a ≤ «u») (hv : a ≤ v') (hI : I ≤ D.I) (hJ : «J» ≤ D.I) (he : EnergyLe I «J» D.J f g h)
     (β : Shape.Bilin «S» «T» «V»)
@@ -292,7 +296,7 @@ lemma has_bilin (ha : Z a) {x y } : W.Has (Z.win I «S» «u» f) x → W.Has (Z
     W.Has (Z.view D «V» a h) μ j ω β.f G x j ω <| y j ω :=
   by
   intro hx hy
-  let A j := X Env.atom I w S.X Z.R j prod <| Env.atom «J» <| T.X <| Z.R j
+  let A j := X Env.atom I w S.X Z.R j prod <| Env.atom «J» w T.X Z.R j
   have h₁ : tail j Z.U (A j).Typed .. := Eventually.of_forall k k k ν h h.1 le_rfl
   have h₂ : tail j Z.U (A j).Typed .. := Eventually.of_forall k k k ν h h.2 le_rfl
   have h₃ : tail j Z.U V A j Typed D.I ν «w» β.f «w».1 «w».2 :=

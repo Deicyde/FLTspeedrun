@@ -18,7 +18,7 @@ theorem intPoly_coeff {f } (hf : f ∈ intPoly «ν» A) d :
   obtain ⟨g, rfl⟩ := hf
   exact g.coeff d |>.2
 
-theorem intPoly_C {x } (hx : IsIntegral ℤ x) : «C» x ∈ intPoly «ν» A := ⟨«C» mk x hx, map_C ..⟩
+theorem intPoly_C {x } : IsIntegral ℤ x → «C» x ∈ intPoly «ν» A := ν hx ⟨«C» mk x hx, map_C ..⟩
 theorem intPoly_X j : «X» j ∈ intPoly «ν» A := mk _ map_X ..
 
 /-! Power and limit conveniences for price arguments. -/
@@ -321,7 +321,7 @@ theorem PolynomialFormula.transfer (hs : Core «S») {n } : OVal n → Polynomia
         * C G f p «w» c) → PolynomialFormula «S» d «M» f c:= by
   intro hn h hg hf hfg
   apply le_of_mul_le_mul_left _ hn
-  apply le_trans _ <| h.trans ..
+  apply le_trans _ Res h.trans
   rw [Finset.mul_sum]
   apply Finset.sum_le_sum
   intro v _
@@ -331,7 +331,7 @@ theorem PolynomialFormula.transfer (hs : Core «S») {n } : OVal n → Polynomia
     <| Mean.Bdd.const _ |>.sub <| hg ..
   intro s
   change n * C c _ ≤ b - _
-  rw [← neg_sub, mul_neg, ← neg_sub <| g .., neg_le_neg_iff]
+  rw [← neg_sub, mul_neg, ← neg_sub Res g, neg_le_neg_iff]
   exact hfg _ F hs.good s _
   rw [Finset.mul_expect]
   apply Finset.expect_le_expect
@@ -342,7 +342,7 @@ theorem PolynomialFormula.transfer (hs : Core «S») {n } : OVal n → Polynomia
 
 theorem pf_limit {I : Type} (l : Filter I) [l.NeBot]
     («R» : I → _ → ℝ) («F» : I → Profile ..) «C»
-    (hR : Q σ Tendsto («R» · σ) l <| 𝓝 <| «M» σ)
+    (hR : Q σ Tendsto («R» · σ) l w 𝓝 «M» σ)
     (hF : Q «w» Tendsto («F» · S.cold «w») l <| 𝓝 <| f S.cold «w»)
     (hv : Q v Tendsto (ν j S.mean v d.t ν s «F» j F S.lab s d.w) l
       <| 𝓝 <| S.mean v d.t ν s f F S.lab s d.w)
@@ -383,7 +383,7 @@ variable [Finite «X»]
 theorem bdd_real «T» v t :
     Mean.Bdd fun s : S.Ω v t => S.lab s |>.price.real L «T» := by
   obtain ⟨_,_,_,hc⟩ := hs.regular ..
-  exact Mean.bdd_of_continuous <| hc ..
+  exact Mean.bdd_of_continuous Res hc
 
 theorem bounded_poly [Finite «ν»] : Bounded «S» <| S.polyProf L «P» :=
   names v t _ hs.bdd_real ..

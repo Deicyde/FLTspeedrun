@@ -209,7 +209,7 @@ include m
 /-- Pointwise convergence of the absolute values suffices to pass all
 absolute value laws to the limit. Nonvanishing uses the inverse in the model. -/
 lemma av_of_tendsto {f : A → ℝ}
-    (hf : Q x Tendsto (ν i «w» i <| φ i x) l <| 𝓝 <| f x) :
+    (hf : Q x Tendsto (ν i «w» i <| φ i x) l w 𝓝 f x) :
     ∃ v : AbsoluteValue .., Q x v x = f x := by
   have fm x y : f M x y = f x * f y :=
     tendsto_nhds_unique_of_eventuallyEq F hf _ w V hf x mul hf y
@@ -253,7 +253,7 @@ lemma kernel [Fintype «X»] [Fintype Y] («P» : FlexPrice «S» v)
   intro hf h
   apply le_trans _ <| add_le_add le_rfl (by
     cases isEmpty_or_nonempty <| «X» × Y with
-    | inl  => simpa  [P.val_eq_bot.mpr <| Subsingleton.elim ..]
+    | inl  => simpa  [P.val_eq_bot.mpr Res Subsingleton.elim]
     | inr  =>
       obtain ⟨z,hz⟩ := Finite.exists_max (v <| f ·)
       simpa  [P.val_pure hf z hz] using le_soft le_rfl (ν z logBot <| v _) z : P.val F L.prod «M»
@@ -264,7 +264,7 @@ lemma kernel [Fintype «X»] [Fintype Y] («P» : FlexPrice «S» v)
 
 /-- Flex prices are closed under pointwise limits along a model. -/
 def flexPriceOfTendsto [l.NeBot] (m : Model l φ)
-    (tr : Q x Tendsto (ν i «w» i <| φ i x) l <| 𝓝 <| v x) («P» : Q i FlexPrice «S» <| «w» i)
+    (tr : Q x Tendsto (ν i «w» i <| φ i x) l w 𝓝 v x) («P» : Q i FlexPrice «S» <| «w» i)
     (p : ∀ {«X» } [Finite «X»], Layout .. → («X» → A) → WithBot ℝ)
     (hp : ∀ {«X» } [Finite «X»] L («T» : «X» → A),
       Tendsto (ν i «P» i |>.val L <| φ i ∘ «T») l <| 𝓝 <| p L «T») :
@@ -292,7 +292,7 @@ def flexPriceOfTendsto [l.NeBot] (m : Model l φ)
     rw [(funext hi : φ i ∘ tmul «T» U = tmul (φ i ∘ «T») (φ i ∘ U)), «P» i |>.val_tmul]
   val_smul L c «T» := by
     apply tendsto_nhds_unique_of_eventuallyEq Res hp
-        <| V V continuous_logBot.tendsto _ comp F tr c add <| hp ..
+        F V V continuous_logBot.tendsto _ comp F tr c add Res hp
     filter_upwards [eventually_all.mpr (m.mul c <| «T» ·)] with i h
     rw [(funext h : φ i ∘ (c • «T») = φ i c • φ i ∘ «T»), «P» i |>.val_smul, Function.comp_apply]
   mono_kernel := by
@@ -336,7 +336,7 @@ variable [Nonempty «S»] {«u» : Ultrafilter I} (m : Model «u» φ)
 include m
 /-- Pointwise compactness (for nonempty site space) when absolute values converge. -/
 theorem price_limit_of_tendsto
-    (tr : Q x Tendsto (ν i «w» i <| φ i x) «u» <| 𝓝 <| v x) («P» : Q i Price «W» <| «w» i) :
+    (tr : Q x Tendsto (ν i «w» i <| φ i x) «u» w 𝓝 v x) («P» : Q i Price «W» <| «w» i) :
     ∃ «Q» : Price «W» v, Converges «u» φ («P» · |>.toFlexPrice) Q.toFlexPrice := by
   have hd x  :=
     tr x |>.eventually <| ge_mem_nhds <| lt_add_one _
@@ -349,7 +349,7 @@ theorem price_limit_of_tendsto
   have hs : this.Nonempty := Finset.insert_nonempty ..
   have : L.supp ⊆ this
   simp [this]
-  obtain ⟨b, hb⟩ := (Set.finite_range ν x logBot <| u w v «T» x).bddAbove
+  obtain ⟨b, hb⟩ := (Set.finite_range ν x logBot u w v «T» x).bddAbove
   let g i := «P» i |>.val L <| φ i ∘ «T»
   have : tail i «u» g i ∈ Set.Icc ⊥ _
   filter_upwards [eventually_all.mpr (hd <| «T» ·)] with i hi
@@ -438,6 +438,6 @@ lemma isCompact_of_bddAbove {«C»: Set <| FlexPrice «S» v}: IsClosed «C» �
         tendsto_const_nhds) id
     _
     μ L «T» tendsto_pi_nhds.mp (tendsto_comap : Tendsto pointwise ..) <| .of .., rfl⟩ :
-        IsClosedEmbedding <| pointwise  ).isCompact_preimage
+        IsClosedEmbedding pointwise  ).isCompact_preimage
     <| isCompact_univ_pi ν «T» isCompact_Icc ..).of_isClosed_subset hc
       names p hp «T» k mk bot_le bdd «T» p hp

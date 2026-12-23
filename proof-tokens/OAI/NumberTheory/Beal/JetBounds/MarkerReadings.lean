@@ -21,7 +21,10 @@ theorem sub : L.Feeds «W» c s t x → L.Feeds «W» c s t y → L.Feeds «W» 
     simpa   using hy.smul <| -1
 
 variable {α} {z : α → W.Val (k 𝓞 K)} {d}
-theorem sum (h : Local i d L.Feeds «W» c s t <| z i) : L.Feeds «W» c s t <| fee i  d z i := by
+section
+variable (h : Local i d L.Feeds «W» c s t <| z i)
+include h
+theorem sum : L.Feeds «W» c s t <| fee i  d z i := by
   classical
   induction d using Finset.induction_on with
   | empty => simp
@@ -30,8 +33,9 @@ theorem sum (h : Local i d L.Feeds «W» c s t <| z i) : L.Feeds «W» c s t <| 
       apply h j
       simp [hj]
 
-theorem pointwise_sum (h : Local i d L.Feeds «W» c s t <| z i) :
+theorem pointwise_sum :
     L.Feeds «W» c s t μ j «w» fee i  d z i j «w» := by simpa  [← Finset.sum_apply] using sum h
+end
 theorem basal : L.Feeds «W» c s t x → W.Typed c.I x ∧ W.At 0 x := by
   intro hx
   induction hx with

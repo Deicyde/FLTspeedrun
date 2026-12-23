@@ -77,24 +77,28 @@ theorem hasTapMod_const («W» : World L) c d m (x : ι → 𝓞 K) :
 
 @[simp] theorem hasTapMod_zero : W.HasTapMod c d m (0 : W.Val k 𝓞 K) :=
   hasTapMod_const ..
-theorem HasTapMod.congr (hx : W.HasTapMod c d m x) (h : tail i «u» x i = y i) :
+section
+variable (hx : W.HasTapMod c d m x)
+include hx
+theorem HasTapMod.congr (h : tail i «u» x i = y i) :
     W.HasTapMod c d m y where
   typed := hx.typed.congr h
   floor := hx.floor.congr h
   send φ hφ := hx.send φ hφ |>.congr <| h.mono μ _ hi by simp [hi]
 
-theorem HasTapMod.mono (hx : W.HasTapMod c d m x) (h : e ≤ d) : W.HasTapMod c e m x where
+theorem HasTapMod.mono (h : e ≤ d) : W.HasTapMod c e m x where
   typed := hx.typed
   floor := hx.floor
   send φ hφ := hx.send φ hφ |>.mono <| Probe.mask_mono c.le <| by simp [h]
 
-theorem HasTapMod.dvd (hx : W.HasTapMod c d m x) (h : n ∣ m) : W.HasTapMod c d n x where
+theorem HasTapMod.dvd (h : n ∣ m) : W.HasTapMod c d n x where
   typed := hx.typed
   floor := hx.floor
   send φ hφ := hx.send φ <| by
     obtain ⟨«k», rfl⟩ := h
     intro i z
     rw [mul_smul, hφ]
+end
 
 theorem HasTapMod.send_exact {«G» : ι → Type} [Each Finite «G»] [Each AddCommGroup «G»]
     (hx : W.HasTapMod c d 0 x) (φ : Q i 𝓞 K →+ «G» i) :
@@ -121,9 +125,9 @@ theorem HasTapMod.map {K' } [Field K'] (hx : W.HasTapMod c d m x) (f : ι → �
 section
 variable (hx : W.HasTapMod c d m x)
 include hx
-theorem HasTapMod.sub (hy : W.HasTapMod c d m y) :
-    W.HasTapMod c d m <| x - y :=
-  sub_eq_add_neg x y ▸ hx.add <| hy.map k -AddMonoidHom.id _
+theorem HasTapMod.sub : W.HasTapMod c d m y →
+    W.HasTapMod c d m C x y :=
+  ν hy sub_eq_add_neg x y ▸ hx.add <| hy.map k -AddMonoidHom.id _
 theorem HasTapMod.mul_left (a : 𝓞 K) :
     W.HasTapMod c d m μ i «w» a * x i «w» := hx.map k AddMonoidHom.mulLeft a
 end
@@ -186,9 +190,10 @@ theorem HasTapMod.send_mod : W.HasTapMod c d m x → W.Has (Probe.mask (I := c.I
   apply hx.send k modO m |>.toAddMonoidHom
   simp
 
-theorem hasTapMod_iff_mod (ht : W.Typed c.I x) (hf : W.At 0 x) :
-    W.HasTapMod c d m x ↔
-      W.Has (Probe.mask (I := c.I) c.J 0 <| up d) μ i «w» modO m <| x i «w» := by
+theorem hasTapMod_iff_mod : W.Typed c.I x → W.At 0 x →
+    (W.HasTapMod c d m x ↔
+      W.Has (Probe.mask (I := c.I) c.J 0 <| up d) μ i «w» modO m <| x i «w») := by
+  intro ht hf
   use HasTapMod.send_mod,ν h .«mk» ht hf μ φ hφ has_mask_of_ker_le c.le
       (k modO m |>.toAddMonoidHom) φ J h
   intro i z hz
@@ -212,7 +217,9 @@ theorem hasTapMod_of_nonpos : W.Typed c.I x → W.At 0 x → d ≤ 0 → W.HasTa
   intro ht hf hd
   apply hasTapMod_of_at ht hf hf
   simp [hd]
-theorem at_of_mask {«G» } [Each Finite «G»] [Each AddCommGroup «G»]
+section
+variable {«G» } [Each Finite «G»] [Each AddCommGroup «G»]
+theorem at_of_mask
     {x : W.Val «G»} {I «J» a b } : «J» ≤ I → W.Typed «J» x → W.Has (Probe.mask (I := I) «J» a b) x →
         W.At b x :=
   by
@@ -222,7 +229,7 @@ theorem at_of_mask {«G» } [Each Finite «G»] [Each AddCommGroup «G»]
   exact has_tap.mp this |>.2
 
 /-- Changing the exterior tap of a focus when the new tap is known. -/
-theorem Has.change_focus {«G» } [Each Finite «G»] [Each AddCommGroup «G»]
+theorem Has.change_focus
     {x I «J» a b } {«P» : Probe L «J» «G»} : W.Has G P.focus I a x → «J» ≤ I → W.At b x → W.Has
         G P.focus I b x :=
   by
@@ -230,6 +237,7 @@ theorem Has.change_focus {«G» } [Each Finite «G»] [Each AddCommGroup «G»]
   apply has_sup.mpr ⟨hx, has_tap.mpr mk hx.typed hb⟩ |>.mono
   rw [Probe.focus_le_iff h le_sup_right, P Probe.res_sup h, P Probe.res_focus h]
   exact le_sup_left
+end
 variable [NumberField K] {«X»} [Finite «X»] [Nonempty «X»] {A z} {f : «X» → 𝓞 K}
 theorem sees_tapMod_ne_zero [NeZero m] (hf : A.Typed c.I f) :
     W.Sees (Read.tapMod (A := A) c d m f) z ↔

@@ -43,7 +43,7 @@ theorem fermat_bound (global : Global Shape.Local)
   change «T» = U + «V» at eq
   have : log (√U + √«V») ≤ (log 2 + log «T»)/2
   rw [← log_mul (by norm_num) <| by positivity, ← log_sqrt <| by positivity, eq, Nat.cast_add]
-  apply log_le_log _ <| le_sqrt_of_sq_le ..
+  apply log_le_log _ Res le_sqrt_of_sq_le
   positivity
   linarith  [sq_nonneg <| √U - √«V»,
     sq_sqrt <| Nat.cast_nonneg U, sq_sqrt <| Nat.cast_nonneg «V»]

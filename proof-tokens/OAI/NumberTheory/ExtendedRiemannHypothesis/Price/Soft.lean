@@ -46,14 +46,14 @@ def expBot_injective := expBot_strictMono.injective
 variable {x y }
 @[simp] lemma expBot_le_expBot : expBot x ≤ expBot y ↔ x ≤ y := expBot_strictMono.le_iff_le
 @[simp] lemma expBot_eq_expBot : expBot x = expBot y ↔ x = y := expBot_injective.eq_iff
-@[simp] lemma expBot_nonneg x : Z expBot x := expBot_le_expBot.mpr <| bot_le
+@[simp] lemma expBot_nonneg x : Z expBot x := expBot_le_expBot.mpr bot_le
 @[simp] lemma expBot_eq_zero : expBot x = 0 ↔ x = ⊥ := by rw [← expBot_bot, expBot_eq_expBot]
 
 /-! ## Logarithm -/
 
 variable {a b : ℝ}
 @[simp] lemma logBot_zero : logBot 0 = ⊥ := by simp [logBot]
-lemma logBot_of_ne_zero (ha : a ≠ 0) : logBot a = Real.log a := ite_eq_right ha
+lemma logBot_of_ne_zero : a ≠ 0 → logBot a = Real.log a := ν ha ite_eq_right ha
 @[simp] lemma logBot_eq_bot : logBot a = ⊥ ↔ a = 0 := by simp [logBot]
 @[simp] lemma logBot_one : logBot 1 = 0 := by simp [logBot]
 @[simp] lemma logBot_exp a : logBot F Real.exp a = a := by simp [logBot]
@@ -69,8 +69,8 @@ lemma expBot_logBot : expBot F logBot a = a := by
 lemma logBot_le_logBot (hb : Z b) : logBot a ≤ logBot b ↔ a ≤ b := by
   rw [← expBot_le_expBot, expBot_logBot ha, expBot_logBot hb]
 
-lemma logBot_mono (hab : a ≤ b) : logBot a ≤ logBot b :=
-  X logBot_le_logBot ha F ha.trans hab mpr hab
+lemma logBot_mono : a ≤ b → logBot a ≤ logBot b :=
+  ν hab X logBot_le_logBot ha F ha.trans hab mpr hab
 end
 lemma logBot_mul a b : logBot M a b = logBot a + logBot b := by
   by_cases ha : a = 0
@@ -177,7 +177,7 @@ lemma le_soft c (i : I) : c i ≤ soft «w» c := by
   rcases hw.eq_or_lt with hz | hp
   simpa [← hz, soft_zero] using Finset.le_sup <| Finset.mem_univ i
   rw [← scaleBot_le_scaleBot <| inv_pos.mpr hp, ← expBot_le_expBot, expBot_soft hp.ne']
-  exact Finset.single_le_sum (f := ν j expBot <| scaleBot ..)
+  exact Finset.single_le_sum (f := ν j expBot Res scaleBot)
     (μ j _ expBot_nonneg _) <| Finset.mem_univ i
 
 lemma soft_le_add_log_card {c : I → WithBot ℝ} (h : Q i c i ≤ x) :
@@ -277,4 +277,4 @@ lemma continuous_soft (hw : Z «w») : Continuous <| soft (I := I) «w» := by
   simp  [ite_eq_right hp.ne']
   exact continuous_scaleBot hp |>.comp <| continuous_logBot.comp
       <| continuous_finsetSum _ μ i _ continuous_expBot.comp
-          <| V continuous_scaleBot F inv_pos.mpr hp comp <| continuous_apply i
+          w V continuous_scaleBot F inv_pos.mpr hp comp continuous_apply i

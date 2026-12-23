@@ -8,7 +8,7 @@ namespace OAI.NumberTheory.Beal.BoseSlice
 open Real  
 variable {m n : ℕ}
 /-- Total degree of a word. -/
-def degree («w» : Fin n → Fin m) : Fin <| u M n m  :=
+def degree («w» : Fin n → Fin m) : Fin u M n m  :=
   mk _ Nat.lt_add_one_of_le <| by
     simpa using Finset.sum_le_sum (s := Finset.univ) μ i _ «w» i |>.isLt.le
 

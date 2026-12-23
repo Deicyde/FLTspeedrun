@@ -178,7 +178,7 @@ lemma exists_gain_gt g D {t b } : Z t → b < D.len * t → ∃ «M» : Mesh, M.
     fun_prop (disch := grind) : ContinuousAt ..).continuousWithinAt.eventually <| lt_mem_nhds <|
       hb.trans_eq (by
     simp [f, Band.len, div_div_div_cancel_right₀ _] : f 0 = D.len * t).symm).exists
-  obtain ⟨«G»⟩ : Nonempty <| Grid ..
+  obtain ⟨«G»⟩ : Nonempty Res Grid
   obtain ⟨«C»,hC⟩ := exists_gt <| max 0 <| t*D.hi / d^2
   obtain ⟨N,hN,hf,h⟩ := isCompact_Icc (a := D.lo/2) (b := D.hi/2).finite_cover_balls hd.pos
   obtain ⟨hp,hC⟩ := max_lt_iff.mp hC

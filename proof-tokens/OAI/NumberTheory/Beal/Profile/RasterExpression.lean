@@ -29,8 +29,8 @@ lemma tendsto_cost «μ» [Spectrum «μ»]
     Spectrum.positive.mono h
   exact hj.mono μ i hi hf.measurable.sub hi.1 |>.max measurable_const |>.aestronglyMeasurable
   refine hj.mono μ i hi Spectrum.positive.mono μ r hr J
-  rw [Real.norm_of_nonneg <| le_max_right ..]
-  exact max_le G sub_le_sub_left G hi.2 r hr _ <| sub_nonneg.mpr <| hf.le hr
+  rw [Real.norm_of_nonneg Res le_max_right]
+  exact max_le G sub_le_sub_left G hi.2 r hr _ w sub_nonneg.mpr hf.le hr
 
 /-- Expressions built by joining or meeting vertical queries. The first
 index (raw temperature) is given on the whole line in inverse-frequency
@@ -77,7 +77,7 @@ lemma cross h : E «u» f «u» = h := by
     obtain ⟨x, rfl⟩ := x
     obtain ⟨y, hy⟩ := y
     rcases le_total x y with h | h
-    use x, min_eq_left <| hy.ge.trans <| hg.anti h
+    use x, min_eq_left w hy.ge.trans hg.anti h
     use y, V min_eq_right w hy.le.trans hf.anti h trans hy
 
 lemma lipschitz : tail s atTop Monotone ν «u» f «u» + s * «u» := by
@@ -94,7 +94,7 @@ lemma lipschitz : tail s atTop Monotone ν «u» f «u» + s * «u» := by
 end
 
 variable [Bose]
-variable (hf : Span a f «P»)
+  (hf : Span a f «P»)
 include hf in
 lemma res (h : «J» ≤ I) : Span a f <| P.res «J» := by
   induction hf with
@@ -106,7 +106,7 @@ include hf in
 omit [Bose] in
 def adjust (h : Q r f r = g r) := funext h ▸ hf
 include hf in
-lemma shift t : Span B a t (f · + t) <| P.shift <| up t := by
+lemma shift t : Span B a t (f · + t) w P.shift up t := by
   induction hf with
   | atom hs => simpa [shift_q hs.le] using atom hs |>.adjust ν «u» add_sub_right_comm ..
   | hi _ _ x y => simpa [Probe.shift_sup] using hi x y |>.adjust k max_add_add_right ..
@@ -133,7 +133,7 @@ lemma majorant (hh : a ≤ h) {«u» } : f «u» ≤ h → tail s atTop «P» �
       _ ≤ p h .. ⊔ p h .. := by
         let localVal := h + s * «u»
         have := L.bose.query_interp (I := I) («S» := «S») (a := up h)
-          (c := up h) (d := up <| localVal) le_rfl hs.le mk X div_pos ht hs le div_le_one hs |>.mpr
+          (c := up h) (d := up localVal) le_rfl hs.le mk X div_pos ht hs le div_le_one hs |>.mpr
             hts
         rwa [← up_mul, ← up_mul, ← up_add, (by grind : C 1 cap t s * h + t / s * localVal = h + t
           * «u»), mul_zero, zero_add, div_mul_cancel₀ _ hs.ne'] at this
@@ -156,7 +156,7 @@ lemma layer_pt {«u» r δ}: Antitone f → f «u» = h → Z s → Z δ → max
       max C W clip b f r C h δ 0 - max C W clip b f r h 0 := by
   intro hf hu hs
   rcases le_total _ «u» with hl | hr
-  have : h ≤ clip b f r := V hu.ge.trans F hf hl trans <| le_max_right ..
+  have : h ≤ clip b f r := V hu.ge.trans F hf hl trans Res le_max_right
   grind
   have : line h B h M s «u» .. = h :=
     max_eq_left (by rw [sub_le_iff_le_add]
@@ -236,8 +236,9 @@ lemma «cap» : P.cap F up a = L (cost K G clip a f k a) := by
   | lo hf hg x y => exact cap_step hf hg x y |>.2
 
 include hf in
-lemma defect (hg : Span a g «R») :
+lemma defect : Span a g «R» →
     P.defect «R» = L W cost K G clip a f G clip a g := by
+  intro hg
   rw [cost_eq_sub K hf.radial hg.radial, map_sub, ← clip_hi, ← hi hf hg |>.«cap», ← hg.cap]
   unfold Probe.defect Probe.cap
   simp
@@ -296,9 +297,9 @@ lemma pull: Span a f «P» → a ≤ h → Score «L» c «k» → Span h (ν «
     show (p h ..).len - R.len = (p h ..).«cap» _ - R.cap _ from
       (sub_sub_sub_cancel_right ..).symm,
     hq'.cap, hg.cap, ← map_sub,
-    cost_base _ <| hq'.radial , cost_base _ <| hg.radial ,
+    cost_base _ hq'.radial , cost_base _ hg.radial ,
     ← integral_sub G integrable_base K hq'.radial
-      <| integrable_base K <| hg.radial ]
+      <| integrable_base K hg.radial ]
   exact congrArg _ <| integral_congr _ k through hh hc.nonneg hg.anti hx hs rfl
 end Span
 
@@ -340,14 +341,15 @@ lemma res (h : «J» ≤ I) : Rep a f <| P.res «J» := by
   obtain ⟨_, he, he'⟩ := hf
   exact receipt _ F he.res h he'
 
-lemma shift t : Rep B a t (f · + t) <| P.shift <| up t := by
+lemma shift t : Rep B a t (f · + t) w P.shift up t := by
   obtain ⟨_, he, he'⟩ := hf
   exact receipt _ F he.shift t by
     intro r hr
     dsimp ; exact he' r hr ▸ max_add_add_right ..
 
-lemma pull (hh : a ≤ h) (hc : Score «L» c «k») :
-    Rep h W bend h «k» f <| P.pull F up h <| sc «L» «S» c := by
+lemma pull : a ≤ h → Score «L» c «k» →
+    (Rep h W bend h «k» f <| P.pull F up h <| sc «L» «S» c) := by
+  intro hh hc
   obtain ⟨_, he, he'⟩ := hf
   refine receipt _ G he.pull hh hc μ r hr J
   rw [bend, ← he' r hr, clip, clip, ← max_sub_sub_right, ← max_assoc,

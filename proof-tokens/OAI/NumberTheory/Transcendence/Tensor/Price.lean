@@ -34,15 +34,18 @@ variable {«S» S' «X» Y I K : Type}
 namespace Layout
 @[ext]
 theorem ext {L «M» : Layout «S» «X»} (h : ∀ s x y, L.rel s x y ↔ M.rel s x y) : L = «M» := by
-  have : L.rel = M.rel := by funext s x y; exact propext <| h ..
+  have : L.rel = M.rel := by funext s x y; exact propext Res h
   cases L; cases «M»; cases this; rfl
 variable (L : Layout ..)
 @[simp, refl]
 theorem refl (s : «S») (x : «X») : L.rel s x x := L.equivalence s |>.refl x
-theorem symm {s : «S»} {x y : «X»} (h : L.rel s x y) : L.rel s y x :=
+section
+variable {s : «S»}
+theorem symm {x y : «X»} (h : L.rel s x y) : L.rel s y x :=
   L.equivalence s |>.symm h
-theorem trans {s : «S»} {x y z : «X»} : L.rel s x y → L.rel s y z → L.rel s x z :=
+theorem trans {x y z : «X»} : L.rel s x y → L.rel s y z → L.rel s x z :=
   L.equivalence s |>.trans
+end
 
 /-- Everything at a single site. -/
 def atom (s : «S») «X» : Layout «S» «X» where

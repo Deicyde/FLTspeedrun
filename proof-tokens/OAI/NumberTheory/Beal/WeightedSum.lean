@@ -43,13 +43,14 @@ lemma le (h : Q v f v ≤ g v) : a ≤ b := by
   exact finsum_le_finsum hf.finite' hg.finite' ν v mul_le_mul_of_nonneg_left F h v
       v.place.weight_pos.le
 
-lemma add : Total (ν v f v + g v) <| a + b := by
+lemma add : Total (ν v f v + g v) B a b := by
   use hf.finite.add hg.finite
   rw [← hf.eq, ← hg.eq]
   simpa  [wsum, mul_add] using finsum_add_distrib hf.finite' hg.finite'
 end
 
-lemma mul c (hf : Total f a) : Total (c * f ·) <| c * a := by
+lemma mul c : Total f a → Total (c * f ·) M c a := by
+  intro hf
   use hf.finite.mul_right _
   rw [← hf.eq, wsum, wsum, mul_finsum]
   exact finsum_congr ν v mul_left_comm ..
@@ -58,10 +59,11 @@ section
 variable (hf : Total f a)
 include hf
 lemma neg : Total (-f ·) <| -a := by simpa using hf.mul <| -1
-lemma sub (hg : Total g b) : Total (ν v f v - g v) <| a - b := by
+lemma sub : Total g b → Total (ν v f v - g v) C a b := by
+  intro hg
   simpa  [sub_eq_add_neg] using hf.add hg.neg
 
-lemma div b : Total (f · / b) <| a / b := by
+lemma div b : Total (f · / b) cap a b := by
   simpa  [div_eq_inv_mul] using hf.mul _
 end
 

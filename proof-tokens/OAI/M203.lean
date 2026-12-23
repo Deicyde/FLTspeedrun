@@ -30,7 +30,7 @@ structure Placed («C» : Coeff Z.U P.R <| «X» «Z» b)  where
 
 lemma mod_eq {j «k»} (hk: «k» ∣ p^b.n) {x y}: T p F Z.R j ^b.n ∣ x-y → Red.mk «k» x
     = Red.mk «k» y:= by
-  intro h
+  intro
   rw [← sub_eq_zero, ← map_sub, Red.mk_eq_zero]
   apply Nat.cast_dvd_cast hk |>.trans
   grind
@@ -249,7 +249,7 @@ lemma len_push I (g : Strip b) :
     G Probe.tap_le_push P.surj F Z.tap_le_win_zero G radial_strip P.pos g <|
       Eventually.of_forall P.surj, P.pull_push]
   simp only [div_eq_inv_mul]
-  rw [Z.win_cap_zero <| g.win.dilate <| inv_pos.mpr P.pos, logHaar_integral_mul <|
+  rw [Z.win_cap_zero w g.win.dilate inv_pos.mpr P.pos, logHaar_integral_mul <|
       inv_pos.mpr P.pos,
     mul_comm _ I.mass, mul_assoc, BProbe.scale_apply, Strip.area]
 
@@ -343,7 +343,7 @@ lemma high: s ≤ b.shifts → Project «Z» b (κ * p^s) .id
 /-- Before coefficient extension: main frame at an intermediate precision k. -/
 lemma deep : «k» ≤ b.n → Project «Z» b (κ / p^ M 2 b.n) Res W.shape (Y := «T» «Z» «k»)
       k V W.map F Red.mk p toAddMonoidHom := by
-  intro hk
+  intro
   have : OVal κ / p^ M 2 b.n := div_pos hκ <| pow_pos w one_pos.trans prime_one_lt _ _
   use this, k W.map_surj _ <| Red.surj _, mk Res W.mul_op k k k map_mul F W.map _ ..
   intro I g Ω x hx hz
@@ -419,7 +419,7 @@ lemma digit (hD : Period v.resPrime D) {g : Strip b} (hg : g.Flat D t) {a } (ha 
   simpa  using small_int «Z» i <| c.val^p - c.val
   intro c d hne
   refine le_antisymm F V Z.lab i av_le_one G sub_mem Res natCast_mem Res natCast_mem <| not_lt.mp J
-  simpa [hne, sub_eq_zero] using small_int «Z» i <| c.val - d.val
+  simpa [hne, sub_eq_zero] using small_int «Z» i C c.val d.val
   rw [← Z.win_congr G radial_strip ha g (this.window_rise ..).toRadial
     μ r hr by rw [hg.2 _ <| div_pos hr ha, div_eq_inv_mul]; rfl]
   simpa only [LocalModel.red_natCast]
@@ -434,7 +434,9 @@ section
 variable (hD : Period v.resPrime D) {g }
 include hD
 
-lemma deep_at (hg : g.Flat D t)
+variable (hg : g.Flat D t)
+include hg
+lemma deep_at
     (x : Ω.Val k ℕ) (ht : Ω.Typed I x) (ha : Ω.At 0 x) hk
     (hx : Ω.Has (deep «Z» hκ b hk |>.heights I g).raw μ j ω (x j ω : «T» «Z» «k» j)) :
     Ω.At F up t μ j ω x j ω % p^«k» := by
@@ -450,7 +452,7 @@ lemma deep_at (hg : g.Flat D t)
       have := World.has_pull.mp this |>.2
       rw [Z.view_full] at this
       refine Project.has _ |>.mpr receipt _ this funext ν j funext ν ω J
-      exact X congrArg F W.trunc k.le_succ G congrFun G congrFun he j ω trans <| map_natCast ..
+      exact X congrArg F W.trunc k.le_succ G congrFun G congrFun he j ω trans Res map_natCast
     let d m  := T (m / p^«k» : ) F ZMod p
     have he m : m % p^ u «k» = m % p^«k» + p^«k» * V d m val
     simp [pow_succ, Nat.mod_mul, d]
@@ -476,7 +478,7 @@ lemma deep_at (hg : g.Flat D t)
     rw [he, Nat.cast_add, Nat.cast_mul, Nat.cast_pow] at this
     exact sub_eq_iff_eq_add'.mpr this.symm |>.trans (final_eq ..).symm
 
-lemma base_at (hg : g.Flat D t)
+lemma base_at
     (f : Q j ZMod _ →+* «T» ..) (x : Ω.Val k ZMod <| p^b.n) : Ω.Typed I x → Ω.At 0 x →
         (Ω.Has (base «Z» hκ b I g).raw μ j ω f j <| x j ω) → Ω.At F up t x :=
   by
@@ -520,8 +522,7 @@ open Over
 def mainProbe I (g : Strip b) : BProbe Z.series I <| «X» «Z» b :=
   Finset.univ.sup ν i base «Z» hκ b I g |>.pull k proj i
 
-variable {«Z» b hκ I «J» } {Ω : World Z.series} {g }
-  {x y }
+variable {«Z» b hκ I «J» } {Ω : World Z.series} {g x y }
 local notation "L" => mainProbe «Z» hκ b
 local notation "ΣK" "B" => base «Z» hκ b
 local notation "K" => deep «Z» hκ b le_rfl
@@ -582,7 +583,7 @@ lemma gate_main a {f g h } : Strip.Gate a f g h → Ω.Has X L a.left f raw x �
   rw [Pi.mul_apply, Pi.mul_apply, proj_mul_left, Finset.sum_apply, Finset.sum_apply]
   apply Finset.sum_congr rfl
   intro «k» _
-  rw [Pi.mul_apply, Pi.mul_apply, mul_comm, mul_comm _ <| x ..]
+  rw [Pi.mul_apply, Pi.mul_apply, mul_comm, mul_comm _ Res x]
 
 lemma saturate_main {D t}: Period v.resPrime D → g.Flat D t → X L I g pull
     ν j lit .. |>.toAddMonoidHom = BProbe.tap t :=
@@ -600,9 +601,9 @@ lemma saturate_main {D t}: Period v.resPrime D → g.Flat D t → X L I g pull
       (tz.map μ _ z this z i) (az.map μ _ z this z i)
       <| has_main.mp hz' |>.2 i |>.congr
         <| Eventually.of_forall ν j funext ν ω by
-          obtain ⟨«w», hw⟩ := modO_surjective <| z ..
+          obtain ⟨«w», hw⟩ := modO_surjective Res z
           change proj i (lit «Z» b j _) = _
-          rw [← hw, lit_modO, ← literal_modO <| t_cast ..]
+          rw [← hw, lit_modO, ← literal_modO Res t_cast]
           exact literal_proj .. : ).map _ |>.congr
     <| Eventually.of_forall k funext k this.symm_apply_apply _
 

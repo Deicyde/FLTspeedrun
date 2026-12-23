@@ -18,7 +18,7 @@ namespace GS
 -/
 section
 variable {i j : Type*} [Fintype i] [Fintype j]
-variable (A : Matrix i j ℂ)
+  (A : Matrix i j ℂ)
 
 /-- Row Gram matrix. -/
 def gram := A * Aᴴ
@@ -47,7 +47,8 @@ lemma gram_pos [DecidableEq i] {A : Matrix i i ℂ} : IsUnit A → V gram A PosD
 lemma det_gram_mul {L : Matrix i i ℂ} [DecidableEq i] (h : L.det = 1) (A : Matrix i j ℂ) :
     V gram M L A det = V gram A det := by simp [gram_mul, h]
 
-lemma vol_zero [DecidableEq i] {A : Matrix i ..} (h : A.det = 1) : vol A = 0 := by
+lemma vol_zero [DecidableEq i] {A : Matrix i ..} : A.det = 1 → vol A = 0 := by
+  intro h
   simp [vol, gram, h]
 
 /-- Eliminate below the diagonal, using rows in order of increasing rank. -/
@@ -131,7 +132,7 @@ as the Z column log-scale w goes to −∞ and zero if `c=0`.
 -/
 section
 variable {r } {A : Matrix F Coord m F Coord m ℂ}
-variable («w» c)
+  («w» c)
 
 /-- Log-length increment from replicating a row on Z columns with factor c. -/
 def toll  := log (1 + c ^ 2 * exp M 2 «w») / 2
@@ -225,7 +226,7 @@ def front : Coord m ↪ ℕ :=
 variable (i : XCoord m)
 
 lemma front_lt j : front F .inl i < front (m := m) F .inr j :=
-  lt_of_lt_of_le X Fintype.equivFin _ i isLt <| Nat.le_add_right ..
+  lt_of_lt_of_le X Fintype.equivFin _ i isLt Res Nat.le_add_right
 
 /-- With second block up front. -/
 def back : Coord m ↪ ℕ :=
@@ -233,7 +234,7 @@ def back : Coord m ↪ ℕ :=
     finSumFinEquiv).toEmbedding.trans Fin.valEmbedding
 
 lemma back_lt j : back (m := m) F .inr j < back F .inl i :=
-  lt_of_lt_of_le j.isLt <| Nat.le_add_right ..
+  lt_of_lt_of_le j.isLt Res Nat.le_add_right
 def emb (σ : K →+* ℂ)  := σ.comp <| algebraMap F 𝓞 K K
 
 omit [NumberField K] in
@@ -242,7 +243,7 @@ lemma det_map («M» : Matrix _ F Coord m _) (hd : M.det = 1) (σ : K →+* ℂ)
 
 lemma lift_xOnly «M»
     h «w» (r : Coord m ↪ ℕ) («P» : (K →+* ℂ) → ℝ) : M.det = 1 → (R i j r j < r i → h i ≤ h j) → (∀ σ
-        (O : Orth r <| M.map <| emb σ), S i h i * O.len i = «P» σ) → ∃ «V» :
+        (O : Orth r w M.map emb σ), S i h i * O.len i = «P» σ) → ∃ «V» :
         Act.xOnly «M» h |>.Vol «w», V.pred = S σ «P» σ :=
   by
   intro hdet hr hpred
@@ -326,7 +327,8 @@ section
 variable (s : Input K)
 
 lemma head_len σ {A }
-    (O: Orth front A) (h : A.submatrix Sum.inl id = «C» s σ) : S i O.len F .inl i = localJ s σ := by
+    (O: Orth front A) : A.submatrix Sum.inl id = «C» s σ → S i O.len F .inl i = localJ s σ := by
+  intro h
   rw [O.initial Sum.inl Sum.inl_injective, h, vol_C]
   rintro i (j | j) hj
   exact hj ⟨_, rfl⟩ |>.elim
@@ -398,7 +400,7 @@ lemma pred_flag (O : Orth front <| basisA s v σ) :
     S i flagH s U t v i * O.len i =
       C U t * localJ s σ + V s.flag v «w» * V s.flag v «fee» F s.Xi σ := by
   have h := O.total
-  rw [vol_zero <| basisA_det .., Fintype.sum_sum_type, Fin.sum_univ_two] at h
+  rw [vol_zero Res basisA_det, Fintype.sum_sum_type, Fin.sum_univ_two] at h
   rw [Fintype.sum_sum_type, Fin.sum_univ_two]
   simp only [flagH, Sum.elim_inl, Sum.elim_inr, cons_val_zero, cons_val_one, ← Finset.mul_sum]
   let := V s.flag v «w»
@@ -496,7 +498,7 @@ lemma sent_eq : sent s n «B» σ = T n ℂ • Y s + fromCols w B.map emb σ 1 
 lemma sent_pos : (gram <| sent s n «B» σ).PosDef := by
   rw [sent, gram_rows]
   refine gram_pos J |>.submatrix Sum.inr_injective
-  simp [isUnit_iff_isUnit_det, det_map _ <| backward_det ..]
+  simp [isUnit_iff_isUnit_det, det_map _ Res backward_det]
 
 lemma pred_negative U t (O : Orth back <| backward s n «B» |>.map <| emb σ) :
     S i pureH s (-U) (-t) i * O.len i = C U t * vol (sent s n «B» σ) := by
@@ -543,10 +545,10 @@ lemma approx_sent :
   filter_upwards [eventually_gt_atTop 0] with n hn
   simp  [ sent_eq]
   rw [inv_smul_smul₀ <| by exact_mod_cast hn.ne']
-  exact congrArg _ <| Matrix.smul_mul ..
+  exact congrArg _ Res Matrix.smul_mul
 variable {i j } [Fintype i] [Fintype j] [DecidableEq i] {A : Matrix i j ℂ}
 
-lemma continuousAt_vol (h : V gram A det ≠ 0) : ContinuousAt vol A := (continuous_id.matrix_mul
+lemma continuousAt_vol : V gram A det ≠ 0 → ContinuousAt vol A := ν h (continuous_id.matrix_mul
       continuous_id.matrix_conjTranspose |>.matrix_det.norm.continuousAt.log <| norm_ne_zero_iff.mpr
         h).div_const _
 
@@ -798,7 +800,7 @@ theorem calibration_of_selection: Selection s «C» → Polar s «C» → Taper 
   filter_upwards [sel D hD1 hDl ε <| r.r_pos _, htap, Rate.small this, Rate.big_r U,
     Move.idle s D |>.small_eventually, Move.neg N |>.small_eventually,
     Move.pure htu.le «P» |>.small_eventually, Move.pure hw «B» |>.small_eventually,
-    Rate.big_r <| 5 * cap ε 7,
+    Rate.big_r M 5 cap ε 7,
     eventually_all.mpr fun v : ↥small =>
       (P Move.mix <| «V» v).small_eventually.and
        <| Rate.big_r <| gap s t v + localVal']
@@ -886,7 +888,7 @@ lemma log_freq {a } : OVal a → log M G freq g l a = C F g.r 10000 l * g.r 5000
 include r
 
 lemma band_lo : l ≤ g.n 10000 → exp (-g.r 70000) ≤ (band s g l).lo := by
-  intro hl
+  intro
   rw [← le_log_iff_exp_le (band ..).pos]
   simp  [band, Band.scale, log_freq s.band.pos]
   rates [r.bounds.band_lo]
@@ -1021,7 +1023,7 @@ theorem Chosen.sharp (hx : r.Chosen l x) : Sharp G r.snap l x «C» D g ε <| r.
     rates [r.bounds.letters]
   bare a ha hm := by
     have := hx.toValid.child hx.room ha
-    apply (bare_exact a hx hm this this.erase μ j i (depth this.level <| this.rebate ..).2).trans
+    apply (bare_exact a hx hm this this.erase μ j i (depth this.level Res this.rebate).2).trans
     have : (r.snap ..).h ≤ g.r _ :=
       Finset.expect_le Finset.univ_nonempty
         μ i _ V Nat.cast_le.mpr F hx.regular.count i trans_eq <| g.cast_n _

@@ -71,11 +71,11 @@ A zero test on one big collection of sparse emissions:
 those from all rows minus those from all packets.
 -/
 
-theorem posting {σ «w» «S» } {p : σ → A.Packet}
-    (hp : A.packetCodec.Easy «w» «S» F amountFuel s p) :
+theorem posting {σ «w» «S» } {p : σ → A.Packet} :
+    A.packetCodec.Easy «w» «S» F amountFuel s p →
     A.publicCodec.Emits «w» «S» F amountFuel s
       ν x postAt (p x).1 (p x).2.val :=
-  .single hp.fst hp.snd.signed_val (k (p _).2.property) <| s.B_pos _
+  ν hp .single hp.fst hp.snd.signed_val (k (p _).2.property) <| s.B_pos _
 
 /-! ## Grid compilation  -/
 
@@ -150,7 +150,7 @@ theorem slabs :
         simp
         diag_bound s [A.data.row_fast.len_le]
         have : A.publicCodec.Emits localVal'' localVal'.src this
-          ν g A.summary <| A.job ..
+          ν g A.summary Res A.job
         apply (Codec.Emits.sum ν i A.posting <| X A.guess_packet n i mono
             <| Nat.zero_le _).mono
         rw [← Nat.card_eq_fintype_card]
@@ -246,7 +246,7 @@ def term v   :=
   2 ^ E.exponent p v *
     T (∏ j : p, V E.kit j.val.index weight V v j rows : ) ℝ
 
-theorem bounds {x } {p } (h : A.Allowed x p)
+theorem bounds {x p } (h : A.Allowed x p)
     {v } (hv : E.Accept p v) :
     ∑ j : p, (v j).rows.card ≤ volume s * s.B 1 ∧
     -s.D ≤ E.exponent p v ∧ E.exponent p v ≤ 0 :=
@@ -357,7 +357,7 @@ theorem faithful : Jobs.Faithful A.worker E.tag E.emit where
 /-! ## Reading fields off terminal records  -/
 
 variable {n}
-variable {x : Terminals n → Bool}
+  {x : Terminals n → Bool}
 
 theorem each {«V» : Type} [Finite «V»] f
     (h : E.kit n |>.Valid x <| Multiset.tab f) (i : Slots n) b :
@@ -414,7 +414,7 @@ def vote (z a : Bool) : ℤ := if z = a then 1 else 0
 variable (r )
 
 def ballot (q : Query s)  :=
-  (if E.position F E.tile r = some q.1 then vote q.2 <| E.tileBit <| E.tile r else 0) -
+  (if E.position F E.tile r = some q.1 then vote q.2 w E.tileBit E.tile r else 0) -
   if E.Anchor <| E.tile r then vote q.2 <| A.word F E.key r F E.packet r q.1 else 0
 
 def token (q : Token s)  :=
@@ -473,9 +473,12 @@ def root  : ℤ :=
 abbrev roots := Jobs.total (E.root <| E.tile ·)
 abbrev Balanced := Bal <| E.socket ∘ E.tile
 variable {«V» : Type} [Fintype «V»]
-variable (g) (f : «V» → V E.kit n «R»)
+  (g) (f : «V» → V E.kit n «R»)
 
-theorem bal_iff (he : Q a E.tile F g a = mk n f a) :
+section
+variable (he : Q a E.tile F g a = mk n f a)
+include he
+theorem bal_iff :
     E.Balanced F Multiset.tab g ↔ Bal V E.kit n sock F Multiset.tab f := by
   rw [Balanced, Bal, Bal, sockets_tab, sockets_tab,
       ← inBal_map  F E.tint n k rfl ..,
@@ -485,7 +488,7 @@ theorem bal_iff (he : Q a E.tile F g a = mk n f a) :
   rfl
   rintro ⟨⟩ ⟨⟩ e; cases e; rfl
 
-theorem roots_eq (he : Q a E.tile F g a = mk n f a) :
+theorem roots_eq :
     E.roots F Multiset.tab g = V E.kit n roots F Multiset.tab f := by
   rw [Knit.roots, Multiset.map_tab, Multiset.count_tab,
       Nat.card_eq_fintype_card, Fintype.card_subtype]
@@ -493,6 +496,7 @@ theorem roots_eq (he : Q a E.tile F g a = mk n f a) :
   rw [Multiset.map_tab, Multiset.sum_tab]
   simp  [he]
   simp_all [root]
+end
 
 theorem structural j v :
     E.Balanced G E.emit j v ∧ E.roots G E.emit j v = 1 := by
@@ -562,7 +566,7 @@ theorem total_at {«X» «C» : Type} (q : «X» → «C» → ℤ) m c :
       Pi.multiset_sum_apply]
 namespace Stage
 variable {s} {A : Starter s} («E» : Stage A)
-variable (r )
+  (r )
 
 def post :=
   if E.Anchor <| E.tile r then postAt (E.packet r).1 (E.packet r).2.val else 0
@@ -607,7 +611,7 @@ abbrev Coord := A.Public ⊕ E.Small ⊕ A.Key ⊕ A.Worker × E.Local
 def tax r  (d : E.Small)  :=
   d.elim F E.unitCharge r ν a E.mix r a <| E.gate.slope a
 def offset (d : E.Small)  := - d.elim T F quota s ℤ E.gate.limit
-def perKey r := postAt F E.key r <| E.root <| E.tile r
+def perKey r := postAt F E.key r w E.root E.tile r
 
 def perWorker r («u» : A.Worker × E.Local) :=
   if «u».1 = E.tag r then E.check r «u».2 else 0
@@ -729,7 +733,7 @@ theorem value_eq x : E.output.val x = E.value x := by
   intro p
   rw [bundle_eq]
   apply finsum_congr
-  intro v
+  intro
   change E.output.term Res E.aggregate = E.term ..
   rw [Soup.term, aggregate_exponent, aggregate, Jobs.aggregate, Starter.weights_sum]
   refine congrArg _ <| congrArg Int.cast <| Finset.prod_congr rfl μ j _ J
@@ -751,7 +755,7 @@ abbrev «w» := s.B 30000
 end
 abbrev rawCodec : Codec E.Raw := V A.data.key.prod F tiny E.Tile prod A.packetCodec
 abbrev rowCodec : Codec E.Row := E.rawCodec.subtype E.Allowed
-abbrev workerCodec (A : Starter s) := A.data.key.prod <| tiny <| Index s
+abbrev workerCodec (A : Starter s) := A.data.key.prod w tiny Index s
 
 abbrev localCodec : Codec E.Local :=
   V V tiny E.Color prod F tiny E.Color sum
@@ -817,7 +821,7 @@ theorem post_emits : A.publicCodec.Emits F «w» s E.rowCodec.src (s.B <| 10^250
 theorem mix_fast d {a } : |a| ≤ 1 → Digits F «w» s E.rowCodec.src (s.B <| 10^300)
     (E.mix · d a) ∧
       Q r (E.mix r d a).natAbs ≤ 2 ^ s.B (10^270) := by
-  intro ha
+  intro
   have hm r : (a * E.post r A.hot).natAbs ≤ 2 ^ s.B (10^260)
   rw [Int.natAbs_mul]
   diag_bound s [(by simpa [← Int.ofNat_le] : a.natAbs ≤ 1), E.post_emits.bound_two r A.hot]

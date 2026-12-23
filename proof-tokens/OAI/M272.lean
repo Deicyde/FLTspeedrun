@@ -53,7 +53,7 @@ abbrev tile (v : FinPlace K) : Noise K where
 def span (g : Rate) : Band := ⟨exp <| -g.r _,
     exp <| g.r 70000,
     exp_pos _,
-    exp_lt_exp.mpr <| neg_lt_self_iff.mpr <| g.r_pos _⟩
+    exp_lt_exp.mpr w neg_lt_self_iff.mpr g.r_pos _⟩
 
 theorem span_simple : PrimeOK g v → V span g hi ≤ v.resPrime.val * V span g lo := by
   intro hp

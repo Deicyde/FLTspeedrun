@@ -29,8 +29,8 @@ variable {«S» : Source σ} {n m l : ℕ} {«P» : σ → Prop}
   {c : Codec α} {d : Codec β}
 namespace Access
 variable {x y}
-theorem mono (h: Access «S» n c x) (le: n
-    ≤ m): Access «S» m c x:= mk F h.len.trans le h.easy.mono le
+theorem mono (h: Access «S» n c x) : n
+    ≤ m → Access «S» m c x:= ν le mk F h.len.trans le h.easy.mono le
 theorem prod {z}: Access «S» n c x → Access «S» m d z → Access «S» B n m F c.prod d ν s (x s,z s) :=
   by
   intro h g
@@ -58,7 +58,7 @@ theorem ite [DecidablePred «P»] : Query «S» n «P» → Access «S» m c x �
     u B B n m  l c ν s if «P» s then x s else y s :=
   names h g f ⟨g.len.trans <| by omega, Codec.Easy.ite h g.easy f.easy⟩
 
-theorem val {«k»} {x } (h : Access «S» n F Codec.fin «k» x) :
+theorem val {«k» x } (h : Access «S» n F Codec.fin «k» x) :
     Amount «S» n (x · |>.val) := by
   have := h.len
   rw [Codec.len_fin, Nat.clog_le_iff_le_pow <| by decide] at this
@@ -73,8 +73,8 @@ theorem tiny «k» (hk : «k» ≤ 2 := by decide) : Amount «S» 1 k «k» :=
   intro
   simpa
   exact .const _
-theorem mono (h : Amount «S» n x) (le : n ≤ m) : Amount «S» m x :=
-  ⟨ν s h.bound s |>.trans <| Nat.pow_le_pow_right (by decide) le, h.digits.mono le⟩
+theorem mono (h : Amount «S» n x) : n ≤ m → Amount «S» m x :=
+  ν le ⟨ν s h.bound s |>.trans <| Nat.pow_le_pow_right (by decide) le, h.digits.mono le⟩
 theorem ite [DecidablePred «P»] : Query «S» n «P» → Amount «S» m x → Amount «S» l y → Amount «S»
     u B B n m  l ν s if «P» s then x s else y s :=
   by
@@ -87,8 +87,9 @@ theorem ite [DecidablePred «P»] : Query «S» n «P» → Amount «S» m x →
   apply Digits.ite h g.digits.cast f.digits.cast |>.congr
   simp
 
-theorem scale (h : Amount «S» n x) {«k» } (hk : «k» ≤ eK m) :
+theorem scale (h : Amount «S» n x) {«k» } : «k» ≤ eK m →
     Amount «S» M B B m n  2 B B 0 n   M 3 B B m n  2 («k» * x ·) := by
+  intro hk
   have bd s : «k» * x s ≤ eK B m n
   simpa  [pow_add] using Nat.mul_le_mul hk <| h.bound s
   use ν s bd s |>.trans <| Nat.pow_le_pow_right (by decide)
@@ -295,7 +296,7 @@ theorem test {e} : Info «S» F K 9 G input «M» t e → 1024*«Q» ≤ 2 ^ K 0
         have next i : Access «S» F K 14 .. :=
           (Access.ite F (this.nbr i).fst.eq this.self.fst
             w (this.nbr i).snd.prod this.side i
-            <| this.self.snd.prod <| port_const i).mono <| by diag_bound S.scale
+            w this.self.snd.prod port_const i).mono <| by diag_bound S.scale
         use this.self.snd.mono <| by diag_bound S.scale,ν i V next i fst,ν i V next i snd)
             ((V h.self.fst.eq h.self.snd.fst mono <| by diag_bound S.scale).congr
         <| by simp : Query «S» _ ν «u» decide ((e «u»).self.1 = (e «u»).self.2.1) = true)
@@ -348,7 +349,7 @@ theorem meso s : Nonempty <| MesoScheme s := by
   diag_bound s 
   refine .intro ⟨scheme «M» _ _ (by diag_bound s) (by diag_bound s) (by diag_bound s : 1025 ^ t *
     u M (s.B <| 10^902) 4 ≤ s.mesoSize), _, this.mono <| by diag_bound s, J, J⟩
-  exact (Codec.Easy.id <| alphabet ..).fst.apply _
+  exact (Codec.Easy.id Res alphabet).fst.apply _
   let src := input «M» t |>.env.src
   have easy : input .. |>.env.Easy s.mesoWidth src G cost s 9 id := .id _
   have := (V Codec.fast_fin «M» prod this|>.mono (k' := cost s 9) <| by diag_bound

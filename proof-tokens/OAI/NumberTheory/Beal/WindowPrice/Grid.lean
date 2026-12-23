@@ -155,15 +155,15 @@ abbrev WindowProtocol (D : Type) n := D → Fin u n
 abbrev Fiber n i := WindowProtocol {i' : D // i' ≠ i} n
 
 variable [DecidableEq D]
-variable (i : D)
+  (i : D)
 def line : Fin u n × Fiber n i ≃ WindowProtocol D n :=
   (Equiv.piSplitAt i k Fin _).symm
-lemma coord f (j : Fin <| u n) : line i (j, f) i = j := by simp [line]
-lemma other i f (j : Fin <| u n) («k» : {«k» : D // «k» ≠ i}) :
+lemma coord f (j : Fin u n) : line i (j, f) i = j := by simp [line]
+lemma other i f (j : Fin u n) («k» : {«k» : D // «k» ≠ i}) :
     line i (j, f) «k» = f «k» := by simp [line, k.property]
 
 variable [Fintype D]
-variable (s : WindowProtocol D n)
+  (s : WindowProtocol D n)
 def gridOffset :=
   u (u n : ) + S i C T (u n : ) ℝ V s i val
 
@@ -173,13 +173,13 @@ lemma lt_gridOffset : (u n : ) < gridOffset s :=
       <| Nat.cast_le.mpr (s i).isLt.le
 
 variable (g : Factor)
-variable (s : WindowProtocol D n)
+  (s : WindowProtocol D n)
 def ratioProd : Factor :=
   ⟨∏ i, ratio F P.base i ^ V s i val, Finset.prod_pos k k pow_pos F ratio_pos _ _⟩
 
 /-- Scale of solo on sheet s. -/
 def factor := g * P.ratioProd s
-lemma factor_line i f (j : Fin <| u n) :
+lemma factor_line i f (j : Fin u n) :
     X P.factor g G line i (j, f) val =
       X P.factor g G line i (0, f) val * ratio F P.base i ^ j.val := by
   simp only [factor, Positive.val_mul, ratioProd, Fintype.prod_eq_mul_prod_subtype_ne _ i,
@@ -236,7 +236,7 @@ lemma cost_grid [Nonempty «X»] {v κ} (L : ScaledModel v κ) δ n :
 by that sheet's scale factor. -/
 def gridFee n   :=
   S i P.weight i * B w psi ratio F P.base i V P.win i rms /
-    ∑ j : Fin <| u n, ratio F P.base i ^ j.val
+    ∑ j : Fin u n, ratio F P.base i ^ j.val
 
 lemma fee_grid n :
     X P.grid g n «fee» =
@@ -260,7 +260,7 @@ lemma Match.limit_gridFee [Nonempty «X»] {t } (hm : P.Match t) :
   apply tendsto_finsetSum
   intro i _
   let localVal := P.base i
-  let q := ratio <| localVal
+  let q := ratio localVal
   let := 1-q
   exact show X Cmd.win _ localVal «fee» =
       P.weight i * B F psi q V P.win i rms / this⁻¹ by

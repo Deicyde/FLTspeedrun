@@ -115,7 +115,7 @@ lemma padded_le band (narrow : band.hi ≤ 2 * band.lo) «F»
         V b.flag v psi b.band + 2 * b.band.width * b.δ v - V b.flag v «w» * b.S v
     unfold charge; ring
     have := ((total_wsum (f := ν v charge ..)
-      <| b.finite_psi.sub <| b.finite_w.mul_left b.S).add <| total_wsum b.finite_δ |>.mul _).congr
+      w b.finite_psi.sub b.finite_w.mul_left b.S).add <| total_wsum b.finite_δ |>.mul _).congr
         he |>.eq
     rw [wsum] at this
     rw [Input.Bound, this] at hb
@@ -193,7 +193,7 @@ theorem stable_le band (narrow : band.hi ≤ 2 * band.lo) «F»
   have : 𝔼 σ, rebate (a • row «w» z) σ G gram σ «u» ≤ log 4.001
   apply Finset.expect_le Finset.univ_nonempty
   intro σ _
-  let H := size σ <| lift <| «u» base
+  let H := size σ w lift «u» base
   have  := hg σ |>.1
   have hp : OVal H
   linarith
@@ -288,8 +288,9 @@ lemma small_bound {q H «W» } : 1 < q → 8 ≤ H → «W» ≤ sqrt q * H + 2 
 /-- Global bound for admissible frame data with no stability hypothesis. -/
 theorem bound [IsGalois ℚ K] [IsTotallyComplex K]
     (h : Admissible q hq y «F» g) (hsi : SpectralInequality) (htop : q ≤ 2)
-    {H L «G» } (hy : Framed y L) (hH : 8 ≤ H) (hh : ht y ≤ H) (hg : Weighted.Total g «G») :
+    {H L «G» } : Framed y L → 8 ≤ H → ht y ≤ H → Weighted.Total g «G» →
     «G» ≤ H + max 0 (log L + budget q) := by
+  intro hy hH hh hg
   have auxLemma (h : Admissible q hq y «F» g) (hy : y ≠ 0)
     {H «W» } : 8 ≤ H → ht y ≤ H → (Weighted.Total («F» · |>.«w») «W») → sqrt q * H + 2 * C q 1
         < «W» → Stable G freq q hq «F»
@@ -336,7 +337,7 @@ theorem bound [IsGalois ℚ K] [IsTotallyComplex K]
   have hq'  := sub_pos.mpr hq
   have  := total_wsum' <| h.finite.mono μ v hv hv.1
   rcases le_or_gt (wsum («F» · |>.«w»)) _ with hW | hW
-  apply le_trans _ <| le_add_of_nonneg_right <| le_max_left ..
+  apply le_trans _ F le_add_of_nonneg_right Res le_max_left
   exact le_of_mul_le_mul_left
     (hg.mul _ |>.le F this.mul _ (h.credible · |>.bound_g) |>.trans
       <| small_bound hq hH hW) hq'
@@ -374,9 +375,11 @@ lemma total_primes K [Field K] [NumberField K]
 variable {«w» z : K} {«X» Y : ℤ} {A q}
 def corr «w» z  (v : FinPlace K)  := Shape.corr F v.embedding «w» <| v.embedding z
 
-lemma single_bound [IsGalois ℚ K] [IsTotallyComplex K]
+variable [IsGalois ℚ K] [IsTotallyComplex K]
     (hsi : SpectralInequality) (hlb : LocalBridge) (hq : 1 < q) (htop : q ≤ 2)
-    (hy : Y ≠ 0) (hne : «X» ≠ Y) (hw : Root «w») (hz : z^4 * Y = T «X» K)
+    (hy : Y ≠ 0) (hne : «X» ≠ Y) (hw : Root «w»)
+include hsi hlb hq htop hy hne hw
+lemma single_bound (hz : z^4 * Y = T «X» K)
     (hp : ∀ v : FinPlace K, max ‖v.embedding «X»‖ ‖v.embedding Y‖ = 1)
     (hA : log (√‖ T «X» ℂ‖ + √‖ T Y ℂ‖) ≤ A) (hbig : 9 ≤ A) {d : FinPlace K → ℝ}
     (hd : ∀ v : FinPlace K, «Local» v.resPrime q F v.embedding (z^2) F d v) :
@@ -459,14 +462,12 @@ lemma single_bound [IsGalois ℚ K] [IsTotallyComplex K]
     refine ⟨J, rfl, «w», z, hw, rfl, J⟩
     · exact Function.ne_iff.mpr mk 0 sub_ne_zero.mpr ν h h₁.1 (by rw [← h, one_pow])
     · rw [← pow_mul] at hz4
-      intro τ
+      intro
       rw [← map_pow, show z^4 = localVal from hz4, map_div₀, map_intCast, map_intCast])
           (by linarith  [hcle,hbig,log_two_lt_d9]) hht F hG.sub hC
 
 /-- A single fourth root and its rotation supply the two local tests. -/
-theorem field_bound [IsGalois ℚ K] [IsTotallyComplex K]
-    (hsi : SpectralInequality) (hlb : LocalBridge) (hq : 1 < q) (htop : q ≤ 2)
-    (hy : Y ≠ 0) (hne : «X» ≠ Y) (hw : Root «w») (hz : z^4 * Y = «X»)
+theorem field_bound (hz : z^4 * Y = «X»)
     {g}: g.HasFiniteSupport → log (√‖ T «X» ℂ‖ + √‖ T Y ℂ‖) ≤ A → (∀
         p: Nat.Primes,max ‖ T «X» F PadicAlgCl p.val‖ ‖ T Y F PadicAlgCl p.val‖ = 1 ∧
       ∀ r : PadicAlgCl p.val, r^2 = «X» / Y →

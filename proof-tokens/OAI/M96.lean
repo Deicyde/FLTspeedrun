@@ -35,7 +35,7 @@ def «mk» I («P» : Raw L «X») : Probe L I «X» := receipt _ «P» rfl
 
 theorem ext (h : ∀ («W» : World L) x, W.Has «P» x ↔ W.Has «Q» x) : «P» = «Q» := by
   have : P.pred = Q.pred
-  funext ; exact propext <| h ..
+  funext ; exact propext Res h
   cases «Q»; cases this; rfl
 
 instance : PartialOrder <| Probe L I «X» where
@@ -73,7 +73,8 @@ section
 variable (hx : W.Has «P» x)
 include hx
 
-theorem Has.add (hx' : W.Has «P» x') : W.Has «P» <| x + x' := by
+theorem Has.add : W.Has «P» x' → W.Has «P» B x x' := by
+  intro hx'
   rw [has_iff] at hx hx' ⊢
   use hx.1.add hx'.1
   exact hx.2.add hx'.2
@@ -83,8 +84,8 @@ theorem Has.neg : W.Has «P» <| -x := by
   use hx.1.neg
   exact hx.2.neg
 
-theorem Has.sub (hx' : W.Has «P» x') :
-    W.Has «P» <| x - x' := by rw [sub_eq_add_neg]; exact hx.add hx'.neg
+theorem Has.sub : W.Has «P» x' →
+    W.Has «P» C x x' := ν hx' by rw [sub_eq_add_neg]; exact hx.add hx'.neg
 end
 
 theorem has_sum {κ} {x: κ → W.Val «X»} {d}: (Local j d W.Has «P» <| x j) → W.Has «P»
@@ -296,9 +297,9 @@ end World
 namespace Probe
 open World
 
-theorem mk_ask «P» («Q» : Raw L Y) (f : Q i «X» i →+ Y i) (h : I ≤ «J») :
+theorem mk_ask «P» («Q» : Raw L Y) (f : Q i «X» i →+ Y i) : I ≤ «J» →
     «mk» I G P.ask «Q» f = X «mk» I «P» ask G «mk» «J» «Q» f :=
-  ext k k has_mk_ask h |>.trans V has_ask h symm
+  ν h ext k k has_mk_ask h |>.trans V has_ask h symm
 end Probe
 
 /-! ### Lattice operations -/
@@ -442,7 +443,7 @@ theorem port_inc_eq_zero {«P» «Q» : Raw L «X»} :
   rw [mk_le_mk]
   constructor
   intro h _ _ _ Γ x hx hq _ _ _ Δ f he
-  exact le_antisymm F (Ctx.inc_le_port «P» F hx.ext he <| hq.ext he).trans h.le <| P Δ.inc_nonneg
+  exact le_antisymm F (Ctx.inc_le_port «P» F hx.ext he <| hq.ext he).trans h.le P Δ.inc_nonneg
   exact ν h (P h _ F Q.typed_port I <| Q.supplies_port I).inc
 
 theorem len_mk I («P» : Raw L «X») : X «mk» I «P» len = P.len I := by
@@ -464,11 +465,11 @@ theorem len_mono : Monotone (len : Probe L I «X» → Asymptotic «u») := len_
 variable (h : «P» ≤ «Q»)
 include h
 
-theorem eq_of_len (hl : P.len = Q.len) : «P» = «Q» :=
-  h.eq_or_lt.resolve_right ν «k» len_strictMono «k» |>.ne hl
+theorem eq_of_len : P.len = Q.len → «P» = «Q» :=
+  ν hl h.eq_or_lt.resolve_right ν «k» len_strictMono «k» |>.ne hl
 
-theorem eq_of_len_le (hl : Q.len ≤ P.len) : «P» = «Q» :=
-  eq_of_len h <| le_antisymm F len_mono h hl
+theorem eq_of_len_le : Q.len ≤ P.len → «P» = «Q» :=
+  ν hl eq_of_len h <| le_antisymm F len_mono h hl
 end Probe
 /-! ### The modular valuation -/
 namespace Raw
@@ -505,10 +506,10 @@ theorem len_ask_add_tr: I ≤ «J» → X P.ask «Q» f len I + (P.tr I «Q» f)
         rintro _ _ _ ⟨hy,hx,hp,hq⟩
         use .intro hx hp
         constructor
-        exact ν «k» congrArg₂ _ F hy «k» <| congrArg _ <| hx <| h.trans «k»
+        exact ν «k» congrArg₂ _ F hy «k» <| congrArg _ w hx h.trans «k»
         assumption, by
         rintro _ _ _ ⟨⟨hx,hp⟩,hy,hq⟩
-        use ν «k» congrArg₂ _ F hy «k» <| congrArg _ <| hx <| h.trans «k», hx, hp, hq⟩,
+        use ν «k» congrArg₂ _ F hy «k» <| congrArg _ w hx h.trans «k», hx, hp, hq⟩,
     .of_forall ν i by
         simp
         rfl⟩ : V V P.port I prod F Q.port «J» Iso (P.tr .. |>.port «J»)
@@ -556,19 +557,22 @@ theorem Probe.defect_nonneg («P» «Q» : Probe L I «X») : Z P.defect «Q» :
 
 @[simp] theorem Probe.defect_le_zero : P.defect «Q» ≤ 0 ↔ «P» ≤ «Q» := by
   rw [← defect_eq_zero]
-  use (le_antisymm · <| P defect_nonneg), Eq.le
+  use (le_antisymm · P defect_nonneg), Eq.le
 @[simp] theorem Probe.defect_self («P» : Probe L I «X») : P.defect «P» = 0 := by simp
 
 theorem Probe.defect_of_ge : «Q» ≤ «P» → P.defect «Q» = P.len - Q.len := by
   intro h
   rw [defect, sup_eq_left.mpr h]
 
-theorem Probe.defect_eq_sub_inf («P» «Q» : Probe L I «X») : P.defect «Q» = P.len -
+section
+variable («P» «Q» : Probe L I «X»)
+theorem Probe.defect_eq_sub_inf : P.defect «Q» = P.len -
     («P» ⊓ «Q»).len := by
   rw [defect, sub_eq_sub_iff_add_eq_add, len_sup_add_len_inf]
 
-theorem Probe.len_sub_le_defect («P» «Q» : Probe L I «X») : P.len - Q.len ≤ P.defect «Q» :=
+theorem Probe.len_sub_le_defect : P.len - Q.len ≤ P.defect «Q» :=
   sub_le_sub_right F len_mono le_sup_left _
+end
 
 theorem Probe.defect_mono {P' Q' } : «P» ≤ P' → Q' ≤ «Q» → P.defect «Q» ≤ P'.defect Q' := by
   intro hp hq
@@ -580,10 +584,10 @@ theorem Probe.defect_mono {P' Q' } : «P» ≤ P' → Q' ≤ «Q» → P.defect 
 
 theorem Probe.defect_sup_right («P» «Q» «R»: Probe L I «X»): («P» ⊔ «R»).defect («Q» ⊔ «R»)
     ≤ P.defect «Q»:= by
-  convert defect_mono («P» := «P») le_rfl <| le_sup_left using 1
+  convert defect_mono («P» := «P») le_rfl le_sup_left using 1
   rw [defect, defect, sup_assoc, sup_eq_right.mpr le_sup_right]
-theorem Probe.cap_nonneg (h : tap a ≤ «P») : Z P.cap a := sub_nonneg.mpr <| len_mono h
-theorem Probe.defect_tap_right (h : tap a ≤ «P») : P.defect F tap a = P.cap a := defect_of_ge h
+theorem Probe.cap_nonneg : tap a ≤ «P» → Z P.cap a := ν h sub_nonneg.mpr <| len_mono h
+theorem Probe.defect_tap_right : tap a ≤ «P» → P.defect F tap a = P.cap a := ν h defect_of_ge h
 
 theorem Probe.defect_triangle («P» «Q» «R»: Probe L I «X»): P.defect «R» ≤ P.defect «Q»
     + Q.defect «R»:= by
@@ -600,15 +604,16 @@ theorem World.has_of_approx : W.Typed I x → (Q ε OVal ε → E «Q» W.Has «
   use hx, hx.1
   filter_upwards [W.eventually_root_le, hx.1, hx.2] with c hc r ht
   intro D _ _ Δ f he
-  refine le_antisymm (Asymptotic.le_of_forall_le_add_const μ ε hε J) <| P Δ.inc_nonneg
+  refine le_antisymm (Asymptotic.le_of_forall_le_add_const μ ε hε J) P Δ.inc_nonneg
   obtain ⟨«Q»,hq,hd⟩ := h ε hε
   apply (Ctx.inc_le_defect F ht.ext he <| (has_iff.mp hq).2.eval hc r |>.ext he).trans
   rwa [Probe.mk_rep, Probe.mk_rep, zero_add]
 
 /-! ### Lengths of products -/
 
-theorem Raw.port_pi {κ } [Fintype κ] {«X» : κ → ι → Type}
-    [R j i Finite <| «X» j i] [R j i AddCommGroup <| «X» j i] I («P» : Q j Raw L <| «X» j) :
+variable {κ } [Fintype κ] {«X» : κ → ι → Type}
+    [R j i Finite <| «X» j i] [R j i AddCommGroup <| «X» j i]
+theorem Raw.port_pi I («P» : Q j Raw L <| «X» j) :
     (Ctx.pi ν j «P» j |>.port I).Iso (pi «P» |>.port I)
       k Equiv.arrowProdEquivProdArrow .. |>.symm := ⟨.of_forall ν i k k k
         by
@@ -621,8 +626,7 @@ theorem Raw.port_pi {κ } [Fintype κ] {«X» : κ → ι → Type}
         simp
         rfl⟩
 
-theorem Probe.len_pi {κ } [Fintype κ] {«X» : κ → ι → Type}
-    [R j i Finite <| «X» j i] [R j i AddCommGroup <| «X» j i] («P» : Q j Probe L I <| «X» j) :
+theorem Probe.len_pi («P» : Q j Probe L I <| «X» j) :
     V pi «P» len = S j V «P» j len := by
   have := mk_pi (I := I) («P» · |>.rep)
   simp at this
@@ -636,7 +640,7 @@ section
 variable {ι «u» } {L : Series «u»} {«W» : World L}
   {«X» Y «Z» : ι → Type}
   {A : Each Env «X»} {«B» : Each Env Y}
-  {I} {a b c } 
+  {I a b c }
   {D : ι → Type} [Each Finite D] [Each Nonempty D]
   {H }  
   {Γ : Ctx L D}
@@ -692,7 +696,7 @@ theorem realizes_bot : (⊥ : Read L A).Realizes k 0 := by
 
 theorem Realizes.sup : R.Realizes b → S.Realizes c → («R» ⊔ «S»).Realizes ν i b i + c i := by
   intro h «k» D _ _ Γ x hx
-  rw [h.eval_sup hx, h hx, «k» (x := x) <| hx.ext <| Γ.more_ext _, more_more]
+  rw [h.eval_sup hx, h hx, «k» (x := x) w hx.ext Γ.more_ext _, more_more]
   simp
 
 theorem realizes_finset_sup {κ } {d : Finset κ}
@@ -711,7 +715,7 @@ theorem Realizes.cost : R.Realizes b → R.cost = Asymptotic.mk «u» ν i Body.
     + b i |>.cost <| A i :=
   by
   intro h
-  rw [Read.cost, h <| assigns_base .., price_base]
+  rw [Read.cost, h Res assigns_base, price_base]
   simp
   rfl
 
@@ -751,7 +755,9 @@ theorem Realizes.of_frame (he: Q ε OVal ε → tail i «u» V b i FrameLE F c i
     (price_le_of_fle rfl <| p.comap x |>.add_left Γ.b)
     <| price_le_of_fle rfl <| this.comap x |>.add_left Γ.b
 
-theorem Realizes.ub («k» : S.Realizes c) {d }
+variable («k» : S.Realizes c)
+include «k»
+theorem Realizes.ub {d }
     (he : tail i «u» V b i FrameLE F c i <| d i) : R.UB «S» <| Asymptotic.mk «u» d := by
   intro D _ _ Γ x hx
   rw [h hx, «k» hx, sub_add_eq_add_sub]
@@ -760,7 +766,7 @@ theorem Realizes.ub («k» : S.Realizes c) {d }
   filter_upwards [he, Γ.sep] with i hi hs
   exact hi.comap _ |>.add_left _ |>.cost _ F hs.add_right _ <| hs.add_right _
 
-theorem Realizes.le («k» : S.Realizes c) (he : tail i «u» b i ≤ c i) : «R» ≤ «S» := by
+theorem Realizes.le (he : tail i «u» b i ≤ c i) : «R» ≤ «S» := by
   apply le_iff_ub_zero.mpr
   exact h.ub «k» <| he.mono k Body.frameLE_of_le
 end Read
@@ -835,7 +841,7 @@ theorem cost_tap_atom a :
   refine Asymptotic.mk_congr <| .of_forall ν i J
   beta_reduce
   rw [add_comm, ← Body.taps_singleton, ← Body.taps_singleton ..,
-    ← Body.taps_union, Finset.singleton_union, P Costs.cost_atom _ <| Finset.insert_nonempty ..]
+    ← Body.taps_union, Finset.singleton_union, P Costs.cost_atom _ Res Finset.insert_nonempty]
   simp [Sector.w_pair]
 
 variable [Each Finite Y] [Each Nonempty Y]
@@ -884,7 +890,7 @@ open Ctx
 theorem cost_raise («R» : Read L A) {t } : Z t → V R.raise t cost = R.cost + (tap
     F up t k id : Read L A).cost :=
   by
-  intro ht
+  intro
   let Γ := base L A
   let s : ι → Plane := k up t
   have := assigns_base L A
@@ -930,7 +936,7 @@ theorem Read.eval_move_tap_le (hx : Γ.Assigns A x) a b {f }
   let := f i ∘ x i
   have := Costs.cost_taps_le F hg.add_right W Body.tap _ b this hi
     F Finset.singleton_nonempty b (by simp [add_assoc, this, Function.comp_def]) {a} _
-    μ s hs hc s <| hs.trans <| Set.range_comp_subset_range ..
+    μ s hs hc s F hs.trans Res Set.range_comp_subset_range
   rw [ Finset.union_comm, Finset.singleton_union,
       Sector.w_singleton, Sector.w_pair_sub, Sector.w_pair] at this
   simp at this
@@ -1061,7 +1067,7 @@ variable (h : Interp t R₀ R₁ Rm) (ht : t ∈ Set.Icc 0 1)
 
 include h ht in
 theorem Interp.cost :
-    Rm.cost ≤ C 1 t • R₀.cost + t • R₁.cost := h.eval ht <| Ctx.assigns_base ..
+    Rm.cost ≤ C 1 t • R₀.cost + t • R₁.cost := h.eval ht Res Ctx.assigns_base
 
 theorem Interp.mono : Interp t R₀ R₁ Rm → R₀ ≤ S₀ → R₁ ≤ S₁ → Sm ≤ Rm → Interp t S₀ S₁ Sm := by
   intro h h₀ h₁ hm ε hε
@@ -1139,7 +1145,7 @@ end
 open Filter
 section
 
-variable {ι } {«u»} {L : Series «u»} {«W» : World L}
+variable {ι «u»} {L : Series «u»} {«W» : World L}
   {«X»  : ι → Type}
   {A : Each Env «X»} 
   {«C» I «J»} {a b  : Plane} {s t }
@@ -1209,7 +1215,7 @@ theorem defect_tapSeq a b :
   simp  [ Raw.naked]
   have := Body.taps_union F L.lab i {a i} {b i} (id : «X» i → «X» i)
   simp at this
-  rw [add_comm, ← this, P Costs.cost_atom _ <| Finset.insert_nonempty ..,
+  rw [add_comm, ← this, P Costs.cost_atom _ Res Finset.insert_nonempty,
     Costs.drift_tap, drift_atom <| L.lab i, ← sub_mul, Sector.w_pair_sub,
     Sector.w_pair]
   simp
@@ -1383,10 +1389,10 @@ variable («P» )
 
 theorem shiftSeq_mono {a b }
     (h : tail i «u» Local r I temp r F a i ≤ temp r F b i) : P.shiftSeq a ≤ P.shiftSeq b := by
-  have := displacement_le F P.shiftSeq b F tapSeq b <| a-b
+  have := displacement_le F P.shiftSeq b F tapSeq b C a b
   rw [shiftSeq_shiftSeq, shiftSeq_tapSeq, add_sub_cancel, defect_eq_zero.mpr <|
       tapSeq_mono h] at this
-  exact defect_eq_zero.mp <| this.antisymm <| P defect_nonneg
+  exact defect_eq_zero.mp F this.antisymm P defect_nonneg
 
 theorem shift_mono (h : Local r I temp r a ≤ temp r b) : P.shift a ≤ P.shift b :=
   P.shiftSeq_mono <| .of_forall k h
@@ -1394,8 +1400,10 @@ end Probe
 
 /-! ### Completeness -/
 
+variable (hu : ∃ n : ι → ℕ, Tendsto n «u» atTop)
+include hu
 /-- Make a diagonal choice respecting countably many eventual truths. -/
-theorem diagonal (hu : ∃ n : ι → ℕ, Tendsto n «u» atTop)
+theorem diagonal
     {D : Type} [Countable D] [Nonempty D] (p : D → ℕ → ι → Prop)
     (h : Q d tail «k» atTop tail i «u» p d «k» i) : ∃ «k» : ι → ℕ,Q d tail i «u» p d F «k» i i := by
   obtain ⟨n,hn⟩ := hu
@@ -1410,7 +1418,7 @@ theorem diagonal (hu : ∃ n : ι → ℕ, Tendsto n «u» atTop)
   filter_upwards [hk _, hn.eventually <| eventually_ge_atTop _] with i hi hni
   exact (show q .. from Nat.findGreatest_spec hni hi) mk j Nat.le_findGreatest hni hi
 
-theorem Probe.exists_limit (hu : ∃ n : ι → ℕ, Tendsto n «u» atTop) («F» : ℕ → Probe L I «X»)
+theorem Probe.exists_limit («F» : ℕ → Probe L I «X»)
     (h : Q ε OVal ε → E N ∀ m ≥ N, ∀ n ≥ N, V «F» m defect F «F» n ≤ Asymptotic.const «u» ε) :
     E «P» Q ε OVal ε → tail n atTop V «F» n Close «P» <| Asymptotic.const «u» ε := by
   let «G» n := «F» n |>.rep
@@ -1461,7 +1469,7 @@ variable {ι «u»} {L : Series «u»} {«W» : World L}
 namespace Probe
 open World
 variable {«P» «Q»  : Probe L I «X»}
-variable (f : Q i «X» i →+ Y i) («F» «G» : Probe L I Y)
+  (f : Q i «X» i →+ Y i) («F» «G» : Probe L I Y)
 theorem tap_le_pull a : tap a ≤ F.pull a f := le_iff.mpr names _ _ h has_pull.mp h |>.1
 
 theorem pull_tap a : (tap a : Probe L I Y).pull a f = tap a := by
@@ -1612,8 +1620,8 @@ theorem res_mono : «J» ≤ I → «P» ≤ «Q» → P.res «J» ≤ Q.res «J
   rw [has_res h, has_res h]
   exact ν hx mk hx.1 hx.2.mono hle
 
-theorem res_tapSeq s (h : «J» ≤ I) : (tapSeq s : Probe L I «X»).res «J» = tapSeq s :=
-  mk_res _ h |>.symm
+theorem res_tapSeq s : «J» ≤ I → (tapSeq s : Probe L I «X»).res «J» = tapSeq s :=
+  ν h mk_res _ h |>.symm
 theorem res_tap a : «J» ≤ I → (tap a : Probe L I «X»).res «J» = tap a := res_tapSeq _
 section
 variable («P» «Q» ) (h : «J» ≤ I)
@@ -1684,7 +1692,7 @@ theorem add_defect_le: «P» ≤ «Q» → I.Split «J» K → V Q.res «J» def
       Continuous _ by fun_prop |>.aestronglyMeasurable) <| integrable_const _
     intro n
     filter_upwards [ae_restrict_mem K.measurableSet] with r hr
-    rw [Real.norm_of_nonneg <| le_max_right .., ht]
+    rw [Real.norm_of_nonneg Res le_max_right, ht]
     have : Z n * C r K.lo :=
       mul_nonneg F Nat.cast_nonneg _ <| sub_nonneg.mpr hr.1
     apply max_le_max _ le_rfl
@@ -1698,7 +1706,7 @@ theorem add_defect_le: «P» ≤ «Q» → I.Split «J» K → V Q.res «J» def
       <| by simpa ).exists
   refine ⟨_, μ r hr J,hn⟩
   rw [ht]
-  exact mul_nonpos_of_nonneg_of_nonpos F Nat.cast_nonneg _ <| sub_nonpos.mpr <| hr.2.trans h.2.1.le
+  exact mul_nonpos_of_nonneg_of_nonpos F Nat.cast_nonneg _ w sub_nonpos.mpr hr.2.trans h.2.1.le
   intro hε
   obtain ⟨p,hp⟩ := P.res K |>.exists_tapSeq_le
   obtain ⟨q,hq⟩ := Q.res K |>.exists_le_tapSeq
@@ -1721,7 +1729,7 @@ theorem add_defect_le: «P» ≤ «Q» → I.Split «J» K → V Q.res «J» def
     unfold defect at *
     rw [sup_left_comm «Q», sup_eq_left.mpr hle, sup_left_comm _,
       sup_eq_left.mpr <| shiftSeq_le_shiftSeq_iff.mpr hle,
-      sup_comm .., sup_comm «Q» <| this]
+      sup_comm .., sup_comm «Q» this]
     linear_combination (norm := abel) -h : Q.defect «P» = Q.defect (P.shiftSeq s ⊔ «P») +
       this.defect («Q» ⊔ P.shiftSeq s)), add_assoc]
   apply add_le_add
@@ -1924,9 +1932,10 @@ theorem focus_mono {«P» «Q»: Probe L «J» «X»}: «J» ≤ I → «P» ≤
   intro h hle
   rwa [← defect_eq_zero, P defect_focus _ h, defect_eq_zero]
 
-theorem focus_le_iff {«P» } (h : «J» ≤ I) (hq : tap a ≤ «Q») :
-    P.focus I a ≤ «Q» ↔ «P» ≤ Q.res «J» :=
+theorem focus_le_iff {«P» } : «J» ≤ I → tap a ≤ «Q» →
+    (P.focus I a ≤ «Q» ↔ «P» ≤ Q.res «J») :=
   by
+  intro h hq
   use ν hp res_focus _ _ h |>.ge.trans <| res_mono h hp
   intro hp
   apply le_of_res h <| P res_focus h |>.le.trans hp
@@ -1934,8 +1943,8 @@ theorem focus_le_iff {«P» } (h : «J» ≤ I) (hq : tap a ≤ «Q») :
   rw [P res_focus_apart h «k» ha, ← res_tap _ «k»]
   exact res_mono «k» hq
 
-theorem focus_tap a (h : «J» ≤ I) : (tap a : Probe L «J» «X»).focus I a = tap a :=
-  (eq_focus h G res_tap _ h names _ «k» _ res_tap _ «k»).symm
+theorem focus_tap a : «J» ≤ I → (tap a : Probe L «J» «X»).focus I a = tap a :=
+  ν h (eq_focus h G res_tap _ h names _ «k» _ res_tap _ «k»).symm
 variable («P» : Probe L «J» «X»)
 
 theorem cap_focus a : «J» ≤ I → X P.focus I a «cap» a = P.cap a := by
@@ -2144,7 +2153,7 @@ theorem ub_mk_pack {d }
 
 theorem mk_pack_mono (h : tail i «u» «mk» _ F p i ≤ «mk» F A i F q i) :
     «mk» (fun z : ι × κ => A ..) G ProbeRequest.pack «u» p ≤ «mk» _ G ProbeRequest.pack «u» q := by
-  rw [le_iff_ub_zero, ← map_zero <| Asymptotic.pack ..]
+  rw [le_iff_ub_zero, ← map_zero Res Asymptotic.pack]
   exact ub_mk_pack <| h.mono k le_iff_ub_zero.mp
 
 theorem ub_pack {d } (h : tail i «u» V «R» i UB F «S» i <| d i) :
@@ -2162,7 +2171,7 @@ theorem pack_eq_mk {«u» : Ultrafilter ι} «R»
     <| mk_pack_mono <| h.mono μ i hi mk_rep _ |>.trans hi |>.ge
 
 theorem cost_pack : X pack «u» «R» cost = Asymptotic.pack «u» v («R» · |>.cost) := by
-  rw [cost, pack, Ctx.eval_mk <| Ctx.assigns_base ..]
+  rw [cost, pack, Ctx.eval_mk Res Ctx.assigns_base]
   have : (Ctx.base G Series.pack «u» L ν z A z.1 z.2).Slices
       ν i Ctx.base .. := .of_forall k k .intro rfl rfl
   rw [this.charge]
@@ -2294,7 +2303,7 @@ theorem pack_focus a: I ≤ «J» → pack «u» ν i «P» i |>.focus «J» a
 variable {«u» «P» «Q»}
 
 theorem pack_mono (h : tail i «u» «P» i ≤ «Q» i) : pack «u» «P» ≤ pack «u» «Q» := by
-  rw [← defect_eq_zero, defect_pack, ← map_zero <| Asymptotic.pack ..]
+  rw [← defect_eq_zero, defect_pack, ← map_zero Res Asymptotic.pack]
   exact Asymptotic.pack_congr <| h.mono k defect_eq_zero.mpr
 
 theorem pack_congr (h : tail i «u» «P» i = «Q» i) : pack «u» «P» = pack «u» «Q» :=
@@ -2334,7 +2343,7 @@ variable [Each Finite Y] [Each AddCommGroup Y]
 theorem cost_read_id («P» : Probe L I Y) :
     (P.read k id : Read L ν i Env.atom I _).cost =
       P.defect F tap 0 := by
-  rw [Read.cost, read, Ctx.eval_mk <| Ctx.assigns_base ..]
+  rw [Read.cost, read, Ctx.eval_mk Res Ctx.assigns_base]
   simpa   using! defect_mk_tap I P.rep 0 |>.symm
 
 variable [Each Finite «X»] [Each Nonempty «X»]

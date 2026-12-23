@@ -16,9 +16,9 @@ lemma ShortEntry.mono : ShortEntry a x → a ≤ b → ShortEntry b x :=
   names h g «k» ⟨h «k» |>.1, ν σ h «k» |>.2 σ |>.trans
     <| Real.rpow_le_rpow_of_exponent_le (by norm_num) g⟩
 
-lemma ShortEntry.mul (h : ShortEntry a x) (g : ShortEntry b y) : ShortEntry B a b <| x*y :=
+lemma ShortEntry.mul (h : ShortEntry a x) : ShortEntry b y → ShortEntry B a b M x y :=
   by
-  intro «k»
+  intro g «k»
   use (h «k»).1.mul (g «k»).1
   intro σ
   rw [map_mul,norm_mul,Real.rpow_add <| by norm_num]
@@ -98,8 +98,8 @@ lemma DualBound.mono : DualBound A c b x → A ⊆ «B» → c' ≤ c → b ≤ 
     μ f ht g f ν x ht x |>.mono hc
 
 include h in
-lemma Tests.mono (hab : A ⊆ «B») (hc : c' ≤ c) (hb : b ≤ b') : Tests «B» c' b' L t :=
-  h.ticket.mono hab hc hb _ _ _ rfl
+lemma Tests.mono : A ⊆ «B» → c' ≤ c → b ≤ b' → Tests «B» c' b' L t :=
+  names hab hc hb h.ticket.mono hab hc hb _ _ _ rfl
 
 include h in
 lemma Tests.trans (g: Q «w» X Raw.of L «w» obj ∈ A →
@@ -127,10 +127,10 @@ end DualBound
 
 section
 variable {A «B» : Alpha K «S»} {x y : Obj K «S»} {m n}
-lemma word_single (h : (m,x) ∈ A) (hm : OVal m) : x ∈ Words A m :=
-  Submonoid.subset_closure receipt _ G .intro h hm rfl
-lemma word_mul (h : x ∈ Words A m) (g : y ∈ Words A n) : x*y ∈ Words A B m n :=
-  Submonoid.closure A.generators |>.mul_mem h g
+lemma word_single : (m,x) ∈ A → OVal m → x ∈ Words A m :=
+  μ h hm Submonoid.subset_closure receipt _ G .intro h hm rfl
+lemma word_mul : x ∈ Words A m → y ∈ Words A n → x*y ∈ Words A B m n :=
+  μ h g Submonoid.closure A.generators |>.mul_mem h g
 lemma word_one : 1 ∈ Words A 0 := Submonoid.one_mem <| Submonoid.closure A.generators
 
 lemma words_mono : A ⊆ «B» → Words A n ⊆ Words «B» n := names h _ hx Submonoid.closure_mono
@@ -260,9 +260,9 @@ lemma pierce [Fintype «X»] (t : «X» → K) («W» : Finset <| «X» → K)
   apply (ShortEntry.sum _ ν j hf i j |>.mul <| g j).mono
   linarith
 
-lemma DualBound.mul {A «B» } {p q }
+lemma DualBound.mul {A «B» p q }
     (h : DualBound A B c a p x) (g : DualBound «B» B c b q y)
-    (ha : y.Light a) (hb : Local z A z.Light b) : DualBound M A «B» c B p q <| x*y := by
+    (ha : y.Light a) (hb : Local z A z.Light b) : DualBound M A «B» c B p q M x y := by
   obtain ⟨r,rfl⟩ := x.exists_rep
   obtain ⟨s,rfl⟩ := y.exists_rep
   let := Fintype.ofFinite r.X
@@ -318,7 +318,7 @@ def Single m x p   :=
 def Complete := Q m OVal m → Q x E p Z p ∧ Single A m x p
 
 namespace Single
-variable {A «B» : Alpha K «S»} {m n x } {p q}
+variable {A «B» : Alpha K «S»} {m n x p q}
 lemma mono : Single A m x p → A ⊆ «B» → p ≤ q → Single «B» m x q := names h g l let ⟨D,f,s,t⟩ := h
   ⟨D,f,s.trans g,ν c t c |>.mono (by rfl) le_rfl l⟩
 

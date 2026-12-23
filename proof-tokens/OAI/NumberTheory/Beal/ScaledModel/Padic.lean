@@ -29,7 +29,7 @@ lemma algCl : ∃ f : PadicAlgCl p →+* «F», (Q x ‖f x‖ = ‖x‖) ∧ Q 
   have hd : DenseRange i
   intro x
   rw [Topology.IsInducing.subtypeVal.closure_eq_preimage_closure_image]
-  apply closure_mono _ <| x.prop
+  apply closure_mono _ x.prop
   rintro _ ⟨a, rfl⟩
   use i <| WithAbs.toAbs _ a
   constructor
@@ -67,7 +67,7 @@ lemma mem_range [IsAlgClosed A] (g : A →+* «B») {x} : IsAlgebraic ℚ x → 
   intro hx
   let := g.toAlgebra
   have  := mem_algebraicClosure_iff.mpr <| hx.tower_top A
-  rw [IntermediateField.eq_bot_of_isAlgClosed_of_isAlgebraic <| algebraicClosure ..] at this
+  rw [IntermediateField.eq_bot_of_isAlgClosed_of_isAlgebraic Res algebraicClosure] at this
   assumption
 
 def map_alg (g : A →+* «B») [Algebra.IsAlgebraic ℚ A] x :=
@@ -151,7 +151,7 @@ lemma exists_spec (L : ScaledModel v κ) i n : E c Spec L i n c := by
   obtain ⟨e, he⟩ : ∃ e : K →+* _, Q x g F e x = L.emb x
   let := RingEquiv.ofLeftInverse <| Function.leftInverse_invFun g.injective
   use this.symm.toRingHom.comp <| L.emb.codRestrict g.range ν x mem_range _
-      <| map_alg .., ν x congrArg Subtype.val <| this.apply_symm_apply _
+      Res map_alg, ν x congrArg Subtype.val <| this.apply_symm_apply _
   have ht := inv_pos.mpr <| L.t_pos i
   let a := powAbs _ localVal.ultra ht
   let := a.comp g.injective |>.toNormedField
@@ -227,7 +227,7 @@ theorem dvd_error i {b } : IsAlgebraic ℚ b → V L.lab i av b ≤ V L.lab i av
       v.resPrime.prop.ne_zero (by
     rw [div_eq_mul_inv]; exact hb.mul (isAlgebraic_natCast .. |>.pow n).inv)
     <| by grind] with j hj
-  rwa [LocalModel.red_pow _ <| natCast_mem .., LocalModel.red_natCast] at hj
+  rwa [LocalModel.red_pow _ Res natCast_mem, LocalModel.red_natCast] at hj
 
 theorem sec_add : ‖x‖ ≤ 1 → ‖y‖ ≤ 1 → tail j L.U.toFilter T p F L.R j ^n ∣ L.sec n B x y j -
     (L.sec n x j + L.sec n y j) :=

@@ -62,8 +62,8 @@ lemma convex (h : p.d = dist) (f g : «S» → Plane) {t } (ht : t ∈ Icc 0 1) 
   rw [dist_left_lineMap, Real.norm_of_nonneg ht.1]
   rw [dist_lineMap_right, Real.norm_of_nonneg <| sub_nonneg.mpr ht.2]
 
-lemma Base.homog (h : Base p) : Homog p :=
-  (by
+lemma Base.homog : Base p → Homog p :=
+  ν h (by
     have small t (ht : OVal t) hle  x : p.pull _ x = t * p x
     rw [← inv_mul_eq_iff_eq_mul₀ ht.ne']
     exact congrArg (· x) <| (μ ht hle h.minimal _ G zoom_d h.dist ht
@@ -135,7 +135,7 @@ lemma compactness {H } (h : Base H) tgt :
 /-! ### Reduction to certified placement -/
 
 variable {ι «B»}
-variable (d : Device K ι «B») («k» : «S» → ι)
+  (d : Device K ι «B») («k» : «S» → ι)
 abbrev Device.reindex :=
   { d with tile := (d.tile · ∘ «k») }
 lemma Device.place_map i «T» :
@@ -311,7 +311,7 @@ lemma pins_le (q : Price K <| Sites ι r b) c :
   use .inl z
   rfl
 
-lemma expense_ge (q : Price K <| Sites ..) :
+lemma expense_ge (q : Price K Res Sites) :
     «J» ι r b * baseline F q.pull Sum.inl ≤ q (scaffold K ι r b).obj := by
   rw [expense, baseline]
   gcongr
@@ -399,7 +399,7 @@ lemma allowance_nonneg : Z c.allowance := by
 
 variable {c}
 
-lemma Near.close {q : Price K <| Sites ..} (h : c.Near <| q.pull Sum.inl)
+lemma Near.close {q : Price K Res Sites} (h : c.Near <| q.pull Sum.inl)
     (low : q (scaffold ..).obj ≤
       «J» ι r b * B w baseline q.pull Sum.inl F c.price c.T) (x : Hidden ι r b) :
     q.d F .inr x F .inl W mark r b x.val ≤ r.h^2 * c.allowance := by
@@ -413,12 +413,12 @@ lemma Near.close {q : Price K <| Sites ..} (h : c.Near <| q.pull Sum.inl)
     refine le_trans (mul_le_mul_of_nonneg_left J <| by positivity) low
     exact single_le_sum (μ this _ sub_nonneg.mpr <| pins_le q this) <| mem_univ this).trans
         <| add_le_add (by
-          apply (P Price.width_star <| anchor ..).trans
+          apply (P Price.width_star Res anchor).trans
           calc
             _ ≤ S _ (r.h^2 * extent c.v + r.h^2) := by
               apply sum_le_sum
               intro z _
-              apply sub_le_iff_le_add'.mp (abs_le.mp <| h.pairs ..).2 |>.trans
+              apply sub_le_iff_le_add'.mp (abs_le.mp Res h.pairs).2 |>.trans
               exact add_le_add Res ref_pins
                 <| pow_le_pow_of_le_one r.hpos.le r.h_le <| by decide
             _ = _ := by simp; ring) le_rfl
@@ -459,7 +459,7 @@ lemma Smooth.sum (e : p.d = dist) {l m n f g }
       apply sum_congr rfl
       intro x _
       rw [show stencil (ν t f _) x = stencil f _ from
-        funext ν i congrArg f <| add_right_comm ..]
+        funext ν i congrArg f Res add_right_comm]
     _ ≤ _ := by
       apply sum_le_sum_of_subset_of_nonneg _ k k k Price.nonneg ..
       intro z hz
@@ -482,7 +482,7 @@ lemma Smooth.expense (e : p.d = dist) {A g} : Smooth b.n (A ∘ mark r b) g → 
   intro y hy
   rw [← boundary_fill ..]
   apply expense_le
-  intro c
+  intro
   simp
   apply Price.width_mono
   rintro _ ⟨z|x, rfl⟩

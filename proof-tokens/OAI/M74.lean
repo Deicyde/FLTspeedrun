@@ -199,7 +199,7 @@ theorem cut [Nonempty A] «T» {d c}: |c| < d * log F Nat.card A → ∃ («R»:
   erw [← Matrix.add_apply, anticommutator]
   simp [Ne.symm hj]
   simp
-  use Level «Q» <| b+2, inferInstance, nonempty_Level hb, names i s «k» create K F e i «k» s,
+  use Level «Q» B b 2, inferInstance, nonempty_Level hb, names i s «k» create K F e i «k» s,
       (contract K <| e ·), k k k v_create .., k k k Res v_create, h₁
   intro i y s t
   refine Finset.sum_congr rfl μ j _ congrArg _ J
@@ -246,8 +246,9 @@ variable {c } (h : Pull d i a b c f g)
 include h
 
 include dself in
-lemma Pull.start (hz : z i = a) :
+lemma Pull.start : z i = a →
     g z ≤ f z ∧ g z ≤ f W update z i b + c := by
+  intro hz
   simpa   using
     h z 0 F Set.left_mem_Icc.mpr zero_le_one <| by simp [Between, hz, dself]
 
@@ -390,7 +391,7 @@ lemma HasCut.pull L (hT : «T» ≠ 0) (hU : U ≠ 0)
   intro q q' e; dsimp
   rw [e.2.1 rfl, e.1.2.2 rfl, e.2.2.2 rfl]
   intro
-  simpa  using X mul_le_of_le_one_left F v.nonneg _ Res hf trans <| hg ..
+  simpa  using X mul_le_of_le_one_left F v.nonneg _ Res hf trans Res hg
   simp [h, Fintype.sum_prod_type, wire, Finset.mul_sum]
   dsimp [Between] at hx
   constructor
@@ -423,7 +424,7 @@ lemma placed_update (hi : Sum.inr i ∉ L.supp) z b :
 as a billable landscape. -/
 lemma HasCut.expensive: OVal «k» → «T» ≠ 0 → Sum.inr i ∉ L.supp →
     (Q z p.real F X atom F z i A prod G placed L z «T» = «k» * f z + r) → (HasCut v «T» U («W»
-    {a,b}) <| «k»*c) → ↑(«k» * C F f z₀ ε + r + «W»
+    {a,b}) M «k» c) → ↑(«k» * C F f z₀ ε + r + «W»
     {a,b} * log F Nat.card «R») ≤
       p.val F V X atom F z₀ i A prod G placed L z₀ prod W Layout.wire a b «R» U →
           E g Billable p g ∧ f z₀ ≤ g z₀ + ε ∧ Pull (μ x y «W» {x,y}) i a b c f g :=
@@ -474,7 +475,7 @@ lemma split_step [Nonempty A] (hb : Billable p f) (hε : OVal ε)
   have hT  := ν h WithBot.coe_ne_bot <| hf z₀ |>.symm.trans <| p.val_eq_bot.mpr h
   have hr z : p.real _ «T» = «k» * f z + r
   rw [← WithBot.coe_eq_coe, ← p.val_eq_real _ hT, hf]
-  rcases le_or_gt _ <| «k»*c with hc | hc
+  rcases le_or_gt _ M «k» c with hc | hc
   use f, hb, le_add_of_nonneg_right hε.le, Or.inl <| pull_self p hk hi hr hc
   rcases le_or_gt _ <| «k»* -c with hc' | hc'
   use f, hb, le_add_of_nonneg_right hε.le, Or.inr <| pull_self p hk hi hr hc'
@@ -546,7 +547,7 @@ theorem real_between (L : Layout ..) («T» : «X» → K) (a b z : «M» → «
   let modify (x : «M» → «S») i := if i ∈ L.supp then x i else z i
   have he x : L.map F modify x = L.map x := L.map_congr μ i hi ite_eq_left hi
   rw [← he a, ← he b]
-  refine splits p |>.joint F self p (k k congrArg «W» <| Finset.pair_comm ..)
+  refine splits p |>.joint F self p (k k congrArg «W» Res Finset.pair_comm)
     L.finite_supp.toFinset ht J J <| by
     use «X», inferInstance, L.map Sum.inr, «T», 1, 0, one_pos
     intro

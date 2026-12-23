@@ -141,7 +141,7 @@ omit [Fintype I] [Costs] in
 theorem squeeze : Tendsto (ν z √ F T.zoom z * T.logp z) T.full <| 𝓝 0 := by
   obtain ⟨«C»,hC⟩ := T.rate.2
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le' (tendsto_sqrt_atTop.comp
-    T.large |>.const_div_atTop _) <| tendsto_const_nhds
+    T.large |>.const_div_atTop _) tendsto_const_nhds
   filter_upwards [T.pos, (tendsto_fst.mono_left curry_le_prod |>.comp (tendsto_fst.mono_left
       curry_le_prod)).eventually
       hC] with z hz h
@@ -177,7 +177,7 @@ theorem gain [DecidableEq I] «M»
   refine ⟨ν z Classical.epsilon _, e.mono ν z Classical.epsilon_spec⟩
   let target j := «G» j (0, ν i T.a i j)
   let term j z := «G» j (1/T.zoom z, r z |>.frac F T.zoom z j) - T.loss r j z
-  have lim j : Tendsto F term j T.full <| 𝓝 <| target j
+  have lim j : Tendsto F term j T.full w 𝓝 target j
   exact sub_zero F target j ▸ (ct j |>.tendsto.comp <| T.large.const_div_atTop 1 |>.prodMk_nhds
     <| tendsto_pi_nhds.mpr ν i hr.scale ..).sub <| by
       have one i  := by

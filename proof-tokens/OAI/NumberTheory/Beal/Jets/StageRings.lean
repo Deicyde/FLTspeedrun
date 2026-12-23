@@ -59,7 +59,7 @@ lemma pair_r x : pair f g F Algebra.TensorProduct.includeRight x = g x := by
 end
 
 variable {n : ℕ}
-variable (hn : T n A = 0)
+  (hn : T n A = 0)
 def literal : ModO K n →+* Over K A :=
   by
   apply ModO.lift r
@@ -90,7 +90,7 @@ lemma branch_norm (x : 𝓞 K) : ‖σ x‖ ≤ 1 := by
   exact PPlace.ofHom .. |>.val.abv_le_one x
 
 omit [NumberField K] in
-def restriction : 𝓞 K →+* ℂ_[p] := σ.comp <| algebraMap ..
+def restriction : 𝓞 K →+* ℂ_[p] := σ.comp Res algebraMap
 lemma branch_ext {σ τ : Branch p K} (h : ∀ x : 𝓞 K, σ x = τ x) : σ = τ :=
   IsFractionRing.ringHom_ext  h
 
@@ -182,7 +182,7 @@ lemma norm_ev_le x : ‖F.ev s σ x‖ ≤ 1 := by
 lemma norm_ev_le_of_dvd {x y} (h : x ∣ y) : ‖F.ev s σ y‖ ≤ ‖F.ev s σ x‖ := by
   obtain ⟨_, rfl⟩ := h
   rw [map_mul, norm_mul]
-  exact mul_le_of_le_one_right F norm_nonneg _ <| F.norm_ev_le ..
+  exact mul_le_of_le_one_right F norm_nonneg _ Res F.norm_ev_le
 end
 
 variable (K) in
@@ -254,7 +254,7 @@ lemma kernel_prod_bound {s} {σ : Branch p K} {x} : F.ev s σ x = 0 → ∏ τ, 
   apply F.dvd_of_atShift
   simpa  [F.shift_norm] using Finset.prod_eq_zero F Finset.mem_univ σ h
   rw [norm_prod_ev, hz, map_mul, norm_mul, norm_succ_ξ]
-  exact mul_le_of_le_one_right F norm_nonneg _ <| F.norm_atShift_le ..
+  exact mul_le_of_le_one_right F norm_nonneg _ Res F.norm_atShift_le
 end Fontaine
 
 namespace Fontaine
@@ -270,7 +270,8 @@ lemma Match.overlap {σ τ υ : Branch p K} (ht : Match σ τ) (hu : Match σ υ
 variable (σ : Branch p K)
 def v := PPlace.ofHom p σ |>.val
 @[simp] lemma v_abv x : V v σ abv x = ‖σ x‖ := PPlace.abv_ofHom ..
-lemma Match.place {σ τ : Branch p K} (h : Match σ τ) : v σ = v τ := by
+lemma Match.place {σ τ : Branch p K} : Match σ τ → v σ = v τ := by
+  intro h
   apply IsDedekindDomain.HeightOneSpectrum.ext
   apply Ideal.IsMaximal.eq_of_le inferInstance (v τ).isPrime.ne_top
   intro x hx
@@ -288,13 +289,13 @@ variable («F» : Fontaine p)
 def test s  (σ : Branch p K) x   := F.const K x - F.incl K G F.br s F σ x
 variable (s) (σ τ : Branch p K)
 lemma ev_test x : F.ev s τ W F.test s σ x = τ x - σ x := by
-  rw [test, map_sub, ev_const, ev_incl, F.br_spec _ <| branch_norm ..]
+  rw [test, map_sub, ev_const, ev_incl, F.br_spec _ Res branch_norm]
 
 lemma ev_test_self s (σ : Branch p K) x :
     F.ev s σ W F.test s σ x = 0 := by rw [ev_test, sub_self]
 lemma ev_succ_test x :
     F.ev u s τ W F.test s σ x = τ x - σ x ^ p.val := by
-  rw [test, map_sub, ev_const, ev_incl, F.br_succ _ <| branch_norm ..]
+  rw [test, map_sub, ev_const, ev_incl, F.br_succ _ Res branch_norm]
 
 open Filter in
 /-- A mismatch detector. -/
@@ -319,7 +320,7 @@ lemma mismatch s {σ τ : Branch p K} (h : ¬ Match σ τ) :
     rw [map_pow, norm_pow]; exact hp' υ hu⟩
   rw [map_pow, show F.ev s σ this = 0 by rw [map_mul, ev_test_self, zero_mul], zero_pow hn.ne']
   rw [map_pow, map_mul, ev_incl, F.br_spec _ <| by rw [norm_inv]; exact inv_le_one_of_one_le₀ hy,
-    mul_inv_cancel₀ <| norm_pos_iff.mp <| zero_lt_one.trans_le hy, one_pow]
+    mul_inv_cancel₀ w norm_pos_iff.mp zero_lt_one.trans_le hy, one_pow]
 
 lemma separate s σ («T» : Finset <| Branch p K) (h : Local τ «T» ¬ Match σ τ) :
     E x F.ev s σ x = 0 ∧ (Local τ «T» F.ev u s τ x = 1) ∧
@@ -342,12 +343,12 @@ lemma separate s σ («T» : Finset <| Branch p K) (h : Local τ «T» ¬ Match 
     simpa using pow_lt_pow_right_of_lt_one₀ F rad_pos σ F rad_lt σ p.prop.one_lt
   | insert τ «T» _ ih =>
     obtain ⟨x,hx,hxT,hxm⟩ := ih μ υ hu h _ <| Finset.mem_insert_of_mem hu
-    obtain ⟨y,hy,hyt,hym⟩ := F.mismatch s <| h _ <| Finset.mem_insert_self ..
+    obtain ⟨y,hy,hyt,hym⟩ := F.mismatch s <| h _ Res Finset.mem_insert_self
     refine ⟨x - C x 1*y, by simp [hx,hy], J, J⟩
     simp_all
     intro υ hu
     rw [map_sub, norm_sub_of_lt, hxm _ hu]
-    simpa only [hxm _ hu] using (P F.norm_ev_le_of_dvd <| dvd_mul_left ..).trans_lt <| hym _ hu
+    simpa only [hxm _ hu] using (P F.norm_ev_le_of_dvd Res dvd_mul_left).trans_lt <| hym _ hu
 
 variable [IsGalois ℚ K]
 lemma candidate s (σ : Branch p K) :
@@ -429,7 +430,7 @@ open OAI.NumberTheory.ABC OAI.NumberTheory.ABC.Witt.W in
 lemma t_cast n j : T (p^n : ) W «T» «Z» n j = 0 := by
   ext j
   rw [Nat.cast_pow, slot_p_pow Red.cast_self, slot_zero, ite_eq_right j.isLt.ne]
-def lit j : ModO K (p^b.n) →+* «X» «Z» b j := Over.literal <| t_cast ..
+def lit j : ModO K (p^b.n) →+* «X» «Z» b j := Over.literal Res t_cast
 lemma lit_modO j x : lit «Z» b j G modO _ x = Over.r x := rfl
 
 section

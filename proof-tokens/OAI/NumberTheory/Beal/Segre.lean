@@ -14,7 +14,7 @@ Authors: Michael Stoll
 namespace OAI.NumberTheory.Beal.Segre
 open  OAI.NumberTheory.Transcendence.Arith Cone ProbeCalculus Degree WindowPrice 
 variable (K) [Field K] [NumberField K]
-variable («F») [Field «F»] [Finite «F»]
+  («F») [Field «F»] [Finite «F»]
 
 lemma standard {ι } {«u» : Ultrafilter ι} L g n t :
     Asymptotic.const «u» F Asymptotic.st (taps L g n «F» t).cost = (taps L g n «F» t).cost := by

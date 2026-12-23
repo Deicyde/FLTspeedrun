@@ -235,8 +235,8 @@ theorem sum {I } [Fintype I] {f : I → σ → «C» → ℤ} (h : Q i c.Emits �
 
 /-- Emit densely when there are at most `k` destination coordinates. -/
 theorem dense [Fintype «C»] (hq : Q b Digits «w» «S» «k» (q · b))
-    (hm : R x b X q x b natAbs ≤ eK «k») (hs : Fintype.card «C» ≤ «k») : c.Emits «w» «S» «k» q :=
-  ⟨«C»,_,hs,⟨{
+    (hm : R x b X q x b natAbs ≤ eK «k») : Fintype.card «C» ≤ «k» → c.Emits «w» «S» «k» q :=
+  ν hs ⟨«C»,_,hs,⟨{
     dst b _ := b
     amount b x := q ..
     dst_easy b := .const b
@@ -318,7 +318,7 @@ theorem load_eq_sum [Fintype «C»] (q : «C» → ℤ) : load q = S a if q a �
   simp [load,  Fintype.card_subtype]
 
 variable [Finite «C»]
-variable (q : «C» → ℤ)
+  (q : «C» → ℤ)
 theorem load_le_card : load q ≤ Nat.card «C» :=
   Nat.card_le_card_of_injective _ Subtype.val_injective
 theorem load_pos_iff : OVal load q ↔ E a q a ≠ 0 := by
@@ -408,7 +408,7 @@ variable {σ τ «C»} {«S» : Signals σ}
   {«w» «k» l m}
 namespace Codec.Emits
 variable {c : Codec «C»} {q}
-variable (h : c.Emits «w» «S» «k» q)
+  (h : c.Emits «w» «S» «k» q)
 include h in
 theorem pull (f : τ → σ) : c.Emits «w» F S.pull f «k» (q <| f ·) := by
   obtain ⟨I,_,hI,⟨r⟩⟩ := h
@@ -425,7 +425,7 @@ theorem comp {d : Codec τ} {q f } : c.Emits «w» d.src «k» q → d.Easy «w�
     B M d.len l «k» (q <| f ·) :=
   by
   rintro ⟨I,_,hI,⟨r⟩⟩ hf
-  have := Nat.le_add_left «k» <| d.len*l
+  have := Nat.le_add_left «k» M d.len l
   exact ⟨I,_,hI.trans this,⟨{
     dst i s := r.dst ..
     amount i s := r.amount ..
@@ -575,8 +575,9 @@ theorem Codec.Easy.optionMap (h : b.Easy «w» a.src «k» f) :
   apply const none |>.congr
   rintro ⟨_|x,h⟩ <;> simp at h; rfl
 
-theorem Bit.sumElim {g } (h : Bit «w» a.src «k» f) (i : Bit «w» b.src l g) :
-    Bit «w» V a.sum b src u B «k» l <| Sum.elim f g := by
+theorem Bit.sumElim {g } : Bit «w» a.src «k» f → Bit «w» b.src l g →
+    (Bit «w» V a.sum b src u B «k» l <| Sum.elim f g) := by
+  intro h i
   have := Codec.Easy.id («w»:=«w») («k»:=0) <| a.sum b
   apply by_cases (l:=«k») (m:=l) this.isLeft.test .. |>.mono
   simp

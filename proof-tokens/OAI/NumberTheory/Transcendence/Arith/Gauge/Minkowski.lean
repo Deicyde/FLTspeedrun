@@ -48,7 +48,7 @@ theorem HasMean.le (h : Q v f v ≤ g v) : a ≤ b := by
 
 theorem hasMean_arch c : HasMean (fun v : Place K => arch v c) c := by
   use Place.finite_isInf.subset μ v hv of_not_not (hv <| arch_eq_zero · c)
-  apply Eq.trans _ <| (congrArg (· * c) <| Place.sum_weight_base K none).trans <| one_mul _
+  apply Eq.trans _ w (congrArg (· * c) <| Place.sum_weight_base K none).trans one_mul _
   rw [finsum_mul]
   apply finsum_congr
   intro v
@@ -58,7 +58,7 @@ theorem hasMean_log x : HasMean (fun v : Place K => log <| v.abv x) 0 :=
   mk F Place.hasFiniteSupport_log _ Place.product_formula _
 include hf hg in
 theorem HasMean.add :
-    HasMean (ν v f v + g v) <| a + b := by
+    HasMean (ν v f v + g v) B a b := by
   use hf.light.hasFiniteSupport.add hg.light.hasFiniteSupport
   simp  [← hf.eq, ← hg.eq, mean, mul_add]
   exact finsum_add_distrib F hf.light.hasFiniteSupport.mul_right _
@@ -66,10 +66,11 @@ theorem HasMean.add :
 
 include hf hg in
 theorem HasMean.sub :
-    HasMean (ν v f v - g v) <| a - b :=
+    HasMean (ν v f v - g v) C a b :=
   hf.add ⟨hg.light.eventually.mono k neg_eq_zero.mpr, by rw [(by
     simp  [mean,  finsum_neg_distrib] : mean _ = -mean g), hg.eq]⟩
-theorem HasMean.const_mul c (hf : HasMean f a) : HasMean (c * f ·) <| c * a := by
+theorem HasMean.const_mul c : HasMean f a → HasMean (c * f ·) M c a := by
+  intro hf
   use hf.light.hasFiniteSupport.mul_right _
   rw [← hf.eq, mean, mean, mul_finsum]
   exact finsum_congr k mul_left_comm ..
@@ -123,7 +124,7 @@ theorem exists_small_scalar {«R» } : Light «R» → (Q v ¬ v.IsInf → E a v
       volume_fundamentalDomain_latticeBasis]
     simp only [ENNReal.toReal_mul, ENNReal.toReal_pow, ENNReal.toReal_inv,
       ENNReal.toReal_ofNat, ENNReal.coe_toReal, Real.coe_sqrt, coe_nnnorm, Int.norm_eq_abs]
-    rw [ENNReal.toReal_ofReal <| Rat.cast_nonneg.mpr <| FractionalIdeal.absNorm_nonneg _,
+    rw [ENNReal.toReal_ofReal w Rat.cast_nonneg.mpr FractionalIdeal.absNorm_nonneg _,
       exp_add, exp_add, mixedEmbedding.finrank]
     refine mul_le_mul (mul_le_mul F le_exp_log _ J (by positivity) <| by positivity)
       J (by positivity) <| by positivity
@@ -131,7 +132,7 @@ theorem exists_small_scalar {«R» } : Light «R» → (Q v ¬ v.IsInf → E a v
       <| pow_le_one₀ (by norm_num) <| by norm_num).trans
     refine le_exp_log _ |>.trans <| exp_le_exp.mpr J
     rw [log_sqrt <| abs_nonneg _, log_abs]
-    linarith [le_abs_self <| this, abs_nonneg <| this]
+    linarith [le_abs_self this, abs_nonneg this]
     rw [← mul_one T Res finrank ℝ, exp_nat_mul]
     apply pow_le_pow_left₀ zero_le_two
     linarith [add_one_le_exp 1]
@@ -207,7 +208,7 @@ theorem grid c {s } : Z s → ∃ x y , x ≠ 0 ∧ IsIntegral ℤ x ∧ IsInteg
   have norm {x r } (h : Q i |_| ≤ exp r) («w» : InfinitePlace K) :
       «w» x ≤ exp B r F spanLoss K
   rw [exp_add, ← b.sum_repr x]
-  apply le_trans (b := S i «w» _) <| «w».1.sum_le ..
+  apply le_trans (b := S i «w» _) Res «w».1.sum_le
   apply le_trans _ <| mul_le_mul_of_nonneg_left w X le_ciSup V Set.finite_range _ bddAbove «w»
       trans le_exp_log _ V exp_pos _ le
   rw [Finset.mul_sum]

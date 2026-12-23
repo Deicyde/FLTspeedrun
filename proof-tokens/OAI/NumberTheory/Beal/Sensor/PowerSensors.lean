@@ -19,7 +19,7 @@ noncomputable section
 namespace OAI.NumberTheory.Beal.WindowPrice.TapList
 open Cone OAI.NumberTheory.ExtendedRiemannHypothesis
 variable {«X» Y «Z»}
-variable (f : Y → «X»)
+  (f : Y → «X»)
 def pull : TapList «X» →+ TapList Y :=
   Multiset.mapAddMonoidHom ν t { t with f := t.f ∘ f }
 @[simp] theorem pull_ask (g : «X» → «Z») h :
@@ -93,7 +93,7 @@ theorem partition_parts : c.I.Partition c.parts := by
 theorem cell_card_le a b : X cell a b card ≤ 1 := by grind [cell]
 theorem card_parts_le_three : c.parts.card ≤ 3 :=
   Finset.card_insert_le .. |>.trans <| Nat.succ_le_succ <|
-    Finset.card_union_le .. |>.trans <| Nat.add_le_add Res cell_card_le <| cell_card_le ..
+    Finset.card_union_le .. |>.trans <| Nat.add_le_add Res cell_card_le Res cell_card_le
 
 theorem parts_self : c.J = c.I → c.parts = {c.I} := by
   intro h
@@ -105,7 +105,7 @@ open Cone Sensor NumberField
   Classical
 variable {K} [Field K] {«X»} {A : Env «X»} {«J» D N}
   («P» : Mux K A «J» D N)
-variable (i )
+  (i )
 /-- The sector for each sensor. -/
 def sector := P.win i |>.cut.I
 
@@ -140,7 +140,7 @@ def height := h*«T»^2
 def floorScore i   := height h «T» * V P.base i lo
 
 /-- Score increment in a slot before the bounded perturbations. -/
-def coeffScore i  (j : Fin <| u N)  :=
+def coeffScore i  (j : Fin u N)  :=
   X bandAt F P.base i j.val lo / C 1 w ratio P.base i * M h «T»
 
 /-- Full scores. Shift `δ` controls window tops; `β` controls baseline correction. -/
@@ -236,13 +236,13 @@ theorem tends_log_card [Finite «X»] [Nonempty «X»] [Finite «J»] [Finite D]
   simpa using tendsto_const_nhds  |>.div_atTop tendsto_id |>.add
     <| Seed.tends_log_card.const_mul _
 variable {h «T» }
-theorem height_pos (hh : OVal h) (hT : OVal «T») : OVal height h «T» := mul_pos hh <| pow_pos hT 2
+theorem height_pos : OVal h → OVal «T» → OVal height h «T» := μ hh hT mul_pos hh <| pow_pos hT 2
 theorem floorScore_pos (hh : OVal h) (hT : OVal «T») i : OVal P.floorScore h «T» i :=
   mul_pos G height_pos hh hT V P.base i pos
 theorem tendsto_coeffScore  (hh : OVal h) i j :
     Tendsto (P.coeffScore h · i j) atTop atTop :=
   tendsto_id.const_mul_atTop hh |>.const_mul_atTop
-    <| div_pos (bandAt ..).pos <| sub_pos.mpr <| ratio_lt _
+    <| div_pos (bandAt ..).pos w sub_pos.mpr ratio_lt _
 
 theorem eventually_floorScore_lt [Finite D] {h } (hh : OVal h)
     δ β :

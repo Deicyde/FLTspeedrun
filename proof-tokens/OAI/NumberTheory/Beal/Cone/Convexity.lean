@@ -60,17 +60,21 @@ theorem encodes_pi {I : Type} [Finite I] {Y : I → Type} {f : «X» → Q i Y i
 theorem Sep.add_right (h : b.Sep) c : b+c |>.Sep := Encodes.add_right h c
 theorem Sep.add_left (h : b.Sep) c : c+b |>.Sep := Encodes.add_left h c
 variable [Finite Y]
-theorem Sep.encodes_comap (h : b.Sep) (r : Y → «X») : b.comap r |>.Encodes r :=
+section
+variable (h : b.Sep)
+include h
+theorem Sep.encodes_comap (r : Y → «X») : b.comap r |>.Encodes r :=
   by
   obtain ⟨«V»,hb,hV⟩ := h
   use V.comap r
   constructor
   simpa using comap_mono hb r
   exact k k P hV 
-theorem Sep.comap (h : b.Sep) {r : Y → «X»} (hr : Function.Injective r) :
+theorem Sep.comap {r : Y → «X»} (hr : Function.Injective r) :
     b.comap r |>.Sep := h.encodes_comap r |>.mono names _ _ e hr e
-theorem Sep.map (h : b.Sep) p : b.map p |>.Sep := Encodes.map h p
-theorem Sep.shift (h : b.Sep) a : b.shift a |>.Sep := h.map _
+theorem Sep.map p : b.map p |>.Sep := Encodes.map h p
+theorem Sep.shift a : b.shift a |>.Sep := h.map _
+end
 theorem Sep.prod {c : Body L Y} (h : b.Sep) («k» : c.Sep) :
     b.comap Prod.fst + c.comap Prod.snd |>.Sep :=
   h.encodes_comap Prod.fst |>.add_right _ |>.pair <| k.encodes_comap Prod.snd |>.add_left _
@@ -254,7 +258,7 @@ theorem Body.gen_sum {L } [Fintype I] {b : I → Body L «X»} {t }
       let localVal' := {j // j ≠ i}
       let := t i |>.tmul <| Fam.tpi fun j : localVal' => t j
       have : (Fam.tpi t).Sim L.int this ∧ this.Sim ..
-      apply Fam.sim_equiv <| Equiv.piSplitAt ..
+      apply Fam.sim_equiv Res Equiv.piSplitAt
       intro a p q
       use ν h ⟨h i, (h ·)⟩
       intro h j
@@ -387,4 +391,4 @@ theorem Body.stage_convex [Costs] (b : Body L «X») «R» :
 variable [Nonempty «X»] {b c : Body L «X»}
 theorem Body.FrameLE.stage {d } (h : b.FrameLE c d) «R» r :
     X b.backed «R» r ord ≤ X c.backed «R» r ord + d := by
-  simpa  [backed, add_comm _] using h id _ <| sep_view <| R.backs_separates r
+  simpa  [backed, add_comm _] using h id _ w sep_view R.backs_separates r

@@ -14,7 +14,7 @@ theorem Ctx.Assigns.prod {x y}: Γ.Assigns A x → Δ.Assigns «B» y → V Γ.p
     (ν i A i |>.prod <| «B» i) G grid x y :=
   by
   intro hx hy
-  refine mk J V hx.2.ext F Γ.prod_ext_left Δ pair <| hy.2.ext <| Γ.prod_ext_right Δ
+  refine mk J V hx.2.ext F Γ.prod_ext_left Δ pair w hy.2.ext Γ.prod_ext_right Δ
   filter_upwards [hx.1, hy.1] with i hx hy
   exact k k k ν h mk F hx h.1 hy h.2
 
@@ -73,7 +73,7 @@ theorem cost_prod («R» : Read ..) («S» : Read L «B») :
   rfl
 
 theorem cost_left («B» : Each Env Y) («R» : Read L A) : V R.left «B» cost = R.cost := by
-  rw [cost_on_prod, eval_left Res assigns_base <| assigns_base ..]; rfl
+  rw [cost_on_prod, eval_left Res assigns_base Res assigns_base]; rfl
 
 theorem cost_right (A : Each Env «X») («S» : Read L «B») : V S.right A cost = S.cost := by
   have := cost_prod (⊥ : Read L A) «S»
@@ -115,7 +115,7 @@ theorem Read.cost_pi :
     (Finset.univ.sup ν j «R» j |>.comap μ _ x x j :
       Read L ν i Env.pi ν j A ..).cost =
         S j V «R» j cost := by
-  rw [sup_pi, cost, Ctx.eval_mk <| Ctx.assigns_base .., Ctx.base_pi]
+  rw [sup_pi, cost, Ctx.eval_mk Res Ctx.assigns_base, Ctx.base_pi]
   exact Ctx.inc_pi ..
 end Pi
 

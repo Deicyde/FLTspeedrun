@@ -60,7 +60,7 @@ theorem Transfer.eq (h : Transfer b c) (hf : Aff f) (hg : Aff g)
     (he : Q i f F c i = g F c i) : f b = g b :=
   le_antisymm (h.le hf hg (he · |>.le)) <| h.le hg hf (he · |>.ge)
 
-theorem transfer_of_eq i (e : b = c i) : Transfer b c := ⟨names _ _ h e.symm ▸ h i⟩
+theorem transfer_of_eq i : b = c i → Transfer b c := ν e ⟨names _ _ h e.symm ▸ h i⟩
 theorem Transfer.trans {ι' } {d : ι' → TestPrice K} (h : Transfer b c)
     (h' : Q i Transfer F c i d) : Transfer b d :=
   ⟨names hf hg e h.le hf hg ν i h' i |>.le hf hg e⟩
@@ -81,7 +81,7 @@ open  OAI.NumberTheory.Transcendence.Arith Cone ProbeCalculus Profile
 variable {K } [Field K] [NumberField K] {v : FinPlace K} {κ } (L : ScaledModel v κ)
 namespace WindowPrice
 variable {«X»} {A : Env «X»}
-variable («w» : Win K A)
+  («w» : Win K A)
 /-- Top correction before division by frequency. -/
 def Win.slope (v : FinPlace K) κ   := κ * - Real.log F v.abv w.d
 @[simp] theorem Win.slope_zero : w.slope v 0 = 0 := by simp [slope]
@@ -171,8 +171,8 @@ theorem read_le_tap_top {d} (ht : Local r D h + s/r ≤ d) :
     exact P D.lid_of_notMem _ hd ▸ le_max_left .. : w.read ..
         ≤ Read.tapMod ..).trans <| Read.tapMod_le_tap w.typed
 
-theorem read_le_tap (hs : s ≤ 0) : w.read L D h s ≤ Read.tap F up h k w.x :=
-  w.read_le_tap_top L μ _ hr add_le_of_nonpos_right
+theorem read_le_tap : s ≤ 0 → w.read L D h s ≤ Read.tap F up h k w.x :=
+  ν hs w.read_le_tap_top L μ _ hr add_le_of_nonpos_right
       <| div_nonpos_of_nonpos_of_nonneg hs V D.mem_pos hr le
 
 def read_bot_of_nonpos (hh : h ≤ 0) (hs : s ≤ 0) := le_bot_iff.mp
@@ -186,7 +186,7 @@ open MeasureTheory
 theorem read_ub_excess {a b } (h₀ : Local r D Z a + b/r)
     (ht : Local r D h + s/r ≤ h' + s'/r + B a cap b r) :
     w.read L D h s |>.UB (w.read L D h' s')
-      <| Asymptotic.const L.U <| w.cut.J.mass * B M D.len a M b D.width := by
+      <| Asymptotic.const L.U M w.cut.J.mass B M D.len a M b D.width := by
   apply Probe.read_ub w.glob_typed .. |>.weaken
   let f := D.lid 0 h s
   let g := D.lid 0 h' s'
@@ -209,7 +209,7 @@ theorem read_ub_excess {a b } (h₀ : Local r D Z a + b/r)
 theorem read_ub_top {a } (ha : Z a) (ht : Local r D h + s/r ≤ h' + s'/r + a) :
     w.read L D h s |>.UB (w.read L D h' s')
       <| Asymptotic.const L.U <| w.cut.J.mass * D.len * a := by
-  rw [mul_assoc, ← add_zero <| D.len * a, ← zero_mul D.width]
+  rw [mul_assoc, ← add_zero M D.len a, ← zero_mul D.width]
   apply w.read_ub_excess L
   simpa using k k ha
   simpa
@@ -247,7 +247,7 @@ theorem interp_read {t H } : t ∈ Set.Icc 0 1 → H ≤ C 1 t*h + t*h' → Read
 end Win
 
 variable (L)
-variable (t : Tap K A)
+  (t : Tap K A)
 theorem Tap.read_bot {h } : h ≤ 0 → t.read L h = ⊥ := Read.tapMod_nonpos t.typed
 @[simp] theorem Tap.read_zero : t.read L 0 = ⊥ := t.read_bot L le_rfl
 
@@ -301,7 +301,7 @@ theorem Test.exists_ub (t : Test K A) v κ :
     use w.cut.J.mass * (D.len * max h 0 + max G w.slope v κ 0 * D.width)
     intro L _
     rw [read_win]
-    exact (w.read_ub_bot L Res le_max_right <| le_max_right ..).mono
+    exact (w.read_ub_bot L Res le_max_right Res le_max_right).mono
       (w.read_mono_top L μ _ hr add_le_add Res le_max_left
           <| div_le_div_of_nonneg_right Res le_max_left
             V D.mem_pos hr le) le_rfl

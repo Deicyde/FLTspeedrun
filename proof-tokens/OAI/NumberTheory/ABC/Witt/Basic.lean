@@ -69,7 +69,7 @@ def ofDesc (f : «W» p s «R» → «S») (g : WittVector p «R» →+* «S»)
 /-- Apply a ring map slot-wise. -/
 def map {«F» } [FunLike «F» ..] [RingHomClass «F» «R» «S»] : «F» → «W» p s «R» →+* «W» p s «S» := by
   intro f
-  apply ofDesc (ν x «mk» (f <| x.slot ·)) <| ofFull.comp <| WittVector.map f
+  apply ofDesc (ν x «mk» (f <| x.slot ·)) w ofFull.comp WittVector.map f
   tauto
 
 /-- Base slot as a ring homomorphism. -/

@@ -39,7 +39,7 @@ inductive ScaledModel.Feeds (L : ScaledModel v κ) («W» : World L.series)
       (le : 4*t ≤ h) (hx : L.RealizesProfile «W» F .full a.left (a.leaf s.band |>.up 0 h)
           <| s.σ⁻¹ • x)
       (hy : L.RealizesProfile «W» F .full a.right (a.leaf s.band |>.up 0 h) <| s.σ⁻¹ • y) :
-      L.Feeds «W» a.cut s t <| x * y
+      L.Feeds «W» a.cut s t M x y
 /-! ### Unramified taper -/
 namespace ScaledModel
 /-- One low-energy band, a one-layer and two-layer jet at given

@@ -132,7 +132,8 @@ theorem neg : LocalBound t (-v) a := by
   | inr => simpa [LocalBound]
 
 omit [Fintype «X»] in
-theorem mono (e : a ≤ b) : LocalBound t v b := by
+theorem mono : a ≤ b → LocalBound t v b := by
+  intro e
   cases t with
   | inl => exact ν x h x |>.trans <| two_mono e
   | inr => exact le_trans h <| two_mono e
@@ -163,14 +164,14 @@ theorem prod {«u»: Y → K}: LocalBound t v a → LocalBound t «u» b →
     positivity
   | inr  =>
     rw [LocalBound, archEu_tmul, two_add]
-    apply mul_le_mul h «k» <| archEu_nonneg ..
+    apply mul_le_mul h «k» Res archEu_nonneg
     positivity
 
 theorem sum {«u» : Y → «X» → K} (h : Q y LocalBound t F «u» y a) :
     LocalBound t S y «u» y <| a + bits Y := by
   cases t with
   | inl  =>
-    intro x
+    intro
     rw [Finset.sum_apply]
     exact finite_sum _ ν y h .. |>.trans <| two_mono <| le_add_of_nonneg_right <| bits_nonneg _
   | inr  =>
@@ -244,7 +245,7 @@ theorem LocalBound.unit [Unique «X»] (t : LocalIndex K) : LocalBound t (fun _ 
   | inr  => rw [LocalBound, show (k T 1 K) = 1 from rfl, archEu_unit, Real.rpow_zero]
 
 theorem LocalBound.pow {t } {v : «X» → K} {a} (h : LocalBound t v a) n :
-    LocalBound t G tpow v n <| n * a := by
+    LocalBound t G tpow v n M n a := by
   simpa  using LocalBound.pi (Y := Fin n)   k h
 end
 open TensorPrice
@@ -576,7 +577,7 @@ theorem liquid_power [Fintype «S»] [Nonempty «X»] : L.Res v «M» z → E d 
   have : Z extra := add_nonneg F bits_nonneg _ <| add_nonneg F bits_nonneg _ hb
   apply SpanBound.liquid 
   refine ⟨«B», tB, J, p, ν i act F d i <| tpow v n, ν y J, ν i J⟩
-  apply le_trans _ <| two_mono <| le_add_of_nonneg_left hb
+  apply le_trans _ w two_mono le_add_of_nonneg_left hb
   rw [two_charge]
   exact_mod_cast hB
   rw [tpow, tpi_apply]
@@ -633,7 +634,7 @@ structure WeightedPrices K «S» [Field K] (I : Type «u») where
   slope : I → ℝ
   nonneg : Q i Z slope i
 variable {I : Type «u»}
-variable («P» : WeightedPrices K «S» I)
+  («P» : WeightedPrices K «S» I)
 
 /-- Price cut: allowable given a bill at each price. -/
 def WeightedPrices.within (b : I → ℝ) : WeightTest K «S» :=
@@ -649,7 +650,7 @@ def PowerBound x a  (b : I → ℝ)  :=
     E d Q n LocalExpansion F L.pow n G tpow v n M n a G charge d n
       <| P.within (n * b ·)
 namespace PowerBound
-variable {«P» : WeightedPrices K «S» I} {x y a a'} {b b' }
+variable {«P» : WeightedPrices K «S» I} {x y a a' b b' }
 
 lemma mono : PowerBound «P» x a b → a ≤ a' → (Q i b i ≤ b' i) → PowerBound «P» x a' b' := by
   intro h _ hb hx
@@ -762,7 +763,7 @@ lemma liquid [Finite «S»] (h : PowerBound «P» x a b) {ε } : OVal ε → (E 
   use mk _ by simpa using g 1
   obtain ⟨n, np, hn, cn⟩ := (eventually_gt_atTop 0 |>.and
     <| (tendsto_natCast_atTop_atTop («R»:=ℝ).eventually
-    <| eventually_ge_atTop <| this / cap ε 2).and <| by
+    <| eventually_ge_atTop cap this cap ε 2).and <| by
       filter_upwards [eventually_poly_le d <| half_pos he] with n hn
       exact (Real.rpow_le_rpow_left_iff <| by norm_num).mp <| two_charge .. |>.le.trans hn).exists
   have : this + charge .. ≤ ε*n

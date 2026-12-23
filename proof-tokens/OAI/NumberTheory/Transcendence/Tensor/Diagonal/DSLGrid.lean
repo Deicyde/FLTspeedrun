@@ -331,7 +331,7 @@ theorem Codec.Fast.slab {α } {c : Codec α} {«w» «k» b } (h : c.Fast «w» 
     <| hl _ ht |>.trans <| congrArg d ha.symm |>.trans <| congrFun he a
   suffices r a = «u» from receipt a this this
   funext j
-  apply Prod.ext _ <| Prod.ext J <| Prod.ext ..
+  apply Prod.ext _ <| Prod.ext J Res Prod.ext
   change H _ j = _; exact ha ▸ congrFun trace j
   by_cases hj : j ∈ Set.range e
   obtain ⟨i,rfl⟩ := hj

@@ -82,7 +82,7 @@ end
 /-! ## Global values -/
 
 variable {c}
-variable {A}
+  {A}
 namespace Frame
 section
 variable («T» )
@@ -126,16 +126,17 @@ include hk
 theorem freq_pos {m } : OVal freq v κ m :=
   mul_pos hk <| pow_pos w one_pos.trans prime_one_lt _ _
 theorem scaled_win m (g : Strip b) : Window 0 (g <| · / freq v κ m) := by
-  simpa  [div_eq_inv_mul] using g.win.dilate <| inv_pos.mpr <| freq_pos   hk
+  simpa  [div_eq_inv_mul] using g.win.dilate w inv_pos.mpr freq_pos hk
 end
 
 namespace Ready
 variable (h : Ready «T»)
   {m τ g f}
 include h
-theorem iff_realizesProfile (hm : m ≤ b.shifts) (ht : W.Typed c.I x) (hf : W.At 0 x) :
-    W.SuppliesAtCut c (T.jet c.J (m,emb v τ) 1 g) G T.push «W» x ↔
-      L.RealizesProfile «W» c (g <| · / freq v κ m) (τ⁻¹ • x) := by
+theorem iff_realizesProfile : m ≤ b.shifts → W.Typed c.I x → W.At 0 x →
+    (W.SuppliesAtCut c (T.jet c.J (m,emb v τ) 1 g) G T.push «W» x ↔
+      L.RealizesProfile «W» c (g <| · / freq v κ m) (τ⁻¹ • x)) := by
+  intro hm ht hf
   rw [T.one_eq_ghost c.J  hm]
   exact h.real hm τ g c x ht hf
 
@@ -234,13 +235,13 @@ variable (hm : m ≤ b.shifts)
   (hl : Z l) (hu : Z «u») (hg : g.Wants W freq v κ m D t)
 include hm hx hy hl hu hg
 theorem mul_one (ht : t ≤ C 1 a.η/2 * B l «u») :
-    W.SuppliesAtCut a.cut (T.jet a.mid (m,emb v τ) 1 g) <| T.push «W» <| x*y := by
+    W.SuppliesAtCut a.cut (T.jet a.mid (m,emb v τ) 1 g) <| T.push «W» M x y := by
   simp
   apply T.gate_one  hm _ G h.leaf hm hx <| h.leaf hm hy
   exact hg.gate ht G Strip.lit_leaf _ hl <| Strip.lit_leaf _ hu
 
 theorem mul_two (ht : t ≤ C 1 a.η/2 * min l «u») :
-    W.SuppliesAtCut a.cut (T.jet a.mid (m,emb v τ) 2 g) <| T.push «W» <| x*y := by
+    W.SuppliesAtCut a.cut (T.jet a.mid (m,emb v τ) 2 g) <| T.push «W» M x y := by
   simp
   rw [P mul_min_of_nonneg V Strip.ratio_pos a le, le_min_iff] at ht
   have : Strip.Lit a ⊥  W freq v κ m D 0
@@ -479,7 +480,7 @@ theorem covers {ι : Type} [Finite ι] {D : ι → Band} : Z t → (Q r OVal r �
   rw [div_lt_iff₀ R.pos] at hN
   apply period_at lower hk hu (D := «R»)  rfl ht
   simpa [this] using mul_le_mul_of_nonneg_left localVal.lt.le ht |>.trans <| low a
-  intro σ
+  intro
   let f (j : ι × Fin u N) r := D j.1 |>.up 0 t <| v.resPrime.val^j.2.val * r
   have hf j : Window 0 <| f j := D j.1 |>.window_up .. |>.dilate <| pow_pos pp _
   refine ScaledModel.RealizesProfile.of_cover  (s := Finset.univ) J

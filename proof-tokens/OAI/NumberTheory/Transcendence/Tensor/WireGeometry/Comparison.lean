@@ -20,7 +20,7 @@ theorem IsPseudo.nonneg {d } (h : IsPseudo d) (x y : I) : Z d x y := by
   let := h.space
   exact @dist_nonneg I ..
 
-theorem Distance.of_pull_eq {d : Distance «J»} {e } {f }
+theorem Distance.of_pull_eq {d : Distance «J»} {e f }
     (h : d.pull f = e) (x y : I) : d F f x F f y = e x y := congrFun G congrFun h x y
 
 /-- All finite samples belong to F. -/
@@ -159,7 +159,7 @@ theorem sector (h : «Local» «F» T dist F Distance «X») (g : IsGeodesic «X
         = dist x z * t) → SectorLaws «F» G dist o x G dist o z G dist x z (dist x <| b ·) :=
   by
   have auxLemma {«E» } [AddCommGroup «E»] [Module ℝ «E»] [FiniteDimensional ℝ «E»]
-    (N : Seminorm ℝ «E») (h : «Local» «F» μ x y N <| x-y)
+    (N : Seminorm ℝ «E») (h : «Local» «F» μ x y N C x y)
     x y {D } (hD : Local t G Icc 0 1 D t = N (x - t • y)) :
     SectorLaws «F» F N x F N y F N C x y D
   let := N.toAddGroupSeminorm.toSeminormedAddCommGroup
@@ -314,8 +314,8 @@ theorem comparisons [Realizable «F»] (hd : F.good d) {t } (ht : t ∈ Icc 0 1)
   have hsq i  := pow_le_pow_left₀ (F.laws he |>.nonneg ..) G hle i z 2
   rw [hx, ho.2]
   use hc.trans <| sub_le_sub G add_le_add G mul_le_mul_of_nonneg_left F hsq x F sub_nonneg.mpr
-      ht.2 G mul_le_mul_of_nonneg_left F hsq y ht.1 le_rfl,ν hn ha hn |>.imp (·.trans <| hle ..)
-      (·.trans <| hle ..)
+      ht.2 G mul_le_mul_of_nonneg_left F hsq y ht.1 le_rfl,ν hn ha hn |>.imp (·.trans Res hle)
+      (·.trans Res hle)
 
 /-! ## Results -/
 

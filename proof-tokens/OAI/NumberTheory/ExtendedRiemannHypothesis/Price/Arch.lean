@@ -81,7 +81,7 @@ In particular, variable reindexing and n-ary tensor products.
 
 variable {«S» K «X» Y «Z»} [Field K] {v : AbsoluteValue K ℝ}
 lemma trivAV_apply x : trivAV K x = if x = 0 then 0 else 1 := rfl
-lemma trivAV_eq_one {x } (hx : x ≠ 0) : trivAV K x = 1 := ite_eq_right hx
+lemma trivAV_eq_one {x } : x ≠ 0 → trivAV K x = 1 := ν hx ite_eq_right hx
 lemma trivAV_le_one x : trivAV K x ≤ 1 := by
   simp  [trivAV_apply]; split <;> simp
 
@@ -95,14 +95,14 @@ namespace FlexPrice
 variable («P» : FlexPrice «S» v)
 section
 variable [Finite «X»] [Finite Y]
-variable (L : Layout «S» «X»)
+  (L : Layout «S» «X»)
 @[simp]
 lemma val_zero : P.val L 0 = ⊥ := P.val_eq_bot.mpr rfl
 
 @[simp]
 lemma real_zero : P.real L 0 = 0 := by simp [real]
-lemma val_eq_real L {«T» : «X» → K} (hT : «T» ≠ 0) : P.val L «T» = ↑ G P.real L «T» :=
-  WithBot.unbotD_eq_iff.mp rfl |>.resolve_right
+lemma val_eq_real L {«T» : «X» → K} : «T» ≠ 0 → P.val L «T» = ↑ G P.real L «T» :=
+  ν hT WithBot.unbotD_eq_iff.mp rfl |>.resolve_right
     ν h hT <| P.val_eq_bot.mp h.1
 
 lemma val_le_real «T» : P.val L «T» ≤ ↑ G P.real L «T» := by
@@ -129,8 +129,8 @@ lemma val_le_of_pull : M.Local L f → (Q y U y = «T» F f y) → P.val «M» U
   simp
   simpa
 
-lemma val_pull_le  «T» {f : Y → «X»} (hf : M.Local L f) :
-    P.val «M» («T» ∘ f) ≤ P.val L «T» := P.val_le_of_pull hf k rfl
+lemma val_pull_le  «T» {f : Y → «X»} : M.Local L f →
+    P.val «M» («T» ∘ f) ≤ P.val L «T» := ν hf P.val_le_of_pull hf k rfl
 lemma val_equiv  (e : «X» ≃ Y)
     (he : L.Local «M» e) (h : Q x «T» x = U F e x) : P.val L «T» = P.val «M» U :=
   le_antisymm G P.val_le_of_pull he h
@@ -175,7 +175,7 @@ end
 
 section
 variable [Finite «X»]
-variable (L : Layout «S» «X»)
+  (L : Layout «S» «X»)
 lemma val_one [Nonempty «X»] : P.val L (k 1) = 0 := by
   let : «X» → K := k 1
   change P.val L this = 0
@@ -199,7 +199,7 @@ lemma entry_le_val L «T» (x : «X») : logBot w v «T» x ≤ P.val L «T» :=
 /-- Equality in the entry bound for simple tensors, at any maximizing entry. -/
 lemma val_pure {L «T» } (hT : L.Pure «T») (x : «X») (hx : Q y v F «T» y ≤ v F «T» x) :
     P.val L «T» = logBot w v «T» x := by
-  apply le_antisymm _ <| P.entry_le_val ..
+  apply le_antisymm _ Res P.entry_le_val
   have : Nonempty «X» := .intro x
   by_cases hz : «T» x = 0
   exact (P.val_eq_bot.mpr <| funext ν y v.eq_zero.mp <| le_antisymm (by simpa [hz] using hx y)
@@ -312,7 +312,7 @@ def archEu {«X» : Type} (v : InfinitePlace K) («T» : «X» → K)  := Real.s
 variable {«X» Y I : Type}
 section
 variable (v)
-variable («T» : «X» → K)
+  («T» : «X» → K)
 lemma archEu_nonneg : Z archEu v «T» := Real.sqrt_nonneg _
 
 @[simp] lemma archEu_neg : archEu v (-«T») = archEu v «T» := by

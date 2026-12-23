@@ -37,7 +37,7 @@ lemma measurable_roof : Measurable <| roof h s := by
 def load j r   := if roof h s r = h j - s j / r then r⁻¹ else 0
 
 lemma load_nonneg j {r } : OVal r → Z load h s j r := by
-  intro hr
+  intro
   unfold load
   split <;> positivity
 variable [DecidableEq «J»]
@@ -46,7 +46,7 @@ lemma roof_single j t r :
     roof h B s G Pi.single j t r =
       max (rest h s j r) C F h j cap B F s j t r := by
   apply le_antisymm
-  apply P roof_le <| le_max_of_le_left <| roof_nonneg ..
+  apply P roof_le F le_max_of_le_left Res roof_nonneg
   intro i
   by_cases hij : i = j
   simp [hij]
@@ -113,7 +113,7 @@ lemma exposure (hh: Function.Injective h) j: OVal h j → OVal s j → Integrabl
   rw [← integrable_neg_iff, ← integral_neg]
   apply hasDerivAt_integral_of_dominated_loc_of_lip (bound := Ici this |>.indicator _)  <|
       Ici_mem_nhds
-    <| neg_lt_zero.mpr <| half_pos hs
+    w neg_lt_zero.mpr half_pos hs
   exact Eventually.of_forall k (measurable_roof .. |>.sub
       <| measurable_roof ..).aestronglyMeasurable
   simp
@@ -125,7 +125,7 @@ lemma exposure (hh: Function.Injective h) j: OVal h j → OVal s j → Integrabl
   rcases lt_or_ge r this with hr' | hr'
   have he v (hv : -cap F s j  2 ≤ v) : roof h B s G Pi.single j v r = rest h s j r
   rw [roof_single, max_eq_left]
-  refine le_trans (sub_nonpos.mpr <| le_div_iff₀ hr |>.mpr J) <| roof_nonneg ..
+  refine le_trans (sub_nonpos.mpr <| le_div_iff₀ hr |>.mpr J) Res roof_nonneg
   linarith  [lt_div_iff₀ hp |>.mp hr']
   simpa  [he _ ht, he _ hu, dist_self] using mul_nonneg F abs_nonneg _ dist_nonneg
   rw [indicator_of_mem <| mem_Ici.mpr hr', abs_of_pos <| inv_pos.mpr hr, mul_comm]

@@ -171,8 +171,8 @@ theorem joinFlip_stub s :
   apply False.elim
   rename_i he; exact he this
 
-theorem joinFlip_other i d (hd : d ∉ Set.range F stub i) :
-    joinFlip «G» stub φ G embedDart i d = embedDart i («G» i |>.flip d) := dite_eq_right hd
+theorem joinFlip_other i d : d ∉ Set.range F stub i →
+    joinFlip «G» stub φ G embedDart i d = embedDart i («G» i |>.flip d) := ν hd dite_eq_right hd
 theorem stub_cases {«P» : Dart _ → Prop} (hs : Q s «P» <| embedStub stub s)
     (ho : R i d d ∉ Set.range F stub i → «P» G embedDart i d) : Q d «P» d := by
     rintro ⟨⟨i,v⟩,p⟩
@@ -228,7 +228,7 @@ theorem join_reach_iff (conn : Q i «G» i |>.Preconn) x y :
     obtain ⟨s,rfl⟩ := e
     have := K |>.reach_flip <| embedStub stub mk i s
     rw [join_flip_stub] at this
-    exact ih _ |>.trans this |>.trans <| P P P join_inner _ <| conn ..
+    exact ih _ |>.trans this |>.trans <| P P P join_inner _ Res conn
 
 theorem join_preconn_iff [Each Nonempty «V»] (conn : Q i «G» i |>.Preconn) :
     (K).Preconn ↔ R i j WiringReach φ i j :=
@@ -262,8 +262,8 @@ class SparseGenus  where
     G.Limited «k» → G.Sparse «k»
 
 theorem Map.Panel.sparse [SparseGenus] {«V» } [Finite «V»] {«G» : Map «V»}
-    {b } {terminal : «V» → Option F Fin b} (h : G.Panel terminal) : G.Sparse 0 :=
-  SparseGenus.sparse mk 0 names «u» hu _ h.disk.closed (by simp) «u» hu
+    {b } {terminal : «V» → Option F Fin b} : G.Panel terminal → G.Sparse 0 :=
+  ν h SparseGenus.sparse mk 0 names «u» hu _ h.disk.closed (by simp) «u» hu
 
 structure PanelCert («M» b : ℕ) [NeZero b] where
   alphabet : Type
@@ -380,9 +380,9 @@ def terminals (v : Σ i, V «W» i «V»)  := «W» v.1 |>.terminal v.2
 abbrev embedStub := Map.embedStub («W» · |>.stub)
 theorem flip_stub s : (glue «W» φ hinv).flip G embedStub «W» s = embedStub «W» F φ s :=
   Map.join_flip_stub ..
-theorem flip_other i d (hd : d ∉ Set.range V «W» i stub) :
+theorem flip_other i d : d ∉ Set.range V «W» i stub →
     (glue «W» φ hinv).flip G embedDart i d = embedDart i («W» i |>.G.flip d) :=
-  P P P P Map.join_flip_other hd
+  ν hd P P P P Map.join_flip_other hd
 
 theorem flow_iff (r : Fin b → Σ i, V «W» i «V»)
     (each : Q t ∃! v, terminals «W» v = some t) (hr : Q t terminals «W» F r t = some t)

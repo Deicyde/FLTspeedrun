@@ -65,7 +65,7 @@ theorem sp_surjective (h : Q x OVal x → E a v a = x) : Function.Surjective <| 
   obtain ⟨a, ha⟩ := h _ <| exp_pos x
   use Units.mk0 a <| v.pos_iff.mp <| ha.symm ▸ exp_pos x, exp_injective <| exp_sp .. |>.trans ha
 variable [DecidableEq n] [Fintype n]
-variable (A : GL n K)
+  (A : GL n K)
 def lcd := sp v <| GeneralLinearGroup.det A
 theorem exp_lcd : exp G lcd v A = v A.val.det := exp_sp ..
 
@@ -138,13 +138,15 @@ variable (hA : Iso v A)
 include hA
 theorem Iso.inv : Iso v A⁻¹ := mk hA.2 inv_inv A ▸ hA.1
 
-theorem Iso.mul (hv : IsNonarchimedean v) (hB : Iso v «B») : Iso v <| A * «B» := by
+theorem Iso.mul : IsNonarchimedean v → Iso v «B» → Iso v M A «B» := by
+  intro hv hB
   constructor
   simpa   using hA.1.mul hv hB.1
   simpa   using hB.2.mul hv hA.2
 
-theorem Iso.lcd_zero (hv : IsNonarchimedean v) : lcd v A = 0 :=
+theorem Iso.lcd_zero : IsNonarchimedean v → lcd v A = 0 :=
   by
+  intro hv
   apply le_antisymm
   simpa   using hA.1.det_le hv
   simpa only [one_pow, exp_le_one_iff, lcd_inv, neg_nonpos] using hA.2.det_le hv
@@ -329,7 +331,7 @@ theorem Sing.right : Sing v A d → IsNonarchimedean v → Iso v «B» → Sing 
   rintro ⟨«P»,«Q»,hp,hq,rfl⟩ hv hB
   exact ⟨«P», _, hp, hq.mul hv hB, mul_assoc ..⟩
 
-theorem TDiag.left (h : TDiag v A d) e : TDiag v M F dia e A <| e*d := by
+theorem TDiag.left (h : TDiag v A d) e : TDiag v M F dia e A M e d := by
   obtain ⟨«Q»,hq,t,hd⟩ := h
   use «Q», hq
   constructor
@@ -382,11 +384,11 @@ theorem hinge_max (he : TDiag v A e) «u» :
   rw [← mul_inv_cancel_right this «Q», ← hA]
   simp  [ Matrix.mul_apply, «M», ite_eq_left hi]
   rw [this, mul_dia, map_mul]
-  apply le_trans <| mul_le_of_le_one_left F v.nonneg _ <| hp.1 ..
+  apply le_trans <| mul_le_of_le_one_left F v.nonneg _ Res hp.1
   simpa  [← exp_sp]
   rw [(by
     simp [Matrix.mul_apply, «M», hi] : M «M» «Q»⁻¹.val i j = «u» * «Q»⁻¹ i j), map_mul]
-  apply le_trans <| mul_le_of_le_one_right F v.nonneg _ <| hq.2 ..
+  apply le_trans <| mul_le_of_le_one_right F v.nonneg _ Res hq.2
   simpa  [← exp_sp]
 
 def energy v  (d : n → Kˣ)  :=
@@ -434,7 +436,7 @@ of entry bounds to the threshold. Row scalings preserve the sublevel
 at the midpoint whenever both endpoints belong.
 -/
 structure MatrixPrice v (f : (Q j GL F D j K) → ℝ → Prop)  where
-  left A «B» {t } (b: «J» → ℝ): (Q j Size v F A j <| exp <| b j) → f «B» t → f M A «B» (t + S j b j)
+  left A «B» {t } (b: «J» → ℝ): (Q j Size v F A j w exp b j) → f «B» t → f M A «B» (t + S j b j)
   mid A {t } (r m : Q j D j → Kˣ)
       : (R j i sp v G m j i = sp v G r j i / 2) → f A t → f (ν j dia F r j * A j) t → f
           (ν j dia F m j * A j) t
@@ -486,7 +488,7 @@ theorem det_bound [Q j Nonempty <| D j]
     (hf : MatrixPrice v f) A (hA : f A t) {δ } : OVal δ → E «B» f «B» t ∧ (Q j lcd v F «B» j = lcd v
         F A j) ∧
       Q U (Q j Iso v <| U j) → f M «B» U t →
-      Q j Size v («B» j * U j * («B» j)⁻¹) <| exp <| 2 * δ
+      Q j Size v («B» j * U j * («B» j)⁻¹) <| exp M 2 δ
   intro hδ
   obtain ⟨«B»,d,hBA,hBl,hBd,hmin⟩ : ∃ «B» d, f «B» t ∧ (Q j lcd v F «B» j = lcd v F A j) ∧
     (Q j Sing v F «B» j <| d j) ∧
@@ -581,7 +583,7 @@ namespace Stage
 variable [Fintype «J»] («S» : Stage L «X» «J»)
 section
 variable [Each Finite D]
-variable (f : Lines L «X» D)
+  (f : Lines L «X» D)
 
 abbrev fam :=
   S.c.tmul <| Fam.tpi ν j Fam.atom F S.h j μ «k» x f j x «k»
@@ -782,7 +784,7 @@ theorem det [Each Nonempty D] {Γ } (U : Γ → Q j GL _ L.K)
   intro «B» g hx «w»
   obtain ⟨w', this, he, hf⟩ := hsymm ..
   rw [Lines.act_mul]
-  exact (S.val_le_reindex this he μ j x congrArg («B» j |>.val.mulVec ·) <| hf ..).trans <| hx w'
+  exact (S.val_le_reindex this he μ j x congrArg («B» j |>.val.mulVec ·) Res hf).trans <| hx w'
 end Stage
 end
 open OAI.Combinatorics
@@ -794,7 +796,7 @@ variable {n}
   {«R» «S» : Type} [CommSemiring «R»] [CommSemiring «S»]
 namespace Homog
 variable {d}
-variable (m : WeakComposition n d)
+  (m : WeakComposition n d)
 def idx := Finsupp.equivFunOnFinite.symm m.val
 @[simp] theorem idx_apply j : idx m j = m.val j := rfl
 
@@ -909,7 +911,7 @@ theorem Spread.union {q s t } : Spread v q s → Spread v q t → Disjoint s t �
     (Local x s Local y t v C x y = 1) → Spread v q (s ∪ t) :=
   by
   intro hs ht h hd x hx
-  rw [erase_union_distrib, prod_union <| h.mono Res erase_subset <| erase_subset ..]
+  rw [erase_union_distrib, prod_union <| h.mono Res erase_subset Res erase_subset]
   rcases mem_union.mp hx with hx | hx
   rw [prod_eq_one  μ y hy hd x hx y <| mem_of_mem_erase hy, mul_one]
   exact hs x hx
@@ -948,7 +950,7 @@ variable (hv : IsNonarchimedean v)
 include hv
 
 theorem norm_one {x } : v C x 1 < 1 → v x = 1 := by
-  intro h
+  intro
   simpa using hv.add_eq_right_of_lt F AbsoluteValue.map_neg _
     (a := x-1) (b := 1) <| by simpa
 
@@ -1290,7 +1292,7 @@ def input (s : I → «J» → ℝ) j i   := L.scl G s i j • C.z i
 
 omit [Finite «X»] in
 theorem input_int {s } (hs : Z s) j i x : L.av (C.input s j i x) ≤ 1 :=
-  L.int.mul_mem F L.scl_mem_int.mpr Res hs <| C.int ..
+  L.int.mul_mem F L.scl_mem_int.mpr Res hs Res C.int
 variable [Fintype «J»]
 def body («M» : «J» → Leg ..)  := C.base + S j V «M» j atSite F C.h j
 
@@ -1306,7 +1308,7 @@ def raw s j   := S i Leg.power L W C.input s j i
 end Scene
 section
 variable [Fintype I]
-variable (s : I → «J» → ℝ)
+  (s : I → «J» → ℝ)
 
 def entry j  («w» : Data L «X» ..) («k» : Fin n → I → ℕ) x   :=
   ∏ r, ∏ i, (L.scl G s i j * «w» x i r) ^ «k» r i
@@ -1373,7 +1375,7 @@ theorem good [Costs] (hs : Z s) {ε } : OVal ε → E n OVal n ∧ E d C.Good s 
   let d j i := a j i |>.val
   use n, hn, d
   unfold Good
-  rw [← WithBot.add_le_add_iff_right <| WithBot.coe_ne_bot ,
+  rw [← WithBot.add_le_add_iff_right WithBot.coe_ne_bot ,
     ← WithBot.coe_add, mul_sub, sub_add_cancel, ← (by
     rw [← C.ord_copies]
     apply S.val_eq_ord _ F C.stage_gen n <| sep_pi k C.sep_base
@@ -1600,7 +1602,7 @@ theorem Symmetry.act (h : C.Symmetry q «S») (hw : C.Near q «w»)
     rw [e.symm_apply_apply, ← sub_add_sub_cancel ..]
     exact L.core.ultra .. |>.trans <| max_le
       (close_mul L.core.ultra («G».2 i).1 V exp_pos _ le G hw x i _)
-          <| hg ..,e,V this.le_iff F this.comap e mp he
+          Res hg,e,V this.le_iff F this.comap e mp he
   simp [Lines.act, block_eq, rep_action, w', m, mulVec_smul]
 end Scene
 variable [Fintype I] [DecidableEq I] [NeZero n]
@@ -1667,8 +1669,8 @@ theorem latch {z y } (hz : Integral z) (hy : Integral y)
     have := Leg.closed_power L «w» |>.add hc
     exact this.add_le F this.power_le W Submodule.sub_mem _ W Leg.le_add_right _ _ he W
         Leg.le_add_left
-        _ _ F Leg.mem_power hw <| Leg.le_add_right ..
-  have : Integral <| y-z := ν x L.int.sub_mem F hy x <| hz x
+        _ _ F Leg.mem_power hw Res Leg.le_add_right
+  have : Integral C y z := ν x L.int.sub_mem F hy x <| hz x
   apply le_antisymm <| le hz
   simpa using le this
 
@@ -1704,12 +1706,12 @@ theorem transfer [Costs] [Nonempty «X»] [Nonempty Y]
     add_right_comm]
   let t := min C d h 0
   have := Costs.cost_slide F A.prod «B»
-    w (Slide.refl r |>.shift 0 <| up <| t+t).add .refl _
+    w (Slide.refl r |>.shift 0 <| up B t t).add .refl _
     (show 1/2 ∈ Set.Icc 0 1 by norm_num)
     F sep' _ F sep' _ <| sep' _
   rw [smul_zero, zero_add, ← up_mul, show 1/2*B t t = t by ring, shift_zero,
-    affine t <| min_le_left .., affine _ <| add_le_of_nonpos_of_le Res min_le_right
-      <| min_le_left .., (by
+    affine t Res min_le_left, affine _ <| add_le_of_nonpos_of_le Res min_le_right
+      Res min_le_left, (by
     simpa  [up_add] using Costs.drift_mix A 1 1 .. : A.drift F up B t t = A.drift _ + A.drift _)]
       at this
   linarith
@@ -1926,7 +1928,7 @@ theorem exposed [Bose] (hb : Tendsto b «u» atTop) s : d < h → OVal s () → 
   apply (congrArg₂ _ W auxLemma hb t' this
     <| auxLemma hb s hs).trans
   apply map_sub .. |>.symm.trans
-  apply Eq.trans _ <| Asymptotic.outer_const ..
+  apply Eq.trans _ Res Asymptotic.outer_const
   rw [← Asymptotic.mk_eq_const.mpr <| Bose.tends_μ L «S» hb <| (radial_roof H t' <| by
     grind).logIntegrable_sub
     (radial_roof H s <| by grind) _ μ _ hr by
@@ -1988,7 +1990,7 @@ theorem symmetry {q}: L.threshold «k» ≤ exp (-q) → (scene L «k» «S» d 
   intro a x y he s a' ha i hi
   exact congrFun (g i |>.injective <| funext (he · a' ha i hi)) s
 variable [Fintype «J»]
-variable («M» : «J» → Leg L.lab (I → L.R «k»))
+  («M» : «J» → Leg L.lab (I → L.R «k»))
 
 def front :=
   tap L.lab d id + S j V «M» j atSite F h j

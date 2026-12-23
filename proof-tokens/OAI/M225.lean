@@ -28,7 +28,7 @@ lemma selector (hL : L.supp ⊆ s) (g : «J» → «X» → «X») (hg : Q j L.L
   choose f hf using fun z : «X» × (s → «J») => L.glue z.1
     (if h : · ∈ s then g F z.2 _ z.1 else z.1)
   refine receipt f (fun a x y h => J) μ x j L.separate ν a J
-  refine L.trans Res hf <| L.trans J <| L.symm <| hf ..
+  refine L.trans Res hf <| L.trans J F L.symm Res hf
   split
   rename_i ha
   rw [h.2 ⟨a,ha⟩ rfl]
@@ -100,7 +100,7 @@ lemma extract_pull {«T» U }
   simp
 end
 variable {«S» K} [Field K] {v : AbsoluteValue K ℝ} (p : FlexPrice «S» v)
-variable (s : Finset «S»)
+  (s : Finset «S»)
 
 /-- A crude sum bound (on tensors placed on sites in `s`):
 there exists `c` such that a sum costs at most the maximum price plus
@@ -142,7 +142,7 @@ lemma le_of_log_types (I : Type) [Fintype I] {x y : WithBot ℝ} {c } : Z c → 
         simpa using V this.mul_const F Real.log 2 const_mul c |>.const_add y
       filter_upwards [self_mem_nhdsWithin] with ε this
       obtain ⟨n, hn, he⟩ := (eventually_gt_atTop 0 |>.and
-        <| eventually_bits_types I <| this).exists
+        <| eventually_bits_types I this).exists
       specialize h n
       rw [← WithBot.coe_nsmul, ← WithBot.coe_nsmul, ← WithBot.coe_add, WithBot.coe_le_coe,
         nsmul_eq_mul, nsmul_eq_mul, ← Nat.card_eq_fintype_card, ← Flat.bits_log] at h

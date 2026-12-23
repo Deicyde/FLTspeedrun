@@ -21,7 +21,7 @@ theorem scl_mem_int {t} : L.scl t ∈ L.int ↔ Z t := by simp [L.core.mem_int]
 
 variable {«X» : Type} {«M» : Submodule L.int («X» → L.K)} {f}
 /-- Multiply by an integral scalar. -/
-theorem smul_mem {a} (ha : L.av a ≤ 1) (hf : f ∈ «M») : a • f ∈ «M» := M.smul_mem ⟨a, ha⟩ hf
+theorem smul_mem {a} : L.av a ≤ 1 → f ∈ «M» → a • f ∈ «M» := μ ha hf M.smul_mem ⟨a, ha⟩ hf
 
 /-- Replace a scalar by one of no greater absolute value. -/
 theorem shrink {a b} : L.av a ≤ L.av b → b • f ∈ «M» → a • f ∈ «M» := by
@@ -75,14 +75,14 @@ variable {L } {«X» Y I : Type}
 def Closed («M» : Leg L «X»)  := «M» + «M» = «M»
 
 variable {«M» N : Leg L «X»} {f g : «X» → L.K}
-theorem Closed.mul_mem (h : M.Closed) (hf : f ∈ M.space) (hg : g ∈ M.space) : f * g ∈ M.space :=
-  congrArg space h |>.le <| Submodule.mul_mem_mul hf hg
+theorem Closed.mul_mem (h : M.Closed) : f ∈ M.space → g ∈ M.space → f * g ∈ M.space :=
+  μ hf hg congrArg space h |>.le <| Submodule.mul_mem_mul hf hg
 section
 variable («M» N )
 theorem le_add_left : «M» ≤ «M» + N := le_add_of_nonneg_right N.nonneg
 theorem le_add_right : N ≤ «M» + N := le_add_of_nonneg_left M.nonneg
 end
-def Closed.of_le (h : «M» + «M» ≤ «M») := le_antisymm h <| le_add_left ..
+def Closed.of_le (h : «M» + «M» ≤ «M») := le_antisymm h Res le_add_left
 theorem Closed.of_mul (h : Local f M.space Local g M.space f*g ∈ M.space) : M.Closed :=
   .of_le <| Submodule.mul_le.mpr h
 variable (h : M.Closed)
@@ -97,8 +97,8 @@ include h in
 theorem Closed.add («k» : N.Closed) : «M»+N |>.Closed :=
   add_add_add_comm .. |>.trans <| congrArg₂ _ h «k»
 include h in
-theorem Closed.add_le {A «B» } (ha : A ≤ «M») (hb : «B» ≤ «M») :
-    A + «B» ≤ «M» := add_le_add ha hb |>.trans h.le
+theorem Closed.add_le {A «B» } : A ≤ «M» → «B» ≤ «M» →
+    A + «B» ≤ «M» := μ ha hb add_le_add ha hb |>.trans h.le
 theorem Closed.sum {s } {A : I → Leg L «X»} : (Local i s V A i Closed) → (fee i  s A i).Closed :=
   P Finset.sum_induction (k k Closed.add) closed_zero
 include h in
@@ -106,8 +106,8 @@ theorem Closed.sum_le {s } {A : I → Leg ..}
     (hle : Local i s A i ≤ «M») : fee i  s A i ≤ «M» :=
   Finset.sum_induction _ (· ≤ «M») (k k h.add_le) M.nonneg hle
 
-theorem const_mem («M»: Leg ..) a (ha: L.av a ≤ 1): (fun _: «X» => a) ∈ M.space:=
-    (funext k mul_one _: a • 1 = k a) ▸ L.smul_mem ha M.one
+theorem const_mem («M»: Leg ..) a : L.av a ≤ 1 → (fun _: «X» => a) ∈ M.space:=
+    ν ha (funext k mul_one _: a • 1 = k a) ▸ L.smul_mem ha M.one
 
 /-- The subalgebra of observations available on a closed leg. -/
 def Closed.subalgebra  : Subalgebra L.int <| «X» → L.K where
@@ -200,10 +200,11 @@ theorem comap_power [Finite Y] (hf : Q x L.av F f x ≤ 1) (p : Y → «X») :
   apply Closed.of_le
   apply this.add this |>.le
   intro ij
-  simpa  [pow_add] using this.mem <| ij.1+ij.2
+  simpa  [pow_add] using this.mem B ij.1 ij.2
   rw [power, ite_eq_right hf]; exact closed_zero
 
-theorem Closed.power_le (h : M.Closed) (hf : f ∈ M.space) : power L f ≤ «M» := by
+theorem Closed.power_le : M.Closed → f ∈ M.space → power L f ≤ «M» := by
+  intro h hf
   by_cases hb : Q x L.av F f x ≤ 1
   exact gen_power hb |>.le (h.pow_mem hf ·)
   rw [power, ite_eq_right hb]
@@ -213,7 +214,7 @@ include hf in
 theorem power_add_le (hg : Q x L.av F g x ≤ 1) :
     power L B f g ≤ power L f + power L g :=
   (closed_power .. |>.add <| closed_power ..).power_le
-    <| Submodule.add_mem _ W le_add_left _ _ F mem_power hf <| P le_add_right <| mem_power hg
+    <| Submodule.add_mem _ W le_add_left _ _ F mem_power hf w P le_add_right mem_power hg
 
 theorem power_smul_le {a b } (hab : L.av a ≤ L.av b) (hb : Q x L.av M b  F f x ≤ 1) :
     power L (a • f) ≤ power L (b • f) :=
@@ -247,7 +248,7 @@ theorem slide_power_scl {s₀ s₁ sm t a₀ a₁ am } : sm = C 1 t*s₀ + t*s�
   let c s (i : Fin <| Nat.card «X») := L.scl s ^ i.val
   have ne s i : c s i ≠ 0 := pow_ne_zero _ <| L.scl_ne_zero s
   apply P P P Slide.leg F ne _ F ne _ F ne _ w Leg.gen_power_smul_card int h₀
-    w Leg.gen_power_smul_card int h₁ <| Leg.gen_power_smul_card <| int hm
+    w Leg.gen_power_smul_card int h₁ w Leg.gen_power_smul_card int hm
   intro
   simp  [c,  hs]
   ring

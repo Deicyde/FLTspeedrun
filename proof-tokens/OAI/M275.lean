@@ -39,15 +39,19 @@ def waste e H «M»  (q : ℕ)  :=
   e * B M D.len (H / q / 2 + «M»^2 / H + 2 * a.η * H) M M 6 a.η H
 variable {H}
 
-theorem ramp_nonneg (h : OVal H) (i : Fin q) : Z ramp H i := by
+section
+variable (h : OVal H) (i : Fin q)
+include h
+theorem ramp_nonneg : Z ramp H i := by
   rw [ramp, sub_nonneg]
   exact mul_le_mul_of_nonneg_left F Nat.cast_le.mpr i.isLt.le
     X div_pos h (Nat.cast_pos.mpr <| Fin.pos i) le |>.trans_eq <|
         div_mul_cancel₀ H (Nat.cast_pos.mpr <| Fin.pos i).ne'
 
-theorem ramp_le (h : OVal H) (i : Fin q) : ramp H i ≤ H := by
+theorem ramp_le : ramp H i ≤ H := by
   apply sub_le_self
   positivity
+end
 
 theorem tops a (h : OVal H) (i : Fin q) :
     Z top₂ a H i ∧ top₂ a H i ≤ top₁ a H i ∧ top₁ a H i ≤ H := by
@@ -207,7 +211,7 @@ theorem Aux.radical {s } {v : FinPlace K} {y } : Aux s v y → IsRadical T v.res
 section
 variable {v : FinPlace K} {κ} {L : ScaledModel v κ} {«W» : World L.series}
   {q a D H N} [NeZero N] («J» : L.TaperPack a D H N)
-variable (i : Fin q)
+  (i : Fin q)
 
 /-- The taper jet in slot τ at batch coordinate i. -/
 def piece τ := J.jet τ W top₁ a H i <| top₂ a H i
@@ -324,7 +328,7 @@ section
 variable {v : FinPlace K} {κ } {L : ScaledModel v κ}
   {H N } [NeZero N] («J» : L.TaperPack S.P.angle S.band H N)
 
-variable {«W» : World L.series} {z}
+  {«W» : World L.series} {z}
   (h : OVal H) (hδ : T v.resPrime.val F 𝓞 K ∣ S.P.stage.δ)
   (ht : W.Sees W tint «S» L H z)
 include h hδ ht
@@ -383,7 +387,7 @@ theorem harvest j {y } (hv : Aux s v y) {d }
           exact World.hasResidue_zero : W.HasResidue _
             μ n «w» S.P.out W packet s x τ j.2 <| z n «w»).smul F hp.focus S.P.angle.mid_le _ :
                 W.HasResidue _
-        μ n «w» S.X j G z n «w» <| .inl <| localVal)
+        μ n «w» S.X j G z n «w» <| .inl localVal)
   simpa   using this.sub hx
 end
 variable {v H}
@@ -396,7 +400,7 @@ def gain H t   :=
 variable [Nonempty A]
   [IsGalois ℚ K] [JetAPI K] {y U t}
 
-theorem thermal (L : ScaledModel v <| H * S.κ) [L.WindowLaws]
+theorem thermal (L : ScaledModel v M H S.κ) [L.WindowLaws]
     (h : OVal H) (hq : OVal q) (hm : Z S.top) (hv : Aux s v y)
     (hδ : T v.resPrime.val F 𝓞 K ∣ S.P.stage.δ) {N } [NeZero N] : v.resPrime.val ^ 2 ∣ N →
         (R x i S.d x + (Act.pure s U t).h i ∈ Set.Icc 0 H) → let a := Act.pure s U t

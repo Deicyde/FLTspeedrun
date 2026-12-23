@@ -47,7 +47,8 @@ lemma sub : HasPrimeSum f x → HasPrimeSum g y → HasPrimeSum (ν p f p - g p)
   simp  [primeSum, sub_mul]
   exact finsum_sub_distrib F h.fin.mul_left _ <| k.fin.mul_left _
 
-lemma const_mul r (h : HasPrimeSum f x) : HasPrimeSum (r * f ·) <| r * x := by
+lemma const_mul r : HasPrimeSum f x → HasPrimeSum (r * f ·) M r x := by
+  intro h
   use h.fin.mul_right _
   rw [← h.eq]
   simp  [primeSum, mul_assoc,  mul_finsum]

@@ -10,13 +10,13 @@ abbrev Vec := EuclideanSpace ℝ <| Fin 2
 def grid (ι : Type) [Fintype ι] (n : ℕ) : Finset <| ι → ℕ := Fintype.piFinset k range n
 
 /-- Closed grid. -/
-def box ι [Fintype ι] n   := grid ι <| u n
+def box ι [Fintype ι] n   := grid ι u n
 
 /-- Unit direction, with arbitrary step length. -/
 def step {ι : Type} : ι → ℕ → ι → ℕ := names i «k» j if j = i then «k» else 0
 
 variable {ι : Type}
-variable (i : ι)
+  (i : ι)
 @[simp] lemma step_self «k» : step i «k» i = «k» := ite_eq_left rfl
 lemma step_of_ne {j i : ι} (h : j ≠ i) «k» : step i «k» j = 0 := ite_eq_right h
 
@@ -41,8 +41,8 @@ lemma grid_unit_step i : x + step i 1 ∈ box ι n :=
   mem_box.mpr ν j Nat.add_le_add_left (by
     grind [step] : step .. ≤ 1) _ |>.trans <| mem_grid.mp hx j
 end
-lemma box_add (hx : x ∈ box ι m) (hy : y ∈ box ι n) : x+y ∈ box ι B m n :=
-  mem_box.mpr ν i Nat.add_le_add G mem_box.mp hx i <| mem_box.mp hy i
+lemma box_add : x ∈ box ι m → y ∈ box ι n → x+y ∈ box ι B m n :=
+  μ hx hy mem_box.mpr ν i Nat.add_le_add G mem_box.mp hx i <| mem_box.mp hy i
 open Function
 lemma expect_reset (hn : OVal n) (f : _ → ℝ) i :
     𝔼 x ∈ grid ι n, f x = 𝔼 x ∈ grid ι n, 𝔼 «k» ∈ range n, f W update x i «k» := by
@@ -128,8 +128,8 @@ variable {b }
 def cell (b : ℕ) (x : ι → ℕ) : ι → ℕ := (x · / b)
 variable (hb : OVal b)
 include hb
-lemma cell_box (hx : x ∈ box ι M n b) : cell b x ∈ box ι n :=
-  mem_box.mpr ν i by
+lemma cell_box : x ∈ box ι M n b → cell b x ∈ box ι n :=
+  ν hx mem_box.mpr ν i by
   apply V Nat.div_le_div_right G mem_box.mp hx i trans
   simp_all
 
@@ -143,7 +143,7 @@ lemma cell_step x (i : ι) l :
 
 lemma cell_add x : y ∈ box ι b → ∃ z ∈ box ι 1, cell b B x y = cell b x + z := by
   intro hy
-  have h i : cell .. ≤ cell b B x y i := Nat.div_le_div_right <| Nat.le_add_right ..
+  have h i : cell .. ≤ cell b B x y i := Nat.div_le_div_right Res Nat.le_add_right
   refine ⟨cell b B x y - cell b x, mem_box.mpr ν i J, J⟩
   have : cell b B x y i ≤ cell .. + 1
   calc
@@ -162,7 +162,7 @@ lemma cell_dist v n (x : ι → ℕ) :
   grind [ Nat.div_add_mod]
   rw [(by
     simp [pos, y, P mul_div_mul_right <| show T b ℝ ≠ 0 by positivity] : pos .. = pos v M n b y)]
-  have := dist_pos_add v y (mem_box.mpr k Nat.mod_lt _ hb |>.le : this ∈ box ..) <| n*b
+  have := dist_pos_add v y (mem_box.mpr k Nat.mod_lt _ hb |>.le : this ∈ box ..) M n b
   rw [e, Nat.cast_mul, div_mul_eq_div_div_swap, div_self <| by positivity, one_div] at this
   assumption
 end Cells
@@ -270,14 +270,14 @@ def refPos (v : ι → Vec) : Boundary ι r → Vec
   | .inr none => EuclideanSpace.single 0 1
 
 variable {r b}
-lemma ref_anchor v (hx : x ∈ box ι u r.side) :
-    refPos r v G anchor r x = pos v r.side x := by simp_all [anchor, refPos, val_clip]
+lemma ref_anchor v : x ∈ box ι u r.side →
+    refPos r v G anchor r x = pos v r.side x := ν hx by simp_all [anchor, refPos, val_clip]
 lemma ref_unit r (v : ι → Vec) : dist W refPos r v G anchor r 0 W refPos r v F .inr none = 1 := by
-  rw [ref_anchor _ <| zero_box ..]
+  rw [ref_anchor _ Res zero_box]
   simp [pos, refPos]
 variable (c : Cell ι r) (z : Corner ι)
 /-- Legs of the corner label. -/
-def pins := anchor r <| c.val + z.val
+def pins := anchor r B c.val z.val
 
 lemma pins_mem :
     c.val + z.val ∈ box ι u r.side := box_add c.property z.property
@@ -285,7 +285,7 @@ lemma pins_mem :
 lemma ref_pins v c (z : Corner ι) :
     dist W refPos r v G anchor r c.val W refPos r v G pins c z ≤ r.h^2 * extent v := by
   rw [ref_anchor _ <| mem_box.mpr ν i Nat.le_succ_of_le
-      <| mem_box.mp c.property i, pins, ref_anchor _ <| pins_mem .., ← r.inv_side]
+      <| mem_box.mp c.property i, pins, ref_anchor _ Res pins_mem, ← r.inv_side]
   simpa   using dist_pos_add v c.val z.property r.side
 
 abbrev Posts b (c : Cell ι r) := Corner ι ⊕ {x : Hidden ι r b // cell b.n x.val = c.val}

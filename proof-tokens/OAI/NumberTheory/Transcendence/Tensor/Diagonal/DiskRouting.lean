@@ -108,7 +108,7 @@ theorem tour [Fintype «V»] : G.Preconn → Dart «V» → ∃ (n : ℕ) (e : F
   obtain ⟨n,hn⟩ := Nat.exists_eq_succ_of_ne_zero
     V Finset.Nonempty.card_pos F Finset.univ_nonempty_iff.mpr ⟨a⟩ ne'
   rw [Nat.succ_eq_add_one] at hn
-  let f (i : Fin <| u n) := (σ ^ i.val) a
+  let f (i : Fin u n) := (σ ^ i.val) a
   refine ⟨n, ofBijective f <| Fintype.bijective_iff_surjective_and_card f |>.mpr
     ⟨by
     intro b
@@ -188,7 +188,7 @@ theorem exists_routing [Finite «V»] (conn : G.Preconn)
   right; grind
   have flow x (hx ) : G.Flow l <| this x
   constructor
-  intro v
+  intro
   simp  [← grad x hx]
   exact sub_eq_zero.mpr <| Equiv.sum_comp _ ν p c _ x
   intro d hd
@@ -415,16 +415,18 @@ structure RowOk (c : I → Fin 3) (l : List I) {n }
   diagonal t : (l.map <| r t).sum.1 = (l.map <| r t).sum.2
   area_sq t : area w l.map r t = S «k» t «k» ^ 2
 
-theorem RowOk.skip {c l n } {r : (Fin n → ℚ) →ₗ[ℚ] I → Plane}
-    (h : RowOk c l r) a (ha : a ∉ l) : RowOk c (a::l) r where
+section
+variable {c l n } {r : (Fin n → ℚ) →ₗ[ℚ] I → Plane}
+    (h : RowOk c l r)
+include h
+theorem RowOk.skip a (ha : a ∉ l) : RowOk c (a::l) r where
   green := h.green
   blue := h.blue
   outside t j hj := h.outside t j (hj <| .«tail» a ·)
   diagonal t := by simpa [h.outside t a ha] using h.diagonal t
   area_sq t := by simpa [h.outside t a ha] using h.area_sq t
 
-theorem row_push {c l n } {r : (Fin n → ℚ) →ₗ[ℚ] I → Plane}
-    (h : RowOk c l r) a b : a ∉ l → b ∉ l → c a = 1 → c b = 2 → ∃ r' : (Fin u n → ℚ) →ₗ[ℚ] I →
+theorem row_push a b : a ∉ l → b ∉ l → c a = 1 → c b = 2 → ∃ r' : (Fin u n → ℚ) →ₗ[ℚ] I →
         Plane, RowOk c (a::b::l) r' :=
   by
   intro ha hb g bl
@@ -452,6 +454,7 @@ theorem row_push {c l n } {r : (Fin n → ℚ) →ₗ[ℚ] I → Plane}
   have : Q j t _ = «tail» t j := k rfl
   simp [this, wedge, h.diagonal]
   ring
+end
 
 theorem rows c i : Q l l.Nodup →
     ∃ r : (Fin W slots c i l → ℚ) →ₗ[ℚ] I → Plane, RowOk c l r

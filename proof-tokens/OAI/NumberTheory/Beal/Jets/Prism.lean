@@ -104,7 +104,7 @@ lemma common_teich {ι } s (f : ι → Slot ..) (n : ℕ) c
       (∏ i ∈ s, P.eta F f i) ^ n ∣ z - c * b := by
   let t i := P.teich (f i).1 <| P.ev F f i c
   have tt i : P.isTeich <| t i := P.isTeich_teich ..
-  have et i : P.ev _ F t i = P.ev _ c := P.ev_teich _ (f i).2 _ <| P.norm_ev_le_one ..
+  have et i : P.ev _ F t i = P.ev _ c := P.ev_teich _ (f i).2 _ Res P.norm_ev_le_one
   have nt j i (hi : i ∈ s) : P.ev j F t i ≠ 0
   apply P.teich_ne <| tt i
   grind

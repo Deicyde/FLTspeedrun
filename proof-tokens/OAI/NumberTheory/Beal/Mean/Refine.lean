@@ -105,7 +105,7 @@ convergence step with rear prices.
 variable {«X»} [TopologicalSpace «X»]
 def Regular (m : Mean «X») :=
   ∀ g : ℝ → «X» → ℝ, (Q t Continuous <| g t) → Antitone g →
-    Q f Bdd f → (Q x Tendsto (g · x) atTop <| 𝓝 <| f x) →
+    Q f Bdd f → (Q x Tendsto (g · x) atTop w 𝓝 f x) →
     Tendsto (m ∘ g) atTop w 𝓝 m f
 
 variable [CompactSpace «X»]
@@ -113,7 +113,7 @@ theorem bdd_of_continuous {f : «X» → ℝ} : Continuous f → Bdd f := by
   intro hf
   obtain ⟨c,hc⟩ := isCompact_range hf.abs |>.bddAbove
   use c, by
-    intro x
+    intro
     apply hc
     simp
 
@@ -121,7 +121,7 @@ theorem exists_regular (m : Mean «X») :
     ∃ n : Mean «X», n.Regular ∧ Q f Continuous f → n f = m f := by
   let  :=
     {f | Bdd f ∧ ∃ g : ℝ → «X» → ℝ, (Q t Continuous <| g t) ∧ Antitone g ∧
-      (Q x Tendsto (g · x) atTop <| 𝓝 <| f x) ∧ Q t Z m F g t}
+      (Q x Tendsto (g · x) atTop w 𝓝 f x) ∧ Q t Z m F g t}
   have single f hf (h : Z m f) : f ∈ this :=
     ⟨bdd_of_continuous hf, Function.const _ f, by grind, antitone_const,
       by simp, by grind⟩
@@ -260,8 +260,8 @@ theorem exists_refinement (m : R p j Mean <| Y p j) [F.NeBot] :
   constructor
   rintro ⟨f,b,n,h⟩ ⟨g,c,n',«k»⟩
   use ⟨_, ν j b j |>.add <| c j,
-    μ j y add_nonneg Res n <| n' ..,J⟩,μ j y le_add_of_nonneg_right
-        <| n' ..,μ j y le_add_of_nonneg_left <| n ..
+    μ j y add_nonneg Res n Res n',J⟩,μ j y le_add_of_nonneg_right
+        Res n',μ j y le_add_of_nonneg_left Res n
   simpa   using h.add «k»
   have : IsDirectedOrder <| Q p «Q» p
   constructor
@@ -281,13 +281,13 @@ theorem exists_refinement (m : R p j Mean <| Y p j) [F.NeBot] :
   refine .intro ⟨I,U, Prod.snd, tendsto_snd.mono_left <| this.trans curry_le_prod, _, _, «M», J,
       hM _⟩
   rintro p ⟨z,c,hc⟩ f b n h
-  refine tendsto_order.2 ⟨μ _ hn Eventually.of_forall ν i lt_of_lt_of_le hn <| n .., J⟩
+  refine tendsto_order.2 ⟨μ _ hn Eventually.of_forall ν i lt_of_lt_of_le hn Res n, J⟩
   intro ε hε
   obtain ⟨a,ha,hac⟩ : E a OVal a ∧ c < a * ε
   obtain ⟨a,ha⟩ := exists_gt <| max 0 <| c/ε
   use a, max_lt_iff.mp ha |>.1, div_lt_iff₀ hε |>.mp (max_lt_iff.mp ha).2
   let g : «Q» p
-  use (a • f ·), ν j b j |>.smul a, μ j y mul_nonneg ha.le <| n ..
+  use (a • f ·), ν j b j |>.smul a, μ j y mul_nonneg ha.le Res n
   simpa   using h.const_mul a
   let q := Function.update F Classical.arbitrary _ p g
   filter_upwards [V tendsto_fst.mono_left F this.trans curry_le_prod eventually <|

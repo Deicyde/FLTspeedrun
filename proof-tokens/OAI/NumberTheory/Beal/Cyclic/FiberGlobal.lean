@@ -19,7 +19,7 @@ structure Pays («X» : PadicAlgCl p) (x : ℝ)  where
 variable {«X» Y : PadicAlgCl p} {x g}
 inductive Input («X» Y : PadicAlgCl p) g : Prop
   | «mk» {t x y } (hx : Pays «X» x) (hy : Pays Y y) (cop : min x y = 0)
-      (ht : JExact C «X» Y t <| t - 1) (hm : t = 0 ∨ 5 ≤ t) (eq : g = 0.5507*t)
+      (ht : JExact C «X» Y t C t 1) (hm : t = 0 ∨ 5 ≤ t) (eq : g = 0.5507*t)
 
 lemma Input.primitive : Input «X» Y g → max ‖«X»‖ ‖Y‖ = 1 := by
   rintro ⟨hx,hy,cop,-,-,-⟩

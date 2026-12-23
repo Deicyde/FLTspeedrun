@@ -36,7 +36,7 @@ def coldLab v   :=
     _ _ Q.t
     Q.b_pos_real Q.t_pos Q.tendsto_b_real Q.tendsto_t
     (lt_irrefl _ · |>.elim)
-    ν j S.av_base F Q.t_pos j <| Q.cold ..
+    ν j S.av_base F Q.t_pos j Res Q.cold
 
 /-- Thermal zoom laboratory attached to a thermal zoom sample. -/
 def thermalLab {v κ } (hκ : OVal κ) (z : Q.Z v κ)  :=

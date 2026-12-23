@@ -33,8 +33,9 @@ lemma Growth.bound_mul s x : Z x → ‖f x * exp (-s*x)‖ ≤ «C» * Real.exp
   apply mul_le_mul_of_nonneg_right <| h.bound x hx
   positivity
 
-lemma Growth.integrable (hs : a < s.re) :
-    Integrable (ν x f x * exp (-s*x)) <| volume.restrict <| Ioi 0 := by
+lemma Growth.integrable : a < s.re →
+    Integrable (ν x f x * exp (-s*x)) w volume.restrict Ioi 0 := by
+  intro hs
   have := h.meas
   apply integrableOn_exp_mul_Ioi F sub_neg.mpr hs 0 |>.integrable.const_mul «C» |>.mono' _ <|
     ae_restrict_mem measurableSet_Ioi |>.mono μ x hx h.bound_mul s x hx.le
@@ -71,7 +72,7 @@ lemma Growth.differentiable : Growth f a «C» → a < s.re → DifferentiableAt
   calc
     _ ≤ «C» * Real.exp _ * (b⁻¹ * Real.exp _) :=
       mul_le_mul W h.bound_mul z x hx.le (le_inv_mul_iff₀ hb |>.mpr <| by linarith
-        [Real.add_one_le_exp <| b*x]) hx.le <| by positivity
+        [Real.add_one_le_exp M b x]) hx.le <| by positivity
     _ = «C»/b * Real.exp M B C a z.re  b x := by grind [add_mul, Real.exp_add]
     _ ≤ «C»/b * Real.exp _ := by gcongr; linarith
   apply Eventually.of_forall
@@ -144,8 +145,8 @@ lemma growth_floorErr : Growth (ν x A x - Real.exp x) 0 1 := by
   exact abs_le.mpr ⟨by linarith [Nat.lt_floor_add_one <| Real.exp x],
     by linarith [Nat.floor_le V Real.exp_pos x le]⟩
 
-lemma A_series (hs : 1 < s.re) : LSeries 1 s = s * lap A s :=
-  lseries_lap _ G Function.const _ zero_le_one growth_A (by simp [A]) hs
+lemma A_series : 1 < s.re → LSeries 1 s = s * lap A s :=
+  ν hs lseries_lap _ G Function.const _ zero_le_one growth_A (by simp [A]) hs
 
 /-- Pole-canceled zeta function from the partial sums. -/
 def «F» s := s * B 1 M C s 1 G lap (ν x A x - Real.exp x) s
@@ -155,7 +156,7 @@ lemma F_diff (hs : OVal s.re) : DifferentiableAt ℂ «F» s :=
       growth_floorErr.differentiable hs
 
 lemma F_bound : 1/2 ≤ s.re → ‖«F» s‖ ≤ ‖s‖ * B 1 M u ‖s‖ 2 := by
-  intro hs
+  intro
   rw [«F»,norm_mul]
   gcongr
   apply norm_add_le .. |>.trans
@@ -188,7 +189,7 @@ lemma W_eq : «W» s = 1/C s 1 - logDeriv «F» s := by
     rfl : logDeriv .. = logDeriv (_ * riemannZeta) s),
     logDeriv_mul  s F sub_one_ne hs
       F riemannZeta_ne_zero_of_one_lt_re hs (by fun_prop)
-      <| differentiableAt_riemannZeta <| sub_ne_zero.mp <| sub_one_ne hs,
+      <| differentiableAt_riemannZeta w sub_ne_zero.mp sub_one_ne hs,
     logDeriv_apply,logDeriv_apply,deriv_sub_const,deriv_id'']
   ring
 

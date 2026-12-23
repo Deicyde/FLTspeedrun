@@ -110,7 +110,7 @@ lemma wire_nonpos a b p v :
 abbrev wireBal a b := C.balance W Layout.wire a b «X» <| wire «X» K
 lemma wireBal_nonpos a b p : C.wireBal «X» a b p ≤ 0 :=
   Finset.sum_nonpos k k mul_nonpos_of_nonneg_of_nonpos
-    V Arith.Place.weight_pos _ le <| C.wire_nonpos ..
+    V Arith.Place.weight_pos _ le Res C.wire_nonpos
 
 lemma wire_chain a d p n :
     C.wireBal «X» a (a + n • d) p ≤
@@ -178,6 +178,6 @@ theorem exists_wire_tight {Y } [Finite Y] L
     exact add_le_add Res C.wire_chain (div_lt_iff₀ hε |>.mp h).le
   unfold wireBal balance at this
   rw [Finset.sum_eq_zero_iff_of_nonpos μ «w» _ mul_nonpos_of_nonneg_of_nonpos
-      w.val.place.weight_pos.le <| C.wire_nonpos ..] at this
+      w.val.place.weight_pos.le Res C.wire_nonpos] at this
   exact sub_eq_zero.mp <| V mul_eq_zero.mp G this v F Finset.mem_univ _ resolve_left
     v.val.place.weight_pos.ne'

@@ -34,7 +34,7 @@ structure Led («G» : Map «V») (n p : «V» → I)  where
 theorem Led.base «G» (n : «V» → I) : Function.Injective n → Led «G» n n := by
   intro hn
   refine ⟨names i x y J, k receipt _ rfl rfl⟩
-  have  := Subtype.ext <| hn <| x.property.trans y.property.symm
+  have  := Subtype.ext w hn x.property.trans y.property.symm
   subst y
   exact .refl _
 

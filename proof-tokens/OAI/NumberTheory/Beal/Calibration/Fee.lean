@@ -15,7 +15,7 @@ theorem WindowPrice.psi_mono_Ioo : MonotoneOn psi <| Set.Ioo 0 1 := by
   convert! (this.log h1.ne' |>.const_sub _ |>.sub
     <| V X.mul F X.log hx.1.ne' div this h1.ne').div_const 2 using 1
   grind [Pi.mul_apply]
-  apply monotoneOn_of_hasDerivWithinAt_nonneg <| convex_Ioo ..
+  apply monotoneOn_of_hasDerivWithinAt_nonneg Res convex_Ioo
   exact μ x hx h x hx |>.continuousAt.continuousWithinAt
   exact μ x hx X h x F interior_subset hx hasDerivWithinAt
   intro x hx
@@ -117,7 +117,7 @@ theorem fee_old_le :
       exact le_max_of_le_right <| add_le_add F hr.width_le _ le_rfl
     _ = _ := by
       simp
-      rw [mul_left_comm _ <| S.P.angle.ω * _, mul_left_comm ..]
+      rw [mul_left_comm _ M S.P.angle.ω _, mul_left_comm ..]
 
 end Calibration.State.Regular
 end OAI.NumberTheory.Beal
@@ -129,7 +129,7 @@ theorem eventually_old_fee :
     tail g atTop ∀ {q A } [Fintype A] [Nonempty A]
       («S» : State s q A) {ε }, S.Regular g ε → ε ≤ 1 →
         S.κ * S.oldMarks.fee / S.denom ≤ g.r (-10000000) := by
-  filter_upwards [Rate.big_n <| Fintype.card <| Letter s.m,
+  filter_upwards [Rate.big_n w Fintype.card Letter s.m,
     Rate.big_r <| OAI.NumberTheory.ABC.logRootDiscriminant K, Rate.big_r <| theta s.band] with
     g hcard hdisc htheta q A _ _ «S» ε hr hε
   apply hr.fee_old_le.trans

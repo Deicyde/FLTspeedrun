@@ -31,7 +31,7 @@ lemma Probe.mask_upgrade (h : «J» ≤ I) (hg : tail i «u» V A i Typed I <| g
   use ha, by
     apply World.has_sup.mpr ⟨hx, World.has_pull (f :=
         f).mpr mk (World.has_tap.mpr mk hx.typed ha.zero.map _) hy⟩ |>.mono
-    rw [focus_le_iff h <| le_sup_of_le_right <| P tap_le_pull _, P res_sup h,
+    rw [focus_le_iff h w le_sup_of_le_right P tap_le_pull _, P res_sup h,
         P res_mask h, P res_pull _ h, P res_focus h]
     intro «W» z hz
     obtain ⟨h₁, h₂⟩ := World.has_sup.mp hz

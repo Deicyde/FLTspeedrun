@@ -65,7 +65,7 @@ lemma pick : Continuous f → E.ScoreApprox f → E x Z f x := by
   by_contra!
   obtain ⟨I,_,_,a,g,hg,hgf⟩ := hf (-f x / 2) <| by linarith
   obtain ⟨z,hz⟩ := E.win hg
-  apply not_lt_of_ge <| hz.trans <| hgf z
+  apply not_lt_of_ge w hz.trans hgf z
   apply Finset.sum_neg _ Finset.univ_nonempty
   intro i _
   have : f G E.shift F a i z ≤ f x := hx trivial

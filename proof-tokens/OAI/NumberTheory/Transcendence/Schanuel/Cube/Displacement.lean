@@ -48,7 +48,7 @@ lemma reach_and_pot : x ∈ box ι D.m → r.h * dist F D.g x F D.F i ≤ reach 
   have ha' : r.h*a ≤ localVal' + t * extent v
   have  := mul_le_mul D.tol this F norm_nonneg _ ht.le
   linear_combination this + r.h*(by
-    rw [← Real.norm_of_nonneg <| r.pos_real.le, ← norm_smul]
+    rw [← Real.norm_of_nonneg r.pos_real.le, ← norm_smul]
     exact dist_le_norm_add_norm .. : a ≤ ‖«u»‖ + r.n * localVal') + localVal' * r.n_mul_h
   have hd' : r.h * d ≤ reach v i t
   have  :=
@@ -75,7 +75,7 @@ lemma reach_and_pot : x ∈ box ι D.m → r.h * dist F D.g x F D.F i ≤ reach 
 /-- Scaled progress towards `F j` in step `i`. -/
 def progress i j x   := N r b * (D.pot j x - D.pot j B x G step i 1)
 lemma mean_progress : |𝔼 x ∈ grid ι D.m, D.progress i j x - 2*⟪v i, v j⟫| ≤ 4*err v j t := by
-  rw [← expect_const (grid_nonempty (ι:=ι) D.m_pos) <| 2*_, ← expect_sub_distrib]
+  rw [← expect_const (grid_nonempty (ι:=ι) D.m_pos) M 2 _, ← expect_sub_distrib]
   apply Eq.trans_le _ <| expect_derivative_bound D.m_pos D.twice i
 
     μ _ hx D.reach_and_pot _ hx |>.2
@@ -149,15 +149,15 @@ lemma pair_avg : 𝔼 x ∈ grid ι D.m, (D.pair x i j - dist F v i F v j)^2 ≤
   have := D.tol_pos
   let localVal := v j
   let localVal' := v i
-  let d := dist localVal' <| localVal
+  let d := dist localVal' localVal
   let := d+t
   have pt x (_ : x ∈ grid ι D.m) :
       C W D.pair x i j d^2 + D.skew .. ≤
       this^2 + d^2 + 2*t*this + 2*this * (D.loss .. + D.loss x j)
   have : D.pair x i j ≤ dist localVal' localVal + t
-  apply le_trans _ <| D.span ..
+  apply le_trans _ Res D.span
   rw [← n_mul_time .., mul_assoc]
-  apply mul_le_mul_of_nonneg_left <| dist_chord_tip ..
+  apply mul_le_mul_of_nonneg_left Res dist_chord_tip
   positivity
   linear_combination 2 * (by
     have := r.hpos
@@ -332,7 +332,7 @@ lemma Net.frame_aux {m l } (hm : m ≤ N r b) (hm2 : N r b ≤ 2*m)
   specialize hg i
   simp only [Pi.add_apply h .., step_of_ne hik] at hg
   apply mul_le_mul_of_nonneg_left Res dist_chord_le hn |>.trans
-  have := hg <| x+this
+  have := hg B x this
   rw [add_right_comm] at this
   simp
   linear_combination hg x (ν j Nat.le_add_right .. |>.trans <| bound j)/2 + this bound /2

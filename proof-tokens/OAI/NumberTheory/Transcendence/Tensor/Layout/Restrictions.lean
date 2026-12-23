@@ -105,8 +105,8 @@ section
 variable {L «M» N D}
 section
 variable {s f }
-theorem At.local_atom (h : L.At s f) : L.Local G atom s Y f :=
-  (by
+theorem At.local_atom : L.At s f → L.Local G atom s Y f :=
+  ν h (by
     constructor
     exact fun h x y e => h s e rfl
     rintro h _ _ _ e rfl
@@ -181,9 +181,9 @@ def legEquiv :=
   apply Equiv.ofBijective _
   constructor
   exact names x y e L.separate ν s L.coord_eq_iff .. |>.mp <| congrFun e s
-  intro f
+  intro
   obtain ⟨x,hx⟩ := L.glue F Classical.arbitrary «X» _
-  use x, funext ν s (L.coord_eq_iff .. |>.mpr <| hx s).trans <| L.coord_out ..
+  use x, funext ν s (L.coord_eq_iff .. |>.mpr <| hx s).trans Res L.coord_out
 
 @[simp] theorem legEquiv_apply x s : L.legEquiv x s = L.coord s x := rfl
 
@@ -223,7 +223,7 @@ theorem pure_const (L : Layout «S» «X») (c : K) : L.Pure k c :=
   use ∅, c, k k 1, k k k k rfl
   simp
 theorem At.pure {s } : L.At s «T» → L.Pure «T» := by
-  intro h
+  intro
   classical
   refine ⟨{s}, 1, μ i x if i = s then «T» x else 1, J, ⟩
   grind [At]
@@ -260,7 +260,7 @@ section
 variable (h : L.Pure «T»)
 include h
 theorem Pure.tmul («k» : M.Pure U) : L.prod «M» |>.Pure <| tmul «T» U :=
-  V h.pull F L.local_fst «M» mul <| k.pull <| L.local_snd «M»
+  V h.pull F L.local_fst «M» mul w k.pull L.local_snd «M»
 
 theorem Pure.map (f : «S» → S') : L.map f |>.Pure «T» := by
   obtain ⟨s,c,g,hg,e⟩ := h
@@ -388,7 +388,9 @@ theorem Pure.contract [Fintype Y] {«T» : «X» × Y → K} : V L.prod «M» Pu
 
 theorem res_kernel [Fintype «X»] «T» {f : «X» × Y → K} (hf : L.prod «M» |>.Pure f) :
     L.Res «T» «M» ν y S x «T» x * f (x,y) := L.res_iff .. |>.mpr receipt f hf k rfl
-theorem Res.trans [Finite «X»] [Finite Y] : L.Res «T» «M» U → M.Res U N «V» → L.Res «T» N «V» := by
+section
+variable [Finite «X»]
+theorem Res.trans [Finite Y] : L.Res «T» «M» U → M.Res U N «V» → L.Res «T» N «V» := by
   intro h «k»
   let := Fintype.ofFinite «X»
   let := Fintype.ofFinite Y
@@ -404,12 +406,12 @@ theorem Res.trans [Finite «X»] [Finite Y] : L.Res «T» «M» U → M.Res U N 
   simp only [e', e,  Finset.sum_mul, Finset.mul_sum, mul_assoc]
   rw [Finset.sum_comm]
 
-theorem res_pull_mul [Finite «X»] «T» {f} {g: Y → K}: M.Local L f → M.Pure g → L.Res «T» «M» ν y «T»
+theorem res_pull_mul «T» {f} {g: Y → K}: M.Local L f → M.Pure g → L.Res «T» «M» ν y «T»
     F f y * g y :=
   by
   intro hf hg
   let localVal' := subsingle «S» Unit
-  have h := M.local_fst <| localVal'
+  have h := M.local_fst localVal'
   simpa using by
     classical
     let := Fintype.ofFinite «X»
@@ -422,13 +424,14 @@ theorem res_pull_mul [Finite «X»] «T» {f} {g: Y → K}: M.Local L f → M.Pu
     simp only [ b, Finset.mul_sum]
     simp
 
-theorem res_pull [Finite «X»] («T» : «X» → K) {f } : M.Local L f → L.Res «T» «M» («T» <| f ·) := by
+theorem res_pull («T» : «X» → K) {f } : M.Local L f → L.Res «T» «M» («T» <| f ·) := by
   intro hf
   simpa using res_pull_mul «T» hf <| M.pure_const 1
-theorem res_refl [Finite «X»] (L: Layout «S» «X») («T»: «X» →
+theorem res_refl (L: Layout «S» «X») («T»: «X» →
     K): L.Res «T» L «T»:= res_pull «T» L.local_id
-theorem res_mul [Finite «X»] «T» (h : L.Pure T') : L.Res «T» L ν x «T» x * T' x :=
-  res_pull_mul «T» L.local_id h
+theorem res_mul «T» : L.Pure T' → L.Res «T» L ν x «T» x * T' x :=
+  ν h res_pull_mul «T» L.local_id h
+end
 theorem Res.map (h : L.Res «T» «M» U) (f : «S» → S') : L.map f |>.«Res» «T» F M.map f U := by
   obtain ⟨g,hg,e⟩ := h
   use g

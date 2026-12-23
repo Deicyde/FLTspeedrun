@@ -25,7 +25,9 @@ theorem read_shift_focus a b (h : Local r I temp r B b a ≤ 0) :
   have := World.At.cool_on h0 F hx.typed hf (b := b+a) <| by simpa using h
   use fun mk _ h => mk hx h.change_focus hle h0, fun mk _ h => mk hx h.change_focus hle this
 
-theorem interp_read_focus_shift {a b c } (h : c = C 1 t • a + t • b) :
+variable {a b c } (h : c = C 1 t • a + t • b)
+include h
+theorem interp_read_focus_shift :
     Interp t (P.shift a |>.focus I 0 |>.read f : Read L A)
       (P.shift b |>.focus I 0 |>.read f) <| P.shift c |>.focus I 0 |>.read f := by
   let g r := max G temp r a <| max G temp r b <| temp r c
@@ -37,7 +39,7 @@ theorem interp_read_focus_shift {a b c } (h : c = C 1 t • a + t • b) :
   all_goals
     simp_all
 
-theorem interp_read_mask {a b c } (h : c = C 1 t • a + t • b) :
+theorem interp_read_mask :
     Interp t (Probe.mask (I := I) «J» 0 a |>.read f : Read L A)
       (Probe.mask (I := I) «J» 0 b |>.read f) <| Probe.mask (I := I) «J» 0 c |>.read f := by
   simpa [Probe.mask, Probe.shift_tap] using interp_read_focus_shift  hf hle F Probe.tap 0 h

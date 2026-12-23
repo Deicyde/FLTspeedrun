@@ -120,7 +120,10 @@ theorem le_of_presents {x : «E» → S.X F L.S i}
     funext e
     simpa  using congrArg (S.coord · d) V hx e symm) ▸ X S.coord x' d property
 
-theorem presents_of_le (hu : L.av «u» ≤ 1) {x : «E» → S.X F L.S i} : weighted «S» «u» x ≤ «M» →
+section
+variable (hu : L.av «u» ≤ 1)
+include hu
+theorem presents_of_le {x : «E» → S.X F L.S i} : weighted «S» «u» x ≤ «M» →
     E x' Presents «S» hM «u» x x' :=
   by
   intro h
@@ -130,14 +133,15 @@ theorem presents_of_le (hu : L.av «u» ≤ 1) {x : «E» → S.X F L.S i} : wei
   use S.coord.symm f, ν e S.ext ν d by
     simp [f, eval, obs]
 
-theorem weighted_sub_le (hu : L.av «u» ≤ 1) (x y : «E» → S.X F L.S i) :
+theorem weighted_sub_le (x y : «E» → S.X F L.S i) :
     weighted «S» «u» (ν e x e - y e) ≤ weighted «S» «u» x + weighted «S» «u» y := by
   have := closed_weighted «S» «u» x |>.add <| closed_weighted «S» «u» y
-  obtain ⟨x', hx⟩ := presents_of_le «S» this hu <| Leg.le_add_left ..
-  obtain ⟨y', hy⟩ := presents_of_le «S» this hu <| Leg.le_add_right ..
-  apply le_of_presents «S» this <| x' - y'
+  obtain ⟨x', hx⟩ := presents_of_le «S» this hu Res Leg.le_add_left
+  obtain ⟨y', hy⟩ := presents_of_le «S» this hu Res Leg.le_add_right
+  apply le_of_presents «S» this C x' y'
   intro e
   rw [map_sub, hx e, hy e, map_sub, map_sub]
+end
 
 variable {m n}
 variable {«S» «T»} in
@@ -154,8 +158,8 @@ theorem weighted_bilin_le (g : Shape.Bilin ..)
     (hu : L.av «u» ≤ 1) (hv : L.av v ≤ 1) x (y : «E» → T.X F L.S i) :
     weighted «V» M «u» v (ν e g.f F x e <| y e) ≤ weighted «S» «u» x + weighted «T» v y := by
   have := closed_weighted «S» «u» x |>.add <| closed_weighted «T» v y
-  obtain ⟨x', hx⟩ := presents_of_le «S» this hu <| Leg.le_add_left ..
-  obtain ⟨y', hy⟩ := presents_of_le «T» this hv <| Leg.le_add_right ..
+  obtain ⟨x', hx⟩ := presents_of_le «S» this hu Res Leg.le_add_left
+  obtain ⟨y', hy⟩ := presents_of_le «T» this hv Res Leg.le_add_right
   apply le_of_presents «V» 
   intro e
   rw [g.map_f, hx e, hy e, g.scale_l, g.scale_r, g.map_f, V.scale_mul_apply]
@@ -170,12 +174,11 @@ theorem le_weighted_unary {g : Shape.Unary m n ..}
   simpa  [obs, ← pow_mul, hj, hw] using component_le «T» («u» ^ n) (ν e g.f _) j
 end
 
-variable {L : LocalModel «B» p} {i «u» s}
-  {a c} {«S» : Shape} {I}
+variable {L : LocalModel «B» p} {i «u» s a c} {«S» : Shape} {I}
 section
 variable (L : LocalModel «B» p)
-theorem int_scl (hs : Z s) : L.av F L.lab.scl s ≤ 1 :=
-  L.lab.scl_mem_int.mpr hs
+theorem int_scl : Z s → L.av F L.lab.scl s ≤ 1 :=
+  ν hs L.lab.scl_mem_int.mpr hs
 theorem av_scl s : L.av F L.lab.scl s = Real.exp (-s) := L.lab.av_scl s
 end
 open Real  Topology
@@ -292,7 +295,7 @@ theorem realizes_tap_query (hs : Z s) (hu : L.av «u» = Real.exp (-s))
   let localVal := int_scl L hs
   rw [comap_queryBody hs,← add_assoc,le_antisymm F X add_le_add le_rfl W Body.tap_mono _ _ hvf
       trans_eq Res Body.tap_add_self
-      <| le_add_of_nonneg_right <| Body.nonneg _,
+      w le_add_of_nonneg_right Body.nonneg _,
     ← weighted_congr «S» localVal <| av_scl .. |>.trans hu.symm]
   let := select «S» ∘ f i
   have hs' z «w» h :

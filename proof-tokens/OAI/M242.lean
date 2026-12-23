@@ -95,7 +95,9 @@ lemma hull_sum_le {I } s (x : I → A) :
   Finset.apply_prod_le_sum_apply (α := Multiplicative A)  s
     _ V hull_zero hf le k k hull_add_le hf ..
 
-lemma hull_map_le_mul (hg : Q y Z g y) (e : A →+ «B») {r }
+variable (hg : Q y Z g y) (e : A →+ «B»)
+include hg
+lemma hull_map_le_mul {r }
     (hr : Z r) (h : Q x g F e x ≤ r * f x) x : hull g F e x ≤ r * hull f x := by
   apply hull_glb hf _ |>.mul_left hr |>.2
   rintro _ ⟨_, ⟨I, _, y, rfl, rfl⟩, rfl⟩
@@ -103,7 +105,7 @@ lemma hull_map_le_mul (hg : Q y Z g y) (e : A →+ «B») {r }
   rw [map_sum, Finset.mul_sum]
   exact hull_sum_le hg .. |>.trans <| Finset.sum_le_sum k k hull_le hg _ |>.trans <| h _
 
-lemma hull_map_le (hg : Q y Z g y) (e : A →+ «B») (h : Q x g F e x ≤ f x) x :
+lemma hull_map_le (h : Q x g F e x ≤ f x) x :
     hull g F e x ≤ hull f x := one_mul G hull f x ▸ hull_map_le_mul hf hg e zero_le_one (by simpa) x
 end
 open Filter Topology
@@ -187,7 +189,7 @@ lemma step x :
   have lo : 0 ∈ lowerBounds this
   rintro a ⟨r,_,hr,h⟩
   exact nonneg_of_mul_nonneg_left w V hn _ trans V hr _ trans F h 1
-    <| zero_lt_one.trans_le <| hu.symm.le.trans <| hr 1
+    <| zero_lt_one.trans_le w hu.symm.le.trans hr 1
   suffices goal : ∃ q ∈ slice p, Q y q M x y = m * q y by
     obtain ⟨q,hq,e⟩ := goal
     have  := by simpa [hq.2] using e 1
@@ -257,7 +259,7 @@ lemma step x :
   have h0 := tendsto_id'.mpr <| this.trans nhdsWithin_le_nhds
   obtain ⟨q,hq,h⟩ := compact hn hb |>.ultrafilter_le_nhds F l.map r
     <| le_principal_iff.mpr <| hp.mono hr
-  have := tendsto_pi_nhds.mp <| h
+  have := tendsto_pi_nhds.mp h
   have up y  := by
     simpa using le_of_tendsto_of_tendsto F this _ w V h0.const_add m mul this y
       <| hp.mono μ ε he hle ε he y
@@ -336,7 +338,7 @@ lemma expW_soft {«w»} (hw : OVal «w») {I : Type} [Fintype I] (f : I → With
 lemma expW_nonneg «w» x : Z expW «w» x := expBot_nonneg _
 
 lemma expW_strictMono {«w» } (hw : OVal «w») : StrictMono <| expW «w» :=
-  expBot_strictMono.comp <| scaleBot_strictMono <| inv_pos.mpr hw
+  expBot_strictMono.comp w scaleBot_strictMono inv_pos.mpr hw
 
 variable {K «S» «X» Y} [Field K] {v : AbsoluteValue K ℝ}
   (p : FlexPrice «S» v)
@@ -364,7 +366,7 @@ variable {«w» : ℝ} (hw : OVal «w»)
 include hw
 section
 variable [Finite «X»] [Finite Y] {L : Layout «S» «X»} {«M» : Layout «S» Y}
-variable (e : («X» → K) →+ Y → K)
+  (e : («X» → K) →+ Y → K)
 
 def rate_map (h : Q «T» p.val «M» F e «T» ≤ p.val L «T») «T» :=
   hull_map_le (k expW_nonneg ..) (k expW_nonneg ..) e
@@ -373,7 +375,7 @@ def rate_map (h : Q «T» p.val «M» F e «T» ≤ p.val L «T») «T» :=
 def rate_map_mul {a }
     (h : Q «T» p.val «M» F e «T» ≤ a + p.val L «T») «T» :=
   hull_map_le_mul (k expW_nonneg ..) (k expW_nonneg ..) e Res expW_nonneg
-    (k V V expW_strictMono hw monotone F h _ trans_eq <| expW_add ..) «T»
+    (k V V expW_strictMono hw monotone F h _ trans_eq Res expW_add) «T»
 
 lemma rate_pull {f } (hf : M.Local L f) «T» :
     rate p «w» «M» («T» ∘ f) ≤ rate p «w» L «T» :=
@@ -387,8 +389,8 @@ lemma rate_smul L c («T» : «X» → K) :
       (p.val_smul L d · |>.le) U
   by_cases hc : c = 0
   simp [hc, rate_zero, expW_bot]
-  apply le_antisymm <| h ..
-  have := mul_le_mul_of_nonneg_left (h c⁻¹ <| c • «T») <| expW_nonneg «w» <| logBot <| v c
+  apply le_antisymm Res h
+  have := mul_le_mul_of_nonneg_left (h c⁻¹ <| c • «T») <| expW_nonneg «w» w logBot v c
   rwa [inv_smul_smul₀ hc, ← mul_assoc, ← expW_add, ← logBot_mul, ← map_mul,
     mul_inv_cancel₀ hc, map_one, logBot_one, expW_zero, one_mul] at this
 end
@@ -649,7 +651,7 @@ plus error at most exp(n*(p(T)-H(T)+2δ)).
 section
 open OAI.NumberTheory.Transcendence.Tensor Flat
 variable {K} [Field K] (H : ColdPrice K) {v : AbsoluteValue K ℝ}
-variable (p : FlexPrice Plane v)
+  (p : FlexPrice Plane v)
 
 /-- Below the raw cost associated to H, on every tensor. -/
 def BelowCost :=
@@ -715,7 +717,7 @@ lemma split (hs : s.Nonempty)
   let  := ν i if ↑b ≤ logSup v F U i then U i else 0
   use S i this i
   constructor
-  apply WithBot.le_of_add_le_add_right <| WithBot.coe_ne_bot
+  apply WithBot.le_of_add_le_add_right WithBot.coe_ne_bot
   apply le_trans <| add_le_add (((by
     intro hs hw
     have h : H.Fold .. := H.val_sum_le_soft hs
@@ -805,11 +807,11 @@ structure Setting K [Field K] [NumberField K] where
 variable {K} [Field K] [NumberField K]
 namespace Setting
 variable («C» : Setting K)
-variable (v : C.s)
+  (v : C.s)
 
 lemma ultra_aux : IsNonarchimedean (v.val.abv · ^ C.t) := by
   intro x y
-  rcases le_max_iff.mp <| v.val.isNonarchimedean .. with h | h
+  rcases le_max_iff.mp Res v.val.isNonarchimedean with h | h
   exact le_max_of_le_left <| Real.rpow_le_rpow F v.val.abv.nonneg _ h C.pos.le
   exact le_max_of_le_right <| Real.rpow_le_rpow F v.val.abv.nonneg _ h C.pos.le
 
@@ -823,8 +825,9 @@ def av : AbsoluteValue K ℝ where
 lemma av_apply x : C.av v x = v.val.abv x ^ C.t := rfl
 lemma ultra : IsNonarchimedean <| C.av v := C.ultra_aux v
 
-lemma av_bound {x } {b : ℝ} (h : logBot G C.av v x ≤ ↑b) :
+lemma av_bound {x } {b : ℝ} : logBot G C.av v x ≤ ↑b →
     v.val.abv x ≤ Real.exp cap b C.t := by
+  intro
   rw [← Real.rpow_le_rpow_iff F v.val.abv.nonneg _ (by positivity) C.pos,
     ← Real.exp_mul, div_mul_cancel₀ _ C.pos.ne', ← C.av_apply]
   rwa [← logBot_le_logBot (by simp) <| by positivity, logBot_exp]

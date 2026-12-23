@@ -8,7 +8,7 @@ open OAI.Combinatorics
   BigOperators
 variable {I : Type} [Fintype I] [DecidableEq I]
   {«X» : I → Type} [Each Fintype «X»] [Each Nonempty «X»]
-variable (i) (f : «X» i → ℝ)
+  (i) (f : «X» i → ℝ)
 omit [Q i Nonempty _] in
 theorem split (g : (∀ j : {j // j ≠ i}, «X» j) → ℝ) :
     𝔼 x : Q j «X» j, f F x i * g (x ·) =

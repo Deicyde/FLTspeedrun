@@ -181,7 +181,7 @@ theorem On.mono : g.On D → D ≤ D' → g.On D' := by tauto
 
 theorem exists_on (g : Strip b) : E D g.On D := by
   obtain ⟨l, «u», hl, hlu, hu⟩ := g.win.band.compactRange
-  use .«mk» l _ hl <| hlu.trans <| lt_add_one _, on_of_pos names r hr hd J
+  use .«mk» l _ hl w hlu.trans lt_add_one _, on_of_pos names r hr hd J
   by_contra h
   have := hu  mk hr h
   exact hd mk this.1 this.2.trans_lt <| lt_add_one _
@@ -204,7 +204,8 @@ include h
 theorem Flat.onBand : g.On D :=
   on_of_pos names r hr hd h.2 r hr |>.trans <| P D.up_of_notMem hd
 
-theorem Flat.of_mem (hr : r ∈ D) : g r = t := by
+theorem Flat.of_mem : r ∈ D → g r = t := by
+  intro hr
   rw [h.2 r <| D.mem_pos hr, P D.up_of_mem hr, max_eq_right h.1]
 
 theorem Flat.ceil : g.Ceil t := by
@@ -273,7 +274,7 @@ theorem On.disjoint : f.On D → g.On D' → Disjoint T D F Set ℝ D' → Disjo
 
 /-- Construct from a window profile, enforcing the energy budget. -/
 def clip (b : Budget p) φ (hφ : Window 0 φ) : Strip b where
-  val r := if OVal r then min _ <| b.energy / r else 0
+  val r := if OVal r then min _ cap b.energy r else 0
   win := hφ.of_le
     W Measurable.ite measurableSet_Ioi w hφ.measurable.min measurable_const.div measurable_id'
         measurable_const
@@ -284,15 +285,15 @@ def clip (b : Budget p) φ (hφ : Window 0 φ) : Strip b where
   off hr := ite_eq_right hr.not_gt
 variable {φ hφ }
 
-theorem clip_apply (hr : OVal r) :
-    clip b φ hφ r = min F φ r cap b.energy r := ite_eq_left hr
+theorem clip_apply : OVal r →
+    clip b φ hφ r = min F φ r cap b.energy r := ν hr ite_eq_left hr
 
 theorem clip_of_low : OVal r → r * φ r ≤ b.energy → clip b φ hφ r = φ r := by
   intro hr h
   rw [clip_apply hr, min_eq_left <| le_div_iff₀' hr |>.mpr h]
 
 /-- Rectangle on a band, with clipping. -/
-def rect (b : Budget p) (D : Band) t   := clip b G D.up 0 t <| D.window_up ..
+def rect (b : Budget p) (D : Band) t   := clip b G D.up 0 t Res D.window_up
 
 theorem le_rect (ht : Z t) : g ≤ rect b D t ↔ g.On D ∧ g.Ceil t := by
   constructor
@@ -349,7 +350,7 @@ def tilt t   :=
   by
   apply g.lower (ν r max 0 <| g r - max cap t r 0) w measurable_const.max g.measurable.sub
       (measurable_const.div measurable_id' |>.max measurable_const) μ r _ mk Res le_max_left
-      max_le F g.nonneg r <| sub_le_self _ <| le_max_right ..
+      max_le F g.nonneg r <| sub_le_self _ Res le_max_right
   intro _ hr
   simp [g.off hr]
 
@@ -358,7 +359,7 @@ theorem tilt_apply : Z t → OVal r → g.tilt t r = max 0 C F g r cap t r := by
   simp [tilt, lower, max_eq_left <| div_nonneg ht hr.le]
 
 theorem tilt_le t : g.tilt t ≤ g :=
-  ν r max_le F g.nonneg r <| sub_le_self _ <| le_max_right ..
+  ν r max_le F g.nonneg r <| sub_le_self _ Res le_max_right
 
 @[simp] theorem tilt_zero : g.tilt 0 = g := by
   apply ext_pos
@@ -386,8 +387,8 @@ def cut (D : Band)  :=
   rw [Set.indicator_of_notMem hd]; use le_rfl, g.nonneg _
 theorem cut_on D : g.cut D |>.On D := μ _ hd Set.indicator_of_notMem hd _
 
-theorem cut_of_mem (hr : r ∈ D) : g.cut D r = g r :=
-  Set.indicator_of_mem hr _
+theorem cut_of_mem : r ∈ D → g.cut D r = g r :=
+  ν hr Set.indicator_of_mem hr _
 
 /-- Supported on a fundamental period. -/
 def Simple := E D Period p D ∧ g.On D
@@ -421,7 +422,7 @@ theorem induction_simple {motive : Strip b → Prop} (base : Q g g.Simple → mo
     let A := period p _ D.pos
     let : Band := .«mk» A.hi D.hi A.hi_pos h
     rw [(by
-      apply le_antisymm _ <| sup_le G auxLemma _ _ <| P auxLemma
+      apply le_antisymm _ <| sup_le G auxLemma _ _ P auxLemma
       intro r
       by_cases hd : r ∈ D
       rcases lt_or_ge r A.hi with hl | hr

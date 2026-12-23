@@ -102,7 +102,7 @@ lemma recover {t } (h : Q i W.HasTapMod r.c t 0 μ «k» «w» r.hybrid G x «k�
   simp only [hybrid, r.trans_eq] at this
   apply HasTapMod.of_mul (a := r.T.N) _ <| by exact_mod_cast r.T.pos.ne'
   exact (this.sub <| hasTapMod_pointwise_sum 
-    μ «k» _ V h w .inl .inl «k» mul_left <| r.T.A ..).congr
+    μ «k» _ V h w .inl .inl «k» mul_left Res r.T.A).congr
         <| .of_forall k funext k add_sub_cancel_right ..
   exact h <| .inr j
 end
@@ -124,13 +124,13 @@ lemma sees_bundle {i d y z } :
       W.HasTapMod r.c d 0 (μ «k» «w» r.hybrid G x «k» «w» i) ∧
       W.HasTapMod r.c y r.m (μ «k» «w» r.ans r.bwd G x «k» «w» i) ∧
       W.HasTapMod r.c z M r.m F r.mult i μ «k» «w» r.ans r.bwd G x «k» «w» i := by
-  simp  [bundle,  sees_tapMod <| r.typed_hybrid _, sees_tapMod <| r.typed_ans ..,
+  simp  [bundle,  sees_tapMod <| r.typed_hybrid _, sees_tapMod Res r.typed_ans,
     ha,  and_assoc]
 
 lemma sees_taps {a t m } :
     W.Sees W r.taps a t m x ↔
       Q i W.HasTapMod r.c F t i m μ «k» «w» r.ans a G x «k» «w» i := by
-  simp [taps, sees_finset_sup, sees_tapMod <| r.typed_ans .., ha]
+  simp [taps, sees_finset_sup, sees_tapMod Res r.typed_ans, ha]
 end
 variable (i )
 /-- Midpoint heights for m. -/
@@ -300,7 +300,7 @@ lemma polar_lab s (L : ScaledModel v κ) [L.WindowLaws] : Polar s L.testPrice :=
   rfl
   have price a n : S.denom * S.resCost a n H = S j V r j price a n
   simp only [S.denom_mul_resCost, Row.price, r, Angle.cut_J, Angle.mass_mid]
-  apply normalize <| S.denom_pos <| NeZero.pos _
+  apply normalize w S.denom_pos NeZero.pos _
   rw [price, price, ← S.sum_j_const, ← Finset.sum_add_distrib, Finset.sum_div,
     ← Finset.sum_sub_distrib, ← S.P.angle.mass_mid]
   apply Asymptotic.const_le («u» := L.U).mp

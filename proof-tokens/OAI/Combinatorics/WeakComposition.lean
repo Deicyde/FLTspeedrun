@@ -28,7 +28,7 @@ lemma sum_val_add_one : S j u T F k.val j ℝ = d + n := by
 lemma sum_more («F» : WeakComposition .. → ℝ) :
     ∑ «k» : WeakComposition n d, S j u F k.val j * «F» G more j «k»
     = u d * S «k» «F» «k» := by
-  have auxLemma j («k» : WeakComposition n <| u d) (h : k.val j ≠ 0) :
+  have auxLemma j («k» : WeakComposition n u d) (h : k.val j ≠ 0) :
     «k» ∈ Set.range F more j
   obtain ⟨f, hf⟩ := exists_add_of_le (by
     intro
@@ -52,7 +52,7 @@ lemma sum_more («F» : WeakComposition .. → ℝ) :
 variable (d i)
 lemma expect_step («F» «G» : ℕ → ℝ)
     (h : ∀ «k» : ℕ, u «k» * («F» u «k» - «F» «k») = «G» «k») :
-    𝔼 «k» : WeakComposition n <| u d, «F» F k.val i =
+    𝔼 «k» : WeakComposition n u d, «F» F k.val i =
       𝔼 «k» : WeakComposition n d, «F» F k.val i +
         (𝔼 «k» : WeakComposition n d, «G» F k.val i) / B d n := by
   have auxLemma [NeZero n] («F» : WeakComposition .. → ℝ) :

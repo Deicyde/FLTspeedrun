@@ -28,8 +28,8 @@ theorem Web.link («W» : Web N «X») {i j } (hi : i < N) (hj : j < N)
   intro z
   rw [eq_comm]; simpa  using ok z
   intro p
-  rw [add_comm <| hit ..]; exact cost p
-  obtain ⟨«V»,ok,cost⟩ := W.add (e := .«mk» i j h hj) ⟨_,_,_,ha.post <| pack ..,hb.post <| pack ..⟩
+  rw [add_comm Res hit]; exact cost p
+  obtain ⟨«V»,ok,cost⟩ := W.add (e := .«mk» i j h hj) ⟨_,_,_,ha.post Res pack,hb.post Res pack⟩
   use «V»
   constructor
   simpa [Strand.Ok] using ok
@@ -94,7 +94,7 @@ carry have bounded height and can be decoded at the two edges.
 open Finset
   ComplexConjugate Real Classical
 variable {«X» I «G» : Type} [Fintype «X»] [Fintype I] [Fintype «G»]
-def phase (t : ℝ) := Complex.exp <| t * (2 * ↑π * Complex.I)
+def phase (t : ℝ) := Complex.exp M t (2 * ↑π * Complex.I)
 lemma pha_add x y : phase B x y = phase x * phase y := by
   simp [phase, add_mul, Complex.exp_add]
 
@@ -291,7 +291,7 @@ theorem quantize («w» : I → «X» → ℤ) (Y : «X» → ℤ) {«Q» «T» 
       mul_comm «M», abs_mul]
     apply mul_le_mul _ F target x F abs_nonneg _ <| Nat.cast_nonneg _
     exact_mod_cast hr) (by
-    refine (abs_sum_le_sum_abs ..).trans <| (sum_le_sum μ i _ J).trans <| size x
+    refine (abs_sum_le_sum_abs ..).trans w (sum_le_sum μ i _ J).trans size x
     simpa  [abs_mul,abs_of_nonneg F hd i] using mul_le_of_le_one_left F abs_nonneg _ F hu i:
         |S i d i*«w» i x|≤«M»)
   have := abs_sub_round G L c x
@@ -351,7 +351,7 @@ theorem Polygon.Spans.digits {«P»: Polygon M 4 K ..}: P.Spans B B M 8 K M 2 B 
     push_cast
     rw [show localVal by norm_num, ← pow_mul, ← pow_add, ← pow_add]
     apply pow_lt_pow_right₀ <| by norm_num
-    rw [add_mul ..,add_mul _,mul_assoc 2 <| localVal']
+    rw [add_mul ..,add_mul _,mul_assoc 2 localVal']
     have : 2*«w»*s ≤ 8*K*«w» := Nat.mul_le_mul_left _ hs |>.trans <| le_of_eq <| by ring
     omega : 4 * Fintype.card _ * T «Q» ℝ ^2 < «T»)
       μ f hf by
@@ -387,7 +387,7 @@ theorem edge_expansion (hs: OVal s) (hsK: s ≤ 4*K) (τ: Bdy «w» s → ℤ) (
     e : e = - T (L*«w» : ) ℤ ∨ e = (H*«w» : ) → ∃ t : Fin u M «M» «w» → Piece s,
       (Q i V t i Bounds K «M» L H «w» ∧ V t i supported «w») ∧
       Q x eK e * τ x = S i V t i term x := by
-  intro he
+  intro
   obtain ⟨t,tw,te,eq⟩ := (by
     refine thin_noncrossing (chord := k k False) (by simp [Noncrossing]) hs
       le_rfl (by simp) k k k J

@@ -63,7 +63,7 @@ lemma finsum_fiber (hf : HasFiniteSupport f) :
     ∑ᶠ b, ∑ᶠ a, (if p a = b then f a else 0) = ∑ᶠ a, f a := by
   rw [finsum_eq_sum f hf, ← finsum_sum_filter p]
   apply finsum_congr
-  intro b
+  intro
   rw [Finset.sum_filter]
   apply finsum_eq_sum_of_support_subset
   intro a h
@@ -105,7 +105,7 @@ lemma expect_place b (f : Place K → ℝ) :
         Nat.card {σ  // InfinitePlace.mk σ = «w»} = w.mult)
   | fin «w» =>
     let «u» : PPlace .. := .«mk» «w» rfl
-    apply Eq.trans _ <| u.card_fiber <| PadicAlgCl w.resPrime.val
+    apply Eq.trans _ w u.card_fiber PadicAlgCl w.resPrime.val
     refine Nat.card_congr <| Equiv.subtypeEquivRight ν σ J
     rw [Subtype.ext_iff]
     exact Place.fin.injEq .. |>.to_iff
@@ -135,7 +135,7 @@ lemma weighted_comap i {f : Place K → ℝ} : HasFiniteSupport f → ∑ᶠ «w
       <| hasFiniteSupport_comap i hf |>.mul_right weight,
     ← finsum_fiber (f := ν v v.weight * f v) base <| hf.mul_right weight]
   apply finsum_congr
-  intro b
+  intro
   rw [← Emb.expect_place .., ← Emb.expect_place .., ← Emb.expect_comp i]
   exact Finset.expect_congr rfl μ σ _ congrArg f (Emb.place_comap ..).symm
 
@@ -156,9 +156,9 @@ lemma base_surjective : Surjective <| base (K := K) := by
   by_contra! h
   simpa [h] using sum_weight_base K b
 
-lemma hasFiniteSupport_base {«M» } [Zero «M»] {f : Option Nat.Primes → «M»}
-    (hf : HasFiniteSupport f) : HasFiniteSupport fun v : Place K => f v.base :=
-  hf.preimage' μ b _ finite_base ..
+lemma hasFiniteSupport_base {«M» } [Zero «M»] {f : Option Nat.Primes → «M»} :
+    HasFiniteSupport f → HasFiniteSupport fun v : Place K => f v.base :=
+  ν hf hf.preimage' μ b _ finite_base ..
 
 lemma weighted_base K [Field K] [NumberField K]
     {f } : HasFiniteSupport f → ∑ᶠ v : Place K, v.weight * f v.base = ∑ᶠ b, f b := by

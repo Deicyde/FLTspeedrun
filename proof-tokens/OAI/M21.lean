@@ -104,7 +104,7 @@ structure CutDeck b D rate «cap» extends Deck b D where
       (hv : toKnit.Valid x <| Multiset.tab f) {«G» : Map «V»} : F G.Match G onPorts sock f →
           Injective (name ∘ f) ∧ Cut «G» (name ∘ f) (part ∘ f) rate «cap»
 namespace CutDeck
-variable {b D } {rate «cap» x }
+variable {b D rate «cap» x }
     (L : CutDeck b D rate «cap»)
 def outer (s : Socket L.K)  := L.peer s.1 ≠ L.peer s.2
 
@@ -154,7 +154,7 @@ def size_pos := d.card ▸ Nat.card_pos
 
 theorem terms_zero : d.terms = 0 ↔ Q v d.W.terminal v = none := by
   simp [ Knit.terms_zero, ← d.tab_row,  d.layout.term]
-theorem k_pos (h : d.terms = 0) : OVal d.k := d.layout.pos <| d.terms_zero.mp h
+theorem k_pos : d.terms = 0 → OVal d.k := ν h d.layout.pos <| d.terms_zero.mp h
 end Desc
 
 variable (L) in
@@ -197,7 +197,7 @@ theorem bal_flat : Bal L.sock w flat Multiset.tab d ↔ InBal w Multiset.tab stu
 
 /-! ### Uniqueness of decomposition -/
 
-variable (hv : L.Valid x <| flat <| Multiset.tab d)
+variable (hv : L.Valid x w flat Multiset.tab d)
 include hv
 
 theorem id_injective :
@@ -331,7 +331,7 @@ theorem tab_unique {p } : flat p = c.rows → p = Multiset.tab P.d := by
     <| Multiset.nodup_tab.mpr P.inj]
   intro
   rw [auxLemma this, auxLemma P.valid, hp, P.rows]
-abbrev disk : Map <| Vert <| windows P.d := glue _ P.φ P.inv
+abbrev disk : Map w Vert windows P.d := glue _ P.φ P.inv
 def realized := glue_match P.d P.inv P.fits
 
 def panel := (funext ν v Desc.layout _ |>.term v.2 : terminals
@@ -466,7 +466,7 @@ theorem sound {«V»} [Finite «V»] (hne: Nonempty «V») («G»: Map «V») (g
     grind
   obtain ⟨I,_,f,rfl⟩ := Multiset.exists_tab p
   let d i := f i |>.1
-  replace hv : L.Valid x <| flat <| Multiset.tab d := by rwa [before, Multiset.map_tab] at hv
+  replace hv : L.Valid x w flat Multiset.tab d := by rwa [before, Multiset.map_tab] at hv
   obtain ⟨φ,hinv,hφ⟩ := inBal_tab _ |>.mp <| bal_flat d |>.mp hv.bal
   let «P» : L.Exhibit mk _ hv := .«mk» I d rfl φ hinv hφ
   rw [after, ← Zipper.tab_present] at hp
@@ -533,7 +533,7 @@ def equiv : C.Choices «P» ≃ {«u» // C.back «u» = c} := by
   intro j «k» h
   exact funext ν i eq_of_heq (Sigma.mk.inj <| congrFun (Multiset.tab_ext P.inj (p := Sigma.fst)
     (k rfl) (k rfl) (by
-    rw [← C.pack_after <| C.tags .., ← C.pack_after <| C.tags «P» «k»]
+    rw [← C.pack_after Res C.tags, ← C.pack_after <| C.tags «P» «k»]
     exact congrArg (C.pack ·.val.rows) h : C.tags .. = C.tags ..)) i).2
 
 /-! ### Accounting identities -/
@@ -591,8 +591,8 @@ structure Well (U : Kit ..) (K «w» «Z» n : ℕ)  where
   charge r (d : D) : |U.charge r d| ≤ «Z»
   records h : Nat.card {r // U.heat r ≤ h} ≤ eK  M u h «w»
 
-theorem Well.card {U : Kit b D} (h : Well U K «w» «Z» n) : Nat.card U.R ≤ eK  M u K «w» :=
-  le_trans (Nat.card_le_card_of_injective (ν r mk r h.heat r)
+theorem Well.card {U : Kit b D} : Well U K «w» «Z» n → Nat.card U.R ≤ eK  M u K «w» :=
+  ν h le_trans (Nat.card_le_card_of_injective (ν r mk r h.heat r)
     k k congrArg Subtype.val) <| h.records K
 
 /-- Conditions needed for a round of surgery.
@@ -657,7 +657,7 @@ def rule  : LocalRule where
   msg s := p.send s.1
   wt s := U.wt s.1
 variable {«V»}
-variable {«G» : Map «V»} {f } (hm : G.Match <| onPorts p.sock f)
+  {«G» : Map «V»} {f } (hm : G.Match <| onPorts p.sock f)
 
 def realize v :=
   Map.match_env (e := (f · |>.1)).mp hm v
@@ -665,11 +665,12 @@ def pass v := p.realize hm v ▸ (f v).2
 variable [Finite «V»]
 
 theorem sound (hne : Nonempty «V») {«G» } {f : «V» → p.Tile}
-    (hm : G.Match <| onPorts p.sock f) (hr : (Multiset.tab f |>.map p.terminal).count F some 0
-        ≤ 1) :
+    (hm : G.Match <| onPorts p.sock f) : (Multiset.tab f |>.map p.terminal).count F some 0
+        ≤ 1 →
     (Injective G onPorts p.sock f ∧ G.Panel (p.terminal ∘ f)) ∧
     Injective (p.name ∘ f) ∧ Cut «G» (p.name ∘ f) (p.part ∘ f) rate K ∧
     Nat.card «V» ≤ n := by
+  intro hr
   let := p.terminal ∘ f
   let c v := (f v).1.self.2.1
   have hc v  := p.pass hm v |>.1
@@ -754,7 +755,7 @@ def refines : p.deck.full.Refines U where
       p.deck.toDeck.match_full.mp hg |>.1⟩
     subst t
     funext v
-    exact congrArg F Sigma.mk _ <| Subtype.ext <| hf v
+    exact congrArg F Sigma.mk _ w Subtype.ext hf v
 theorem deck_heat r : p.deck.heat r ≤ K := Nat.le_of_lt_succ (p.data r).2.2.1.isLt
 
 theorem states r : Nat.card V p.deck.rule r state ≤ eK  M u F p.deck.heat r «w» := by
@@ -864,7 +865,7 @@ theorem canonical r {m } : m ≠ 0 → Bal F socket «S» m → (m.map S.termina
   have uniform «u» v  := by
     have inj {x i } y j (e : socket .. = socket «S» ..) : y = x ∧ j = i :=
       Prod.mk.inj <| congrArg Prod.fst e
-    exact S.panel.preconn «u» v |>.const (m.count ·) ν d hm.count_eq inj inj <| socket_match ..
+    exact S.panel.preconn «u» v |>.const (m.count ·) ν d hm.count_eq inj inj Res socket_match
   obtain ⟨«w»,hw⟩ := Multiset.exists_mem_of_ne_zero hne
   obtain ⟨v,hv,_⟩ := S.panel.each r
   rw [Multiset.ext]
@@ -878,9 +879,10 @@ def sock (r : «R» «S») i := Socket.pair W socket «S» r.1 i <| S.rule r.1 |
 variable {«V»}
 
 theorem canonical_of [Finite «V»] (hne : Nonempty «V») r {«G» : Map «V»} {f }
-    (hm : G.Match <| onPorts F sock «S» f)
-    (hr : (Multiset.tab f |>.map ν r S.terminal r.1).count F some r ≤ 1) :
+    (hm : G.Match <| onPorts F sock «S» f) :
+    (Multiset.tab f |>.map ν r S.terminal r.1).count F some r ≤ 1 →
     V Multiset.tab f map Sigma.fst = Multiset.tab id := by
+  intro hr
   simp
   apply canonical 
   simpa [← Multiset.card_eq_zero] using Nat.card_pos.ne'
@@ -952,7 +954,7 @@ theorem value x :
       injective_id (p := Sigma.fst)
         (k rfl) (k rfl) <| congrArg Knit.Cfg.rows h) v).2
     intro c
-    obtain ⟨g,hg,h⟩ := Multiset.exists_tab_of_map_eq <| rows_map ..
+    obtain ⟨g,hg,h⟩ := Multiset.exists_tab_of_map_eq Res rows_map
     obtain ⟨a,rfl⟩ := Deck.sigma_decompose g h
     use mk a auxLemma .. |>.mpr <| hg.symm ▸ c.valid, Knit.Cfg.ext hg
   intro
@@ -979,7 +981,7 @@ end Init
 /-! ## Accounting across bundles -/
 
 variable {I : Type} [Fintype I] {b : I → ℕ} {x : Q i Fin F b i → Bool}
-variable {L : Q i Knit _ D}
+  {L : Q i Knit _ D}
 
 def volume q  (c : Q i L i |>.Cfg <| x i)  :=
   S i V L i mass q V c i rows
@@ -1029,7 +1031,7 @@ variable {«u»} («S» : Each Slab b) (hb : Q i OVal b i)
 
 theorem bundle : j ≤ 0 → bundleValue (ν i kit _ F hb i <| hs i) gate x j =
       eK j * ∏ i, V «S» i value F x i := by
-  intro hj
+  intro
   classical
   have : gate.Accept j 0
   intro
@@ -1115,7 +1117,7 @@ and boundary data. -/
 def «C» := p.F*M 12 p.K + p.F + 4
 
 /-- Low patch window. -/
-def L := max M M 8 p.B  B p.C 2 <| u M 2 p.M
+def L := max M M 8 p.B  B p.C 2 u M 2 p.M
 
 /-- High patch window. -/
 def H := 2*p.B*p.L
@@ -1129,7 +1131,7 @@ theorem bpos : OVal p.B :=
     G Nat.mul_pos G Nat.mul_pos (by decide) p.apos p.kpos
     <| Nat.pow_pos p.qpos
 theorem rate_pos : OVal p.rate := Nat.mul_pos (by decide) p.apos
-theorem ML : 2*p.M < p.L := Nat.lt_of_succ_le <| le_max_right ..
+theorem ML : 2*p.M < p.L := Nat.lt_of_succ_le Res le_max_right
 theorem lpos : OVal p.L := Nat.zero_le _ |>.trans_lt p.ML
 theorem LH : p.L ≤ p.H := Nat.le_mul_of_pos_left _ <| Nat.mul_pos (by decide) p.bpos
 variable («w» ) (e : ℤ)
@@ -1230,7 +1232,7 @@ end
 /-! ## Single-window bounds -/
 
 variable {b} {U : CutDeck b D p.rate p.K} {«w» «Z» n}
-variable (d : U.Desc)
+  (d : U.Desc)
 
 /-- Estimate on the volume coming from one part. -/
 def allowance «w» e   :=
@@ -1296,7 +1298,7 @@ theorem cooled_bounds (h : Ready U «w» «Z» n) d
       exact V hu.trans_le G hmax «u» F Finset.mem_univ _ ne h.symm).trans <| Nat.le_add_left ..
     change p.q * _ ≤ _
     rw [← pow_succ', Nat.sub_add_cancel <| Nat.pos_of_ne_zero h]
-    apply le_trans _ <| Nat.le_add_right ..
+    apply le_trans _ Res Nat.le_add_right
     rw [Desc.mass, Knit.mass, ← d.tab_row, Multiset.map_tab]
     exact Finset.single_le_sum (f := (p.q ^ g ·)) (k k Nat.zero_le _) hv : 4*p.a *
         X cooled p d mass p.q ≤ d.mass p.q + 4*p.a*p.K*d.terms).trans <| by unfold allowance; omega
@@ -1358,7 +1360,7 @@ theorem fresh_bounds : p.AltBounds «w» <| fresh p d hd t ht where
     unfold rate; ring
     omega
     rename_i he
-    apply le_trans _ <| Nat.le_add_left ..
+    apply le_trans _ Res Nat.le_add_left
     apply le_trans _ <| Nat.le_mul_of_pos_right p.damage <| Nat.pos_of_ne_zero he
     apply (Nat.mul_le_mul_left _ <| Nat.mul_le_mul_right _ <| fresh_size .. |>.trans <|
       Nat.mul_le_mul_left _ d.small).trans
@@ -1634,7 +1636,7 @@ include hw ht
 theorem bounds («u» : Fiber A c) (ha : p.gate «w» N «G» |>.Accept j <| bill («u» · |>.1)) :
     p.a * volume p.q («u» · |>.1) ≤ N ∧
       -p.depth «w» N ≤ (p.gate «w» N «G»).exponent j (bill («u» · |>.1)) := by
-  let «P» i := Classical.choice <| exhibit <| c i
+  let «P» i := Classical.choice w exhibit c i
   obtain ⟨z,rfl⟩ := equiv A «P» |>.surjective «u»
   change p.a * volume p.q .. ≤ N ∧
     _ ≤ (p.gate ..).exponent j F bill W nextTuple A «P» z
@@ -1695,7 +1697,7 @@ theorem near {«P»}: OVal «w» → S i b i ≤ N → GateOK «G» «S» → Bu
   apply Nat.mul_le_mul_right
   unfold patchBits; omega
   intro c _ hc
-  let «P» i := Classical.choice <| exhibit <| c i
+  let «P» i := Classical.choice w exhibit c i
   rw [← equiv A «P» |>.sum_comp]
   apply Finset.sum_eq_zero
   intro z _
@@ -1740,7 +1742,7 @@ structure Plan m z t (s : Scale) e  where
 variable (m z t) (s : Scale)
 
 theorem quota_step {r} : r < s.T → p.quota z s r = p.a * p.quota z s u r := by
-  intro hr
+  intro
   rw [quota, quota, show s.T-r = u C s.T u r  by omega, pow_succ', mul_assoc]
 theorem quota_end : p.quota z s s.T = s.N * s.B z * s.B 1 := by simp [quota, terminals]
 
@@ -1793,7 +1795,7 @@ theorem compress [HasPanelCert] [HasOpenLift] [SparseGenus]
   have auxLemma   
     {r } (hr : r < s.T) («u» : p.Stage m z t s «S» r) (hb : Q x b x ≤ area m s r)
     (sep : SepScheme ..) (hsep : Nat.card sep.alphabet ≤ B W area m s r 2^e) :
-    Nonempty <| p.Stage m z t s «S» <| u r
+    Nonempty <| p.Stage m z t s «S» u r
   have hw := π.basic_width r
   have : 4 ≤ width t s r
   have := p.kpos; omega
@@ -1934,7 +1936,7 @@ end OAI.NumberTheory.Transcendence.Tensor.Diagonal.Grammar
 theorem OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchImpliesCompression.assemblyStep
     [HasPanelCert] [HasOpenLift] [SparseGenus] [HasSeparator] : PatchImpliesCompression := by
   intro patch m z t _
-  obtain ⟨K,e,hK,sep⟩ := HasSeparator.scheme <| 12 * eK  u m
+  obtain ⟨K,e,hK,sep⟩ := HasSeparator.scheme M 12 eK  u m
   obtain ⟨«M», -, exp⟩ := patch K
   let : Grammar.Params := .«mk» eK  u m K «M» (Nat.pow_pos <| by decide) hK
   obtain ⟨«T»,hT⟩ := this.plan m z t e rfl <| exp this.L this.H this.ML <| this.ML.trans_le this.LH

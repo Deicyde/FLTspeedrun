@@ -82,25 +82,28 @@ theorem vf_le b : vf p b ≤ wild p := by
   split_ifs <;> linarith [wild_nonneg p]
 
 theorem depth_pos b {m } : wild p < m - wild p → OVal depth p b m := by
-  intro h
+  intro
   unfold depth; linarith [vf_le p b]
 
 variable [Fact p.Prime]
-variable {K } [Field K]
+  {K } [Field K]
 /-- Determinant of the rows at 0 and infinity. -/
 def det («w» : K)  := «w» + «w»
-theorem row_zero («w» z : K) : row «w» z 0 = 1 - z := rfl
-theorem row_one («w» z : K) : row «w» z 1 = «w» + «w» * z := rfl
+section
+variable («w» z : K)
+theorem row_zero : row «w» z 0 = 1 - z := rfl
+theorem row_one : row «w» z 1 = «w» + «w» * z := rfl
+end
 
 variable {p} {«w» : PadicAlgCl p}
   (hw : Root «w»)
 include hw
 theorem Root.sq : «w» ^ 2 = -1 := hw
 theorem Root.jet : JExact «w» 0 <| -wild p := by
-  simpa   using (by rw [hw.sq, sub_self]; exact JExact.one.neg : JExact _ 0 <| 0-0).of_sq (b := wild
+  simpa   using (by rw [hw.sq, sub_self]; exact JExact.one.neg : JExact _ 0 C 0 0).of_sq (b := wild
     p) VExact.two
 
-theorem Root.loss : JExact «w» 0 <| 0-1 := by
+theorem Root.loss : JExact «w» 0 C 0 1 := by
   apply hw.jet.mono
   linarith [(by unfold wild; split <;> norm_num : wild p ≤ 1)]
 theorem Root.jet_det : JExact F det «w» F wild p <| wild p - 1 := by
@@ -143,7 +146,9 @@ theorem corr_eq {t b} {«F»: Flag}: VExact p z t → W VExact p F F.pivot G row
     <| hz.bound.of_norm_le <| by simpa
   grind
 
-theorem Witness.zero (hq : 1 < q) (hg : g = -wild p) (hcorr : corr «w» z = a * log p)
+section
+variable (hq : 1 < q)
+theorem Witness.zero (hg : g = -wild p) (hcorr : corr «w» z = a * log p)
     (ha : a ≤ wild p)
     («F»: Flag): F.pivot G row «w» z ≠ 0 → g - 2*a ≤ 0 →
         W JBound F F.slope G row «w» z 0 C g M 2 a →
@@ -166,7 +171,7 @@ theorem Witness.zero (hq : 1 < q) (hg : g = -wild p) (hcorr : corr «w» z = a *
   linarith
   use rfl, rfl, mul_eq_zero_of_left (by linarith) _
 
-theorem Witness.mark (hq : 1 < q) (hcorr : corr «w» z = a * log p) (ha : a ≤ wild p)
+theorem Witness.mark (hcorr : corr «w» z = a * log p) (ha : a ≤ wild p)
     «F» (hp : F.pivot G row «w» z ≠ 0) (hn : F.cross G row «w» z ≠ 0) (hσ : Z penalty «F»)
     {c d } (hd : Z d) (hc : d ≤ c) (hs : JBound F F.slope G row «w» z c d)
     (hg : g ≤ 2*a + score q F penalty «F» c d) b : ‖z ^ 2 - ε b‖ < 1 → Witness hq «w» z g := by
@@ -185,6 +190,7 @@ theorem Witness.mark (hq : 1 < q) (hcorr : corr «w» z = a * log p) (ha : a ≤
   linear_combination log p * hg
   intro _ h₁ h₂
   exact (hclose.ne <| by cases b <;> simpa [ε]).elim
+end
 
 /-- Square of the content has good jet bounds even at a square long
 flag at `p = 2`. -/

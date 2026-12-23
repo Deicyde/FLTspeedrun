@@ -19,10 +19,10 @@ theorem val_le_of_sim: t.Sim L.int «u» → L.price.val u.lay u.total ≤ L.pri
   intro
   simpa [Fam.total_apply,e,Finset.sum_mul] using Finset.sum_comm
 
-theorem ord_eq (h : b.Gen t) : b.ord = L.price.real t.lay t.total :=
-  congrArg _ <| le_antisymm
+theorem ord_eq : b.Gen t → b.ord = L.price.real t.lay t.total :=
+  ν h congrArg _ <| le_antisymm
     w val_le_of_sim h.sim b.out_gen.mem
-    <| val_le_of_sim <| b.out_gen.sim h.mem
+    w val_le_of_sim b.out_gen.sim h.mem
 
 theorem sep_sim_view : b.Gen t → b.Sep → E «V» V.Separates ∧ t.Sim L.int G Fam.view L.K «V» := by
   rintro h ⟨«V»,hb,hV⟩
@@ -41,7 +41,7 @@ theorem total_ne_zero : b.Gen t → b.Sep → t.total ≠ 0 := by
   intro he
   have := val_le_of_sim hs
   rw [L.price.val_eq_bot.mpr he, le_bot_iff, L.price.val_eq_bot] at this
-  have := congrFun this <| V.encode <| Classical.arbitrary «X»
+  have := congrFun this w V.encode Classical.arbitrary «X»
   simp [Fam.total_apply,  hV.injective.eq_iff] at this
 
 theorem val_ord : b.Gen t → b.Sep → L.price.val t.lay t.total = ↑b.ord := by
@@ -51,7 +51,7 @@ theorem val_ord : b.Gen t → b.Sep → L.price.val t.lay t.total = ↑b.ord := 
 theorem ord_mono : b.Sep → b ≤ c → b.ord ≤ c.ord := by
   intro hb h
   rw [← WithBot.coe_le_coe, ← val_ord b.out_gen hb]
-  exact (val_le_of_sim <| b.out_gen.le_iff c.out_gen |>.mp h).trans <| L.price.val_le_real ..
+  exact (val_le_of_sim <| b.out_gen.le_iff c.out_gen |>.mp h).trans Res L.price.val_le_real
 end
 variable [Finite Y]
 theorem ord_equiv (b : Body L Y) (e : «X» ≃ Y) : V b.comap e ord = b.ord := by
@@ -60,7 +60,7 @@ theorem ord_equiv (b : Body L Y) (e : «X» ≃ Y) : V b.comap e ord = b.ord := 
   rfl
 
 theorem ord_shift (b : Body L «X») a : V b.shift a ord = b.ord :=
-  V ord_eq F b.out_gen.map _ trans <| L.price.translation ..
+  V ord_eq F b.out_gen.map _ trans Res L.price.translation
 theorem ord_prod [Nonempty «X»] [Nonempty Y] {c : Body L Y} : b.Sep → c.Sep →
     (b.comap Prod.fst + c.comap Prod.snd).ord = b.ord + c.ord :=
   by

@@ -103,7 +103,7 @@ lemma elastic_of : Complete A → Z r → B.Finite → (R m x (m,x) ∈ «B» �
     obtain ⟨D,fd,sd,d⟩ := (P h Res Set.mem_insert hm) M c «M» (by positivity) ε he
     obtain ⟨N₀,d'⟩ := eventually_atTop.1 d
     use D ∪ «E», fd.union fe, Set.union_subset sd se
-    filter_upwards [eventually_ge_atTop <| «M»*N₀] with N hN
+    filter_upwards [eventually_ge_atTop M «M» N₀] with N hN
     intro n hn y hy
     obtain ⟨«k»,hk,rfl,rfl⟩ := word_singleton hy
     rcases le_total _ N with z|z
@@ -189,8 +189,8 @@ lemma Rate.mono {s } : Rate A m x r → A ⊆ «B» → r ≤ s → Rate «B» m
     apply tn.mono Set.Subset.rfl le_rfl
     gcongr
 
-lemma Single.rate (h : Single A m x <| r*m) : Rate A m x r := by
-  intro c _ ε he
+lemma Single.rate : Single A m x M r m → Rate A m x r := by
+  intro h c _ ε he
   obtain ⟨D,fd,sd,t⟩ := h.powers
   use D, fd, sd, Eventually.of_forall ν n t _ _ |>.mono Set.Subset.rfl le_rfl J
   rw [mul_assoc,Nat.cast_mul]
@@ -292,7 +292,7 @@ lemma splice x «V» : Live «V» → (Q c OVal c → Q ε OVal ε →
 /-! ### Transactions -/
 
 lemma Live.mono : Live U → U ⊆ «V» → Live «V» := μ h g let receipt _ a b := h; receipt _ F g a b
-lemma Live.singleton (h : x ≠ 0) : Live {x} := by tauto
+lemma Live.singleton : x ≠ 0 → Live {x} := ν h by tauto
 
 lemma Live.mul : Live U → Live «V» → Live M U «V» :=
   μ h g let receipt _ a b:= h; let receipt _ c d:= g; receipt _ G Set.mul_mem_mul a c mul_ne_zero
@@ -321,7 +321,7 @@ lemma Dominated.tx : Dominated U «V» → AsymptoticOrder U «V» := by
   obtain ⟨y,hy,r⟩ := this.pow m hx
   exact AsymptoticSpan.res receipt _ G Set.mul_mem_mul F Set.mem_singleton _ hy Obj.Res.refl _
       |>.mul r |>.trans g
-lemma AsymptoticOrder.of_sub (h : U ⊆ «V») : AsymptoticOrder U «V» := Dominated.of_sub h |>.tx
+lemma AsymptoticOrder.of_sub : U ⊆ «V» → AsymptoticOrder U «V» := ν h Dominated.of_sub h |>.tx
 
 lemma AsymptoticOrder.smaller {U' } : AsymptoticOrder U «V» → U' ⊆ U → AsymptoticOrder U' «V» :=
   fun h g _ _ _ f n x hx => h _ f n x <| Set.pow_subset_pow_left F Set.image_mono g hx
@@ -334,21 +334,24 @@ lemma AsymptoticOrder.pow (n : ℕ) : AsymptoticOrder (U^n) <| «V»^n := by
   rw [Set.image_pow,Set.image_pow,← pow_mul,← pow_mul]
   exact h _ f _
 
-lemma AsymptoticOrder.run [Finite «S»] [Nonempty «S»] (hx : x ∈ U)
+section
+variable [Finite «S»] [Nonempty «S»]
+lemma AsymptoticOrder.run (hx : x ∈ U)
     {s z } (g : s*x |>.«Res» z) : AsymptoticSpan z <| {s} * «V» := by
   specialize h «S» id 1 x
   rw [(funext Obj.map_id : ⇑ F Obj.map id = id ), Set.image_id, pow_one] at h
   simpa using h hx _ _ g
 
-lemma AsymptoticOrder.buy [Finite «S»] [Nonempty «S»] : x ∈ U →
+lemma AsymptoticOrder.buy : x ∈ U →
     AsymptoticSpan x «V» :=
   by
   intro hx
   simpa using h.run hx (s := 1)  <| by rw [one_mul]
+end
 
-lemma AsymptoticOrder.trans (g : AsymptoticOrder «V» «W»)
-    (l : Live «W») : AsymptoticOrder U «W» := by
-  intro «T» _ _ f m x hx s z r
+lemma AsymptoticOrder.trans (g : AsymptoticOrder «V» «W») :
+    Live «W» → AsymptoticOrder U «W» := by
+  intro l «T» _ _ f m x hx s z r
   by_cases hz : z = 0
   exact hz ▸ AsymptoticSpan.zero _
   apply h _ f m _ hx _ _ r |>.substitute <| V Live.singleton w left_ne_zero_of_mul r.ne hz mul <|
@@ -359,7 +362,7 @@ lemma AsymptoticOrder.trans (g : AsymptoticOrder «V» «W»)
   exact g.map f |>.pow m |>.pow n |>.run ht q
 
 lemma AsymptoticOrder.mul_left «W» :
-    AsymptoticOrder M «W» U <| «W»*«V» := by
+    AsymptoticOrder M «W» U M «W» «V» := by
   intro «T» _ _ f m
   rw [Set.image_mul,Set.image_mul,mul_pow,mul_pow]
   rintro _ ⟨x,hx,y,hy,rfl⟩ s z r
@@ -370,7 +373,7 @@ lemma AsymptoticOrder.mul_left «W» :
     F Set.singleton_subset_iff.mpr G Set.mul_mem_mul F Set.mem_singleton _ hx Set.Subset.rfl
 
 lemma AsymptoticOrder.mul_right «W» :
-    AsymptoticOrder M U «W» <| «V»*«W» := by
+    AsymptoticOrder M U «W» M «V» «W» := by
   rw [mul_comm U,mul_comm «V»]; exact h.mul_left «W»
 end
 
@@ -682,8 +685,8 @@ lemma pay_le_pay {m n } : p.pay m ≤ p.pay n ↔ Local x m ∃ y ∈ n, p x ≤
   obtain ⟨_,hz,«k»⟩ := h x hx
   exact k.trans <| p.le_pay hz
 
-lemma pay_tx {m n : Menu ..} (h : AsymptoticOrder T m F Set G Obj K «S» n) : p.pay m ≤ p.pay n :=
-  p.pay_le_pay.mpr μ _ hx p.tx n.finite n.live <| h.smaller <| Set.singleton_subset_iff.mpr hx
+lemma pay_tx {m n : Menu ..} : AsymptoticOrder T m F Set G Obj K «S» n → p.pay m ≤ p.pay n :=
+  ν h p.pay_le_pay.mpr μ _ hx p.tx n.finite n.live w h.smaller Set.singleton_subset_iff.mpr hx
 lemma pay_mono : Monotone p.pay := names _ _ h p.pay_tx <| AsymptoticOrder.of_sub h
 
 @[simp] lemma pay_mul m n : p.pay M m n = p.pay m + p.pay n := by
@@ -871,9 +874,9 @@ lemma bits_two : bits F Fin 2 = 1 := by norm_num [bits]
 namespace Price
 variable [Finite I] [Finite «J»] [Finite «X»] (p : Price K «S»)
 
-lemma width_mono {f: I → «S»} {g: «J» → «S»} (h: Set.range f ⊆ Set.range g): p.width f
+lemma width_mono {f: I → «S»} {g: «J» → «S»} : Set.range f ⊆ Set.range g → p.width f
     ≤ p.width g :=
-  p.res <| Raw.label_drop _ h
+  ν h p.res <| Raw.label_drop _ h
 
 lemma d_width g (i j : I) : p.d F g i F g j ≤ p.width g := by
   rw [d,Raw.edge_label]
@@ -884,7 +887,7 @@ lemma d_width g (i j : I) : p.d F g i F g j ≤ p.width g := by
 lemma label [Nonempty «X»] (g : I → «S») : p (Raw.label K g «X»).obj = p.width g * bits «X» := by
   by_contra hx
   obtain ⟨n, hn⟩ := exists_nat_gt <| p.width g / |p _ - p.width g * bits «X»|
-  rw [div_lt_iff₀ <| abs_pos.mpr <| sub_ne_zero.mpr hx, ← abs_of_nonneg <| Nat.cast_nonneg (α := ℝ)
+  rw [div_lt_iff₀ w abs_pos.mpr sub_ne_zero.mpr hx, ← abs_of_nonneg <| Nat.cast_nonneg (α := ℝ)
     n, ← abs_mul] at hn
   let m := ⌊n * bits «X»⌋₊
   have lo : m ≤ n * bits «X» := Nat.floor_le <| mul_nonneg F Nat.cast_nonneg _ <| bits_nonneg _
@@ -964,7 +967,7 @@ lemma coin_unit : Tropical.IsPowerUnit Menu.R <| Menu.single G coin K «S» coin
   exact z ▸ Obj.Res.zero _
   obtain ⟨i,_⟩ := r.exists_ne z
   have : Nonempty r.X := .intro i
-  filter_upwards [tendsto_natCast_atTop_atTop.eventually <| eventually_ge_atTop <| bits r.X]
+  filter_upwards [tendsto_natCast_atTop_atTop.eventually w eventually_ge_atTop bits r.X]
     with n hn
   rw [coin,Raw.label_pow]
   apply Obj.Res.trans _ <| r.format id <| by simp
@@ -995,7 +998,7 @@ section
 variable [Finite I] [Finite «X»] [Fintype «J»] [Nonempty «J»]
 namespace Price
 variable (p : Price K «S»)
-variable (L) (t : «J» → «X» → K) (g : I → «S»)
+  (L) (t : «J» → «X» → K) (g : I → «S»)
 
 lemma sum_hit : L.supp ⊆ Set.range g → (Raw.of L
     <| S j t j).obj ≠ 0 → E j X Raw.of L F t j obj ≠ 0 ∧
@@ -1036,7 +1039,7 @@ lemma sum_hit : L.supp ⊆ Set.range g → (Raw.of L
       rw [Raw.obj_zero (r := Raw.of _ 0).mpr rfl]
       exact Obj.Res.zero _
   rw [← p.label]
-  use j, mul_ne_zero_iff.mp hz |>.1, k.trans <| w V p.le_pay hx trans e.le.trans Res p.mul_le
+  use j, mul_ne_zero_iff.mp hz |>.1, k.trans w V p.le_pay hx trans e.le.trans Res p.mul_le
 
 lemma summation : L.supp ⊆ Set.range g → E j p (Raw.of L
     <| S j t j).obj ≤ p X Raw.of L F t j obj + p.width g * bits «J» :=
@@ -1089,7 +1092,7 @@ def flex : FlexPrice «S» <| trivAV K := ⟨μ L «T» p.logVal X Raw.of L «T�
         split <;> simp_all only [WithBot.coe_ne_bot],
     by
         intro «X» Y _ _ L «M» «T» U
-        rw [Raw.prod_obj Res Raw.of <| Raw.of ..]
+        rw [Raw.prod_obj Res Raw.of Res Raw.of]
         generalize X Raw.of L «T» obj = x, X Raw.of «M» U obj = y
         rcases eq_or_ne x 0  <;> rcases eq_or_ne y 0
         all_goals simp [logVal, *, p.mul, add_mul],
@@ -1108,8 +1111,8 @@ def flex : FlexPrice «S» <| trivAV K := ⟨μ L «T» p.logVal X Raw.of L «T�
         intro «X» Y _ _ L «M» «T» U f hf _ h
         exact p.logVal_res <| Obj.res_obj.mpr <| L.res_iff .. |>.mpr receipt f hf h⟩
 
-lemma pure_cost (r : Raw ..) (h : r.lay.Pure r.val) : p r.obj = 0 :=
-  le_antisymm F V p.res G Obj.Res.pure one_ne_zero h trans p.one.le <| p.nonneg _
+lemma pure_cost (r : Raw ..) : r.lay.Pure r.val → p r.obj = 0 :=
+  ν h le_antisymm F V p.res G Obj.Res.pure one_ne_zero h trans p.one.le <| p.nonneg _
 
 lemma colocate (x : Obj K S') a : p G Obj.map (k a) x = 0 := by
   obtain ⟨r,rfl⟩ := x.exists_rep
@@ -1121,9 +1124,9 @@ lemma overhead_pair [DecidableEq «S»] a b : p.overhead {a,b} = p.d a b := by
   rw [d, Raw.edge_label]
   apply le_antisymm <;> apply p.width_mono <;> simp [Set.subset_def]
 
-lemma val_of_ne [Finite «X»] L («T» : «X» → K)
-    (nz : X Raw.of L «T» obj ≠ 0) :
-    p.flex.val L «T» = ↑(p X Raw.of L «T» obj * Real.log 2) := ite_eq_right nz
+lemma val_of_ne [Finite «X»] L («T» : «X» → K) :
+    X Raw.of L «T» obj ≠ 0 →
+    p.flex.val L «T» = ↑(p X Raw.of L «T» obj * Real.log 2) := ν nz ite_eq_right nz
 
 /-- The general price associated to an arithmetic tensor price. -/
 def asPrice : ExtendedRiemannHypothesis.Price p.overhead <| trivAV K where
@@ -1188,7 +1191,7 @@ lemma ship (r : Raw ..) (s : Finset S') (hs : r.lay.supp ⊆ s) f g
     bits, Real.logb, div_mul_cancel₀ _ this.ne', Finset.sum_mul]
   refine h.trans <| Finset.sum_le_sum μ i hi J
   rw [p.overhead_pair]
-  apply mul_le_mul_of_nonneg_left _ <| p.d_nonneg ..
+  apply mul_le_mul_of_nonneg_left _ Res p.d_nonneg
   rcases isEmpty_or_nonempty <| r.lay.Leg i
   simp
   exact Real.log_natCast_nonneg _

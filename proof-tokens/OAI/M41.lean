@@ -53,7 +53,7 @@ structure Network «V» where
 abbrev Signal := ℕ × ℕ
 namespace Network
 variable {«V» «W»}
-variable (A : Network «V»)
+  (A : Network «V»)
 abbrev States := Q v A.rule v |>.state
 abbrev msg : A.States → Dart «V» → Signal := LocalRule.messages A.rule
 def weight (s : A.States)  := ∏ᶠ v, V A.rule v wt F s v
@@ -132,7 +132,7 @@ theorem matches_iff {α : Type} (m : Dart _ → α) {op } (hi : Function.Involut
       m F left p = op w m right q := by
   rw [darts]
   simp only [J.left_mem, J.right_mem, J.flip_left, J.flip_right]
-  have := hi <| m <| right q
+  have := hi w m right q
   grind
 
 theorem area_subst a b c {x y } : x = -y → (y::c).sum = 0 → Map.area (a ++ x::b) + Map.area
@@ -193,8 +193,6 @@ theorem small {«w» } (ha : Q v A.rule v |>.Small «w») (hb : Q v B.rule v |>.
   | .inl v => ha v
   | .inr v => hb v
 def split : J.graft.States ≃ A.States × B.States := Equiv.sumPiEquivProdPi _
-theorem msg_left s : J.graft.msg s ∘ left = A.msg (J.split s).1 := rfl
-theorem msg_right s : J.graft.msg s ∘ right = B.msg (J.split s).2 := rfl
 
 theorem eval_graft [Finite «V»] [Finite «W»] {I : Type} [Fintype I]
     (label : I → Signal) (inj : Function.Injective label) (hb : Q s B.msg s q ∈ Set.range label)
@@ -230,7 +228,7 @@ theorem eval_graft [Finite «V»] [Finite «W»] {I : Type} [Fintype I]
   rfl
   intro j _ hj
   rw [ite_eq_right <| show ¬ B.Legal .. from J, mul_zero]
-  exact ν h hj <| inj <| (List.cons.inj h.boundary).1.symm.trans hi.symm
+  exact ν h hj w inj (List.cons.inj h.boundary).1.symm.trans hi.symm
 end Joint
 
 /-! ## Becoming a piece  -/
@@ -670,7 +668,7 @@ theorem signed_family {«X» «T» : Type} [Fintype «X»] [Fintype «T»] (φ :
   refine abs_sub .. |>.trans_lt <| (add_le_add Res hb
     <| Finset.abs_sum_le_sum_abs .. |>.trans (by
     refine (Finset.sum_le_sum (g := k eK b) μ i _ J).trans J
-    simpa   using X mul_le_of_le_one_right F abs_nonneg _ F hsign' i trans <| hb ..
+    simpa   using X mul_le_of_le_one_right F abs_nonneg _ F hsign' i trans Res hb
     rw [Finset.sum_const]
     apply mul_le_mul_of_nonneg_right
     exact_mod_cast this
@@ -758,7 +756,7 @@ theorem thin_noncrossing {τ : Bdy «w» s → ℤ} {d N } : Noncrossing chord �
     obtain ⟨m,ham,hmb,hL,hR⟩ : E m a < m ∧ m < b ∧ Allowed chord a m ∧ Allowed chord m b
     classical
     let «P» m := m = u a ∨ chord a m
-    let m := Nat.findGreatest «P» <| b-1
+    let m := Nat.findGreatest «P» C b 1
     have ham : a < m := Nat.le_findGreatest (by omega) <| .inl rfl
     have hl : Allowed chord a m
     intro i j hij
@@ -779,7 +777,7 @@ theorem thin_noncrossing {τ : Bdy «w» s → ℤ} {d N } : Noncrossing chord �
     subst i
     exact Nat.not_le_of_gt hc.2.1 <| Nat.le_findGreatest (by omega) <| .inr hij
     have h₁ := ih a m ha ham (by omega) hL
-    have := List.drop_take_append_drop F (List.ofFn <| @id <| Fin s).take b a <| m-a
+    have := List.drop_take_append_drop F (List.ofFn <| @id <| Fin s).take b a C m a
     rw [List.take_drop, Nat.add_sub_of_le ham.le, List.take_take, min_eq_left hmb.le] at this
     rw [show interval .. = interval .. ++ interval .. from this.symm] at span ⊢
     by_cases hm : m < s
@@ -1012,7 +1010,7 @@ lemma energy_le («W» : Web N «X») {d } (h : Q i W.cost F inc i ≤ d) :
     apply (Finset.sum_le_sum μ e _ this e).trans
     simpa  using Nat.mul_le_mul_right _ card_edge
   intro e
-  apply Nat.mul_le_mul _ <| Nat.mul_le_mul (Nat.sub_le .. |>.trans e.lt.le) <| Nat.sub_le ..
+  apply Nat.mul_le_mul _ <| Nat.mul_le_mul (Nat.sub_le .. |>.trans e.lt.le) Res Nat.sub_le
   calc
     W.d e ≤ W.d e * inc .. :=
       Nat.le_mul_of_pos_right _ <| by unfold inc; rw [ite_eq_left rfl]; omega
@@ -1119,7 +1117,7 @@ theorem Small.thin {«k» } : N*N*«k» ≤ «w» → OVal s → s ≤ N → 2*�
     grind [inc]
     omega
     exact Nat.zero_le _
-    apply Nat.pow_le_pow_right _ <| this.trans ..
+    apply Nat.pow_le_pow_right _ Res this.trans
     decide
     have := h.load a
     have := h.load b
@@ -1148,7 +1146,7 @@ namespace Quad
 variable (q : Quad N)
 def e13 : Edge N := ⟨q.a, q.c, q.ab.trans q.bc |>.le, q.cd.trans q.bound⟩
 def e24 : Edge N := .«mk» q.b q.d V q.bc.trans q.cd le q.bound
-def e12 : Edge N := .«mk» q.a q.b q.ab.le <| q.bc.trans <| q.cd.trans q.bound
+def e12 : Edge N := .«mk» q.a q.b q.ab.le w q.bc.trans q.cd.trans q.bound
 def e34 : Edge N := .«mk» q.c q.d q.cd.le q.bound
 def e23 : Edge N := .«mk» q.b q.c q.bc.le <| q.cd.trans q.bound
 def e14 : Edge N := .«mk» q.a q.d V q.ab.trans F q.bc.trans q.cd le q.bound
@@ -1200,7 +1198,7 @@ structure Spot («P» : Polygon N «w» s) «k» where
   cost f : P.web.cost f = core.cost f + «k» * q.cross f
 namespace Spot
 variable (spt : P.Spot «k»)
-variable (z )
+  (z )
 
 open Classical in
 def kernel := if spt.core.Ok z then P.g z else 0
@@ -1246,8 +1244,8 @@ variable (z : V spt.New t el)
 def fst : P.All.el := (z.1,z.2.1)
 def snd : Tuple t := z.2.2
 
-lemma lift {i } {α } {f : P.All.el → α} (h : «Local» i f) :
-    «Local» i (f <| spt.fst t ·) := names «S» x y h «S» Res spt.fst <| spt.fst ..
+lemma lift {i α } {f : P.All.el → α} : «Local» i f →
+    «Local» i (f <| spt.fst t ·) := ν h names «S» x y h «S» Res spt.fst Res spt.fst
 
 theorem aux_local :
     «Local» spt.q.a (spt.snd t · |>.1) ∧
@@ -1295,7 +1293,7 @@ theorem child {«C» } : «k» ≤ «w» → P.Small «C» → ∃ «Q» : Polyg
   refine ⟨.«mk» _ «W» _ <| by
     obtain ⟨ha,hb,hc,hd⟩ := spt.aux_local t
     have : Separable ν z P.g <| spt.fst t z :=
-      names «S» x y P.sep «S» Res spt.fst <| spt.fst ..
+      names «S» x y P.sep «S» Res spt.fst Res spt.fst
     exact this.mul <| (spt.lift t spt.la |>.pair ha |>.post ν r t.t₁ r.1 r.2.1
         r.2.2).separable.mul
       (X spt.lift t spt.lb pair hb |>.post ν r t.t₂ r.1 r.2.1 r.2.2).separable |>.mul
@@ -1309,13 +1307,13 @@ theorem child {«C» } : «k» ≤ «w» → P.Small «C» → ∃ «Q» : Polyg
   apply Nat.pow_le_pow_right
   decide
   rw [add_mul]; have := t.width; omega
-  intro z
+  intro
   change |spt.newKernel ..| ≤ _
   rw [newKernel, abs_mul]
   refine (mul_le_of_le_one_right F abs_nonneg _ <| by
     have mul {a b : ℤ} (h : |a| ≤ 1) (g : |b| ≤ 1) : |a*b| ≤ 1
     grind
-    exact mul G mul G mul Res t.bound₁ Res t.bound₂ Res t.bound₃ <| t.bound₄ ..).trans
+    exact mul G mul G mul Res t.bound₁ Res t.bound₂ Res t.bound₃ Res t.bound₄).trans
     <| V hP.weight _ trans <| pow_le_pow_right₀ (by decide) <| Nat.mul_le_mul_right _ <| by omega
   intro i
   apply le_trans _ <| hP.load i

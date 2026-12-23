@@ -143,7 +143,7 @@ theorem cost_congr {t t' : Test K A} (h : ∀ L : ScaledModel v κ, t.read L = t
     b.cost t = b.cost t' := hb.eq F .cost t F .cost t' ν L L.testPrice_congr <| h L
 
 variable [pr : Profiles]
-variable {t t' : Test K A}
+  {t t' : Test K A}
 theorem cost_le (h : ∀ L : ScaledModel v κ, t.read L ≤ t'.read L) :
     b.cost t ≤ b.cost t' := hb.le F .cost t F .cost t' ν L L.testPrice_le <| h L
 theorem cost_le_of_ub {c }
@@ -301,7 +301,7 @@ theorem recession {x y z : Test K A} : Test.Mix 1 1 x y z → X P.W v κ cost z 
   | @run c a b  =>
     cases c with
     | tap «u» =>
-      use Test.tap «u» <| 2*a, μ t ht ⟨Test.tap «u» <| a+t⁻¹*b, by simp, J, J⟩
+      use Test.tap «u» M 2 a, μ t ht ⟨Test.tap «u» <| a+t⁻¹*b, by simp, J, J⟩
       intro
       simp
       apply u.interp_read
@@ -314,7 +314,7 @@ theorem recession {x y z : Test K A} : Test.Mix 1 1 x y z → X P.W v κ cost z 
     | win «w» D =>
       let «u» := {«w» with d := 1, ne := one_ne_zero, tau := 0, nonneg := le_rfl}
       let := a + w.slope v κ / D.lo
-      use Test.win «u» D <| 2*this, μ t ht ⟨Test.win «u» D <| this+t⁻¹*b, by simp [«u»], J, J⟩
+      use Test.win «u» D M 2 this, μ t ht ⟨Test.win «u» D <| this+t⁻¹*b, by simp [«u»], J, J⟩
       intro L
       simp  [ Win.slope_one («w» := «u») rfl]
       apply w.interp_read_top L mk ht.1.le ht.2
@@ -344,7 +344,7 @@ theorem recession {x y z : Test K A} : Test.Mix 1 1 x y z → X P.W v κ cost z 
   rw [← show f 0 = (P.W ..).cost x + P.C.cost y by simp [f]]
   apply ge_of_tendsto <| (by fun_prop : Continuous f).continuousAt.tendsto.mono_left <|
     nhdsWithin_le_nhds (s := Set.Ioi 0)
-  filter_upwards [Ioc_mem_nhdsGT <| zero_lt_one] with t ht
+  filter_upwards [Ioc_mem_nhdsGT zero_lt_one] with t ht
   obtain ⟨r, hr, hw, hc⟩ := hm t ht
   have := ht.1
   have := P.dom v hκ hr |>.trans <| P.C_transfer.cost_interp (by norm_num) hc

@@ -45,9 +45,12 @@ namespace Map
 variable («G» : Map «V»)
 @[simp] theorem flip_flip d : G.flip F G.flip d = d := G.involutive d
 def env (L : «V» → α) (v : «V») : Env α := mk F L v ν i onDart L <| G.flip (v, i)
-@[simp] theorem env_self (L : «V» → α) v : X G.env L v self = L v := rfl
-@[simp] theorem env_nbr (L : «V» → α) v i :
+section
+variable (L : «V» → α)
+@[simp] theorem env_self v : X G.env L v self = L v := rfl
+@[simp] theorem env_nbr v i :
     X G.env L v nbr i = (L (G.flip (v, i)).1, G.flip (v, i) |>.2) := rfl
+end
 def Adj x y := E i (G.flip (x, i)).1 = y
 def Reach := Relation.ReflTransGen G.Adj
 def Preconn := R x y G.Reach x y
@@ -109,7 +112,7 @@ def Part (p : «V» → I)  := Q i (G.induce (p · = i)).Preconn
 def rename  (e : «V» ≃ «W») : Map «W» where
   flip d := onDart e <| G.flip (e.symm d.1, d.2)
   involutive := by
-    intro d
+    intro
     simp [onDart]
 
 theorem rename_flip e (d : Dart «W») :
@@ -196,8 +199,8 @@ namespace Panel
 variable {«G» : Map «V»} {b} {terminal : «V» → Option F Fin b} (h : G.Panel terminal)
 def root i   := h.each i |>.exists.choose
 theorem terminal_root i : terminal F h.root i = some i := h.each i |>.exists.choose_spec
-theorem eq_root {v } {i } (hv : terminal v = some i) : v = h.root i :=
-  h.each i |>.unique hv <| h.terminal_root i
+theorem eq_root {v i } : terminal v = some i → v = h.root i :=
+  ν hv h.each i |>.unique hv <| h.terminal_root i
 theorem root_injective : Function.Injective h.root :=
   by
   intro i j e

@@ -18,7 +18,7 @@ lemma small (z : L.O) : modp p z = 0 → L.av z < 1 := by
   exact X mul_le_of_le_one_right F L.av.nonneg _ F L.av_le_one z'.prop trans_lt L.av_p_lt
 
 lemma large (z z' : L.O) : modp p z * modp p z' = 1 → L.av z = 1 := by
-  intro hz
+  intro
   apply le_antisymm <| L.av_le_one z.prop
   exact (by
     simpa using L.ultra.add_eq_right_of_lt F AbsoluteValue.map_neg _
@@ -47,7 +47,7 @@ lemma labels [CharP «F» p.val] :
   let := ZMod.castHom F dvd_refl p.val «F» |>.toAlgebra
   let localVal := ZMod p.val
   let pb := Field.powerBasisOfFiniteOfSeparable localVal «F»
-  have : Function.Surjective <| algebraMap ℤ <| localVal := ZMod.intCast_surjective
+  have : Function.Surjective <| algebraMap ℤ localVal := ZMod.intCast_surjective
   obtain ⟨g,hg,hd,hm⟩ := lifts_and_natDegree_eq_and_monic
     (lifts_iff_coeff_lifts _ |>.mpr k this _) <| minpoly.monic pb.isIntegral_gen
   have hrep y : ∃ f : ℤ[X], aeval pb.gen F f.map G algebraMap ℤ localVal = y

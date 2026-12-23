@@ -23,7 +23,7 @@ theorem two_pow_mul_err_add m n : eK m * err B m n = err n := by
 namespace Near
 variable {ε δ x y z}
 theorem of_abs : |x - y| ≤ ε → Near ε x y := by
-  intro h
+  intro
   use 0
   simpa
 theorem refl x : Near 0 x x := by
@@ -253,7 +253,7 @@ theorem clip_prod [DecidableEq I] {«J» : I → Type} [Each Fintype «J»] «B�
   apply Near.of_abs
   simp_rw [ce, ← mul_sum, he, Fintype.prod_sum, ← mul_sub]
   rw [← sum_filter_add_sum_filter_not univ good, add_sub_cancel_left, auxLemma']
-  apply abs_mul_le_two F abs_two_zpow_le _ _ <| le_of_eq <| add_sub_cancel ..
+  apply abs_mul_le_two F abs_two_zpow_le _ _ F le_of_eq Res add_sub_cancel
   have factors i := factor_bounds «B» «C» L «w» hB hL _ _ _ F hx i F hv i F hJ i <| he i
   apply auxLemma f _ (¬keep ·) _ _ (ν i factors i |>.1) ν i factors i |>.2
   intro «S» hS

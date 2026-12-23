@@ -14,7 +14,7 @@ namespace View
 variable {«S» S' «X» Y} {A : Type*}
 @[ext]
 theorem ext {«V» «W» : View «S» «X»} (h : ∀ s x y, V.rel s x y ↔ W.rel s x y) : «V» = «W» := by
-  cases «V»; congr; funext; exact propext <| h ..
+  cases «V»; congr; funext; exact propext Res h
 variable («V» : View «S» «X»)
 /-- Sites with some information. -/
 def supp := {s | ∃ x y, ¬ V.rel s x y}

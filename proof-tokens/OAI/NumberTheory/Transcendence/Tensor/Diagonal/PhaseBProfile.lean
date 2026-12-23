@@ -63,8 +63,9 @@ def index q (hq : summary f = q) : Fin n ≃o {a // q a ≠ 0} := by
   exact Finset.sum_eq_zero μ i _ ite_eq_right ν e hn mk i Subtype.ext e.symm
 end
 
-theorem unique {g } (hf : Sorted f) (hg : Sorted g)
-    (he : summary f = summary g) : f = g := by
+theorem unique {g } : Sorted f → Sorted g →
+    summary f = summary g → f = g := by
+  intro hf hg he
   funext i
   have : (f i).1 = (g i).1 := congrArg (· i |>.val) (Subsingleton.elim .. : hf.index _ he
     = hg.index _ rfl)
@@ -111,7 +112,7 @@ abbrev amountFuel := s.B <| 10^220
 /-- Total volume (number of packets) budget. -/
 def quota := 3 * M s.N F s.B C peak gap
 abbrev Index := Fin <| packetLimit s
-abbrev Slots {s } (n : Index s) := Fin <| u n.val
+abbrev Slots {s } (n : Index s) := Fin u n.val
 
 /-- Extra public coordinates: cardinality, exponent, negative exponent. -/
 abbrev Extra := Option Bool
@@ -212,8 +213,8 @@ structure Allowed x (p : A.Profile)  where
   volume : Capsule.volume p ≤ quota s
   admits : A.Admits x <| A.net p
 
-theorem temperature_le {x } {p } (h : A.Allowed x p) : A.temperature p ≤ 0 :=
-  (A.admits_iff .. |>.mp h.admits).2.2.2
+theorem temperature_le {x p } : A.Allowed x p → A.temperature p ≤ 0 :=
+  ν h (A.admits_iff .. |>.mp h.admits).2.2.2
 abbrev publicCodec : Codec A.Public := A.data.coord.sum Codec.bool.option
 abbrev packetCodec : Codec A.Packet := A.publicCodec.prod <| Codec.signed _
 
@@ -241,8 +242,8 @@ def Pass v   :=
 
 abbrev State j := {v // A.Pass j v}
 def emit j (v : A.State j) := contents v.val
-theorem sorted_load {j } (h : A.Sorted j) : load F A.summary j = j.length :=
-  letI := A.publicCodec.order
+theorem sorted_load {j } : A.Sorted j → load F A.summary j = j.length :=
+  ν h letI := A.publicCodec.order
   V Nat.card_congr (Sparse.Sorted.index h _ rfl).symm.toEquiv trans <| Nat.card_fin _
 
 theorem load_emit j v : load F A.publicSum G A.emit j v = j.length := by
@@ -373,7 +374,7 @@ def recutIndex := peak - gap / 2
 def volume := s.N * s.B recutIndex
 
 variable {s}
-variable (n : Index s)
+  (n : Index s)
 /-- Terminals for a job of this length. -/
 def terminals := u n.val * tape s
 theorem terminals_pos : OVal terminals n := Nat.mul_pos F Nat.succ_pos _ <| s.B_pos _

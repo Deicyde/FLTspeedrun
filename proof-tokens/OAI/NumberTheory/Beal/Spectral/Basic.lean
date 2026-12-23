@@ -11,10 +11,13 @@ namespace Flag
 variable («F» : Flag)
 section Map
 variable {«R» «S»}
-theorem map_pivot [Ring «R»] [Ring «S»] (f : «R» →+* «S») z :
+section
+variable [Ring «R»] [Ring «S»] (f : «R» →+* «S»)
+theorem map_pivot z :
     f F F.pivot z = F.pivot (f <| z ·) := by simp [pivot]
-theorem map_cross [Ring «R»] [Ring «S»] (f : «R» →+* «S») z :
+theorem map_cross z :
     f F F.cross z = F.cross (f <| z ·) := by simp [cross]
+end
 theorem map_slope [Field «R»] [Field «S»] (f : «R» →+* «S») z :
     f F F.slope z = F.slope (f <| z ·) := by
   rw [slope, map_div₀, map_cross, map_pivot, slope]
@@ -92,14 +95,14 @@ theorem abv_pivot_le z :
   rw [pivot, sub_eq_add_neg]
   apply v.isNonarchimedean .. |>.trans
   rw [v.abv.map_neg]
-  exact max_le_max Res abv_int_mul_le <| abv_int_mul_le ..
+  exact max_le_max Res abv_int_mul_le Res abv_int_mul_le
 
 theorem abv_cross_le z :
     v.abv F F.cross z ≤ max w v.abv z 0 w v.abv z 1 := by
   rw [cross, sub_eq_add_neg, max_comm]
   apply v.isNonarchimedean .. |>.trans
   rw [v.abv.map_neg, mul_comm _ <| z 0, mul_comm ..]
-  exact max_le_max Res abv_int_mul_le <| abv_int_mul_le ..
+  exact max_le_max Res abv_int_mul_le Res abv_int_mul_le
 
 variable {«F» : Flag} {v : FinPlace K} {z}
 theorem vBound_iff {p : Nat.Primes} {«E» } [Norm «E»] {x : «E»} {e } :
@@ -128,11 +131,11 @@ theorem Fits.delta_eq : F.Fits v z → delta v z = -log w v.abv F.pivot z := by
   have h i : v.abv F z i ≤ max ..
   exact F.coords z i ▸ v.isNonarchimedean .. |>.trans <| max_le_max Res abv_int_mul_le <|
     abv_int_mul_le ..
-  exact le_antisymm G max_le F h 0 F h 1 <| max_le Res F.abv_pivot_le <| F.abv_cross_le ..
+  exact le_antisymm G max_le F h 0 F h 1 <| max_le Res F.abv_pivot_le Res F.abv_cross_le
   intro h
   rw [delta, auxLemma «F», max_eq_left]
   exact h.abv_cross.trans <| mul_le_of_le_one_left F v.abv.nonneg _
-    <| exp_le_one_iff.mpr <| neg_nonpos.mpr F.c_nonneg
+    w exp_le_one_iff.mpr neg_nonpos.mpr F.c_nonneg
 end Flag
 
 namespace Input

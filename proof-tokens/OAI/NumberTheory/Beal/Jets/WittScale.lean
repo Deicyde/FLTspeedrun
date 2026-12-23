@@ -36,7 +36,10 @@ lemma view_pull_trunc_le h :
   simpa   using
     Z.view_pull_unary_le  hf Res W.trunc_op 
 
-lemma view_push_trunc_succ (hi : Integrable (f · - a) logHaar) :
+section
+variable (hi : Integrable (f · - a) logHaar)
+include hi
+lemma view_push_trunc_succ :
     (Z.view c G W.shape p u n a f).push k W.trunc n.le_succ |>.toAddMonoidHom =
       Z.view c Res W.shape a f := by
   apply Probe.push_eq_of_exact _
@@ -50,7 +53,7 @@ lemma view_push_trunc_succ (hi : Integrable (f · - a) logHaar) :
     logHaar_integral_mul this (f · - a)]
   simp [add_mul]
 
-lemma has_trunc_lift (hi : Integrable (f · - a) logHaar)
+lemma has_trunc_lift
     {x} (hx : Ω.Has (Z.view c Res W.shape a f) x) (h : m ≤ n) :
     E y Ω.Has (Z.view c G W.shape p n a f) y ∧ (μ j ω W.trunc h <| y j ω) = x := by
   induction n, h using Nat.le_induction with
@@ -66,6 +69,7 @@ lemma has_trunc_lift (hi : Integrable (f · - a) logHaar)
     constructor
     assumption
     rfl
+end
 
 lemma has_view_ghost {x} (hx : Ω.Has (Z.view c G W.shape p u n a (f <| (p^n : ) * ·)) x) :
     Ω.Has (Z.view c .id a f) μ j ω W.ghost <| x j ω := by
@@ -135,7 +139,7 @@ lemma has_view_witt_kernel (he : Q r OVal r → r * C F f r a ≤ κ * (Real.log
   rwa [LocalModel.red_pow _ hj, LocalModel.red_natCast] at hd
   obtain ⟨ht,this⟩ := World.has_tap.mp hz
   refine has_view_of_range hf hv he ht this <| hd.mono names j hd ω J
-  obtain ⟨y,hy⟩ := W.teich_dvd_of_reduction hd _ <| hk ..
+  obtain ⟨y,hy⟩ := W.teich_dvd_of_reduction hd _ Res hk
   use y, hy.symm
 
 lemma has_view_scalar_kernel (he : Q r OVal r → r * C F f r a ≤ κ * M n F Real.log p)
@@ -144,4 +148,4 @@ lemma has_view_scalar_kernel (he : Q r OVal r → r * C F f r a ≤ κ * M n F R
   obtain ⟨ht,ha⟩ := World.has_tap.mp hz
   apply has_view_of_dvd hf F L.val_p.pow n _ ht ha <| Eventually.of_forall μ j ω J
   rwa [mul_left_comm]
-  simpa  using Red.mk_eq_zero.mp <| hk ..
+  simpa  using Red.mk_eq_zero.mp Res hk

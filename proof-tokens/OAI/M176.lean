@@ -249,13 +249,13 @@ open NumberField
 def Codes (L : ScaledModel v κ) «k» x y   :=
   x ∈ V L.lab «k».1 «S» «k».2 ∧ L.red «k» x = y
 section
-variable {«k» x x' } {y y' } (h : Codes L «k» x y) (h' : Codes L «k» x' y')
+variable {«k» x x' y y' } (h : Codes L «k» x y) (h' : Codes L «k» x' y')
 include h h'
 
-theorem Codes.add : Codes L «k» B x x' <| y + y' :=
+theorem Codes.add : Codes L «k» B x x' B y y' :=
   mk G add_mem h.1 h'.1 L.lab «k».1 |>.red_add h.1 h'.1 |>.trans <| congrArg₂ _ h.2 h'.2
 
-theorem Codes.mul : Codes L «k» M x x' <| y * y' :=
+theorem Codes.mul : Codes L «k» M x x' M y y' :=
   mk G mul_mem h.1 h'.1 L.lab «k».1 |>.red_mul h.1 h'.1 |>.trans <| congrArg₂ _ h.2 h'.2
 end
 theorem codes_zero {«k» } : Codes L «k» 0 0 := mk F zero_mem _ L.lab «k».1 |>.red_zero _
@@ -267,7 +267,7 @@ theorem codes_sum {«k» } {ι : Type} {x : ι → L.B} {y : ι → L.R «k»}
 /-! ## Sensor polynomials -/
 
 variable [Fintype «J»] [Fintype D]
-variable (i )
+  (i )
 def sensed m : P.Assign F R.b m → L.B := R.hardware m |>.signal R.σ F R.z m i
 
 def lifted «k» : R.Data «k» → L.B :=
@@ -321,7 +321,7 @@ theorem send_full i :
   intro «W» x hx
   simp only [send, World.sees_finset_sup, World.sees_read <| R.mix_typed i, hx,
     Finset.mem_univ, true_and, forall_true_left]
-  exact (has_full_iff (P.win i).cut.partition_parts ⟨P.core i⟩ <| R.radial_full ..).symm
+  exact (has_full_iff (P.win i).cut.partition_parts ⟨P.core i⟩ Res R.radial_full).symm
 variable [Bose]
 
 theorem cost_full : V R.transcript R.full cost = outer L.u _ R.raw := by
@@ -361,7 +361,7 @@ theorem cost_full : V R.transcript R.full cost = outer L.u _ R.raw := by
        rw [← mul_assoc, phase, mul_div_cancel₀ _ <| R.gauge_ne i «k».1]).cost, raw, outer_mk]
   congr
   funext «k»
-  rw [← add_assoc, add_comm <| Body.tap .., PowerPrice.Rig.absorb_tap]
+  rw [← add_assoc, add_comm Res Body.tap, PowerPrice.Rig.absorb_tap]
   exact (R.hardware «k».1 |>.cost_eq_power _ _ _ μ i x by
     refine R.hardware «k».1 |>.av_signal_lt _ R.σ _ i zero_lt_one
       (ν t J) x |>.le
@@ -393,7 +393,7 @@ theorem space_sub [Bose] : R.space R.winMode - R.space R.extraMode = R.excess :=
   apply Finset.sum_congr rfl
   intro i _
   rw [Fintype.sum_prod_type, Finset.sum_comm]
-  exact Finset.sum_congr rfl μ a _ toll_savings (c := S.curve ..) L a.val <| R.ok.curve ..
+  exact Finset.sum_congr rfl μ a _ toll_savings (c := S.curve ..) L a.val Res R.ok.curve
 variable [Profiles]
 
 theorem noises_ub {f } (hf : Q «u» Radial 0 <| f «u») :
@@ -487,11 +487,11 @@ theorem bracket_of_cost [Costs] : R.Bracket := by
       abs_sub_le_iff]
   have ht i j : Window 0 <| S.target i j := P.band .. |>.window_lid ..
   constructor
-  exact sub_le_iff_le_add'.mpr <| auxLemma lower μ i j slot_defect L _ Res R.ok.window <| ht ..
+  exact sub_le_iff_le_add'.mpr <| auxLemma lower μ i j slot_defect L _ Res R.ok.window Res ht
   refine sub_le_iff_le_add'.mpr <| auxLemma lower μ i j J
   rw [slotErr]
   simpa  [abs_sub_comm _] using
-    slot_defect L _ Res ht <| R.ok.window ..
+    slot_defect L _ Res ht Res R.ok.window
   constructor
   rw [← outer_le , map_neg, map_sub, map_sub,
     outer_const, outer_const, ← R.cost_full, R.outer_backing]
@@ -504,7 +504,7 @@ theorem bracket_of_cost [Costs] : R.Bracket := by
     refine le_trans  F Read.UB.cost J
       <| add_le_add F Read.cost_mono R.cap_upper le_rfl
     refine Read.UB.sup_left (Read.ub_finset_sup μ i _ Read.ub_finset_sup μ a _ J) _
-    exact Probe.read_ub F R.mix_typed i .. |>.weaken (toll_resid L _ <| R.ok.curve ..).le :
+    exact Probe.read_ub F R.mix_typed i .. |>.weaken (toll_resid L _ Res R.ok.curve).le :
         V R.transcript R.full cost ≤ V R.pages false cost + R.noiseBase.cost
         + R.excess) le_rfl le_rfl
   simpa  using (abs_le.mp <| auxLemma false).2

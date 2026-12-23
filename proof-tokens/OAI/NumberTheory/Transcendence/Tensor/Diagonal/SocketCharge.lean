@@ -99,7 +99,7 @@ theorem socketCharge_sparse [Fintype Y] {sock : «X» → Port → Socket K}
       simp only [apply_ite load, load_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
       unfold «tail»
       split
-      exact load_add_le .. |>.trans <| Nat.add_le_add Res load_postAt_le <| load_postAt_le ..
+      exact load_add_le .. |>.trans <| Nat.add_le_add Res load_postAt_le Res load_postAt_le
       exact load_zero.le
     _ = _ := by
       rw [← Finset.sum_filter, Finset.sum_const, smul_eq_mul,

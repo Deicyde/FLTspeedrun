@@ -20,7 +20,7 @@ instance [Finite «J»] [Finite «S»] (r : «J» → ℝ) : Finite <| Box «S»
   infer_instance
 
 variable [Field K] [Finite «S»] {r : «J» → ℝ}
-variable (b : Module.Basis «S» ℤ <| 𝓞 K)
+  (b : Module.Basis «S» ℤ <| 𝓞 K)
 /-- Decode each row of a box in an integral basis. -/
 def Box.val (x : Box «S» r) (j : «J»)  :=
   b.equivFun.symm ν i x (j, i)
@@ -53,7 +53,7 @@ theorem Box.exists_flip j :
   simp [val, g, h]
 
 theorem card_Icc {a b : ℤ} : a ≤ b → Nat.card G Set.Icc a b = u C b T a ℝ := by
-  intro h
+  intro
   rw [← Finset.coe_Icc, Nat.card_coe_set_eq, show u C b a = u b - T a ℝ by ring]
   exact_mod_cast Int.card_Icc_of_le a b <| by omega
 
@@ -100,7 +100,7 @@ theorem log_range_le {Y: Type} [Fintype «J»] (f: «X»→Y) (c: Y→«J»→�
     <| @Nat.card_pos _ V hn j to_subtype inferInstance
   rw [Nat.card_pi, Nat.cast_prod, Real.log_prod <| by grind]
   refine Finset.sum_le_sum μ j _ Real.log_le_log F hp j J
-  rw [card_Icc <| Set.nonempty_Icc.mp <| hn j]
+  rw [card_Icc w Set.nonempty_Icc.mp hn j]
   linarith [Int.le_ceil <| lo j, Int.floor_le <| hi j]
 
 theorem log_le_log_add {x y δ } : OVal x → OVal y → x ≤ y + y * δ → log x ≤ log y + δ := by
@@ -155,7 +155,7 @@ theorem base_line (hle : «J» ≤ I) (hside : J.lo = I.lo ∨ J.hi = I.hi)
     (hD : I.hi - I.lo ≤ D) {«w» } : OVal «w» → ∃ (a : Plane) («Q» : Sector), Q.hi - Q.lo = «w» ∧
       (Local r «J» Z temp r a) ∧ (Local r I temp r a ≤ D) ∧
       Local r I r ∉ «J» → -«w» < temp r a → r ∈ «Q» ∧ temp r a ≤ 0 := by
-  intro hw
+  intro
   obtain  := Sector.le_iff.mp hle
   rcases hside
   · use !₂[-1, J.hi], ⟨J.hi, J.hi + «w», by linarith⟩
@@ -246,22 +246,25 @@ variable (h : Extension A f e δ)
 include h
 theorem loc_ev : tail _ T «u» F Filter ι B.Local A f :=
   .of_forall k h.loc
-theorem sees {r : Read L k A} :
+section
+variable {r : Read L k A}
+theorem sees :
     W.Sees (r.comap («B» := k «B») k f) y ↔
       W.Assigns (k «B») y ∧ W.Sees r μ i «w» f <| y i «w» :=
   World.sees_comap <| .of_forall k h.loc
 
-theorem sees_sup {r : Read L k A} :
+theorem sees_sup :
     W.Sees (r.comap (k f) ⊔ e) y ↔
       W.Sees r (μ i «w» f <| y i «w») ∧ W.Sees e y := by
   rw [World.sees_sup, h.sees]
   use fun mk G .intro _ a b => .intro a b, fun mk a b => .intro ⟨b.assigns,a⟩ b
+end
 
 theorem ub_of_le {r s : Read L k A}
     (hle : ∀ («W» : World L) y, W.Sees e y →
       W.Sees s (μ i «w» f <| y i «w») → W.Sees r μ i «w» f <| y i «w») :
     r.UB s <| Asymptotic.const «u» δ := by
-  rw [← zero_add <| Asymptotic.const ..]
+  rw [← zero_add Res Asymptotic.const]
   refine h.ub <| Read.le_iff_ub_zero.mp <| Read.le_iff.mpr μ «W» y J
   rw [h.sees_sup, h.sees]
   exact fun mk hs he => mk he.assigns hle «W» y he hs
@@ -334,13 +337,13 @@ theorem fee_bound {n H D «R» ℓ «w» v x y } : Z n → Z H → Z D → Z «R
   calc
     _ = «w» * C x y + C «w» v*y := by ring
     _ ≤ H * M F exp localVal' B 1 D * M M n 4 F exp (-ℓ)
-        + H * (exp <| localVal')⁻¹ * M n B B «R»  M 2 ℓ   2 := by
+        + H * (exp localVal')⁻¹ * M n B B «R»  M 2 ℓ   2 := by
       apply add_le_add _ <| mul_le_mul (by grind) hb hy <| by positivity
-      rw [mul_comm «w», mul_comm <| H * _]
+      rw [mul_comm «w», mul_comm M H _]
       exact mul_le_mul (by grind) F hu.trans G mul_le_mul_of_nonneg_left (by linarith) hH hw <| by
         positivity
     _ = H*n *  _ := by
-      have : exp localVal' * exp (-ℓ) = (exp <| localVal')⁻¹
+      have : exp localVal' * exp (-ℓ) = (exp localVal')⁻¹
       rw [← exp_add, ← exp_neg]
       grind
       grind
@@ -351,7 +354,7 @@ theorem fee_bound {n H D «R» ℓ «w» v x y } : Z n → Z H → Z D → Z «R
         nlinarith [Real.add_one_le_exp <| ℓ/4] : (4 * B 1 D + B B «R»  M 2 ℓ   2) * (exp <|
             localVal')⁻¹ ≤
           this * exp _) <| by positivity
-    _ = _ := by rw [«fee», mul_assoc <| H*n]
+    _ = _ := by rw [«fee», mul_assoc M H n]
 
 variable {K «J» «S»} [Field K] [Finite «J»] [Finite «S»]
   {A : Env «X»} {c : Cut} {H D «R» ℓ} {r : «J» → ℝ}
@@ -385,7 +388,7 @@ theorem exists_one b
           <| funext ν i congrFun he (j,i)) (-hi ·) hi J |>.trans J
       rintro ⟨x,y⟩ _
       simp only [ c, Pi.sub_apply, map_sub, Int.cast_sub]
-      exact abs_le.mp <| abs_sub .. |>.trans <| add_le_add (by grind) <| y.val_bound ..
+      exact abs_le.mp <| abs_sub .. |>.trans <| add_le_add (by grind) Res y.val_bound
       rw [log_card_Box, Nat.card_eq_fintype_card, ← nsmul_eq_mul, ← Finset.card_univ,
         ← Finset.sum_const, ← Finset.sum_add_distrib]
       apply Finset.sum_le_sum
@@ -424,7 +427,7 @@ theorem exists_cast b : c.I.hi - c.I.lo ≤ D → Z H → Z «R» → Z ℓ →
     hD hH hR hℓ hf hr ν j by linarith [hub j] hx
   obtain ⟨e₂, k₂, s₂⟩ := exists_one
     L b ho this le_rfl F .inl rfl (sub_le_sub_left hl _ |>.trans hD) hH hR hℓ (names _ _ h congrArg
-      F Box.val b <| h.2 le_rfl : (A.prod <| Env.atom ..).Typed ..)
+      F Box.val b <| h.2 le_rfl : (A.prod Res Env.atom).Typed ..)
     (ν j add_nonneg F hr j hℓ) ν j by linarith [hub j]
     ν z z.2.val_bound b
   rw [two_mul]
@@ -522,7 +525,7 @@ theorem tile_ub (b : Module.Basis «S» ..)
   positivity
   let := «R»+4*t+4*t
   have : log B p M 2 F exp this ≤ log p + 2*exp «R» * exp (-t)
-  apply log_le_log_add _ hp0 <| le_of_eq ..
+  apply log_le_log_add _ hp0 Res le_of_eq
   positivity
   rw [show this = «R» + -t + log p by grind, exp_add, exp_add, exp_log hp0]
   ring

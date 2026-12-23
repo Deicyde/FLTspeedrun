@@ -194,7 +194,7 @@ lemma Grows.sample (hH : Converges «u» φ (p · |>.toFlexPrice) H.toFlexPrice)
   obtain ⟨i, hi, h⟩ := (hv.and <| tr _).exists
   exact h.symm.trans <| hi x
   intro «X» _ L «T» h
-  apply le_of_tendsto_of_tendsto Res hQ <| hH ..
+  apply le_of_tendsto_of_tendsto Res hQ Res hH
   filter_upwards [tr.all «T»] with i hi
   exact («P» i).2.upper L ν x hi x |>.le.trans <| h x
 
@@ -259,9 +259,9 @@ lemma grows_project : Grows F Ultrafilter.of atTop project (A := A) := by
 end Tower
 
 /-- Existence of an arithmetic price satisfying the product formula. -/
-theorem LocalProductFormula.global (h : LocalProductFormula) : ∃ H : ColdPrice A,
+theorem LocalProductFormula.global : LocalProductFormula → ∃ H : ColdPrice A,
     H.ProductFormula :=
-  Tower.grows_project.pf k h _
+  ν h Tower.grows_project.pf k h _
 end Price
 open Tensor.Diagonal Schanuel
 

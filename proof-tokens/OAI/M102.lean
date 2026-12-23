@@ -15,10 +15,10 @@ variable {ι} {«u» : Ultrafilter ι} {L : Series «u»} {«W» : World L}
   {c : Cut} {d : ℝ}
 
 -- Decode in a shadowed setting: x is the signal, y the box variable.
-theorem World.decode {x y } (hdiff : W.HasTapMod c d 0 <| x - y)
+theorem World.decode {x y } (hdiff : W.HasTapMod c d 0 C x y)
     (ht : W.Typed c.J y) (hf : W.At 0 y)
     {«G» : ι → Type} [Each Finite «G»] [Each AddCommGroup «G»]
-    (φ : Q i 𝓞 K →+ «G» i) (hi : tail i «u» Set.InjOn F φ i <| Set.range <| y i)
+    (φ : Q i 𝓞 K →+ «G» i) (hi : tail i «u» Set.InjOn F φ i w Set.range y i)
     (hx : W.Has (Probe.mask (I := c.I) c.J 0 <| up d) μ i «w» φ i <| x i «w») :
     W.HasTapMod c d 0 x := by
   simpa using hdiff.add <| hasTapMod_of_at F ht.mono c.le hf ((at_of_mask c.le F ht.map _
@@ -174,9 +174,10 @@ theorem HasTapMod.at_exact : W.HasTapMod c d 0 x → W.Typed c.J x → W.At F up
     <| ht.finite.mono fun i hf «w» v =>
     hi i hf F Set.mem_range_self «w» <| Set.mem_range_self v
 
-theorem hasTapMod_iff_at (ht : W.Typed c.J x) (hf : W.At 0 x) :
-    W.HasTapMod c d 0 x ↔ W.At F up d x :=
+theorem hasTapMod_iff_at : W.Typed c.J x → W.At 0 x →
+    (W.HasTapMod c d 0 x ↔ W.At F up d x) :=
   by
+  intro ht hf
   use ν hx hx.at_exact ht
   intro ha
   apply hasTapMod_of_at F ht.mono c.le hf ha

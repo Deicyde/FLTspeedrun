@@ -5,7 +5,7 @@ noncomputable section
 namespace OAI.NumberTheory.Beal
 open OAI.NumberTheory.ExtendedRiemannHypothesis OAI.NumberTheory.Transcendence.Tensor
 variable {K : Type} [Field K]
-variable (v : AbsoluteValue K ℝ) (hv : IsNonarchimedean v) {a : ℝ} (ha : OVal a)
+  (v : AbsoluteValue K ℝ) (hv : IsNonarchimedean v) {a : ℝ} (ha : OVal a)
 include hv ha in
 theorem ultraPow : IsNonarchimedean (v · ^ a) := μ x y Real.rpow_max F v.nonneg _
   F v.nonneg _ ha.le ▸ Real.rpow_le_rpow F v.nonneg _ Res hv ha.le
@@ -23,8 +23,9 @@ def powAbs  : AbsoluteValue K ℝ where
 theorem powAbs_apply x : powAbs v hv ha x = v x ^ a := rfl
 theorem powAbs_ultra : IsNonarchimedean <| powAbs v hv ha := ultraPow v hv ha
 
-theorem soft_scale {I } [Fintype I] «w» (f : I → WithBot ℝ) {a } (ha : OVal a) :
+theorem soft_scale {I } [Fintype I] «w» (f : I → WithBot ℝ) {a } : OVal a →
     scaleBot a G soft «w» f = soft M a «w» (scaleBot a <| f ·) := by
+  intro ha
   by_cases hw : «w» = 0
   rw [hw, mul_zero, soft_zero, soft_zero]
   exact Finset.apply_sup_eq_sup_comp_of_linearOrder _ F scaleBot_mono ha.le rfl
@@ -32,8 +33,9 @@ theorem soft_scale {I } [Fintype I] «w» (f : I → WithBot ℝ) {a } (ha : OVa
     mul_inv_rev, inv_mul_cancel_right₀ ha.ne']
 
 open scoped RealInnerProductSpace in
-theorem width_scale [DecidableEq Plane] s {g } (hg : Z g) :
+theorem width_scale [DecidableEq Plane] s {g } : Z g →
     Flat.width (s.image (g • ·)) = g * Flat.width s := by
+  intro hg
   by_cases hs : s.Nonempty
   rw [Flat.width, dite_eq_left <| hs.image _, Flat.width, dite_eq_left hs, mul_left_comm g,
     ← MeasureTheory.integral_const_mul g]

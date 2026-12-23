@@ -473,7 +473,7 @@ lemma gap «T» (ht : Q j Z Y.t j) {ε } : OVal ε → E «R» Q p «R» ≤ log
   obtain ⟨R', hy⟩ := hy _ <| half_pos hε
   use max «R» R'
   intro p hp m a «T»
-  have := hy p G le_trans Res le_max_right hp a <| «T»+x
+  have := hy p G le_trans Res le_max_right hp a B «T» x
   grind
   intro hε
   obtain ⟨«R», hR⟩ := auxLemma ht ε hε

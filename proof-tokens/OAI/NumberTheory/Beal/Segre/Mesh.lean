@@ -77,7 +77,7 @@ lemma Fits.energy (h: M.Fits g D t) K {«w»}: Radial 0 «w» → (Local z K z �
   rw [P mul_max_of_nonneg hr.le, mul_zero, max_le_iff]
   have : Z r₁ * M 2 F M.G r₁ + r₂ * M 2 F M.G r₂ :=
     add_nonneg G mul_nonneg h₁ G mul_nonneg zero_le_two Res roof_nonneg
-      <| mul_nonneg h₂ <| mul_nonneg zero_le_two <| roof_nonneg ..
+      <| mul_nonneg h₂ <| mul_nonneg zero_le_two Res roof_nonneg
   use this
   unfold «F»
   have  := mul_nonneg hr.le <| hw.le hr

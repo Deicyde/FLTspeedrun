@@ -71,7 +71,7 @@ theorem World.sees_join_rep :
   rw [sees_join, Read.mk_rep, Read.mk_rep]
 
 theorem World.sees_empty : W.Sees G Read.mk A Res ProbeRequest.empty x ↔ W.Assigns A x := by
-  rw [sees_mk, and_iff_left <| supplies_const ..]
+  rw [sees_mk, and_iff_left Res supplies_const]
 
 namespace Read
 instance : SemilatticeSup <| Read L A where
@@ -148,15 +148,16 @@ theorem Ctx.charge_le_add : Γ.Assigns A x → (∀ D [Each Finite D] [Each None
       (Γ : Ctx L D) x, Γ.Assigns A x →
       Γ.Fills q x → Γ.charge p x ≤ d) → Γ.charge p x ≤ Γ.charge q x + d := by
   intro hx h
-  apply le_trans _ <| add_le_add le_rfl <| h _ _ _ F hx.ext Res Γ.request_ext <| Γ.supplies_att ..
+  apply le_trans _ <| add_le_add le_rfl <| h _ _ _ F hx.ext Res Γ.request_ext Res Γ.supplies_att
   rw [inc_swap _ _ _ _ μ i z p.f ..]
   exact le_add_of_nonneg_right <| inc_nonneg _ _ _
 
 namespace Ctx
 variable (hx : Γ.Assigns A x)
 include hx in
-theorem charge_mono (h : Read.mk A p ≤ Read.mk A q) :
+theorem charge_mono : Read.mk A p ≤ Read.mk A q →
     Γ.charge p x ≤ Γ.charge q x := by
+  intro h
   rw [← add_zero <| Γ.charge q x]
   exact charge_le_add hx fun _ _ _ _ _ hy «k» =>
     Read.mk_le_iff.mp h _ _ _ hy «k» |>.inc.le
@@ -167,8 +168,9 @@ theorem eval_mk p :
   le_antisymm G charge_mono hx V Read.mk_rep _ le <| charge_mono hx V Read.mk_rep _ ge
 
 include hx in
-theorem eval_mono (h : «R» ≤ «S») : Γ.eval «R» x ≤ Γ.eval «S» x :=
+theorem eval_mono : «R» ≤ «S» → Γ.eval «R» x ≤ Γ.eval «S» x :=
   by
+  intro
   apply charge_mono hx
   simpa
 include hx in
@@ -232,8 +234,8 @@ def UB :=
 
 def Bound := Q «T» («R» ⊔ «T»).cost ≤ («S» ⊔ «T»).cost + d
 end
-@[simp] theorem cost_bot : (⊥ : Read L A).cost = 0 := Ctx.eval_bot <| Ctx.assigns_base ..
-theorem cost_mono : «R» ≤ «S» → R.cost ≤ S.cost := Ctx.eval_mono <| Ctx.assigns_base ..
+@[simp] theorem cost_bot : (⊥ : Read L A).cost = 0 := Ctx.eval_bot Res Ctx.assigns_base
+theorem cost_mono : «R» ≤ «S» → R.cost ≤ S.cost := Ctx.eval_mono Res Ctx.assigns_base
 open OAI.NumberTheory.Beal.ProbeCalculus.Ctx in
 theorem cost_nonneg («R» : Read L A) : Z R.cost := P inc_nonneg _
 theorem le_iff_ub_zero : «R» ≤ «S» ↔ R.UB «S» 0 :=
@@ -243,25 +245,26 @@ theorem le_iff_ub_zero : «R» ≤ «S» ↔ R.UB «S» 0 :=
   simpa using Ctx.eval_mono hx h
   exact ν h le_of_eval fun _ _ _ _ _ hx «k» => by simpa  [«k»] using h hx
 
-theorem UB.cost (h : R.UB «S» d) : R.cost ≤ S.cost + d := h <| Ctx.assigns_base ..
+theorem UB.cost (h : R.UB «S» d) : R.cost ≤ S.cost + d := h Res Ctx.assigns_base
 theorem ub_refl («R» : Read L A) : R.UB «R» 0 := le_iff_ub_zero.mp le_rfl
 section
 variable (h : R.UB «S» d)
 include h
-theorem UB.trans («k» : S.UB «T» e) : R.UB «T» <| d+e := by
+theorem UB.trans («k» : S.UB «T» e) : R.UB «T» B d e := by
   intro D _ _ Γ x hx
   rw [add_comm d, ← add_assoc]
   exact h hx |>.trans <| add_le_add F «k» hx le_rfl
 
-theorem UB.mono (hr : R' ≤ «R») (hs : «S» ≤ S') : R'.UB S' d := by
+theorem UB.mono : R' ≤ «R» → «S» ≤ S' → R'.UB S' d := by
+  intro hr hs
   simpa using le_iff_ub_zero.mp hr |>.trans <| h.trans <| le_iff_ub_zero.mp hs
 
-theorem UB.weaken (hd : d ≤ e) : R.UB «S» e :=
-  fun _ _ _ _ _ hx => h hx |>.trans <| add_le_add le_rfl hd
+theorem UB.weaken : d ≤ e → R.UB «S» e :=
+  ν hd fun _ _ _ _ _ hx => h hx |>.trans <| add_le_add le_rfl hd
 theorem UB.sup_left «T» : «T» ⊔ «R» |>.UB («T» ⊔ «S») d := by
   intro D _ _ Γ x hx
   rw [Ctx.eval_sup hx, Ctx.eval_sup hx, add_assoc]
-  exact add_le_add le_rfl <| w h hx.ext Res Γ.request_ext
+  exact add_le_add le_rfl w h hx.ext Res Γ.request_ext
 
 theorem UB.sup_right «T» : «R» ⊔ «T» |>.UB («S» ⊔ «T») d := by
   rw [sup_comm «R», sup_comm «S»]
@@ -288,25 +291,26 @@ theorem ub_finset_sup {κ } {d : Finset κ} {«R» «S» : κ → Read L A} {e }
       apply h «k»
       simp [hk]
 
-theorem UB.bound (h : R.UB «S» d) : R.Bound «S» d := (h.sup_right · |>.cost)
+theorem UB.bound : R.UB «S» d → R.Bound «S» d := ν h (h.sup_right · |>.cost)
 theorem Bound.cost : R.Bound «S» d → R.cost ≤ S.cost + d := by
   intro h
   simpa using h ⊥
-theorem bound_zero (h : «R» ≤ «S») : R.Bound «S» 0 := le_iff_ub_zero.mp h |>.bound
+theorem bound_zero : «R» ≤ «S» → R.Bound «S» 0 := ν h le_iff_ub_zero.mp h |>.bound
 
 section
 variable (h : R.Bound «S» d)
 include h
-theorem Bound.trans («k» : S.Bound «T» e) : R.Bound «T» <| d+e := by
+theorem Bound.trans («k» : S.Bound «T» e) : R.Bound «T» B d e := by
   intro U
   rw [add_comm d, ← add_assoc]
   exact h U |>.trans <| add_le_add F «k» U le_rfl
 
-theorem Bound.mono (hr : R' ≤ «R») (hs : «S» ≤ S') : R'.Bound S' d := by
+theorem Bound.mono : R' ≤ «R» → «S» ≤ S' → R'.Bound S' d := by
+  intro hr hs
   simpa using bound_zero hr |>.trans <| h.trans <| bound_zero hs
 
-theorem Bound.weaken (hd : d ≤ e) : R.Bound «S» e :=
-  ν «T» h «T» |>.trans <| add_le_add le_rfl hd
+theorem Bound.weaken : d ≤ e → R.Bound «S» e :=
+  ν hd ν «T» h «T» |>.trans <| add_le_add le_rfl hd
 theorem Bound.sup_right «T» : «R» ⊔ «T» |>.Bound («S» ⊔ «T») d := by
   intro
   rw [sup_assoc, sup_assoc]
@@ -408,7 +412,7 @@ end
 theorem cost_comap {f: Q i Y i ≃ «X» i} (hf: tail i «u» V «B» i IsIso F A i <| f i)
     («R»: Read L A) :
     (R.comap (f ·) : Read L «B»).cost = R.cost := by
-  rw [cost, Ctx.eval_comap <| Ctx.assigns_base ..]
+  rw [cost, Ctx.eval_comap Res Ctx.assigns_base]
   exact (by
     use hf, Eventually.of_forall ν i J
     simp

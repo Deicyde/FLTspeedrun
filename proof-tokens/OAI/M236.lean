@@ -28,9 +28,8 @@ variable {K «S» «X» Y : Type} [Field K] [Fintype «X»] [Fintype Y]
 /-- Price bound, required only on nonzero tensors. -/
 def AtMost (p : Price K «S») x b   := x ≠ 0 → p x ≤ b
 
-variable {p : Price K «S»} {x b b'}
-  {I} [Finite I] {L : Layout «S» «X»} {g : I → «S»}
-lemma AtMost.mono (h : AtMost p x b) (le : b ≤ b') : AtMost p x b' := ν hx h hx |>.trans le
+variable {p : Price K «S»} {x b b' I} [Finite I] {L : Layout «S» «X»} {g : I → «S»}
+lemma AtMost.mono (h : AtMost p x b) : b ≤ b' → AtMost p x b' := ν le ν hx h hx |>.trans le
 
 lemma AtMost.prod {x : Y → Obj ..} {b : Y → ℝ} (h : Q i AtMost p F x i <| b i) :
     AtMost p (∏ i, x i) <| S i b i := ν hn p.prod_le .. |>.trans
@@ -151,7 +150,7 @@ lemma discount_binary (hn : X Raw.of L v obj ≠ 0)
   refine PowerBound.binary hv (by simp: V L.map f supp ⊆ Set.range f) hu ν t ⟨_,_,eq t,ν i ⟨h ..
       |>.1,μ «k» live J⟩⟩
   have : V P.price «k» width f ≤ scale «k» * p.width id + err «k»
-  exact P.price «k» |>.width_pull .. |>.symm.le.trans <| low «k» this <| Finset.mem_insert_self ..
+  exact P.price «k» |>.width_pull .. |>.symm.le.trans <| low «k» this Res Finset.mem_insert_self
   let := X Raw.of L G «w» t i obj
   change Obj.map f this ≠ 0 at live
   apply (low «k» this <| Finset.mem_insert_of_mem <| Finset.mem_image.mpr

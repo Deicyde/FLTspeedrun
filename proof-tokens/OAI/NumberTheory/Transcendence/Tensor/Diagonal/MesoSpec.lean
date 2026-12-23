@@ -56,7 +56,7 @@ variable (s : Scale)
 /-- Name space. -/
 abbrev mesoNames := 2 ^ s.B (10^20)
 /-- Shrink goal. -/
-abbrev mesoShrink := s.B <| 2*gap
+abbrev mesoShrink := s.B M 2 gap
 /-- Block size cap. -/
 abbrev mesoSize := s.B <| 10^950
 /-- Bit budget for the scheme. -/

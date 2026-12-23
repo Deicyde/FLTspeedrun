@@ -96,7 +96,7 @@ variable {s : Scale} {α : Type} {b h}
 
 /-! ## Layout -/
 
-abbrev Pos b := Fin <| eK b
+abbrev Pos b := Fin eK b
 abbrev Block h (α : Type) := Pos h → α
 abbrev blockCodec h (c : Codec α) : Codec <| Block h α := pi k c
 
@@ -156,15 +156,16 @@ theorem look_none : look p none = p := rfl
 end
 abbrev star (x : s.pid → α) p   := x ∘ look p
 
-def partnerIndex s h (j : Fin <| s.L+h) (i : Pos h) : Dir s × Pos h :=
+def partnerIndex s h (j : Fin B s.L h) (i : Pos h) : Dir s × Pos h :=
   if hj : j.val < h then (none, xorBit ⟨_, hj⟩ i)
   else (some mk C j.val h by omega, i)
 
 theorem test_all_fin {n } {«R» : Fin n → σ → Prop} (h : Q i Test «w» «S» «k» <| «R» i) :
     Test «w» «S» M n u «k» ν x Q i «R» i x := by simpa  using Test.all h
 
-theorem fast_pi_fin {c : Codec α} n (h : c.Fast «w» «k») :
-    (pi fun _ : Fin n => c).Fast «w» <| n * u «k» := by
+theorem fast_pi_fin {c : Codec α} n : c.Fast «w» «k» →
+    (pi fun _ : Fin n => c).Fast «w» M n u «k» := by
+  intro h
   simpa  using Fast.pi fun _ : Fin n => h
 
 /-! ## Networks -/
@@ -228,7 +229,7 @@ theorem check_iff x v :
   | zero => exact hv p |>.1 i |>.trans (N.trace_check .. |>.1 i).symm
   | succ t ih =>
       refine hv p |>.2 .. |>.trans <| Eq.trans J (N.trace_check .. |>.2 ..).symm
-      exact congrArg₂ _ Res ih <| ih ..
+      exact congrArg₂ _ Res ih Res ih
 def last (v : N.Trace)  := v <| Fin.last _
 
 theorem last_trace x p i :
@@ -324,8 +325,8 @@ theorem checkSorted_iff x v :
   rw [funext_iff, ← slot .. |>.forall_congr_right]
   simp  [flatten_slot]
 
-theorem test_sorted {p } {x }
-    {v : σ → Dir s → (sorter ..).Trace} {c } {j }
+theorem test_sorted {p x }
+    {v : σ → Dir s → (sorter ..).Trace} {c j }
     (hu : sorter B s.L h α |>.Quick c «w» «S» p «k» j) (hx : blockCodec h c |>.Easy «w» «S» «k» x)
     (hv : Q d sorter .. |>.traceCodec c |>.Easy «w» «S» «k» (v · d)) :
     Test «w» «S» u B W X sorter B s.L h α testCost c «k» j M eK h u M c.len B B «k» «k»  2
@@ -365,9 +366,9 @@ theorem borrow {x } (hx : OVal x) j :
 def source t  (i : Pos b)  :=
   bitEquiv b |>.symm ν j i.val.testBit j.val ^^ decide (j.val < t ∧ Owe i j.val)
 
-theorem source_test t (i : Pos b) {j } (hj : j < b) :
+theorem source_test t (i : Pos b) {j } : j < b →
     (source t i).val.testBit j = (i.val.testBit j ^^ decide (j < t ∧ Owe i j)) :=
-  congrFun (bitEquiv b |>.apply_symm_apply _) mk j hj
+  ν hj congrFun (bitEquiv b |>.apply_symm_apply _) mk j hj
 
 theorem source_last (i : Pos b) : source b i = prev i := by
   apply pos_ext
@@ -401,7 +402,6 @@ def shift b α : Net b α where
     funext
     exact congrArg x <| pos_ext μ j hj by simp [P source_test hj]
   succ x t i := by grind [source_succ]
-theorem shift_depth b α : X shift b α depth = b := rfl
 
 theorem shift_output x i : X shift b α output x i = x F prev i :=
   congrArg x <| source_last i
@@ -469,7 +469,7 @@ def threshold : Addr s → Bool
 def limit (d : Addr s) : ℤ := threshold d |>.toNat
 variable (l : Letter s)
 def charge d   := postAt l.addr l.amt.val d
-theorem charge_eq_zero {d} (h : d ≠ l.addr) : charge l d = 0 := ite_eq_right h
+theorem charge_eq_zero {d} : d ≠ l.addr → charge l d = 0 := ν h ite_eq_right h
 
 /-- Our global condition on a collection of letter blocks. -/
 def Fits (x : s.pid → Block F ch s F Letter s)  := Q d S p S i charge G x p i d ≤ limit d
@@ -518,8 +518,9 @@ def running (i : Pos <| b s) : Acc s :=
 variable (ha : Monotone a)
 include ha
 
-theorem total_at_cut {i} (hc : Cut i F a i <| a <| prev i) :
+theorem total_at_cut {i} : Cut i F a i w a prev i →
     X running a F prev i val = S j charge F a j V a F prev i addr := by
+  intro hc
   refine Finset.sum_subset F Finset.subset_univ _ names j _ hj charge_eq_zero _ ν e J
   simp only [Finset.mem_Iic, Fin.le_def, prev] at hj
   split at hj
@@ -741,7 +742,7 @@ theorem test_step {x y } (hp : s.pidCodec.Easy «w» «S» 1 p)
   apply Int.natAbs_add_le .. |>.trans
   rw [pow_succ, mul_two]
   apply Nat.add_le_add
-  exact (x a).1.amt.property.trans <| Nat.pow_le_pow_right (by decide) <| Nat.le_add_left ..
+  exact (x a).1.amt.property.trans <| Nat.pow_le_pow_right (by decide) Res Nat.le_add_left
   grind
   apply (hx.snd.signed_val.eq W xm.signed_val.add W Digits.ite this (.const
       («k»:= 0) 0) hy.snd.signed_val _ hbd _
@@ -819,7 +820,7 @@ theorem fast_payload «w» : payloadCodec s |>.Fast «w» <| s.B <| 10^615 :=
   this.mono <| by diag_bound s
 
 theorem fast_packet «w» : packetCodec s |>.Fast «w» <| s.B <| 10^710 :=
-  fast_payload .. |>.prod (fast_pi_fin _ <| fast_word_fin ..) |>.mono <| by diag_bound s
+  fast_payload .. |>.prod (fast_pi_fin _ Res fast_word_fin) |>.mono <| by diag_bound s
 
 theorem fast_data «w» : dataCodec s |>.Fast «w» <| s.B <| 10^620 :=
   by
@@ -842,7 +843,7 @@ def qh := C peak  cap gap 10 * s.T
 theorem pow_qh : 2 ^ qh s = s.B C peak  cap gap 10 := s.B_eq _ |>.symm
 
 /-- One exterior (+ many ordinary) slots per site. -/
-abbrev Seat := Option <| Pos <| qh s
+abbrev Seat := Option w Pos qh s
 theorem seat_card : Fintype.card F Seat s = s.B C peak cap gap 10 + 1 := by simp [ pow_qh]
 abbrev Plan := Seat s → Packet s
 abbrev Plans := s.pid → Plan s
@@ -1085,7 +1086,7 @@ theorem fast_state : stateCodec s |>.Fast «w» <| s.B <| peak-gap/40 :=
   by
   have : V queueNet s depth ≤ B s.L F qh s^2 := sorter_depth ..
   apply (fast_plan .. |>.prod <| V V queueNet s fast_trace Res fast_packet prod
-    <| Cargo.fast_cert ..).mono
+    Res Cargo.fast_cert).mono
   rw [pow_qh]
   diag_bound s [this]
 theorem length_ok : 2 * V stateCodec s len < s.n := by diag_bound s [fast_state s 0 |>.len_le]
@@ -1104,7 +1105,7 @@ theorem digits_sign : Digits «w» V siteCodec s src (s.B <| 10^1100) sign := by
       ν d hu.snd.apply d |>.snd.snd.mono <| Nat.zero_le _).mono
     diag_bound s [sorter_depth B s.L F qh s <| Packet s, fast_packet s «w» |>.len_le] : Test «w»
         this.src (s.B <| 10^1030) ..)
-    F digits_weight V (Easy.id <| this).snd.apply none fst
+    F digits_weight V (Easy.id this).snd.apply none fst
     <| .const («k» := 0) 0).mono
   diag_bound s
 end
@@ -1135,7 +1136,7 @@ theorem pair_index a b «k» : pair a b F index «k» = V stateCodec s val a «k
 
 theorem pair_rev_index a b «k» : pair a b V index «k» rev = V stateCodec s val b «k» := by
   rw [← pair_rev, pair_index]
-def pack : Star s → s.Cables := μ z d pair F z none <| z <| some d
+def pack : Star s → s.Cables := μ z d pair F z none w z some d
 def encode (a : Site s) : s.Invoc := (a.1, pack a.2)
 
 theorem easy_decode s «w» : siteCodec s |>.Easy «w» F s.invocCodec.ofFn encode 0 id := by
@@ -1238,7 +1239,7 @@ theorem verifier_count x i :
   use .«mk» _ ha, congrArg wire eq.symm |>.trans J
   exact Subtype.ext <| funext ν p X congrArg pack F he p trans <| ey p
   classical
-  apply P congrArg₂ <| auxLemma ..
+  apply P congrArg₂ Res auxLemma
   rw [pinCounts, finsum_eq_sum_of_fintype, Finset.sum_eq_single_of_mem F emptyWire s
     <| Finset.mem_univ _]
   by_cases this : i = 0 <;> simp [verifier]
@@ -1321,12 +1322,12 @@ def fromHeader (h : s.Header) : A.Public → ℤ :=
   Sum.elim G A.extCharge h.1 h.2.1 <| once s (extra (-A.cap) this <| -this) h.1
 
 def rowEm : S.publicCodec.Emissions F arityGate s S.data.row.src F noteSlots s
-    A.publicRow <| Fin <| noteSlots s := by
+    A.publicRow w Fin noteSlots s := by
   have := emits_extra 1 Nat.one_le_two_pow S.data.exp_easy S.data.exp_small
   exact Classical.choice (S.data.charge_emits.sumElim this |>.mono <| by diag_bound s).pad
 
 def extEm : S.publicCodec.Emissions F arityGate s s.headerCodec.src F noteSlots s
-    fromHeader <| Fin <| noteSlots s := by
+    fromHeader w Fin noteSlots s := by
   have h := Easy.id s.headerCodec («w» := arityGate s) («k» := 0)
   have : (- T A.cap ℤ).natAbs ≤ 2^arity s := by
     simpa   using S.small.trans <| by diag_bound s
@@ -1445,7 +1446,7 @@ theorem prod_plans {«M»: Type} [CommMonoid «M»] (f: Payload s → «M») : f
     (J.plans i a p «k»).body =
       (contents a |>.map <| f ∘ S.row).prod *
         ∏ p, f F S.exterior W header J.input i p := by
-  intro h
+  intro
   simp only [Fintype.prod_option, Finset.prod_mul_distrib]
   rw [mul_comm, prod_contents,
     ← slot .. |>.prod_comp _,

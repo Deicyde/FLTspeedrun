@@ -20,7 +20,7 @@ theorem exists_descend {«P» } (hp : P.Ceil t)
     intro «W» x hx hz
     let := (Function.invFun <| d ·)
     exact (has_pull.mp (by simpa [kill] using tap_map hx this : W.Has _ μ i «w» this ..)).2.congr <|
-      Eventually.of_forall ν i funext ν «w» Function.invFun_eq <| hk i _ <| hz ..
+      Eventually.of_forall ν i funext ν «w» Function.invFun_eq <| hk i _ Res hz
   have := Probe.cap_pull_of_surjective f _ hF <| Eventually.of_forall hf
   rw [Probe.cap_zero, Probe.cap_zero, he] at this
   obtain ⟨r, hr⟩ := P.bd
@@ -94,7 +94,7 @@ theorem Strip.Flat.cool (hf : g.Flat D t) {d } (hd : Z d) :
   intro r _
   rw [g.cool_apply hd]
   by_cases hr : r ∈ D
-  rw [hf.of_mem hr, P D.up_of_mem hr, max_eq_right <| le_max_right .., max_comm]
+  rw [hf.of_mem hr, P D.up_of_mem hr, max_eq_right Res le_max_right, max_comm]
   rw [hf.onBand hr, P D.up_of_notMem hr, max_eq_left <| sub_nonpos.mpr hd]
 
 /-- Energy requirement for height H on an absolute band. -/
@@ -111,7 +111,7 @@ namespace Chart
 variable («C» : Chart b κ «B» H)
 def rel (D : Band)  := D.scale _ <| inv_pos.mpr C.pos
 theorem mem {r } : r ∈ C.rel D ↔ κ*r ∈ D := by rw [rel, Band.mem_scale, div_inv_eq_mul, mul_comm]
-theorem rel_mono : Monotone C.rel := fun _ _ h _ hr => C.mem.mpr <| h <| C.mem.mp hr
+theorem rel_mono : Monotone C.rel := fun _ _ h _ hr => C.mem.mpr w h C.mem.mp hr
 
 @[simp] theorem len : V C.rel D len = D.len := Band.len_scale ..
 def rect D t   := Strip.rect b F C.rel D t
@@ -125,8 +125,8 @@ theorem full : C.rect «B» H |>.Simple := by
   apply C.flat le_rfl C.height le_rfl |>.onBand |>.simple
   rw [rel, Band.lo_scale, mul_left_comm _]
   exact mul_le_mul_of_nonneg_left C.short V inv_pos.mpr C.pos le
-theorem mono {D' } (h : D ≤ D') (ht : Z t) (hle : t ≤ «u») : C.rect D t ≤ C.rect D' «u» :=
-  let .intro ho hc := Strip.le_rect ht |>.mp <| le_refl _
+theorem mono {D' } (h : D ≤ D') : Z t → t ≤ «u» → C.rect D t ≤ C.rect D' «u» :=
+  μ ht hle let .intro ho hc := Strip.le_rect ht |>.mp <| le_refl _
   V Strip.le_rect F ht.trans hle mpr mk w ho.mono C.rel_mono h hc.mono hle
 
 theorem wants (ht : Z t) : C.rect D t |>.Wants κ D t :=
@@ -157,8 +157,9 @@ def jet (i : OAI.NumberTheory.Beal.Slot K) t   :=
 
 /-- On literals. -/
 def probe i t := jet «T» «C» c i t |>.pull T.lit
-theorem «cap» (hi : i.band ≤ «B») (ht : Z t) (ht' : t ≤ H) :
+theorem «cap» : i.band ≤ «B» → Z t → t ≤ H →
     (probe «T» «C» c i t).«cap» = 2 * M i.band.len t := by
+  intro hi ht ht'
   rw [probe, T.cap_lit C.full, jet, T.cap_two _  <| Nat.zero_le _,
     C.flat hi ht ht' |>.area, C.len]
   exact P P T.jet_le |>.trans <| T.F_mono _ <| C.mono hi ht ht'
@@ -261,8 +262,8 @@ def layer j t := T.jet a.mid (0,emb v τ) j <| S.C.rect D t
 def mixed t «u»   := S.layer τ 1 t ⊔ S.layer τ 2 «u»
 theorem stable t «u» : S.mixed τ t «u» |>.Stable :=
   P P T.stable_jet |>.sup <| P P T.stable_jet
-theorem mixed_le (fit : Fits H t «u») : S.mixed τ t «u» ≤ S.layer τ 2 H :=
-  sup_le
+theorem mixed_le : Fits H t «u» → S.mixed τ t «u» ≤ S.layer τ 2 H :=
+  ν fit sup_le
     (P T.one_le_two _ |>.trans <| P T.jet_mono _
       <| S.C.mono le_rfl F fit.1.trans fit.2.1 fit.2.2)
     <| P T.jet_mono _ <| S.C.mono le_rfl fit.1 <| fit.2.1.trans fit.2.2
@@ -284,11 +285,12 @@ def probe t «u» := S.mixed τ t «u» |>.pull T.lit |>.pull <| down S.dvd
 set_option maxHeartbeats 800000 in
 theorem supply [Profiles] {l r } c
     (hx : L.RealizesProfile «W» F .full a.left (a.leaf D |>.up 0 l) <| τ⁻¹ • x)
-    (hy : L.RealizesProfile «W» F .full a.right (a.leaf D |>.up 0 r) <| τ⁻¹ • y)
-    (fit : Fits H t «u») (hl : Z l) (hr : Z r)
-    (gate : t ≤ C 1 a.η/2 * B l r ∧ «u» ≤ C 1 a.η/2 * min l r ∨
-      T v.resPrime.val F 𝓞 K ∣ c ∧ «u» ≤ C 1 a.η/2 * B l r) :
-    W.SuppliesAtCut a.cut W S.probe τ t «u» μ i «w» modO N <| (c • M x y) i «w» := by
+    (hy : L.RealizesProfile «W» F .full a.right (a.leaf D |>.up 0 r) <| τ⁻¹ • y) :
+    Fits H t «u» → Z l → Z r →
+    t ≤ C 1 a.η/2 * B l r ∧ «u» ≤ C 1 a.η/2 * min l r ∨
+      T v.resPrime.val F 𝓞 K ∣ c ∧ «u» ≤ C 1 a.η/2 * B l r →
+    (W.SuppliesAtCut a.cut W S.probe τ t «u» μ i «w» modO N <| (c • M x y) i «w») := by
+  intro fit hl hr gate
   have ht := V V hx.untwist.1.mono a.left_le mul F hy.untwist.1.mono a.right_le map μ _ z c*z
   have := hx.untwist.2.mul hy.untwist.2 |>.map μ _ z c*z
   refine World.supplies_pull.mpr
@@ -313,7 +315,7 @@ theorem supply [Profiles] {l r } c
         exact μ _ hr S.C.rect .. |>.low hr |>.trans S.low) <| S.mixed_le τ fit |>.trans
             <| P P T.jet_le]
       apply X T.C.star_anti W S.stable τ _ _ F P.eta_dvd_xi (0,emb ..) trans
-      exact T.C.star_merge rfl W T.kill_one _ F Nat.zero_le _ _ <| T.cancel ..
+      exact T.C.star_merge rfl W T.kill_one _ F Nat.zero_le _ _ Res T.cancel
 
 /-! ## Joint capacities -/
 
@@ -349,7 +351,7 @@ def pack [Profiles] («S» : Taper «T» a D H N) : L.TaperPack a D H N where
     exact μ τ h cool_le _ _ |>.trans <| S.mixed_le τ <| fit τ h
     exact k k k k μ h eq False.elim <| h <| emb_inj v eq
     exact Finset.sup_le μ τ h cool_le _ _ |>.trans
-      <| X S.mixed_le τ G fit τ h trans <| P P T.jet_le
+      <| X S.mixed_le τ G fit τ h trans P P T.jet_le
 end Taper
 
 theorem taper [Profiles] (lower : Lower K) (L : ScaledModel v κ) (hk : OVal κ)

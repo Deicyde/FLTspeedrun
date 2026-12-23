@@ -20,7 +20,7 @@ theorem scale_var g r n : V a.scale g var r n = a.var M g r n := rfl
 def num («ν»: Type) [Finite «ν»] : «ν» ↪ ℕ := mk _ Countable.exists_injective_nat «ν» |>.choose_spec
 
 variable {«ν»} [Finite «ν»]
-variable («w» : «ν» → ℝ)
+  («w» : «ν» → ℝ)
 def x j := a.var F «w» j <| num «ν» j
 def eval := MvPolynomial.eval₂Hom a.emb <| a.x «w»
 

@@ -42,11 +42,11 @@ lemma omega_pos : OVal g.ω := g.mass_mid ▸ g.mid.mass_pos
 lemma mid_le : g.mid ≤ g.all := g.mid_le_wide.trans g.wide_le
 lemma left_lt_right : g.left.hi < g.right.lo :=
   g.left_lt_wide.trans g.wide.lt |>.trans g.wide_lt_right
-lemma radii {x y z r₁ r₂ r } (hx : x ∈ g.left) (hy : y ∈ g.right) (hz : z ∈ g.mid)
-    (hr : Z r) (he : r₁+r₂=r) (hv : r₁*x+r₂*y=r*z) :
+lemma radii {x y z r₁ r₂ r } : x ∈ g.left → y ∈ g.right → z ∈ g.mid →
+    Z r → r₁+r₂=r → r₁*x+r₂*y=r*z →
     r₁ ∈ Set.Icc M cap C 1 g.η 2 r M cap B 1 g.η 2 r
         ∧ r₂ ∈ Set.Icc M cap C 1 g.η 2 r M cap B 1 g.η 2 r :=
-  g.radii_wide hx hy F g.mid_le_wide hz hr he hv
+  names hx hy hz names hr he hv g.radii_wide hx hy F g.mid_le_wide hz hr he hv
 attribute [simp] mass_left mass_right mass_mid
 /-- Inputs numbered zero (`false`) and one (`true`). -/
 def side b   := cond b g.right g.left

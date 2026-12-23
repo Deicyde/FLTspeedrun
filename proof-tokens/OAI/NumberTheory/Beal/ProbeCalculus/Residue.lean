@@ -47,8 +47,9 @@ theorem hasResidue_mulVec {A «B» } [Fintype «B»] (hp : P.ScalarStable)
   exact hasResidue_zero
   exact hz b h |>.smul hp _
 
-theorem hasResidue_focus {«P» : p «J»} (hle : «J» ≤ I) (ht : W.Typed «J» x) :
-    W.HasResidue G P.focus I 0 x ↔ W.HasResidue «P» x := by
+theorem hasResidue_focus {«P» : p «J»} : «J» ≤ I → W.Typed «J» x →
+    (W.HasResidue G P.focus I 0 x ↔ W.HasResidue «P» x) := by
+  intro hle ht
   have := has_res (x := μ i «w» modO N <| x i «w») («P» := P.focus I 0) hle
   rw [P Probe.res_focus hle, and_iff_right <| ht.map _] at this
   exact this.symm
@@ -58,6 +59,6 @@ theorem HasTapMod.hasResidue {m } {«P» : p c.J}
     (hx : W.HasTapMod c d m x) (hd : N ∣ m) (hp : «P» ≤ Probe.tap F up d) :
     W.HasResidue G P.focus c.I 0 x := hx.dvd hd |>.send_mod.mono <| Probe.focus_mono c.le hp
 
-theorem HasTapMod.hasResidue_exact {«P» : p c.J}
-    (hx : W.HasTapMod c d 0 x) (hp : «P» ≤ Probe.tap F up d) : W.HasResidue G P.focus c.I 0 x :=
-  hx.hasResidue F dvd_zero _ hp
+theorem HasTapMod.hasResidue_exact {«P» : p c.J} :
+    W.HasTapMod c d 0 x → «P» ≤ Probe.tap F up d → W.HasResidue G P.focus c.I 0 x :=
+  μ hx hp hx.hasResidue F dvd_zero _ hp

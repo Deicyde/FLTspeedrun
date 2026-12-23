@@ -167,7 +167,7 @@ lemma cut [Fintype «X»] [Fintype Y] [Fintype «R»] [Nonempty «R»]
         P.real (wl a b «X» |>.prod <| this) f.eval
   unfold FlexPrice.real
   congr 1
-  apply P.val_equiv <| Equiv.prodComm ..
+  apply P.val_equiv Res Equiv.prodComm
   intro
   simp_all
   simp
@@ -208,7 +208,7 @@ theorem price_laws : WireLaws μ a b Ω {a,b} where
         Tendsto _ atTop
           <| 𝓝 <| cost Ω x y z «w» p p' t «u» v :=
       V V ht'.mul_const _ add F hu'.mul_const _ add <| hv.mul_const _
-    rw [← add_zero <| max ..]
+    rw [← add_zero Res max]
     apply le_of_tendsto_of_tendsto w V ht'.mul_const _ add hu'.mul_const _
       <| (cp z «w» p p' hr' |>.max <| cp «w» z m m' hs).add
         <| tendsto_const_nhds.div_atTop (a := Ω {x,y,z,«w»}) tendsto_natCast_atTop_atTop
@@ -240,5 +240,5 @@ theorem price_laws : WireLaws μ a b Ω {a,b} where
     have : OVal T n ℝ
     positivity
     apply le_of_mul_le_mul_right _ this
-    rw [add_mul <| max .., div_mul_cancel₀ _ this.ne', P max_mul_of_nonneg this.le]
+    rw [add_mul Res max, div_mul_cancel₀ _ this.ne', P max_mul_of_nonneg this.le]
     grind [cost]

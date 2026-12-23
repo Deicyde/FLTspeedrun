@@ -341,7 +341,7 @@ theorem normal_matrix_apply N l α β :
     (∑ r : Fin N, if r.val ∈ S.val then g r.val else 0) = fee r  S.val g r
   rw [Fin.sum_univ_eq_sum_range ν r if r ∈ S.val then g r else 0, ← Finset.sum_filter]
   congr
-  exact Finset.filter_mem_eq_inter.trans <| inter_eq_right.mpr <| mem_powerset.mp S.property
+  exact Finset.filter_mem_eq_inter.trans w inter_eq_right.mpr mem_powerset.mp S.property
   change normal _
     (ν f ∑ r : Fin N, creationCoeff .. • creation _ r)
     (ν f ∑ r : Fin N, annihilationCoeff .. • annihilation _ r)
@@ -400,7 +400,7 @@ theorem fullContractions_step κ {n } (l r : Fin u n → α) :
   rw [List.ofFn_succ , auxLemma]
   apply w Fintype.sum_equiv finCongr List.length_ofFn
   intro j
-  let s : Fin <| u n
+  let s : Fin u n
   use j.val
   simpa using j.isLt
   simp only [List.length_ofFn, List.getElem_ofFn]
@@ -530,6 +530,6 @@ theorem truncatedIdentity_of_laurent : LaurentCrossingIdentity → TruncatedIden
   filter_upwards [h i j a b hi hij hab s, auxLemma' a, auxLemma' b] with N hN ha this
   exact hN ⟨a,ha⟩ ⟨b,this⟩ rfl rfl |>.symm.trans <| auxLemma i j hi hij _ _ hab s
   apply Eventually.of_forall
-  intro N
-  rw [ite_eq_right <| (hab <| congrArg weight ·), mul_zero]
+  intro
+  rw [ite_eq_right (hab <| congrArg weight ·), mul_zero]
   exact truncatedRhs_eq_zero_of_weight_ne hi hij hab .. |>.symm

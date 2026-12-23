@@ -22,8 +22,9 @@ instance : NullSingletonClass logHaar where
 
 variable (ha : OVal a)
 include ha
-lemma logHaar_Icc (hb : OVal b) :
+lemma logHaar_Icc : OVal b →
     logHaar G Icc a b = ENNReal.ofReal (log b - log a) := by
+  intro hb
   rw [logHaar_apply, show exp ⁻¹' Icc a b = P Icc from by
     ext ; rw [mem_preimage, mem_Icc, mem_Icc, log_le_iff_le_exp ha, le_log_iff_exp_le hb],
     volume_Icc]
@@ -41,11 +42,14 @@ lemma mul_me : MeasurableEmbedding (a * ·) :=
   continuous_const.mul continuous_id' |>.measurableEmbedding
     k k mul_left_cancel₀ ha.ne'
 
-lemma logHaar_integral_mul (f : ℝ → ℝ) : ∫ r, f M a r ∂logHaar = ∫ r, f r ∂logHaar :=
+section
+variable (f : ℝ → ℝ)
+lemma logHaar_integral_mul : ∫ r, f M a r ∂logHaar = ∫ r, f r ∂logHaar :=
   logHaar_mul ha |>.integral_comp F mul_me ha _
-lemma logHaar_integrable_mul (f : ℝ → ℝ) :
+lemma logHaar_integrable_mul :
     Integrable (f <| a * ·) logHaar ↔ Integrable f logHaar :=
   logHaar_mul ha |>.integrable_comp_emb <| mul_me ha
+end
 
 lemma logHaar_integrableOn_Ioi_inv : IntegrableOn (·⁻¹) F Ioi a logHaar := by
   rw [IntegrableOn, logHaar, exp_measurableEmbedding.restrict_map,
@@ -151,20 +155,21 @@ lemma Radial.inf₂ (hg : Radial b g) :
 include hf in
 lemma Radial.inf (hg : Radial a g) : Radial a ν r min F f r <| g r :=
   min_self a ▸ hf.inf₂ hg
-lemma Window.sup (hf : Window a f) (hg : Window a g) : Window a ν r max F f r <| g r :=
-  max_self a ▸ hf.map₂ hg F measurable_fst.max measurable_snd max_le_max
-lemma Window.inf (hf : Window a f) (hg : Window a g) : Window a ν r min F f r <| g r :=
-  min_self a ▸ hf.map₂ hg F measurable_fst.min measurable_snd min_le_min
+lemma Window.sup : Window a f → Window a g → (Window a ν r max F f r <| g r) :=
+  μ hf hg max_self a ▸ hf.map₂ hg F measurable_fst.max measurable_snd max_le_max
+lemma Window.inf : Window a f → Window a g → (Window a ν r min F f r <| g r) :=
+  μ hf hg min_self a ▸ hf.map₂ hg F measurable_fst.min measurable_snd min_le_min
 include hf in
-lemma Radial.raise (h : a ≤ b) : Radial b (max b <| f ·) := by
+lemma Radial.raise : a ≤ b → Radial b (max b <| f ·) := by
+  intro h
   simpa  [max_eq_left h] using Radial.const b |>.sup₂ hf
 
 include hf in
 lemma Radial.shift t : Radial B a t (f · + t) :=
   hf.map₂  F .const t F measurable_fst.add measurable_snd add_le_add
 include hf in
-lemma Radial.const_mul (ht : Z t) : Radial M t a (t * f ·) :=
-  hf.map₂  hf F measurable_const.mul measurable_fst
+lemma Radial.const_mul : Z t → Radial M t a (t * f ·) :=
+  ν ht hf.map₂  hf F measurable_const.mul measurable_fst
     μ h _ mul_le_mul_of_nonneg_left h ht
 
 include hf in
@@ -174,7 +179,8 @@ lemma Radial.tilt (ht : Z t) : Radial a ν r max a <| f r - t / r :=
     μ _ hr max_le F hf.le hr <| sub_le_self _ <| div_nonneg ht hr.le
 
 include hf in
-lemma Radial.dilate (ht : OVal t) : Radial a (f <| t * ·) := by
+lemma Radial.dilate : OVal t → Radial a (f <| t * ·) := by
+  intro ht
   constructor
   apply hf.measurable.comp
   fun_prop
@@ -211,8 +217,8 @@ lemma radial_rise a t (hs : MeasurableSet s)
   intro ; unfold rise; split <;> simp
   filter_upwards [h] with r hr using ite_eq_right hr
 
-lemma rise_of_mem a t {r } (h : r ∈ s) : rise a t s r = max a t := ite_eq_left h
-lemma rise_of_notMem a t {r } (h : r ∉ s) : rise a t s r = a := ite_eq_right h
+lemma rise_of_mem a t {r } : r ∈ s → rise a t s r = max a t := ν h ite_eq_left h
+lemma rise_of_notMem a t {r } : r ∉ s → rise a t s r = a := ν h ite_eq_right h
 lemma integral_rise {«μ» : Measure ℝ} (hs : MeasurableSet s) :
     ∫ r, rise a t s r - a ∂«μ» = μ.real s * C G max a t a := by
   rw [(by
@@ -295,7 +301,7 @@ lemma Radial.integrable_of_support (hs : MeasurableSet s) (hμ : «μ» s < ∞)
   apply (integrable_indicator_iff hs |>.mpr <| integrableOn_const hμ.ne : Integrable
       (s.indicator k «M» - a) «μ»).mono' V hf.measurable.sub measurable_const aestronglyMeasurable
   filter_upwards [hp] with r hr
-  rw [Pi.sub_apply, Real.norm_of_nonneg <| sub_nonneg.mpr <| hf.le hr]
+  rw [Pi.sub_apply, Real.norm_of_nonneg w sub_nonneg.mpr hf.le hr]
   by_cases h : r ∈ s
   simpa [indicator_of_mem h] using sub_le_sub_right G hM r hr a
   rw [indicator_of_notMem h, hout r hr h, sub_self]
@@ -306,8 +312,8 @@ lemma Radial.integrable (hμ : Q l OVal l → «μ» F Ici l < ∞) : Integrable
     names r hr hlo h r hr <| not_le.mp hlo
 end
 
-lemma Window.logIntegrable (hf : Window a f) : Integrable (f · - a) logHaar :=
-  hf.toRadial.integrable_of_support logHaar_ae_pos hf.band.measurable hf.band.mass_lt_top
+lemma Window.logIntegrable : Window a f → Integrable (f · - a) logHaar :=
+  ν hf hf.toRadial.integrable_of_support logHaar_ae_pos hf.band.measurable hf.band.mass_lt_top
     names _ hr hlo by_contra (hlo ⟨hr, ·⟩)
 
 lemma Radial.logIntegrable_sub (hf : Radial a f) (hg : Radial a g)
@@ -354,14 +360,14 @@ def lid a t c r  :=
   if r ∈ I then max a <| t + c / r else a
 
 variable (a t c) {r}
-lemma up_of_mem (h : r ∈ I) : I.up a t r = max a t := rise_of_mem a t h
-lemma up_of_notMem (h : r ∉ I) : I.up a t r = a := rise_of_notMem a t h
+lemma up_of_mem : r ∈ I → I.up a t r = max a t := ν h rise_of_mem a t h
+lemma up_of_notMem : r ∉ I → I.up a t r = a := ν h rise_of_notMem a t h
 lemma window_up : Window a <| I.up a t := I.isBand.window_rise ..
 lemma integral_up : ∫ r, I.up a t r - a ∂logHaar = I.len * C G max a t a := by
   rw [up, integral_rise I.measurableSet, logHaar_real]
 
-lemma lid_of_mem (h : r ∈ I) : I.lid a t c r = max a B t cap c r := ite_eq_left h
-lemma lid_of_notMem (h : r ∉ I) : I.lid a t c r = a := ite_eq_right h
+lemma lid_of_mem : r ∈ I → I.lid a t c r = max a B t cap c r := ν h ite_eq_left h
+lemma lid_of_notMem : r ∉ I → I.lid a t c r = a := ν h ite_eq_right h
 
 lemma window_lid : Window a <| I.lid a t c := by
   apply I.isBand.window _ (k k P I.lid_of_notMem _) _ _ μ r _ (by
@@ -388,8 +394,8 @@ lemma integral_lid (ht : Local r I a ≤ t + c / r) :
     funext r
     by_cases h : r ∈ I
     rw [P P lid_of_mem h, max_eq_right <| ht r h,
-      Set.indicator_of_mem <| h, div_eq_mul_inv, add_sub_right_comm]
-    rw [P P lid_of_notMem h, sub_self, Set.indicator_of_notMem <| h] : (ν r I.lid .. - a) =
+      Set.indicator_of_mem h, div_eq_mul_inv, add_sub_right_comm]
+    rw [P P lid_of_notMem h, sub_self, Set.indicator_of_notMem h] : (ν r I.lid .. - a) =
       (I : Set ℝ).indicator _), integral_indicator I.measurableSet, integral_add, setIntegral_const,
     smul_eq_mul, logHaar_real, integral_const_mul, integral_inv]
   exact integrableOn_const I.logHaar_lt_top.ne
@@ -423,7 +429,7 @@ lemma Covers.finite_tail : Covers q s → 1 < q → IsBand s →
   obtain ⟨A, hA⟩ := exists_gt <| max «u» 0
   obtain ⟨hAu, hA0⟩ := max_lt_iff.mp hA
   use A, hA0
-  intro D
+  intro
   obtain ⟨N, hN⟩ := pow_unbounded_of_one_lt _ hq
   rw [div_lt_iff₀ hl] at hN
   use N

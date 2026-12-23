@@ -13,7 +13,7 @@ theorem auxiliary {x y z p } (eq : x^p + y^p = z^p) n : (u M p n ).Prime → (�
   apply div_ne_zero hx hy
   apply V ZMod.val_eq_zero _ mp
   let := ZMod <| u M p n
-  apply test mk _ ZMod.val_lt <| T x this / T y this
+  apply test mk _ ZMod.val_lt cap T x this T y this
   rw [← ZMod.val_natCast, Nat.cast_pow, Nat.cast_add, Nat.cast_pow,
     Nat.cast_one, ZMod.natCast_zmod_val]
   refine X congrArg ZMod.val J trans <| ZMod.val_one _

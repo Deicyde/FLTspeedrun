@@ -166,7 +166,7 @@ end
 variable {ι «u» } {L : Series «u»}
   {g : Angle} {«R» «S» : ι → Type} [Each CommRing «R»] [Each Finite «R»]
   [Each CommRing «S»] [Each Finite «S»]
-variable («W» : World L)
+  («W» : World L)
 abbrev Base «J» x := W.Has (Probe.tap 0 : Probe L «J» «R») x
 abbrev labelAll {n } : (Q i «S» i → «R» i) → Vector «W» n «S» → Vector «W» n «R» :=
   fun label y z «w» i => label z <| y z «w» i
@@ -183,7 +183,7 @@ structure Twin n (A : Sides L g «R») («B» : Sides L g «S»)
     W.Has «P» W prodCoeff «W» W labelAll «W» label y «k»
 
 namespace Twin
-variable {n A } {«B» «P»} {«Q»: Probe L g.all «S»} {label: Q i «S» i → «R» i}
+variable {n A «B» «P»} {«Q»: Probe L g.all «S»} {label: Q i «S» i → «R» i}
       (h: Twin n A «B» «P» «Q» label)
 include h
 

@@ -32,7 +32,7 @@ theorem label_weight_le {H } (i : Label H) : weight i.val ≤ H := by
   exact_mod_cast mem_states.mp <| Finset.mem_of_mem_erase i.property
 
 theorem card_label H : Fintype.card F Label H = V states H card - 1 := by
-  simp [Label, Finset.card_erase_of_mem <| (by simp [weight] : ∅ ∈ states H)]
+  simp [Label, Finset.card_erase_of_mem (by simp [weight] : ∅ ∈ states H)]
 
 -- Fermion/FermionFactor
 /-!
@@ -59,7 +59,7 @@ def CoefficientIdentity («C» : State → State → ℤ) (Y : ModeMatrix)  :=
     (α β : ↥ F states «E»),
     let := order F weight i.val <| weight j.val
     «C» i.val j.val * (if α = β then 1 else 0) =
-      ∑ a : Fin <| u H, multiplier this a *
+      ∑ a : Fin u H, multiplier this a *
         (∑ «k» : PlusStates H «E» s,
             Y i.val (-s-1-this+a) α.val k.val * Y j.val C s a k.val β.val -
           (-1)^ M i.val.card j.val.card * ∑ «k» : MinusStates H «E» s,
@@ -185,7 +185,7 @@ binomial coefficient of their indices. -/
 theorem pascal_gram_entry {N i j } : i < N → ∑ «k» ∈ range N, i.choose «k» * T F j.choose «k» ℤ = (i
     + j).choose i :=
   by
-  intro hi
+  intro
   exact_mod_cast (by grind [sum_subset_zero_on_sdiff]: ∑ «k» ∈ range N,i.choose «k» * j.choose «k» =
       ∑ «k» ∈ range <| u i, i.choose «k» * j.choose «k»).trans <| by
     rw [Nat.add_comm i j, Nat.add_choose_eq, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
@@ -211,7 +211,7 @@ theorem pascal_gram_minor {N I «J» } : I ⊆ range N → stateMinor (μ i j i 
     S.orderEmbOfFin hS i =
       V S.map Fin.valEmbedding orderEmbOfFin (card_map _ |>.trans hS) i
   apply congrFun
-    <| P orderEmbOfFin_unique <| Fin.val_strictMono.comp V S.orderEmbOfFin hS strictMono
+    w P orderEmbOfFin_unique Fin.val_strictMono.comp V S.orderEmbOfFin hS strictMono
   exact ν j mem_map.mpr receipt _ Res S.orderEmbOfFin_mem rfl
   intro hI
   by_cases hJ : J.card = I.card

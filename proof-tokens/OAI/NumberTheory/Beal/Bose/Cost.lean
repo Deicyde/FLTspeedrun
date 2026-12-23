@@ -20,7 +20,7 @@ theorem boseCost_nonneg d : OVal s → Z boseCost d s := by
   intro hs
   refine mul_nonneg_of_nonpos_of_nonpos F neg_nonpos.mpr Res le_max_right
     <| log_nonpos w sub_nonneg.mpr exp_le_one_iff.mpr J <| sub_le_self _ V exp_pos _ le
-  exact div_nonpos_of_nonpos_of_nonneg F neg_nonpos.mpr hs.le <| le_max_right ..
+  exact div_nonpos_of_nonpos_of_nonneg F neg_nonpos.mpr hs.le Res le_max_right
 
 theorem boseCost_scale (ht : Z t) d s : boseCost M t d M t s = t * boseCost d s := by
   rcases ht.eq_or_lt with h | h

@@ -21,7 +21,7 @@ class Space «X» [MetricSpace «X»]  where
       C 1 t * t * dist a b ^ 2
 
 variable {«X»} [MetricSpace «X»] [Space «X»]
-variable (a b : «X»)
+  (a b : «X»)
 /-- Constant speed geodesic parametrization. -/
 def chord t   := Space.segment a b t |>.choose
 theorem between t : Between dist a b W chord a b t t :=
@@ -36,7 +36,7 @@ theorem cn a b t (z : «X») :
 
 theorem dist_chord_le (a b c d : «X») t :
     dist W chord a b t W chord c d t ≤ C 1 t * dist a c + t * dist b d :=
-  Space.wires («X» := «X»).convex _ _ _ _ _ _ _ t.2 Res between <| between ..
+  Space.wires («X» := «X»).convex _ _ _ _ _ _ _ t.2 Res between Res between
 
 theorem dist_chord_tip (a b c : «X») t : dist W chord a b t W chord a c t ≤ t * dist b c := by
   simpa using dist_chord_le a b a ..

@@ -150,13 +150,13 @@ structure Ready (z : Scene s) («S» : State s q A) m H  where
   far_le : 2 / s.band.lo ≤ S.top
 
 variable [Fintype A]
-variable («S» : State s q A) (l )
+  («S» : State s q A) (l )
 /-- Either marker budget or a slight overestimate, allowing the band enlargement. -/
 def capAt :=
   2 * B s.band.len M 3 S.P.angle.η * l *
     B M w Fintype.card Letter s.m S.h G Module.finrank ℚ K
 
-def shallow := S.marks.scale <| l / S.top
+def shallow := S.marks.scale cap l S.top
 
 /-- Exact comparison record on a snapshot. -/
 structure Record (z : Scene s) («S» : State s q A) m H
@@ -196,16 +196,16 @@ section
 open  Spectral Calibration Weighted
   NumberField Real  
 variable {K } [Field K] [NumberField K] {s : Input K}
-variable (z : Scene s)
+  (z : Scene s)
 def Scene.t_pos := s.band.width_pos.trans z.width_lt
 
-variable {z q } {A } {«S» : State s q A} {m H }
-theorem Ready.top_pos (h : Ready z «S» m H) : OVal S.top := z.low_pos.trans_le h.low_le
-theorem Ready.denom_pos [Fintype A] [Nonempty A] (h : Ready z «S» m H) : OVal S.denom :=
-  S.denom_pos h.q_pos
+variable {z q A } {«S» : State s q A} {m H }
+theorem Ready.top_pos : Ready z «S» m H → OVal S.top := ν h z.low_pos.trans_le h.low_le
+theorem Ready.denom_pos [Fintype A] [Nonempty A] : Ready z «S» m H → OVal S.denom :=
+  ν h S.denom_pos h.q_pos
 
 variable (s)
-variable (v )
+  (v )
 /-- Local contribution to target spectral inequality. -/
 def summand :=
   V s.flag v psi s.band + 2 * s.band.width * s.δ v - V s.flag v «w» * s.S v
@@ -234,7 +234,7 @@ section
 open  Spectral  
   NumberField OAI.NumberTheory.Transcendence.Arith Filter
 variable {K} [Field K] [NumberField K] (s : Input K)
-variable (v )
+  (v )
 def LeafReady l loss   :=
   ∀ {κ} (L : ScaledModel v κ) hk I,
     Nonempty <| L.LeafPack hk s I l loss
@@ -401,7 +401,7 @@ theorem eventually_margin (s : Input K) :
     tail g atTop ∀ {q A } [Fintype A] [Nonempty A]
       («S» : State s q A) {ε }, S.Regular g ε →
         margin «S» g ∈ Set.Icc 0 (g.r <| -150000) := by
-  filter_upwards [Rate.big_n <| Fintype.card <| Letter s.m,
+  filter_upwards [Rate.big_n w Fintype.card Letter s.m,
     Rate.big_n <| Module.finrank ℚ K] with g hcard hrank q A _ _ «S» ε hr
   unfold margin
   constructor <;> rates [hr.top, hr.eta, S.h_nonneg, hr.h_le]
@@ -468,7 +468,7 @@ theorem bound (hp : PrimeEstimate.Result) {«C» } : Source s «C» → Calibrat
   have : tail g atTop ∀ {q } {A } [Fintype A]
     («S» : State s q A) {ε }, S.Regular g ε →
       ∀ {m }, OVal m → z.M ∣ m → Ready z «S» m F g.r 500000
-  filter_upwards [Rate.big_r z.U, Rate.big_r z.low, Rate.big_r <| 2 / s.band.lo] with
+  filter_upwards [Rate.big_r z.U, Rate.big_r z.low, Rate.big_r cap 2 s.band.lo] with
     g hU hlow hfar q A _ «S» ε hr m hm hM
   constructor
   rates [hr.q_lo]

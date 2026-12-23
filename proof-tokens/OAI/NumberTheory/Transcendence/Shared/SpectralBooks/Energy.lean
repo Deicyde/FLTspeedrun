@@ -32,8 +32,8 @@ theorem Fermion.states_eq_fermionStates «B» : states «B» = fermionStates «B
 
 /-- The cumulative state count `D(H)` of the crossing construction. -/
 def fermionCount := fermionStates H |>.card
-theorem fermionCount_pos {H } (hH : Z H) : OVal fermionCount H :=
-  Finset.card_pos.mpr ⟨∅, mem_fermionStates.mpr <| by simpa  ⟩
+theorem fermionCount_pos {H } : Z H → OVal fermionCount H :=
+  ν hH Finset.card_pos.mpr ⟨∅, mem_fermionStates.mpr <| by simpa  ⟩
 
 /-! ## Interleaving independent states
 
@@ -69,7 +69,7 @@ theorem count_pow_le {H «T»} {«k»: ℕ}: T «k» ℝ ^2 * H ≤ «T» → fe
   refine sum_congr rfl μ j _ sum_congr rfl μ a _ J
   simp [stride]
   linarith
-  intro h
+  intro
   have fits (x : Fin «k» → ↥ F fermionStates H) :
       E b weave b _ ∈ fermionStates «T»
   have e := auxLemma (x · |>.val)
@@ -251,7 +251,7 @@ theorem tendsto_states_log {«B» : ℕ → ℤ} {«w» } (hw : OVal «w»)
       linarith
       filter_upwards [eventually_gt_atTop 0] with x hx
       exact lt_of_le_of_lt (le_csSup rates_bdd receipt x hx rfl) hb : Tendsto (ν x log
-          (fermionCount <| x^2) / x) atTop <| 𝓝 <| sSup rates).comp tendsto_sqrt_atTop |>.div_const
+          (fermionCount <| x^2) / x) atTop w 𝓝 sSup rates).comp tendsto_sqrt_atTop |>.div_const
               _ |>.congr'
     filter_upwards [eventually_ge_atTop 0] with H hH
     simp [ sq_sqrt hH, logb, div_right_comm] : Tendsto (ν H logb 2 F fermionCount H / √H) atTop <|

@@ -43,7 +43,7 @@ theorem pack_const_const a : pack «u» v (k const v a) = const _ a := by
 
 variable {«u» v x y }
 theorem pack_mono : x ≤ᶠ[«u»] y → pack «u» v x ≤ pack «u» v y := by
-  intro h
+  intro
   apply iterMono
   simp; assumption
 theorem pack_congr (h : x =ᶠ[«u»] y) : pack «u» v x = pack «u» v y :=
@@ -53,8 +53,8 @@ theorem pack_add x y :
     pack «u» v (ν i x i + y i) = pack «u» v x + pack «u» v y := map_add ..
 theorem pack_sub x y :
     pack «u» v (ν i x i - y i) = pack «u» v x - pack «u» v y := map_sub ..
-theorem pack_lt_eventually (h : pack «u» v x < pack «u» v y) : tail i «u» x i < y i :=
-  (Ultrafilter.eventually_or.mp <| .of_forall <| by grind).resolve_right
+theorem pack_lt_eventually : pack «u» v x < pack «u» v y → tail i «u» x i < y i :=
+  ν h (Ultrafilter.eventually_or.mp <| .of_forall <| by grind).resolve_right
     (h.not_ge <| pack_mono ·)
 
 theorem pack_le : pack «u» v x ≤ pack «u» v y ↔ Q ε OVal ε → tail i «u» x i ≤ y i + const v ε := by

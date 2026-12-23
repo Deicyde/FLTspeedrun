@@ -75,7 +75,7 @@ lemma balance {«k» m} (hk: OVal «k») («w»: Fin M «k» m → ℝ) b «M»:
   apply Tuple.monotone_sort ..
   change i.val + m*j.val ≤ i'.val + m*u j.val
   rw [Nat.mul_add];omega
-  rw [← mul_le_mul_iff_right₀ <| Nat.cast_pos.mpr <| Nat.zero_lt_of_lt i.isLt]
+  rw [← mul_le_mul_iff_right₀ w Nat.cast_pos.mpr Nat.zero_lt_of_lt i.isLt]
   have := Finset.sum_le_sum (s := Finset.univ) μ i' _ dif i'
   simp only [Finset.sum_add_distrib, Fintype.sum_prod_type _ |>.symm.trans <| e.sum_comp _,
     Finset.sum_const, Finset.card_univ,
@@ -179,7 +179,7 @@ lemma stretch [Finite S'] p i (f g : S' → «S»)
     (hf : Function.LeftInverse f i) (hg : Function.LeftInverse g i)
     t : t ∈ Set.Icc 0 1 → ∃ q : Price K S', q.pull i = p ∧
       Q x q x ≤ C 1 t * p G Obj.map f x + t * p G Obj.map g x := by
-  intro ht
+  intro
   simpa  using stretch_finite p i (cond · f g)
     (by grind) (cond · ..)
     (by grind) <| by simp

@@ -92,18 +92,21 @@ theorem Valid.sound {f } (hf : Multiset.tab f = m)
 theorem Valid.exists_match {f } : Multiset.tab f = m → ∃ «G» : Map «V», G.Match
     <| onPorts L.sock f :=
   by
-  intro hf
+  intro
   subst m
   exact bal_tab.mp h.bal
 
-theorem Valid.sock_inj {f : «V» → L.R} (hf : Multiset.tab f = m) :
+section
+variable {f : «V» → L.R}
+theorem Valid.sock_inj (hf : Multiset.tab f = m) :
     Function.Injective <| onPorts L.sock f := by
   obtain ⟨_,hm⟩ := h.exists_match hf
   exact h.sound hf hm |>.1
 
-theorem Valid.inj {f : «V» → L.R} : Multiset.tab f = m → Function.Injective f :=
+theorem Valid.inj : Multiset.tab f = m → Function.Injective f :=
   fun hf v «w» h' => congrArg Prod.fst (h.sock_inj hf <| by simp [onPorts, h']
       : T (v,0) F Dart «V» = («w»,0))
+end
 
 theorem Valid.nodup : m.Nodup := by
   obtain ⟨«V»,_,f,rfl⟩ := Multiset.exists_tab m

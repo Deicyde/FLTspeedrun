@@ -240,7 +240,7 @@ lemma cyclic n [NeZero n] :
     ν j if T j.val F ZMod n = 0 then 1 else 0
   use μ i a q i * this i ^ a.val, μ i b this i ^ b.val, μ i c this i ^ c.val
   intro a b c
-  let j : Fin <| 3*n
+  let j : Fin M 3 n
   use a.val + b.val + c.val
   have := a.val_lt
   have := b.val_lt
@@ -258,7 +258,7 @@ lemma bound_zero_sum {«X» } [Finite «X»] [Nonempty «X»] {«k» m } [NeZero
   let «M» := Layout.triple a b c this
   obtain ⟨U,«V»,«R»,e⟩ : ∃ U «V» «W» : Terms «k» m → Group' «k» m → K, ∀ a b c,
     (if a + b + c = 0 then 1 else 0) = S i U i a * «V» i b * «W» i c
-  obtain ⟨«u»,v,«w»,e⟩ := cyclic (K := K) <| 4*m
+  obtain ⟨«u»,v,«w»,e⟩ := cyclic (K := K) M 4 m
   obtain ⟨x,y,z,r⟩ := cyclic (K := K) <| «k»*m^2+1
   use μ i a (∏ j, «u» F i.1 j F a.1 j) * x i.2 a.2, μ i b (∏ j, v F i.1 j F b.1 j) * y i.2
     b.2, μ i c (∏ j, «w» F i.1 j F c.1 j) * z i.2 c.2
@@ -381,10 +381,10 @@ lemma Pays.insert_le (h : Pays I q) {z } : s.Nonempty → (Local v s ‖v‖ ≤
     convert! (bound_zero_sum (by
       intro x y r
       dsimp; rw [hh x y r, hu x y r] : L.At a ν x left
-        w e.toEmbedding h x <| e.toEmbedding <| «u» x) (by
+        w e.toEmbedding h x w e.toEmbedding «u» x) (by
         intro x y r
         dsimp; rw [hh' x y r, hv x y r] :
-          L.At b ν x right w e.toEmbedding h' x <| e.toEmbedding <| v x)
+          L.At b ν x right w e.toEmbedding h' x w e.toEmbedding v x)
               (hg.then_apply ν z top ..) «P» hw).trans
       <| WithBot.coe_le_coe.mpr <| mul_le_mul_of_nonneg_right hp log_two.le using 3
     congr : OVal ε → E n OVal n ∧ Nonempty     (Mask a b c (Fin n → I) <| (perim3 .. * bits I +
@@ -523,5 +523,5 @@ theorem Tight.overhead {K } [Field K] [CharZero K] {«W» } (hw : Tight «W»)
     simpa [by simpa using width_pair z z] using P.width_singleton z |>.le
     have := pays Bool hp this |>.insert_le  hne
       μ x hx hm x <| Finset.mem_of_mem_erase hx
-    rw [coeff _ <| Finset.insert_nonempty .., coeff _ hne, bits_bool, mul_one, mul_one] at this
+    rw [coeff _ Res Finset.insert_nonempty, coeff _ hne, bits_bool, mul_one, mul_one] at this
     exact sub_nonpos.mp <| this.trans <| sub_nonpos.mpr <| ih _ F Finset.erase_ssubset hz hne

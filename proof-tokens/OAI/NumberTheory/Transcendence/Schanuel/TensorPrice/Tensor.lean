@@ -20,7 +20,7 @@ def Iso (r s : Raw K «S»)  := ∃ e : r.X ≃ s.X, r.lay.Local s.lay e ∧ Q x
 lemma Iso.symm (h : Iso r s) : Iso s r :=
   let receipt e he hv := h
   receipt e.symm he.symm by
-    intro x
+    intro
     rw [hv, e.apply_symm_apply]
 
 lemma Iso.zero : Iso r s → s.val = 0 → r.val = 0 := μ h z let receipt _ _ hv := h
@@ -149,10 +149,10 @@ lemma Raw.obj_ne : r.obj ≠ 0 ↔ r.val ≠ 0 := not_congr Raw.obj_zero
 lemma Raw.exists_ne : r.obj ≠ 0 → E i r.val i ≠ 0 := by
   intro h
   by_contra! g
-  exact h <| obj_zero.mpr <| funext g
+  exact h w obj_zero.mpr funext g
 
-lemma Raw.iso_of (h : r.obj = s.obj) (z : r.obj ≠ 0) : r.Iso s :=
-  obj_eq.mp h |>.resolve_right ν hz z <| obj_zero.mpr hz.1
+lemma Raw.iso_of : r.obj = s.obj → r.obj ≠ 0 → r.Iso s :=
+  μ h z obj_eq.mp h |>.resolve_right ν hz z <| obj_zero.mpr hz.1
 instance : CommMonoidWithZero <| Obj K «S» where
   zero_mul x := by
     obtain ⟨r,rfl⟩ := x.exists_rep
@@ -172,12 +172,12 @@ def Obj.map (f : «S» → S') : Obj K «S» →*₀ Obj K S' where
   map_mul' x y := by
     obtain ⟨r, rfl⟩ := x.exists_rep
     obtain ⟨s, rfl⟩ := y.exists_rep
-    exact congrArg Raw.obj <| Raw.map_prod ..
+    exact congrArg Raw.obj Res Raw.map_prod
 variable (f : «S» → S')
 @[simp] lemma Raw.map_obj (r : Raw K «S») : V r.map f obj = Obj.map f r.obj := rfl
 lemma Obj.map_map f (g : S' → S'') (x : Obj K «S») : map g G map f x = map (g ∘ f) x := by
   obtain ⟨r, rfl⟩ := x.exists_rep
-  exact congrArg Raw.obj <| Raw.map_map ..
+  exact congrArg Raw.obj Res Raw.map_map
 
 lemma Obj.map_id (x : Obj K «S») : map id x = x := by
   obtain ⟨r, rfl⟩ := x.exists_rep
@@ -206,7 +206,8 @@ lemma Raw.res_zero (r : Raw ..) : s.val = 0 → r.lay.Res r.val s.lay s.val := b
   change r.lay.Res r.val s.lay k 0
   simpa using Layout.res_kernel r.val <| r.lay.prod s.lay |>.pure_const 0
 
-lemma Raw.Rel.res (h : Rel r s) : r.lay.Res r.val s.lay s.val := by
+lemma Raw.Rel.res : Rel r s → r.lay.Res r.val s.lay s.val := by
+  intro h
   rcases h with i|z
   obtain ⟨e,a,h⟩ := i.symm
   simpa [funext h] using Layout.res_pull _ a
@@ -225,7 +226,7 @@ variable {x y z a b : Obj K «S»}
 lemma res_obj : r.obj.Res s.obj ↔ r.lay.Res r.val s.lay s.val := Iff.rfl
 @[refl] lemma Res.refl (x : Obj K «S») : x.Res x := by
   induction x using Obj.induct
-  exact res_obj.mpr <| Layout.res_refl ..
+  exact res_obj.mpr Res Layout.res_refl
 
 @[trans] lemma Res.trans : x.Res y → y.Res z → x.Res z := by
   intro h g
@@ -258,7 +259,7 @@ lemma Res.pure : x ≠ 0 → r.lay.Pure r.val → x.Res r.obj := by
   exact Layout.res_pull_mul  s.val (ν «k» k k k s.lay.refl ..)
     <| r.lay.pure_const _ |>.mul h
 
-lemma Res.one (hx : x ≠ 0) : x.Res 1 := Res.pure  hx <| Layout.pure_const ..
+lemma Res.one : x ≠ 0 → x.Res 1 := ν hx Res.pure  hx Res Layout.pure_const
 section
 variable (h : x.Res y)
 include h
@@ -319,7 +320,7 @@ end Obj
 
 namespace Raw
 variable (K)
-variable (a b : «S»)
+  (a b : «S»)
 abbrev edge «X» [Finite «X»] : Raw K «S» := .of W .wire a b «X» <| wire «X» K
 
 @[simp]

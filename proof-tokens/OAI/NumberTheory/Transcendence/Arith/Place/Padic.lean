@@ -19,7 +19,7 @@ variable {K L : Type*} [Field K] [NumberField K] [Field L]
 namespace PPlace
 variable (p ) [Fact p.Prime]
   {«F» } [NormedField «F»] [NormedAlgebra ℚ_[p] «F»] [IsUltrametricDist «F»]
-variable (σ : K →+* «F»)
+  (σ : K →+* «F»)
 lemma exists_place : ∃ v : PPlace K p, v.val.abv = NumberField.place σ := by
   refine exists_abv_eq J Fact.out J
   intro x y
@@ -100,13 +100,13 @@ lemma card_fiber «F» [NormedField «F»] [NormedAlgebra ℚ_[p] «F»]
       simp_rw [h1, h2, Finset.prod_const_one, mul_one]
     _ = ‖algebraMap ℚ «F» <| Algebra.norm ℚ T x K‖ := by
       rw [Algebra.norm_eq_prod_embeddings, norm_prod,
-        ← Equiv.prod_comp <| RingHom.equivRatAlgHom ..]
+        ← Equiv.prod_comp Res RingHom.equivRatAlgHom]
       rfl
     _ = _ := by
       rw [← Algebra.coe_norm_int, map_intCast, hz, ← Ideal.absNorm_span_singleton, hx, map_pow,
         Nat.cast_pow, norm_pow, (by
     rw [v.val.absNorm_eq, v.property, Nat.cast_pow, Nat.cast_pow, norm_pow, (by
-    rw [← map_natCast <| localVal, norm_algebraMap', Padic.norm_p] : ‖ T p «F»‖ = _⁻¹),
+    rw [← map_natCast localVal, norm_algebraMap', Padic.norm_p] : ‖ T p «F»‖ = _⁻¹),
         inv_pow] : ‖ T v.val.asIdeal.absNorm «F»‖ = (v.val.asIdeal.absNorm : ℝ)⁻¹),
         v.val.abv_of_span_eq_pow hx, inv_pow, inv_pow,
         ← v.val.step_pow_deg, ← pow_mul, ← pow_mul, mul_comm]

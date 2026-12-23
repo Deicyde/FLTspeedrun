@@ -86,7 +86,7 @@ lemma br_spec : ‖x‖ ≤ 1 → F.atShift s G F.br s x = x := by
 
 lemma br_succ : ‖x‖ ≤ 1 → F.atShift u s G F.br s x = x ^ p.val := by
   intro hx
-  rw [P F.atShift_add_T <| F.br_mem .., F.br_spec _ hx, pow_one]
+  rw [P F.atShift_add_T Res F.br_mem, F.br_spec _ hx, pow_one]
 def param := p.val - F.bracket p.val
 
 @[simp] lemma θ_param : F.θ F.param = 0 := by
@@ -101,7 +101,7 @@ lemma dvd_of_atShift {s x} : F.atShift s x = 0 → F.ξ s ∣ x := by
   simpa only [RingEquiv.symm_apply_apply] using map_dvd V F.frob s symm this
 
 lemma norm_sub_of_lt {x y : ℂ_[p]} : ‖y‖ < ‖x‖ → ‖x-y‖ = ‖x‖ := by
-  intro h
+  intro
   have : ‖-y‖ < ‖x‖
   simpa
   rw [sub_eq_add_neg, IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm this.ne',

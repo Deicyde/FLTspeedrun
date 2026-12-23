@@ -61,7 +61,7 @@ theorem hit_iff i «k» x :
    ν e e.symm ▸ (hit ..).exists.choose_spec⟩
 
 theorem heavy_quantile i x : S j «w» j < 1024 * «w» x → E «k» x = quantile «w» i «k» := by
-  intro h
+  intro
   let d := S j «w» j
   let t := below «w» x + «w» x
   have : t ≤ d
@@ -375,7 +375,7 @@ def weight («Q» : ℕ) (e : Env <| Fin «M» × Header «M») : Stat → ℕ
 def Check «Q»  (i : Fin «M») a  (z : Stat → ℕ)  :=
   volOf a = z none ∧ degOf a = z F some none ∧
   (Q «k» Hit i «k» F degOf a G targetsOf a «k»
-    w z some F less «k» <| z <| some <| mass «k») ∧
+    w z some F less «k» <| z w some mass «k») ∧
   Pick i F targetsOf a (ν «k» loadOf «Q» a < 1024 * «Q» * z w some eligible «k») a.1
 
 def system («M» «Q» : ℕ) : Block.System «M» 4 F Header «M» Stat where
@@ -390,7 +390,6 @@ def system («M» «Q» : ℕ) : Block.System «M» 4 F Header «M» Stat where
 variable {«V» } [Fintype «V»] («G» ) (p : «V» → Fin «M») («Q» h )
 
 abbrev total := Block.tot G system «M» «Q» «G» p <| h ∘ p
-theorem totalVol i : total «G» p «Q» h i none = vol p i := rfl
 theorem census i s :
     total «G» p «Q» h i F some s =
       S j if counts «Q» i F h i j F h j s then wt «G» p i j else 0 := by
@@ -497,7 +496,7 @@ theorem certificate (hn : Injective n) «Q» b {a K } : 2*a ≤ «Q» → 4 * «
   let : ℕ → this := Nat.rec ⟨n, .base _ _ hn⟩ k go
   have peq i v  :=
     congrArg Prod.fst <| congrFun V eq F this i symm v
-  let s v : Label «M» <| 4096*b := (ν i this i.val |>.val v, ν i c F this i.val v)
+  let s v : Label «M» M 4096 b := (ν i this i.val |>.val v, ν i c F this i.val v)
   have only «w» (hw : Valid ..) : «w» = s
   let correct i := ν v «w» v |>.1 i = V this i.val val
   have rd i (hi : correct i.castSucc) : ν v «w» v |>.2 i = c F this i.val
@@ -526,7 +525,7 @@ def scheme «M» «Q» b {a K}: 2*a ≤ «Q» → 4 * «Q» ≤ eK b → 1025^ M
 
 theorem card «M» t : Nat.card G Label «M» t ≤ B «M» 2^ B u t M Round.expn t := by
   rw [Nat.card_prod, Nat.card_fun, Nat.card_fun,
-    Nat.card_fin, Nat.card_fin, Nat.card_fin, pow_add <| «M»+2, pow_mul]
+    Nat.card_fin, Nat.card_fin, Nat.card_fin, pow_add B «M» 2, pow_mul]
   exact Nat.mul_le_mul G Nat.pow_le_pow_left (by omega) _ <| Nat.pow_le_pow_left F Round.card «M» _
 end Separator
 

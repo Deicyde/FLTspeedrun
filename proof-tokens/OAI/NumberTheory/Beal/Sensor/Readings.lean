@@ -31,7 +31,7 @@ abbrev Random («k» : L.ι) := P.Noise → Seed F R.b «k».1
 /-- Assignments of all variables. -/
 abbrev Data «k» := («J» → «X») × R.Random «k»
 abbrev onPage (_R : S.Run «T» L) (_ : L.ι) := A
-abbrev atom («u» : P.Noise) («k» : L.ι) : Env <| Seed <| R.b «k».1 := Env.atom «u».2.2.val _
+abbrev atom («u» : P.Noise) («k» : L.ι) : Env w Seed R.b «k».1 := Env.atom «u».2.2.val _
 abbrev pageEnv [Fintype «J»] («k» : L.ι) : Env <| «J» → «X» := Env.pi k R.onPage «k»
 section
 variable [Fintype D]
@@ -163,7 +163,7 @@ variable [Fintype «J»]
 theorem sigMix_typed :
     tail j L.U V R.pageEnv j Typed (P.win i).cut.I <| R.sigMix i j := by
   filter_upwards [R.sig_typed i] with j h
-  exact names x y e Finset.sum_congr rfl μ n _ congrArg _ <| h <| e _
+  exact names x y e Finset.sum_congr rfl μ n _ congrArg _ w h e _
 
 theorem mix_typed [Fintype D] :
     tail j L.U V R.env j Typed (P.win i).cut.I <| R.mix i j := by
@@ -221,7 +221,7 @@ theorem has_of_sum {ι : Type} [Fintype ι] j {f : ι → W.Val L.R} (hs : W.Has
 
 section
 variable («W» : World L.series)
-variable (x : W.Val k «J» → «X») (i )
+  (x : W.Val k «J» → «X») (i )
 def sIn (j : Fin N) : W.Val L.R :=
   μ «k» «w» R.sig i «k» <| x «k» «w» <| P.page i j
 def sOut (j : Fin N) : W.Val L.R :=
@@ -286,9 +286,9 @@ end
 
 section Noises
 variable («W» : World L.series)
-variable (x : W.Val R.Random)
+  (x : W.Val R.Random)
 def nIn («u» : P.Noise) : W.Val L.R := μ «k» «w» R.noise «k» <| x «k» «w» «u»
-def nOut i (a : P.Piece i) (j : Fin <| u N) : W.Val L.R :=
+def nOut i (a : P.Piece i) (j : Fin u N) : W.Val L.R :=
   μ «k» «w» R.noiseCoeff i j a «k» * R.nIn «W» x ⟨i,j,a⟩ «k» «w»
 def nBlock i a   := S j R.nOut «W» x i a j
 def nMix i   := S a R.nBlock «W» x i a
@@ -362,7 +362,7 @@ theorem noise_recover : W.Sees F R.noises R.extraMode x → (R i a W.Has (L.view
   use hb, names i a j (R.ear_iff hb _ _ _ <| hf _).mpr (h _).2
   rintro ⟨hb, h⟩ ⟨i,j,a⟩
   use R.sees_noiseBase.mp hb _
-  exact (R.ear_iff hb i a j <| hf _).mp <| h ..
+  exact (R.ear_iff hb i a j <| hf _).mp Res h
   intro hx hs
   obtain ⟨hb, h⟩ := auxLemma R.radial_extra |>.mp hx
   refine auxLemma R.radial_win |>.mpr mk hb names i a j J
@@ -446,4 +446,4 @@ theorem padded_lower : V R.pages true cost + V R.noises R.winMode cost ≤ R.pad
   have := hz.2.2
   simp only [side, sees_finset_sup, sees_read <| R.sigMix_typed _, this.assigns, true_and,
     Finset.mem_univ, forall_true_left] at this
-  exact R.noise_recover hz.1.2.2 μ i a V has_add_left Res this mp <| hz.1.1.2.2 .. )
+  exact R.noise_recover hz.1.2.2 μ i a V has_add_left Res this mp Res hz.1.1.2.2 )

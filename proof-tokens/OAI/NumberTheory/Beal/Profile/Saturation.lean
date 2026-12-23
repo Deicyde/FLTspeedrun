@@ -46,7 +46,7 @@ lemma raster_push_trunc_succ: Radial a f → (L.raster I G W.shape «p» u n a f
   apply Probe.push_eq_of_exact _
     (k W.trunc_surjective _) (k W.exact_final) F tap_le_raster hf
   simpa   using
-    raster_pull_unary_le   one_pos one_pos hf <| W.trunc_op ..
+    raster_pull_unary_le   one_pos one_pos hf Res W.trunc_op
   have  := p.prop.pos
   have : OVal (T «p» ℝ ^ n)⁻¹
   positivity
@@ -63,7 +63,7 @@ lemma raster_push_trunc_succ: Radial a f → (L.raster I G W.shape «p» u n a f
 lemma has_base_lift n (hf : Radial a f) {x} : Ω.Has (L.raster I .id a f) x → E y Ω.Has
     (L.raster I G W.shape «p» u n a f) y ∧ (μ j ω W.base <| y j ω) = x :=
   by
-  intro hx
+  intro
   induction n with
   | zero =>
     exact receipt _ (World.has_pull.mp (by
@@ -84,7 +84,7 @@ theorem has_raster_frob (hf : Radial a f) (he : Low a (-Real.log F L.av p.val) f
   exact_mod_cast pow_pos p.prop.pos n
   obtain ⟨y, hy, rfl⟩ := has_base_lift n F hf.dilate ht hx
   have := raster_pull_unary_le («L» := «L») (I := I) one_pos
-    G pow_pos p.prop.pos n hf <| W.ghost_op ..
+    G pow_pos p.prop.pos n hf Res W.ghost_op
   simp only [Nat.cast_one, div_one] at this
   apply has_low_congr hf ⟨natCast_mem .., by rw [neg_neg, Real.exp_log L.av_p_pos]⟩ he
     (World.has_pull.mp <| hy.mono this).2
@@ -312,7 +312,7 @@ theorem bound: Labels «L» q l → (E m q = p.val ^ m) → IsBand s → OVal A 
   | zero => simp
   | succ n ih =>
     rw [pow_succ, pow_mul, ← sub_add_sub_cancel ..]
-    apply dvd_add _ <| dvd_trans ih <| sub_dvd_pow_sub_pow ..
+    apply dvd_add _ <| dvd_trans ih Res sub_dvd_pow_sub_pow
     rw [← dvd_neg, neg_sub]
     use L.red i y
     rw [code, ← L.red_pow hx, ← L.red_sub (L.S i |>.pow_mem hx _) hx,

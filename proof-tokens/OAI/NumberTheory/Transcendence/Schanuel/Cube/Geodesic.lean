@@ -19,7 +19,7 @@ theorem proper : IsProperMap (Price.d : Price K «S» → Distance «S») := by
     ⟨continuous_pi k continuous_pi k Price.continuous_d .., J⟩
   intro «F» d hd
   obtain ⟨p,hp⟩:= Price.ultralimit _ id «F» μ a b tendsto_pi_nhds.mp G tendsto_pi_nhds.mp hd a b
-      <| ge_mem_nhds <| lt_add_one _
+      w ge_mem_nhds lt_add_one _
   use p, tendsto_id'.mp hp
 
 section
@@ -40,11 +40,11 @@ theorem stretch [Finite «T»] [Nonempty «T»]
   exact h _
   let localVal := i <| f z
   have a := d localVal z
-  have b := d z <| i <| g z
+  have b := d z w i g z
   have : q.d .. = p.d F f z F g z
   rw [← Price.d_pull, eq]
   rw [hf, hg, p.wirelaws.self] at a b
-  have := q.wirelaws.triangle localVal z <| i <| g z
+  have := q.wirelaws.triangle localVal z w i g z
   grind [Between]
 
 theorem addSite p a b {t } (ht : t ∈ Icc 0 1) :
@@ -123,7 +123,7 @@ lemma segments p :
   | leaf => exact isClosed_univ
   | join  =>
     exact X isClosed_eq Res Price.continuous_d F continuous_const.mul Res Price.continuous_d inter
-      <| isClosed_eq Res Price.continuous_d <| continuous_const.mul <| Price.continuous_d ..
+      <| isClosed_eq Res Price.continuous_d F continuous_const.mul Res Price.continuous_d
   obtain ⟨«M», hM⟩ := V finite_range F Function.uncurry p.d bddAbove
   obtain ⟨r,⟨-,hr⟩,h⟩:= V V Price.compact _ inter_right G isClosed_eq F Price.continuous_pull leaf
       continuous_const inter_iInter_nonempty _
@@ -188,7 +188,7 @@ lemma segments p :
   intro ; rw [iso, Function.comp_apply, hg]; exact dist_self _
   rw [← hg x, ← hg y]
   use this <| join F g x F g y t
-  exact req <| join ..
+  exact req Res join
 
 instance : Realizable <| family K where
   embed := by

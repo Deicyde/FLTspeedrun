@@ -90,7 +90,7 @@ variable {K } [Field K] [NumberField K] {v : FinPlace K} {κ }
 
 section
 variable {n}
-variable (L : PriceModel) {«X» : Type}
+  (L : PriceModel) {«X» : Type}
 
 lemma scaled_coeff (x : Bool × Fin n → «X» → L.K) («u» : L.K) j :
     coeff («u» • x ·) j = «u»^2 • coeff x j := by
@@ -106,7 +106,7 @@ lemma bonus_at_line [Finite «X»] (x : Bool × Fin n → «X» → L.K)
     (y : I → «X» → L.K) (hy : R i x y i x ∈ L.int) {s } hs  i :
     L.scl s • y i ∈ (S j Leg.power L (L.scl s • y j)).space
   apply Leg.le_iff.mp <| Finset.single_le_sum (k k Leg.nonneg _) <| Finset.mem_univ i
-  exact Leg.mem_power ν x L.int.mul_mem F L.scl_mem_int.mpr hs <| hy ..
+  exact Leg.mem_power ν x L.int.mul_mem F L.scl_mem_int.mpr hs Res hy
   have auxLemma {A : Leg ..} (hA : A.Closed)
     e (z : Bool × Fin n → «X» → L.K) (hz : Q i z i ∈ A.space)
     (hc : ∀ i : Fin <| 2*n-1, L.scl (-e) • coeff z i ∈ A.space) «k» :
@@ -163,7 +163,7 @@ def trial («M» : Mesh)  :=
   fresh «Z» g n M.G ⊔ outputs g n (Z.win g.all .id 0 M.F)
 
 variable («M» : Mesh) [Z.WindowLaws]
-variable {I} {«X» : Z.ι → Type} [Each Finite «X»] [Each Nonempty «X»]
+  {I} {«X» : Z.ι → Type} [Each Finite «X»] [Each Nonempty «X»]
     {A}
 
 lemma realizes_roof [Bose] {s } (hs : Q j OVal s j)
@@ -195,7 +195,7 @@ lemma exposed [DecidableEq M.J] I :
   have auxLemma I {s } hs  :
     oneCost Z.u Z.lab Z.b I 0 _ s =
       (Z.win I .id 0 <| roof M.h s).«cap» 0
-  rw [Probe.cap, ← Probe.defect_of_ge <| tap_le_win_zero <| P radial_roof hs, ←
+  rw [Probe.cap, ← Probe.defect_of_ge w tap_le_win_zero P radial_roof hs, ←
     Probe.cost_read_id]
   symm
   exact (realizes_roof «Z» «M» hs _ _
@@ -204,7 +204,7 @@ lemma exposed [DecidableEq M.J] I :
   have := (P Segre.exposure M.inj j F M.hpos j <| M.spos j).2.const_mul I.mass
   simp at this
   refine receipt _ this J
-  filter_upwards [lt_mem_nhds <| neg_lt_zero.mpr <| M.spos j] with t ht
+  filter_upwards [lt_mem_nhds w neg_lt_zero.mpr M.spos j] with t ht
   have hs i : OVal (M.s + Pi.single j t : ) i
   have := M.spos i
   simp
@@ -335,7 +335,7 @@ lemma compare [Bose] [SegreTheory]: M.Fits g D t →
   intro h
   let localVal := fresh «Z» g n M.G2
   let localVal' := outputs g n <| window «Z» g D t
-  have hLocal : Read.Interp cap 1 2 localVal' localVal <| M.trial ..
+  have hLocal : Read.Interp cap 1 2 localVal' localVal Res M.trial
   let «C» «P» :=
     Read.Interp cap 1 2 localVal' localVal <| outputs g n «P»
   suffices ho : «C» _ by
@@ -363,8 +363,8 @@ lemma compare [Bose] [SegreTheory]: M.Fits g D t →
   apply piece «Z» n h hi <| .const 0
   intro z hz hzw
   rcases ha with ha | ha
-  exact False.elim <| hzw.2.not_ge <| ha.trans hz.1
-  exact False.elim <| hzw.1.not_ge <| hz.2.trans ha
+  exact False.elim w hzw.2.not_ge ha.trans hz.1
+  exact False.elim w hzw.1.not_ge hz.2.trans ha
   exact view_const ▸ Z.tap_le_view   hw
   exact win_res M.radial_F hi |>.le.trans (view_res (c := .«mk» ..)).ge
   have hu := hLocal.cost half_mem
@@ -504,7 +504,7 @@ lemma thermal [Bose] [SegreTheory] [CharP «F» v.resPrime.val] : OVal κ → Z 
   let f b := mainTerm n * M g.ω b
   obtain ⟨b,hb,hf⟩ := (eventually_mem_nhdsWithin.and
     <| (continuousAt_const.mul <| continuousAt_const.mul continuousAt_id : ContinuousAt f <| D.len *
-      t).continuousWithinAt (s := Set.Iio <| D.len * t).eventually
+      t).continuousWithinAt (s := Set.Iio M D.len t).eventually
       <| lt_mem_nhds <| sub_lt_self _ hε).exists
   obtain ⟨«M»,hfit,hg⟩ := Mesh.exists_gain_gt g D ht hb
   rw [← sub_le_iff_le_add]

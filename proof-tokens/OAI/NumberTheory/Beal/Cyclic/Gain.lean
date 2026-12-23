@@ -23,10 +23,10 @@ def score q σ c d   := 2 * (exp (-σ / 2) * sqrt q * sqrt M d C M 2 c d - c) / 
 
 /-- Local estimates available in cyclic height inequality. -/
 inductive «Local» (p : Nat.Primes) q (x : PadicAlgCl p.val) gain : Prop
-  | inactive {m D } (h : JExact x m <| m - D) (hg : gain = -wild p.val)
+  | inactive {m D } (h : JExact x m C m D) (hg : gain = -wild p.val)
       (hd : gain ≤ |m|/2 - D)
   | active short {m } c d
-      (h : JExact C x F ε short m <| m - 1) (hm : wild p.val < m - wild p.val)
+      (h : JExact C x F ε short m C m 1) (hm : wild p.val < m - wild p.val)
       (hc : c ≤ depth p.val short m) (hd : d ≤ depth p.val short m - 1) (hd0 : Z d) (hdc : d ≤ c)
       (hg : gain ≤ 2 * vf p.val short + score q F weightLog short c d)
 
@@ -101,10 +101,10 @@ theorem up_to_crossing a b (f g : ℝ → ℝ) : Continuous f → Continuous g �
   by
   intro hf hg h₁ h₂
   rcases le_total a b with h | h
-  apply intervalIntegral.integral_mono_on h Res hg.intervalIntegrable <| hf.intervalIntegrable ..
+  apply intervalIntegral.integral_mono_on h Res hg.intervalIntegrable Res hf.intervalIntegrable
   grind
   rw [intervalIntegral.integral_symm .., intervalIntegral.integral_symm b a, neg_le_neg_iff]
-  apply intervalIntegral.integral_mono_on h Res hf.intervalIntegrable <| hg.intervalIntegrable ..
+  apply intervalIntegral.integral_mono_on h Res hf.intervalIntegrable Res hg.intervalIntegrable
   grind
 
 theorem integral_min a {x «w»}: OVal x → OVal «w» → (log x - log «w» - a)*«w» + «w» - x
@@ -186,7 +186,7 @@ theorem Credible.chosen hq {σ } (hσ : Z σ)
   rw [hw, chosenW, mul_comm <| sqrt q]
   gcongr
   rw [Real.sqrt_le_left hc]
-  nlinarith [sq_nonneg <| F.c - F.d]
+  nlinarith [sq_nonneg C F.c F.d]
   constructor
   apply hg.trans
   rw [auxLemma]

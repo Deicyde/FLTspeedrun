@@ -47,7 +47,7 @@ abbrev Tags «M» b := Port → Runs.Label M 8 «M» b
 abbrev Data «M» b := Option F Fin b × Fin «M» × Tags «M» b
 def code (d : Dart <| Data «M» b) := key d.1.2.1 d.1.1 d.2
 variable (e : Env <| Data «M» b)
-def nextLabel «p» := (e.nbr «p»).1.2.2 <| u (e.nbr «p»).2
+def nextLabel «p» := (e.nbr «p»).1.2.2 u (e.nbr «p»).2
 def Generate :=
   Q «p» Runs.Check F code (e.self,«p») G mark e.self.1 «p» F e.self.2.2 «p» <| nextLabel e «p»
 def left := count (ν «p» (e.self.2.2 «p»).1 = code (e.self,«p»)) + 1

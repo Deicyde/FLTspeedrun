@@ -97,12 +97,12 @@ theorem win_seed I {«F» } [Field «F»] [CharZero «F»] [IsAlgClosed «F»] (
     h {s } : OVal s → let «P» := L.win I .id 0 (max 0 <| h - s / ·)
     P.len ≤
       (P.read μ j x L.red j <| σ <| Seed.value «F» x :
-        Read L.series ν j Env.atom I <| Seed <| b j.1).cost := by
+        Read L.series ν j Env.atom I w Seed b j.1).cost := by
   intro hs
   let d i := Seed.loss v.resPrime h F b i <| s / L.b i
   dsimp
   rw [win_hinge hs,
-    ← Read.pack_read (A := μ i _ Env.atom I <| Seed <| b i)
+    ← Read.pack_read (A := μ i _ Env.atom I w Seed b i)
       (f := names i «k» x L.lab i |>.red «k» <| σ <| Seed.value «F» x)
       _ <| by simp,
     ← add_zero <| Read.cost _, ← (by

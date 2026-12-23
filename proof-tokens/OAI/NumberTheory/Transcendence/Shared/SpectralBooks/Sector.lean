@@ -79,8 +79,9 @@ theorem sectorMap_boundary_dist {D c }
   grind
   grind
 
+variable {D : Set ℝ}
 /-- Constant-speed paths parametrized by radius take affine parameters to metric fractions. -/
-theorem radial_fraction  {D : Set ℝ} {A }
+theorem radial_fraction {A }
     (ha : Local r D Local s D dist F a r F a s = |r-s| * A)
     {r s t}: r∈D→s∈D→t∈Icc 0 1→C 1 t*r+t*s∈D→SectorFraction F a r F a s F a B M C 1 t r M t s t :=
   by
@@ -94,7 +95,7 @@ theorem radial_fraction  {D : Set ℝ} {A }
   ring
 
 /-- Restrictions of the sector map to the two coordinate axes. -/
-theorem sectorMap_axes {D: Set ℝ} {c r}: (Local s D dist F a s F b s=c*s) → Z r → r∈D →
+theorem sectorMap_axes {c r}: (Local s D dist F a s F b s=c*s) → Z r → r∈D →
     sectorMap g a b (r,0)=a r∧sectorMap g a b (0,r)=b r :=
   by
   intro hsep hr hrD
@@ -195,7 +196,7 @@ theorem convex_seminorm_of_affine : Convex ℝ «C» → V interior «C» Nonemp
   use Seminorm.of f fadd hom
   intro p hp q hq
   let chord x (t : ℝ) := C 1 t • x + t • o
-  have hlim x hx :  P Tendsto <| 𝓝 <| H x
+  have hlim x hx :  P Tendsto w 𝓝 H x
   apply tendsto_iff_dist_tendsto_zero.mpr
   have := hzero.mul_const <| dist F H x <| H o
   simp at this
@@ -221,7 +222,7 @@ open Set
 theorem sectorDomain_Icc_interior_nonempty
     {«R»}: OVal «R»→V interior F sectorDomain G Icc 0 «R» Nonempty :=
   by
-  intro hR
+  intro
   let := Ioo 0 cap «R» 2
   refine mk («R»/4,«R»/4) interior_maximal (by
     rintro p ⟨⟨hx,hx'⟩,hy,hy'⟩
@@ -266,8 +267,8 @@ theorem sectorMap_triangle_seminorm g (hB : SectorBusemann «X»)
     rw [hp'.2, hq'.2] at this
     rw [show localVal*M c p.2+t*M c q.2 = c*«k».2 by rw [hk₂]; ring] at hleft
     rw [show localVal*M c p.1+t*M c q.1 = c*«k».1 by rw [hk₁]; ring] at this
-    let localVal'' := a <| «k».1+«k».2
-    have := dist_triangle localVal'' localVal' <| b <| «k».1+«k».2
+    let localVal'' := a B «k».1 «k».2
+    have := dist_triangle localVal'' localVal' <| b B «k».1 «k».2
     rw [hsep _ hk.2.2] at this
     have := sectorMap_boundary_dist g hsep hk
     have := sectorSegment_fraction g localVal'' F b B «k».1 «k».2

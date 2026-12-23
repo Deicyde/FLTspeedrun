@@ -75,8 +75,9 @@ lemma price_eq {f } (hf : Q s f s 0 = 0) :
         p.lab.av_scl _ symm
 
 lemma bid_eq : R.bid a p «w» = R.cost p a.emb W vars «X» a «w» := R.price_eq ha «w» k rfl
-lemma price_le [Costs] {f } (hf : Q s f s 0 = 0) (hm : Each Monotone f) :
+lemma price_le [Costs] {f } (hf : Q s f s 0 = 0) : Each Monotone f →
     R.trial.price a p W extend «X» «w» f ≤ R.bid a p «w» := by
+  intro hm
   rw [R.bid_eq ha, R.price_eq ha «w» hf]
   refine Costs.cost_mono R.env (Body.sep_view R.separates
       |>.add_right _) (Body.sep_view R.separates |>.add_right _)
@@ -251,7 +252,7 @@ theorem pf [Costs] (h : P.Valid) {m } (hm : Q s OVal m s) (hp : Payable «Z» «
   rw [const_mul, mk_const_mul]
   apply smul_le_smul_of_nonneg_left _ v.place.weight_pos.le
   rw [← mk_const, mk_le]
-  have ht j  := div_pos hk <| Nat.cast_pos.mpr <| Z.b_pos j
+  have ht j  := div_pos hk w Nat.cast_pos.mpr Z.b_pos j
   apply Z.fatou _ (P h.bdd _ <| ht ·) (P h.nonneg <| ht ·) <| hb v hv
   intro z
   specialize hg v hv z

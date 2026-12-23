@@ -145,7 +145,7 @@ def encoded (d : A → «J» → ℝ) : s.OnNoise n L :=
 /-- On individual noise letters, base taps and full tags. -/
 def winnings (H : ℝ) : s.OnNoise n L :=
   Read.pi ν p s.atomTap .. ⊔ t.single n H p.2
-variable {n t g } {c e H y } {z }
+variable {n t g c e H y z }
 open ProbeCalculus.World
 
 theorem sees_encoded d (hz : W.Assigns (k s.noise n) z) :
@@ -489,7 +489,7 @@ theorem sweepUpper K [Field K] [NumberField K] [IsGalois ℚ K]
   positivity
   refine div_le_iff₀ hd |>.mpr <| sub_nonpos.mp <| ge_of_tendsto (by
     simpa using tendsto_nhdsWithin_of_tendsto_nhds (a := 0) (s := Set.Ioi 0)
-      <| tendsto_id (α := ℝ).mul_const <| s.test.fee / v.place.weight) J
+      <| tendsto_id (α := ℝ).mul_const cap s.test.fee v.place.weight) J
   filter_upwards [self_mem_nhdsWithin] with κ hk
   refine sub_le_sub_left (div_le_iff₀ hd |>.mp J) _ |>.trans <| S.pf_single v hk <| Test.all_add
     .. |>.mpr mk G s.P.markers_pure _ _ s.P.taps_taps _ _ _ |>.pure
@@ -511,4 +511,4 @@ theorem sweepUpper K [Field K] [NumberField K] [IsGalois ℚ K]
     rfl : (s.P.taps ..).read L = s.raw L.series)]
   rw [s.P.angle.omega_eq]
   have : Real.exp localVal ≤ g.r _ := g.exp_le_r <| by rates
-  rates [hs.angle, hs.top, hs.count, hs.base, Real.exp_pos <| localVal]
+  rates [hs.angle, hs.top, hs.count, hs.base, Real.exp_pos localVal]

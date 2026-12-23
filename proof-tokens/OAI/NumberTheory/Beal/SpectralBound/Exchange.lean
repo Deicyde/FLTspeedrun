@@ -23,9 +23,10 @@ theorem mono : Afford «R» «B» d → R' ≤ «R» → «B» ≤ B' → Afford
 section
 variable (h : Afford «R» «B» d)
 include h
-theorem weaken (hle : d ≤ d') : Afford «R» «B» d' :=
-  Read.UB.weaken h <| Asymptotic.const_le.mpr hle
-theorem trans (h' : Afford «B» B' d') : Afford «R» B' <| d+d' := by
+theorem weaken : d ≤ d' → Afford «R» «B» d' :=
+  ν hle Read.UB.weaken h <| Asymptotic.const_le.mpr hle
+theorem trans : Afford «B» B' d' → Afford «R» B' B d d' := by
+  intro
   grind [Afford,  Read.UB.trans]
 
 theorem attach : Afford («R» ⊔ «B») «B» d :=
@@ -46,7 +47,7 @@ theorem many (h: Q j Afford F f j «B» d): Afford F Finset.univ.sup f «B» <| 
   simpa using sum h
 
 /-- A saving on one read among many. -/
-theorem one {a } (h : Q j Afford F f j «B» d) (h' : E j Afford F f j «B» <| d - a) :
+theorem one {a } (h : Q j Afford F f j «B» d) (h' : E j Afford F f j «B» C d a) :
     Afford F Finset.univ.sup f «B» <| Fintype.card «J» * d - a := by
   classical
   obtain ⟨j,hj⟩ := h'
@@ -109,18 +110,19 @@ end
 variable {z c d} {m : ℕ}
 section
 variable {x y : W.Val (k Coord s.m → 𝓞 K)}
-theorem Tapped.left (h : Tapped «W» c d m <| x+y) (hy : Tapped «W» c d m y) : Tapped «W» c d m x :=
-  add_sub_cancel_right x y ▸ ν i h i |>.sub <| hy i
+theorem Tapped.left : Tapped «W» c d m B x y → Tapped «W» c d m y → Tapped «W» c d m x :=
+  μ h hy add_sub_cancel_right x y ▸ ν i h i |>.sub <| hy i
 
-theorem Flagged.left (h: Flagged «W» z c d <| x+y)
-    (hy: Flagged «W» z c d y): Flagged «W» z c d x:= by
+theorem Flagged.left : Flagged «W» z c d B x y →
+    Flagged «W» z c d y → Flagged «W» z c d x:= by
+  intro h hy
   rw [← add_sub_cancel_right x y]
   intro i
   simp only [Pi.sub_apply, mulVec_sub]
   exact h i |>.sub <| hy i
 
-theorem Flagged.basal (h : Flagged «W» z c d x) : Tapped «W» c d 0 x :=
-  V World.hasTapMod_mulVec_iff Res cipherFlag_unit mp
+theorem Flagged.basal : Flagged «W» z c d x → Tapped «W» c d 0 x :=
+  ν h V World.hasTapMod_mulVec_iff Res cipherFlag_unit mp
     ν i h i |>.mono <| le_add_of_nonneg_right (z.flagH_mem i).1
 
 theorem flagged_iff :
@@ -148,16 +150,17 @@ def residue m : («J» → 𝓞 K) →+ «J» → ModO K m where
   map_add' _ _ := funext <| by simp
 
 variable [NeZero m]
-theorem tapped_iff [Finite «J»] {x : W.Val k «J» → 𝓞 K} (ht : W.Typed c.I x) (hf : W.At 0 x) :
-    Tapped «W» c d m x ↔ W.Has (Probe.mask (I := c.I) c.J 0 <| up d)
-      μ n «w» residue m <| x n «w» := by
+theorem tapped_iff [Finite «J»] {x : W.Val k «J» → 𝓞 K} : W.Typed c.I x → W.At 0 x →
+    (Tapped «W» c d m x ↔ W.Has (Probe.mask (I := c.I) c.J 0 <| up d)
+      μ n «w» residue m <| x n «w») := by
+  intro ht hf
   rw [World.has_mask_pi c.le]
   exact forall_congr' ν i World.hasTapMod_iff_mod
     (ht.map μ _ a a i) <| hf.map μ _ a a i
 variable {x y hk}
 /-- Portal probe on y, from flagging x+y, feeding x, tapping y basally. -/
 theorem Flagged.flagOverlap («P» : L.FlagOverlap hk s c d z.t z.U F z.loss v m) : (Flagged «W» z c d
-    <| x + y) → Tapped «W» c d 0 y → (Q τ L.Feeds «W» c ⟨τ, s.band.scale κ hk⟩ B d z.U
+    B x y) → Tapped «W» c d 0 y → (Q τ L.Feeds «W» c ⟨τ, s.band.scale κ hk⟩ B d z.U
       μ n «w» x n «w» <| .inl <| s.slot τ) → W.Has G P.probe.focus c.I 0 μ n «w» residue m
           <| y n «w» :=
   by
@@ -347,9 +350,10 @@ theorem afford_sup {«R» «T» «B»: Read L.series k S.P.env} {c d}: Afford «
   unfold Afford
   simpa using h.sup «k»
 
-theorem upgrade [Nonempty A] (hr : Ready z «S» m H) :
+theorem upgrade [Nonempty A] : Ready z «S» m H →
     Afford (S.archivePlus m H |>.read L) F reserveReading «P»
-      <| S.denom * (S.resCost .idle m H - z.gain v) := by
+      M S.denom (S.resCost .idle m H - z.gain v) := by
+  intro hr
   rw [mul_sub, ← S.sum_j_const <| z.gain v, S.denom_mul_resCost, ← Finset.sum_sub_distrib,
     State.archivePlus, add_comm, Test.read_add]
   refine Afford.sum J |>.attach.mono G sup_le_sup (by
@@ -371,7 +375,7 @@ theorem upgrade [Nonempty A] (hr : Ready z «S» m H) :
   exact afford_sup (by
     let d := S.d j.1
     have : d ≤ H := le_add_of_nonneg_right (z.t_pos.trans z.t_lt).le |>.trans <| hr.ceil _
-    rw [← sub_zero <| allowance ..]
+    rw [← sub_zero Res allowance]
     apply peek_upgrade w Probe.tap up d
       (Probe.tap_mono <| by simp_all) (by grind [Probe.cap]) _ |>.mono le_rfl
     apply le_trans _ <| archive_le_reserveReading «P»

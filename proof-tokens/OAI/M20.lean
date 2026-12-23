@@ -295,7 +295,7 @@ theorem weight_eq [Finite «V»] (c : L.Cfg x) {f }
     exact .intro ⟨s,L.match_full.mp h |>.2⟩ rfl : Function.Bijective lift) |>.trans e]
   simp_rw [← finsum_eq_if, ← finsum_subtype_eq_finsum_cond]
   apply finsum_congr
-  intro s
+  intro
   change L.full.weight (e _).1.rows = ∏ᶠ v, _
   rw [he, Kit.weight, Multiset.map_tab, finprod_eq_prod_of_fintype]
   rfl

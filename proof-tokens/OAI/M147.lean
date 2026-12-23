@@ -34,8 +34,8 @@ lemma mem_denominators :
     log_le_log_iff F prime_pos _ <| div_pos D.hi_pos I.hi_pos,
     le_div_iff₀ I.pos, le_div_iff₀ I.hi_pos]
 
-lemma denominators_band (hp : p ∈ denominators I D) : D ≤ I.scale _ F prime_pos p :=
-  Band.le_iff.mpr ⟨mem_denominators.mp hp |>.1, (mem_denominators.mp hp).2.le⟩
+lemma denominators_band : p ∈ denominators I D → D ≤ I.scale _ F prime_pos p :=
+  ν hp Band.le_iff.mpr ⟨mem_denominators.mp hp |>.1, (mem_denominators.mp hp).2.le⟩
 
 lemma denominators_anti I : Antitone <| denominators I := fun D D' h p hp => mem_denominators.mpr
     mk F (mem_denominators.mp hp).1.trans (Band.le_iff.mp h).1 (Band.le_iff.mp h).2.trans_lt
@@ -85,7 +85,7 @@ lemma denLog_limit I {g } (hg : OVal g) (hg' : g < I.len) :
   let := div_pos F exp_pos g I.hi_pos
   refine Tendsto.congr' (.of_forall ν t J)
     <| X scale_limit h F one_div_pos.mpr I.pos sub
-      <| scale_limit h <| this
+      <| scale_limit h this
   dsimp
   rw [denLog, denominators, logBand_lo, logBand_hi,
       X one_div_mul_eq_div I.lo F exp t symm,
@@ -111,7 +111,7 @@ lemma mesh {x d } : Z x → OVal d → ∃ n : ℕ, T n ℝ ≤ x/d ∧ |n*d - x
     linarith [w V div_lt_iff₀ hd mp Nat.lt_floor_add_one cap x d]
     linarith [le_div_iff₀ hd |>.mp this]
 
-lemma tune {d δ L y t x D } {n : ℕ} : (Close d L x <| y - t) → Close δ L D d → n * δ ≤ d →
+lemma tune {d δ L y t x D } {n : ℕ} : (Close d L x C y t) → Close δ L D d → n * δ ≤ d →
     |n*d - x| ≤ d → Close M 3 d L B t M n D y :=
   by
   rintro ⟨«k», hk⟩ ⟨m, hm⟩ _ _
@@ -551,7 +551,7 @@ lemma flagBox_mono {«F» D D' v } {x : Row K} : X flagBox «F» D Contains v x 
   simp  [flagBox, flagRate]
   split <;> gcongr
 section
-variable {«F» D } {v } {x : Row K} (hx : X flagBox «F» D Contains v x)
+variable {«F» D v } {x : Row K} (hx : X flagBox «F» D Contains v x)
 include hx
 
 lemma flagBox_bound i : v.abv F x i ≤ exp M D.lo cap F.w 2 := by
@@ -658,7 +658,7 @@ lemma one_box_bound :
   simp [Box.vol, flagBox, flagRate, sub_eq_add_neg, add_mul]
   obtain ⟨«C», hC⟩ := Box.minkowski _ S.finite_toSet
   obtain ⟨«B», hB⟩ := denominators_eventually s.band <|
-      S.finite_toSet.eventually_cofinite_notMem.and <| eventually_loose_box ..
+      S.finite_toSet.eventually_cofinite_notMem.and Res eventually_loose_box
   use «C», «B»
   intro D hD d hd
   have h v :
@@ -707,7 +707,7 @@ lemma rowMean {x : Row K} (hx : x ≠ 0) :
   exact congrArg log hv |>.trans log_one
 
 variable {s φ } {«S» : Finset F FinPlace K}
-  {d } {D x }
+  {d D x }
 section
 variable (hx : Admits s φ «S» d D x)
 include hx
@@ -735,14 +735,15 @@ lemma Admits.height_estimate (f : FinPlace K → ℝ) (hf : Local v «S» log F 
       exact hx.fin v |>.loose ‹_› |>.bound _
       simpa  using hx.fin v |>.integral ‹_› ‹_› _
 
-lemma Admits.flag_sup v (hv : v ∈ «S») :
+lemma Admits.flag_sup v : v ∈ «S» →
     log F v.place.abvMax x ≤ D.lo * cap V s.flag v «w» 2 :=
-  V log_le_iff_le_exp W Place.abvMax_pos _ F Set.finite_range _ hx.ne mpr
+  ν hv V log_le_iff_le_exp W Place.abvMax_pos _ F Set.finite_range _ hx.ne mpr
     <| Place.abvMax_le _ V exp_pos _ le <| flagBox_bound <| hx.fin v |>.flag hv
 
-lemma Admits.rowHeight_upper (hd : Z d)
-    (hden : denLog s.band D ≤ D.lo * s.band.width) :
+lemma Admits.rowHeight_upper : Z d →
+    denLog s.band D ≤ D.lo * s.band.width →
     rowHeight x ≤ D.lo * B M 2 s.band.width G flagTotal s «S» := by
+  intro hd hden
   apply hx.height_estimate _ hx.flag_sup |>.trans
   rw [mul_add, flagTotal, Finset.mul_sum]
   apply add_le_add
@@ -770,7 +771,7 @@ lemma hasBasis_of_ne {y }: Admits s φ «S» d D x → Admits s φ «S» d D y �
     rw [← zero_add <| rowHeight x,← V V hasMean_log a add F rowMean hx.ne eq, rowHeight, mean, mean]
     refine finsum_congr ν v congrArg _ J
     rw [← log_mul (v.abv.pos <|
-        by rintro rfl; exact hy.ne <| zero_smul ..).ne' X v.abvMax_pos F Set.finite_range _ hx.ne
+        by rintro rfl; exact hy.ne Res zero_smul).ne' X v.abvMax_pos F Set.finite_range _ hx.ne
             ne']
     simp  [Place.abvMax, 
       Real.mul_iSup_of_nonneg _]
@@ -836,7 +837,7 @@ lemma hasBasis_often : PrimeEstimate.Result → (∀ v ∉ «S», V s.flag v «w
       rw [hi, hi]
       exact add_le_add G mul_le_mul_of_nonneg_left F hb 1 F norm_nonneg _
         <| mul_le_mul_of_nonneg_left F hb 0 <| norm_nonneg _ : v.place.weight * g v.place ≤
-          rowHeight x+«C» - 0).trans <| by rw [sub_zero]; exact add_le_add le_rfl <| le_max_left ..
+          rowHeight x+«C» - 0).trans <| by rw [sub_zero]; exact add_le_add le_rfl Res le_max_left
   obtain ⟨ρ, hr, hr'⟩ := s.stable
   choose «C» hc hc' using ν v auxLemma F s.flag v v
   use ρ, hr, ∑ v ∈ «S», «C» v
@@ -925,7 +926,7 @@ lemma hasBasis_often : PrimeEstimate.Result → (∀ v ∉ «S», V s.flag v «w
   | succ n ih =>
     apply (ih <| by omega).trans
     by_contra hne
-    have := hx <| u n
+    have := hx u n
     rw [(by simp [t', add_mul, add_assoc] : t' _ = t' n + g)] at this
     apply hbad mk n hn
     simpa  [t', add_assoc] using overlap hd₀.le hg hb F add_halves _ F hx n this hne
@@ -968,7 +969,7 @@ theorem auxiliary : PrimeEstimate.Result → (∀ v ∉ «S», V s.flag v «w» 
   choose χ hχ using (ht · |>.2)
   use .«mk» _ hc χ hχ, ν i (ht i).1.trans
     <| lt_add_one _ |>.le.trans <| add_one_le_exp _
-  intro i
+  intro
   change exp _ / (exp g * exp _) = _
   field_simp
 end
@@ -1035,8 +1036,8 @@ section
 def cooling (I : Band) δ  (p : Nat.Primes)  := 2 / M I.lo δ * cap F log p.val p.val
 variable {I D δ p}
 
-lemma cooling_pos (hδ : OVal δ) : OVal cooling I δ p :=
-  mul_pos G div_pos zero_lt_two G mul_pos I.pos hδ
+lemma cooling_pos : OVal δ → OVal cooling I δ p :=
+  ν hδ mul_pos G div_pos zero_lt_two G mul_pos I.pos hδ
     <| div_pos F prime_log_pos _ <| prime_pos _
 
 lemma cooling_budget (hδ: OVal δ) (hp : p ∈ denominators I D) {«u» } : «u» ∈ D → 2 * log p.val / «u»
@@ -1062,7 +1063,7 @@ structure Plan I δ («G» : FinPlace K → Prop) {m } (D : Fin m → Band) «M�
 lemma cooling_plan (hpnt : PrimeEstimate.Result) I (hδ : OVal δ)
     {«G» : FinPlace K → Prop} (hG : tail v cofinite «G» v) :
     ∃ «C» > 0, E «B» ∀ m (D : Fin m → Band), (Q i «B» ≤ V D i lo) →
-      Nonempty (Plan I δ «G» D <| m * «C») := by
+      Nonempty (Plan I δ «G» D M m «C») := by
   obtain ⟨«C», hC, «B», hB⟩ : ∃ «C» > 0, E «B» Q D «B» ≤ D.lo →
     ∀ «V» : Finset <| FinPlace K,
       ∑ v ∈ «V», v.place.weight *
@@ -1248,7 +1249,7 @@ end Signals
 
 variable {«X» } [Finite «X»] [Nonempty «X»] {A : Env «X»}
   {«J» } [Fintype «J»] (Y : Signals K A «J»)
-  (s φ ) («S» )
+  (s φ «S» )
 
 /-- The choice of a family of bands can accommodate a number of
 requirements simultaneously. -/

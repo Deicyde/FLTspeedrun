@@ -3,7 +3,7 @@ import OAI.M83
 
 namespace OAI.NumberTheory.Beal.Cone.Leg
 variable {L «X» ι}
-variable (s) («M» : ι → Leg L «X»)
+  (s) («M» : ι → Leg L «X»)
 theorem space_sum :
     (fee i  s «M» i).space = ∏ i ∈ s, V «M» i space := by
   classical

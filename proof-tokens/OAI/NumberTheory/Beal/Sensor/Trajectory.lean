@@ -14,13 +14,13 @@ namespace OAI.NumberTheory.Beal.Sensor
 open MeasureTheory Profile Set Filter Topology
 section
 variable («B» : Band)
-variable (n )
+  (n )
 /-- Slope per unit large step. -/
 def rate := X bandAt «B» n lo / C 1 F ratio «B»
 
 /-- Varying part of the leading coefficient of the costs. -/
 def lead r   := rate «B» n / r - n
-theorem rate_pos n : OVal rate «B» n := div_pos (bandAt ..).pos <| sub_pos.mpr <| ratio_lt _
+theorem rate_pos n : OVal rate «B» n := div_pos (bandAt ..).pos w sub_pos.mpr ratio_lt _
 theorem lo_succ n : X bandAt «B» u n lo = X bandAt «B» n hi := by
   rw [bandAt_lo, bandAt_hi, pow_succ, div_mul_eq_div_div_swap, show B.lo / ratio «B» = B.hi by
     unfold ratio; field_simp [B.pos.ne']]
@@ -46,9 +46,9 @@ theorem mem_region {j r } :
       X bandAt «B» j.val lo ≤ r ∧ (j ≠ Fin.last N → r < X bandAt «B» j.val hi) := by
   by_cases h : j = Fin.last N <;> simp [region, h, Band.mem_iff]
 
-theorem region_subset «B» (j : Fin <| u N) :
+theorem region_subset «B» (j : Fin u N) :
     region «B» j ⊆ Ici B.lo := μ _ h lo_base .. |>.trans (mem_region.mp h).1
-theorem region_unique {j «k»: Fin <| u N} {r}: r ∈ region «B» j → r ∈ region «B» «k» → j = «k» := by
+theorem region_unique {j «k»: Fin u N} {r}: r ∈ region «B» j → r ∈ region «B» «k» → j = «k» := by
   intro hj hk
   wlog h : j ≤ «k»
   exact (this hk hj <| le_of_not_ge h).symm
@@ -62,10 +62,10 @@ variable («B»)
 structure Winner j r  where
   gt : B.lo < r
   mem : r ∈ region «B» j
-  lt {«k» : Fin <| u N} : «k» ≠ j → lead «B» j.val r < lead «B» k.val r
+  lt {«k» : Fin u N} : «k» ≠ j → lead «B» j.val r < lead «B» k.val r
 
-theorem ae_winner N : ∀ᵐ r ∂logHaar, r < B.lo ∨ ∃ j : Fin <| u N, Winner «B» j r := by
-  let := Fin <| u N
+theorem ae_winner N : ∀ᵐ r ∂logHaar, r < B.lo ∨ ∃ j : Fin u N, Winner «B» j r := by
+  let := Fin u N
   have auxLemma {r } (hr : B.lo < r) (he : Q n r ≠ X bandAt «B» n hi)
     {j } (hj : ∀ «k» : this, lead «B» j.val r ≤ lead «B» k.val r) : r ∈ region «B» j
   rw [mem_region]
@@ -91,7 +91,7 @@ theorem ae_winner N : ∀ᵐ r ∂logHaar, r < B.lo ∨ ∃ j : Fin <| u N, Winn
   exact lt_of_not_ge ν h hk <| region_unique
     (auxLemma hr he k h.trans <| hj _) this
 
-theorem integral_region_inv (j : Fin <| u N) :
+theorem integral_region_inv (j : Fin u N) :
     ∫ r in region «B» j, r⁻¹ ∂logHaar = prob «B» j / B.lo := by
   unfold prob region
   split
@@ -134,15 +134,19 @@ def port (d : ℝ) (σ : Fin N → ℝ) («T» : ℝ) : Port N where
   level j := C d j.val * M z.h «T»
   slope j := rate z.B j.val * M z.h «T» + σ j
 
-theorem eventually_step {a } (ha : OVal a) b : tail «T» atTop b ≤ a * M z.h «T» :=
+section
+variable {a } (ha : OVal a)
+include ha
+theorem eventually_step b : tail «T» atTop b ≤ a * M z.h «T» :=
   tendsto_id.const_mul_atTop z.pos |>.const_mul_atTop ha |>.eventually
     <| eventually_ge_atTop b
 
-theorem eventually_nonneg {a } (ha : OVal a) b :
+theorem eventually_nonneg b :
     tail «T» atTop Z a * M z.h «T» + b := (z.eventually_step ha <| -b).mono μ _ h by linarith
+end
 theorem eventually_affine {a a' } (ha : a < a') b b' :
     tail «T» atTop a * M z.h «T» + b ≤ a' * M z.h «T» + b' := by
-  filter_upwards [z.eventually_step F sub_pos.mpr ha <| b-b'] with «T» h
+  filter_upwards [z.eventually_step F sub_pos.mpr ha C b b'] with «T» h
   linarith
 
 theorem eventually_curve γ : tail «T» atTop X z.curve γ «T» Valid := by
@@ -220,7 +224,7 @@ theorem eventually_cap {j } : Winner z.B j r → tail «T» atTop X z.curve γ �
   have : tail «T» atTop X z.curve γ «T» line j r ≤ X z.curve γ «T» full r
   simp_rw [curve_line, full]
   exact auxLemma w sub_pos.mpr V div_lt_one F z.B.pos.trans hj.gt mpr hj.gt .. |>.mono μ _ h
-      h.trans <| le_max_right ..
+      h.trans Res le_max_right
   filter_upwards [hl, this] with «T» hl this
   exact le_antisymm Res Curve.cap_le_line <| le_min this <| Curve.le_lid _ hl
 
@@ -290,7 +294,7 @@ theorem eventually_tail :
 theorem eventually_bounded :
     E f Window 0 f ∧ tail «T» atTop Radial 0 (z.sent γ σ lower j «T») ∧
       Q r OVal r → z.sent γ σ lower j «T» r ≤ f r := by
-  let := Icc z.B.lo <| 2 * X bandAt z.B j.val hi
+  let := Icc z.B.lo M 2 X bandAt z.B j.val hi
   refine receipt _ ((isBand_Icc z.B.pos _: IsBand this).window_rise 0 <| z.top j.castSucc
       + |γ j.castSucc - σ
     j| / z.B.lo) J
@@ -328,7 +332,7 @@ theorem tends_sent :
   rw [Real.norm_eq_abs, abs_abs, abs_sub_le_iff]
   exact mk w X sub_le_self _ F (Band.window_lid ..).le hr trans X hT.2 r hr trans Res le_max_left X
       sub_le_self _ F
-      hT.1.le hr trans <| le_max_right ..
+      hT.1.le hr trans Res le_max_right
   simpa   using hf.sup (Band.window_lid ..) |>.logIntegrable
   filter_upwards [(by
     filter_upwards [logHaar_ae_pos, ae_winner ..] with r hr he
@@ -400,7 +404,7 @@ def limiting r   := S j X region z.B j indicator (γ j * ·⁻¹) r
 
 theorem tends_reduction :
     Tendsto (∫ r, z.reduction γ · r ∂logHaar) atTop
-      <| 𝓝 <| (S j prob z.B j * γ j) / z.B.lo := by
+      <| 𝓝 cap (S j prob z.B j * γ j) z.B.lo := by
   suffices he : ∫ r, z.limiting .. ∂logHaar = _ / z.B.lo by
     rw [← he]
     obtain ⟨j,hj⟩ := Finite.exists_max (|γ ·|)
