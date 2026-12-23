@@ -540,16 +540,18 @@ def useFields (e : Expr) : Expr := Id.run do
   let constant (m : Expr) : Option Expr := do
     guard (m.isLambda && !m.bindingBody!.hasLooseBVar 0)
     return m.bindingBody!.lowerLooseBVars 1 1
-  if ind == `Or && e.getAppNumArgs == 6 then
-    let #[a, b, m, x, y, z] := e.getAppArgs | unreachable!
+  if ind == `Or && e.getAppNumArgs ≥ 6 then
+    let args := e.getAppArgs
+    let #[a, b, m, x, y, z] := args.extract 0 6 | unreachable!
     let some c := constant m | return e
     let (h, l, r) := if k == "rec" then (z, x, y) else (x, y, z)
-    return mkApp6 (mkConst `Or.elim) a b c h l r
-  if ind == `Nonempty && e.getAppNumArgs == 4 then
-    let #[a, m, x, y] := e.getAppArgs | unreachable!
+    return mkAppRange (mkApp6 (mkConst `Or.elim) a b c h l r) 6 args.size args
+  if ind == `Nonempty && e.getAppNumArgs ≥ 4 then
+    let args := e.getAppArgs
+    let #[a, m, x, y] := args.extract 0 4 | unreachable!
     let some c := constant m | return e
     let (h, f) := if k == "rec" then (y, x) else (x, y)
-    return mkApp4 (mkConst `Nonempty.elim us) a c h f
+    return mkAppRange (mkApp4 (mkConst `Nonempty.elim us) a c h f) 4 args.size args
   -- A case split may return a function. Preserve any arguments supplied
   -- after the minor premise, including equations introduced by cases.
   if e.getAppNumArgs < 5 then return e
@@ -1169,6 +1171,67 @@ def dropSteps (v : Expr) : MetaM Expr := do
 
 end
 
+/-- Proof-valued case splits do not need a decision procedure. Keep any
+trailing arguments, including when the branches themselves are functions. -/
+def decideProof (t : Expr) : Expr := Id.run do
+  let .const n us := t.getAppFn | return t
+  if n == `Decidable.em && t.getAppNumArgs == 2 then
+    return mkApp (mkConst `Classical.em) t.appFn!.appArg!
+  if n == `Decidable.byContradiction && t.getAppNumArgs ≥ 2 then
+    let a := t.getAppArgs
+    return mkAppRange (mkApp (mkConst `Classical.byContradiction) a[0]!) 2 a.size a
+  if n == `Or.elim || n == `Classical.byCases then
+    let a := t.getAppArgs
+    let k := if n == `Or.elim then 6 else 4
+    if a.size ≥ k then
+      for f in [a[k-2]!, a[k-1]!] do
+        if f.isLambda && !f.bindingBody!.hasLooseBVar 0 then
+          return mkAppRange (f.bindingBody!.lowerLooseBVars 1 1) k a.size a
+    if n == `Or.elim && a.size ≥ 4 &&
+        (a[3]!.isAppOfArity `Classical.em 1 || a[3]!.isAppOfArity `Decidable.em 2) then
+      return mkAppRange (mkApp2 (mkConst `Classical.byCases) a[0]! a[2]!) 4 a.size a
+  if us != [.zero] || t.getAppNumArgs < 3 then return t
+  if n == `dite || n == `Decidable.byCases then
+    let a := t.getAppArgs
+    if a.size ≥ 5 then
+      for f in [a[3]!, a[4]!] do
+        if f.isLambda && !f.bindingBody!.hasLooseBVar 0 then
+          return mkAppRange (f.bindingBody!.lowerLooseBVars 1 1) 5 a.size a
+    let (p, c) := if n == `dite then (a[1]!, a[0]!) else (a[0]!, a[1]!)
+    return mkAppRange (mkApp2 (mkConst `Classical.byCases) p c) 3 a.size a
+  if t.getAppNumArgs < 5 then return t
+  if n == `Decidable.casesOn || n == `Decidable.recOn || n == `Decidable.rec then
+    let a := t.getAppArgs
+    let m := a[1]!
+    if m.isLambda && !m.bindingBody!.hasLooseBVar 0 then
+      let (l, r) := if n == `Decidable.rec then (a[3]!, a[2]!) else (a[4]!, a[3]!)
+      let v := mkApp4 (mkConst `Classical.byCases) a[0]! (m.bindingBody!.lowerLooseBVars 1 1) l r
+      return mkAppRange v 5 a.size a
+  if n == `ite then
+    let a := t.getAppArgs
+    let f := if a[3]!.approxDepth < a[4]!.approxDepth then a[3]! else a[4]!
+    return mkAppRange f 5 a.size a
+  return t
+
+/-- Reuse the witness of an existential without destructing and rebuilding it.
+The image version also handles a new witness independent of the proof. -/
+def mapWitness (t : Expr) : Expr := Id.run do
+  if !t.isAppOfArity `Exists.elim 5 then return t
+  let #[a, p, c, h, f] := t.getAppArgs | unreachable!
+  if !c.isAppOfArity `Exists 2 || !f.isLambda || !f.bindingBody!.isLambda then return t
+  let g := f.bindingBody!
+  let b := g.bindingBody!
+  if !b.isAppOfArity `Exists.intro 4 || b.approxDepth > 180 then return t
+  let #[_, q, x, v] := b.getAppArgs | unreachable!
+  if x.hasLooseBVar 0 || q != c.appArg!.liftLooseBVars 0 2 then return t
+  let k := Meta.Sym.etaReduce (mkLambda `x .default a (mkLambda `hx .default g.bindingDomain! v))
+  let us := t.getAppFn.constLevels!
+  if x == mkBVar 1 && a == c.appFn!.appArg! then
+    return mkApp5 (mkConst `Exists.imp us) a p c.appArg! k h
+  let w := Meta.Sym.etaReduce (mkLambda `x .default a (x.lowerLooseBVars 1 1))
+  let ls := c.getAppFn.constLevels! ++ us
+  return mkApp7 (mkConst `Exists.imp' ls) a p c.appFn!.appArg! c.appArg! w k h
+
 /-- The first steps for the proof of a lemma. They do not depend on the other lemmas. -/
 def prepare (v : Expr) : CoreM Expr := do
   let mut v ← clean v
@@ -1181,6 +1244,7 @@ def prepare (v : Expr) : CoreM Expr := do
     let r := useFields t
     if r != t then return .visit r
     return .continue (some (pack (packIntro t))))
+    (post := fun t => return .done (mapWitness (decideProof t)))
 
 /-- Check each changed declaration under a fresh name or inline its value.
 For several callers, share closed bodies after the main reduction pass.
