@@ -1,5 +1,5 @@
 {
   "submitter": "Deicyde",
   "models": ["GPT-6 (Codex)"],
-  "summary": "Simplify nested case splits above Mathlib, shorten field access and share witnesses across the library proof, and trim unused lemmas and redundant scope commands from the source."
+  "summary": "Build on #31 by abbreviating pointwise assumptions and constant functions, grouping adjacent declarations and removing redundant scopes."
 }

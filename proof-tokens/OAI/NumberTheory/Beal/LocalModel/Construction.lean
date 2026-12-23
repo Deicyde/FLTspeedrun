@@ -22,7 +22,6 @@ theorem integral_of_primitive {«R» : Type} [CommRing «R»] {p : ℕ}
     apply ZMod.intCast_zmod_eq_zero_iff_dvd .. |>.mp
     simpa using congrArg (·.coeff i) h : IsAlgebraic F ZMod p x).isIntegral
 
-section
 variable {«B»} [Field «B»] (p : Nat.Primes) («P» : PriceAt «B»)
   {«S» : Subring «B»}
 def ball (hS : «S» ≤ P.int) (n : ℕ) : Ideal «S» where
@@ -88,7 +87,6 @@ theorem finite (h : «S» ≤ scalars p «P»)
   let  := ZMod.castHom F ringChar.dvd Res cast_pow «R» |>.toAlgebra
   have := Module.Finite.of_restrictScalars_finite ℤ F ZMod N «R»
   exact Module.finite_of_finite <| ZMod N
-end
 end Construction
 
 open Construction

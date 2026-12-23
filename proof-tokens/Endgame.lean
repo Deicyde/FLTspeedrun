@@ -4,7 +4,6 @@ import OAI.NumberTheory.Beal.SpectralBound.Inequality
 import OAI.NumberTheory.Beal.Cyclic.LocalEstimate
 import OAI.NumberTheory.Beal.Cyclic.Bridge
 import Factor
-set_option autoImplicit false
 namespace OAI.NumberTheory.Beal
 /-- The sole input from the diagonal argument is the four-terminal obstruction. -/
 theorem flt_of_noCrossing : OAI.NumberTheory.Transcendence.Tensor.Diagonal.NoCrossing →

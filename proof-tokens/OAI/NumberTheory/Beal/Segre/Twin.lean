@@ -46,7 +46,7 @@ end
 open Cone ProbeCalculus Filter
 section
 variable {ι : Type} {«u» : Ultrafilter ι} {L : Series «u»} {«W» : World L}
-  (g : Angle) (n : ℕ) {«R» : ι → Type} [Q i CommRing F «R» i] [Q i Finite F «R» i]
+  (g : Angle) (n : ℕ) {«R» : ι → Type} [ΣK i CommRing «R»] [ΣK i Finite «R»]
 abbrev envs g n («R» : ι → Type) := (env g n <| «R» ·)
 abbrev Sides (L: Series «u») (g: Angle) («R»: ι → Type) [Q i CommRing <| «R» i] [Q i Finite
     <| «R» i]
@@ -172,8 +172,8 @@ lemma outputs_le_inputs A (h : ∀ («W» : World L) x y,
 end
 
 variable {ι : Type} {«u» : Ultrafilter ι} {L : Series «u»}
-  {g : Angle} {«R» «S» : ι → Type} [Q i CommRing F «R» i] [Q i Finite F «R» i]
-variable [Q i CommRing F «S» i] [Q i Finite F «S» i]
+  {g : Angle} {«R» «S» : ι → Type} [ΣK i CommRing «R»] [ΣK i Finite «R»]
+variable [ΣK i CommRing «S»] [ΣK i Finite «S»]
 section
 variable («W» : World L)
 abbrev Base «J» x := W.Has (Probe.tap 0 : Probe L «J» «R») x
@@ -250,4 +250,4 @@ theorem compare : (outputs g n «P»).cost ≤ (outputs g n «Q»).cost := by
     exact Read.ub_finset_sup μ i _ Probe.read_ub F typed_input i ..
     simpa  [Read.comap_bot hf] using hLocal.comap hf : D.UB ..).bound Q' |>.trans J
   rw [bot_sup_eq, Read.cost_right .., inputs_cost, inputs_cost]
-  exact add_le_add le_rfl <| Finset.sum_le_sum μ _ _ h.match_cap _
+  exact add_le_add le_rfl <| Finset.sum_le_sum k k h.match_cap _

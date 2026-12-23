@@ -105,8 +105,7 @@ theorem ProductFormulaAt.from_subfield {H } {j : «F» →+* A}
   rw [← auxLemma, Finset.sum_mul]
   exact Finset.sum_le_sum μ z _ mul_le_mul_of_nonneg_left
     G sub_le_sub Res hw le_rfl z.val.place.weight_pos.le
-end ColdPrice
-end OAI.NumberTheory.ExtendedRiemannHypothesis
+end OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice
 
 /-! ## Global model -/
 
@@ -114,7 +113,7 @@ namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Price
 open OAI.NumberTheory.Transcendence Tensor Arith Filter Topology IntermediateField
 variable {A : Type} [Field A] [CharZero A] [Algebra.IsAlgebraic ℚ A]
 namespace Tower
-variable {I : Type} {«F» : I → Type} [Q i Field F «F» i]
+variable {I : Type} {«F» : I → Type} [ΣK i Field «F»]
 /-- Every number field in A embeds eventually. -/
 def Grows («u» : Ultrafilter I) (φ : Q i A → «F» i)  :=
   ∀ {K : Type} [Field K] [NumberField K] (j : K →+* A),
@@ -146,7 +145,7 @@ lemma Grows.model : Grows «u» φ → Model «u» φ := by
 variable {K} [Field K] [NumberField K]
 
 
-variable [Q i NumberField F «F» i]
+variable [ΣK i NumberField «F»]
 
 
 /-- Stagewise thermal sample, place included. -/

@@ -2,8 +2,6 @@
 import OAI.NumberTheory.Beal.Calibration.Polar
 import OAI.NumberTheory.Beal.Rate.Tactic
 
-noncomputable section
-
 namespace OAI.NumberTheory.Beal
 open WindowPrice Spectral Real NumberField
 open scoped Classical BigOperators
@@ -121,8 +119,7 @@ theorem fee_old_le :
       rw [mul_left_comm _ <| S.P.angle.ω * _, mul_left_comm ..]
 
 
-end Calibration.State.Regular
-end OAI.NumberTheory.Beal
+end OAI.NumberTheory.Beal.Calibration.State.Regular
 
 namespace OAI.NumberTheory.Beal.Calibration.State
 open WindowPrice Spectral Real NumberField Filter

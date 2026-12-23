@@ -22,7 +22,7 @@ def scale (g : ℝ)  :=
     top := (g * R.top ·)
     tap_zero := names _ _ h R.tap_zero <| h 0 <| smul_zero g }
 
-variable [Q s Fintype F ι s] {«B» «C» : Type} [CommRing «B»] [CommRing «C»]
+variable [ΣK s Fintype ι] {«B» «C» : Type} [CommRing «B»] [CommRing «C»]
 /-- The input to the power leg of sensor `s`, evaluated in a field (or
 polynomial ring) `B`. -/
 def signal (e : A →+* «B») (z : Q s ι s → «B») (s : «S») (x : «X»)  := S i z s i * e W R.coeff s i x

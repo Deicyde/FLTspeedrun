@@ -9,9 +9,8 @@ section
 open Cone ProbeCalculus Profile Filter
 variable {ι «u»} {«L» : Series «u»} {I}
   {p} {b : Budget p}
-  {A «X» Y : ι → Type} [Q i Finite F A i] [Q i Nonempty F A i]
-variable [Q i Finite F «X» i] [Q i AddCommGroup F «X» i]
-variable [Q i Finite F Y i] [Q i AddCommGroup F Y i]
+  {A «X» Y : ι → Type} [ΣK i Finite A] [ΣK i Nonempty A]
+variable [ΣK i Finite «X»] [ΣK i AddCommGroup «X»] [ΣK i Finite Y] [ΣK i AddCommGroup Y]
 structure Tracks («P» : Strip b → BProbe «L» I «X»)  where
   ceil {t g} : g.Ceil t → V «P» g Ceil t
   sup {f g h} : (Q r OVal r → h r = max F f r F g r) → «P» h = «P» f ⊔ «P» g
@@ -48,7 +47,7 @@ lemma tracks_finset_sup {D } (s : Finset D) {«F» : D → Strip b → BProbe «
   classical
   induction s using Finset.induction_on with
   | empty =>
-    use ν hc BProbe.ceil_bot hc.nonneg, k sup_idem _ |>.symm, μ _ _ BProbe.cool_bot
+    use ν hc BProbe.ceil_bot hc.nonneg, k sup_idem _ |>.symm, k k BProbe.cool_bot
       _
     intro _ _ _ _ _ _ _ _ _; exact Read.interp_refl _ _
   | insert d s _ ih =>
@@ -89,9 +88,8 @@ lemma energy_strip (ha : OVal a) {g : Strip b} {«E» E' }
     mul_le_mul_of_nonneg_left G hg _ G div_pos hr ha ha.le
 
 namespace Project
-variable [Z.WindowLaws]
-variable {I «S»}
-  {Y : Z.ι → Type} [Q j CommRing F Y j] [Q j Finite F Y j]
+variable [Z.WindowLaws] {I «S»}
+  {Y : Z.ι → Type} [ΣK j CommRing Y] [ΣK j Finite Y]
   {q : Q j S.X F Z.R j →+ Y j} («P» : Project «Z» b a «S» q)
 lemma tracks_win (ha : OVal a) {«F» : Strip b → BProbe ..}
     (h : Q g V «F» g raw = Z.win I «S» 0 (g <| ·/a)) : Tracks «F» where
@@ -214,7 +212,7 @@ lemma high: s ≤ b.shifts → Project «Z» b (κ * p^s) .id
   by
   intro hs
   have ha : OVal κ * p^s := mul_pos hκ <| pow_pos w one_pos.trans prime_gt _ _
-  use ha, k Red.surj _, mk Shape.mul names _ _ _ map_mul F Red.mk _ ..
+  use ha, k Red.surj _, mk Shape.mul k k k map_mul F Red.mk _ ..
   intro I g «W» x hx hk
   exact Z.view_full ▸ Z.has_view_scalar_kernel G radial_strip ha g
     (energy_strip ha (k g.low)
@@ -227,7 +225,7 @@ lemma deep : «k» ≤ b.n → Project «Z» b (κ / p^ M 2 b.n) Res W.shape (Y 
       k V W.map F Red.mk p toAddMonoidHom := by
   intro hk
   have ha : OVal κ / p^ M 2 b.n := div_pos hκ <| pow_pos w one_pos.trans prime_gt _ _
-  use ha, k W.map_surj _ <| Red.surj _, mk Res W.mul_op names _ _ _ map_mul F W.map _ ..
+  use ha, k W.map_surj _ <| Red.surj _, mk Res W.mul_op k k k map_mul F W.map _ ..
   intro I g Ω x hx hz
   exact Z.view_full ▸ Z.has_view_witt_kernel G radial_strip ha g
     (energy_strip ha (k g.low) <| by
@@ -473,7 +471,7 @@ lemma has_main_mul (hx : Ω.Has X L I g raw x) (y : Q j «X» ..) :
       * r G basis «K» «k») <| hb «k»).congr
     <| Eventually.of_forall ν j funext ν ω J
   rw [proj_mul_left, Finset.sum_apply, Finset.sum_apply]
-  exact Finset.sum_congr rfl μ _ _ mul_comm ..
+  exact Finset.sum_congr rfl k k mul_comm ..
 
 lemma stable_main (z : Q j «X» ..) : X L I g pull (.mulLeft <| z ·) ≤ L I g :=
   BProbe.le_iff.mpr names _ _ hx BProbe.has_pull.mpr mk F hx.mono X L I g floor has_main_mul hx z

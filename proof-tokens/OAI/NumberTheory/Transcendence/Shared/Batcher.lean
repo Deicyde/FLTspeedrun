@@ -12,7 +12,6 @@ Changes include module mode, namespace, and combining files.
 We also include an explicit layer API at the end.
 -/
 
-section
 namespace OAI.NumberTheory.Transcendence.Batcher
 /-!
 # Batcher's bitonic sorting network
@@ -137,7 +136,7 @@ bitonic merge. Comparing opposite positions splits the block into two
 shorter blocks, independently of its starting position.
 -/
 
-section Pulse
+section -- Pulse
 /-- A periodic sequence whose first `ones` positions after shifting are true. -/
 def pulse (width shift ones i : ℕ)  := decide <| B i shift % width < ones
 theorem opposite_residues x {n } : OVal n → x % M 2 n = x % n ∧ B x n % M 2 n = x % n + n ∨
@@ -163,7 +162,7 @@ theorem opposite_residues x {n } : OVal n → x % M 2 n = x % n ∧ B x n % M 2 
   rw [Nat.mod_eq_sub_mod <| by omega, Nat.mod_eq_of_lt <| by omega]
   omega
   omega
-end Pulse
+end -- Pulse
 
 theorem width_succ b : eK u b = 2 * eK b := by rw [Nat.pow_succ, Nat.mul_comm]
 

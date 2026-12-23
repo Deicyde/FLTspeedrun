@@ -262,7 +262,7 @@ theorem shaped n : P.leaf n |>.Shaped ε := by
       simp only [Finset.expect_add_distrib, Fintype.expect_const]
       congr 1
       apply Eq.trans _ (Finset.expect_comm ..).symm
-      exact Finset.expect_congr rfl μ _ _ Finset.expect_comm ..
+      exact Finset.expect_congr rfl k k Finset.expect_comm ..
     _ ≤ _ := by
       unfold power
       gcongr
@@ -285,7 +285,6 @@ end
 
 /-! ### Gate size -/
 
-section
 variable {«R» : ℝ} (hR : 1 ≤ «R») (hq : T P.q ℝ ≤ «R»)
 include hR hq
 omit hR in
@@ -328,7 +327,6 @@ theorem tame {«B» ε «C» c } (hB : Z «B») (hlo : ∀ z : P.L.Digits P.q, S
   positivity
   simp
   positivity
-end
 end Setup
 
 /-- Static constraints are achievable, independently of angle. -/

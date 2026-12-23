@@ -20,7 +20,7 @@ noncomputable section
 namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal.Map.Euler
 open Function Module
 open scoped Classical
-section Prefix
+section -- Prefix
 variable {n}
 theorem cycle_induction [NeZero n] {«P» : Fin n → Prop} (base : «P» 0)
     (step : Q i «P» i → «P» u i) i : «P» i := by
@@ -76,7 +76,7 @@ theorem area_formula [NeZero n] (x y c : Fin n → ℚ) : (Q i c u i - c i = x i
   obtain _|n := n
   exact NeZero.ne 0 rfl |>.elim
   simpa [hy] using area_aux x y c ν i by simpa  using hc i.castSucc
-end Prefix
+end -- Prefix
 
 variable {«V»}
 def rot : Equiv.Perm <| Dart «V» := Equiv.refl «V» |>.prodCongr <| Equiv.addRight 1
@@ -127,7 +127,7 @@ def «C» : Submodule ℚ <| Dart «V» → ℚ where
   add_mem' hx hy := by
     intro d hd
     simp [hx d hd, hy d hd]
-  zero_mem' := μ _ _ rfl
+  zero_mem' := k k rfl
   smul_mem' r _ hx := by
     intro d hd
     simp [hx d hd]
@@ -210,7 +210,7 @@ theorem range_single [NeZero b] v : E z n.B z = single v := by
   rw [map_sub, hz, B_spike]; simp
 
 
-section Area
+section -- Area
 variable [Fintype «V»]
 theorem totalFormula {«G» : Map «V»} {l }
     x y c (hc : deriv c = x) (hy : G.Flow l y) :
@@ -324,7 +324,7 @@ theorem disk_iff : n.g.Disk n.boundary ↔ Surjective n.D ∧ ∀ c : n.C, n.Fol
   simpa  [e] using auxLemma' c F hf c ⟨by
     intro v
     rw [← Prod.snd_sum,hu.sum]; rfl, μ d hd congrArg Prod.snd <| hu.neg d hd⟩
-end Area
+end -- Area
 
 theorem surj_iff {U «W» : Type} [AddCommGroup U] [AddCommGroup «W»]
     [Module ℚ U] [Module ℚ «W»] [FiniteDimensional ℚ U] [FiniteDimensional ℚ «W»]
@@ -354,8 +354,8 @@ theorem finrank_restrict [Fintype «V»] («S» : Submodule ℚ <| Dart «V» �
     finrank ℚ «S» = Nat.card F Subtype «P» := by
   rw [LinearEquiv.ofBijective ({
     toFun := μ c d c.val d.val
-    map_add' := μ _ _ rfl
-    map_smul' := μ _ _ rfl
+    map_add' := k k rfl
+    map_smul' := k k rfl
   } : «S» →ₗ[ℚ] Subtype «P» → ℚ) h |>.finrank_eq, finrank_pi, Nat.card_eq_fintype_card]
 
 

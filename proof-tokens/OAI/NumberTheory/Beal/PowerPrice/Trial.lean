@@ -25,7 +25,7 @@ lemma smul_extend («w» : Q s ι s → ℝ) (g : ℝ) : g • extend «X» «w�
   rfl
   simp [extend]
 
-variable [Fintype «S»] [Q s Fintype F ι s]
+variable [Fintype «S»] [ΣK s Fintype ι]
 def vars «X» (a : Arena A «B») («w» : Q s ι s → ℝ) := sig <| a.x <| extend «X» «w» 0
 lemma av_vars {a : Arena A «B»} {p } (ha : a.Generic p)
     «w» s (i : ι s) : p.av (vars «X» a «w» s i) = Real.exp (-«w» s i) := ha ..

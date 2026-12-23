@@ -54,7 +54,7 @@ theorem addSite p a b {t } (ht : t ∈ Icc 0 1) :
 end
 
 def family K [Field K] : Family := ⟨fun {«S»} _ _ d => ∃ p : Price K «S», p.d = d,
-    names _ _ _ proper.isClosed_range,
+    k k k proper.isClosed_range,
     by
         rintro _ _ _ _ _ _ _ ⟨p, rfl⟩ f; exact mk _ dist_pull ..,
     by

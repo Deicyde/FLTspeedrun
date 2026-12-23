@@ -47,7 +47,7 @@ omit [NumberField K]
 variable {«B» : Type} [CommRing «B»] (f : A →+* «B») (g : 𝓞 K →+* «B»)
 /-- Lift a pair of ring homomorphisms, for either stage or prism coefficients. -/
 def pair : A ⊗[ℤ] 𝓞 K →+* «B» :=
-  (Algebra.TensorProduct.lift f.toIntAlgHom g.toIntAlgHom μ _ _ Commute.all ..).toRingHom
+  (Algebra.TensorProduct.lift f.toIntAlgHom g.toIntAlgHom k k Commute.all ..).toRingHom
 
 lemma pair_l x : pair f g W algebraMap A _ x = f x := by
   change f x * g 1 = _
@@ -75,13 +75,11 @@ lemma literal_proj hn (f : ZMod n →+* A) x i :
   rw [ModO.equiv_modO]
   change (basis K |>.baseChange A).repr (1 ⊗ₜ[ℤ] x) i = _
   simp
-end Over
-end OAI.NumberTheory.Beal.Jets
+end OAI.NumberTheory.Beal.Jets.Over
 end
 
 noncomputable section
-namespace OAI.NumberTheory.Beal.Jets
-namespace Fontaine
+namespace OAI.NumberTheory.Beal.Jets.Fontaine
 open NumberField Module OAI.NumberTheory.Transcendence Arith
 abbrev Branch (p : Nat.Primes) (K : Type) [Field K] := K →+* ℂ_[p]
 
@@ -302,10 +300,10 @@ lemma Match.place {σ τ : Branch p K} (h : Match σ τ) : v σ = v τ := by
     by
     simpa  using pow_lt_one₀ F norm_nonneg _ hx p.prop.ne_zero
 
-section Inertia
+section -- Inertia
 variable [IsGalois ℚ K]
 
-end Inertia
+end -- Inertia
 
 section
 variable (σ : Branch p K)
@@ -444,8 +442,7 @@ lemma factor s : ∃ e : Branch .. → F.R K, F.xi K s = ∏ σ, e σ ∧ Q σ F
   refine ⟨ν σ e σ * if σ = Classical.ofNonempty then z else 1, J, ν σ by rw [map_mul, he,
     zero_mul]⟩
   rw [Finset.prod_mul_distrib, hu, mul_assoc, Fintype.prod_ite_eq', ← hz, mul_one]
-end Fontaine
-end OAI.NumberTheory.Beal.Jets
+end OAI.NumberTheory.Beal.Jets.Fontaine
 end
 
 noncomputable section

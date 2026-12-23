@@ -6,9 +6,8 @@ noncomputable section
 namespace OAI.NumberTheory.Beal.Degree
 section
 open Real Matrix
-section hinge
-variable {K n : Type} [Field K] [Fintype n] [DecidableEq n]
-variable {v : AbsoluteValue K ℝ}
+section -- hinge
+variable {K n : Type} [Field K] [Fintype n] [DecidableEq n] {v : AbsoluteValue K ℝ}
 variable {A : GL n K} {d e}
 variable (hv : IsNonarchimedean v) (hs : Sing v A d)
 include hv hs in
@@ -88,11 +87,11 @@ theorem mid_energy r m : Sing v M F dia r A d → (Q i sp v F m i = sp v F r i /
     _ ≤ _ := by
       rw [Finset.sum_comm]
       exact Finset.sum_le_sum μ j _ le_trans (Finset.sum_le_sum μ i _ by grind) <| high _
-end hinge
+end -- hinge
 
-section SAT
+-- SAT
 variable {«J» K : Type} [Fintype «J»] [Field K]
-variable {D : «J» → Type} [Q j Fintype F D j] [Q j DecidableEq F D j]
+  {D : «J» → Type} [ΣK j Fintype D] [ΣK j DecidableEq D]
 /--
 Sublevel sets of a matrix price. Left multiplication adds the sum
 of entry bounds to the threshold. Row scalings preserve the sublevel
@@ -197,7 +196,7 @@ theorem det_bound [Q j Nonempty <| D j]
   rw [← div_le_iff₀' <| by norm_num, ← hm ..]
   exact le_abs_self _ |>.trans <| X Finset.single_le_sum (by simp) F Finset.mem_univ i trans
       <| Finset.single_le_sum
-      μ _ _ by positivity F Finset.mem_univ j |>.trans <| le_of_add_le_add_left <| (by
+      k k by positivity F Finset.mem_univ j |>.trans <| le_of_add_le_add_left <| (by
     rw [total, ← Finset.sum_add_distrib]
     apply Finset.sum_le_sum
     intro j _
@@ -219,11 +218,10 @@ theorem det_bound [Q j Nonempty <| D j]
   have atZero  := ge_of_tendsto ((by fun_prop : Continuous bound).tendsto 0 |>.mono_left
     nhdsWithin_le_nhds : Tendsto bound (𝓝[>] 0) _) <| eventually_nhdsWithin_of_forall pos
   grind [le_sub_iff_add_le, sub_eq_add_neg, Finset.sum_neg_distrib, mul_zero, zero_add, neg_sub]
-end SAT
 end
 
 open Cone Real Matrix OAI.NumberTheory.ExtendedRiemannHypothesis
-open OAI.NumberTheory.Transcendence.Tensor
+  OAI.NumberTheory.Transcendence.Tensor
 structure Stage (L : PriceModel) («X» «J» : Type) where
   c : Fam L.K «X»
   h : «J» → Plane
@@ -235,7 +233,7 @@ def Lines.act [Q j Fintype <| D j] [Q j DecidableEq <| D j] : Lines L «X» D �
   fun f A j x => V A j val *ᵥ f j x
 
 section
-variable [Q j Fintype F D j] [Q j DecidableEq F D j] (f : Lines L «X» D)
+variable [ΣK j Fintype D] [ΣK j DecidableEq D] (f : Lines L «X» D)
 @[simp] theorem Lines.act_one : f.act 1 = f := by funext ; simp [act]
 theorem Lines.act_mul A «B» : f.act M A «B» = V f.act «B» act A := by
   funext
@@ -247,8 +245,8 @@ end
 
 namespace Stage
 variable [Fintype «J»] («S» : Stage L «X» «J»)
-section basic
-variable [Q j Finite F D j]
+section -- basic
+variable [ΣK j Finite D]
 section
 variable (f : Lines L «X» D)
 abbrev fam :=
@@ -290,7 +288,7 @@ theorem val_mono [Q j Finite <| «E» j] {g : Lines L «X» «E»} (h : R j «k�
   intro x «k»
   apply congrFun V ha «k» symm x |>.trans
   simp
-  exact Finset.sum_congr rfl μ _ _ mul_comm ..
+  exact Finset.sum_congr rfl k k mul_comm ..
 
 theorem val_le_ord [Nonempty «X»] («M»: «J» → Leg ..) {b}: b.Gen S.c → b.Sep → (R j «k»
     (f j · «k») ∈ V «M» j space) → S.val f ≤ ↑(b + S j V «M» j atSite F S.h j).ord :=
@@ -312,11 +310,10 @@ theorem val_le_reindex {g } (e : Equiv.Perm «X») : V S.c.comap e Sim L.int S.c
     rw [Fam.total_apply, Fam.total_apply]
     exact Fintype.sum_equiv e _ _ k rfl : (S.fam g |>.comap e).total = V S.fam g total)]
   exact Proof.val_le_of_sim hs
-end basic
+end -- basic
 
-section proj
-variable [Finite «X»] [Q j Finite F D j]
-variable {A : Type} [Fintype A] [DecidableEq A] [Nonempty A]
+section -- proj
+variable [Finite «X»] [ΣK j Finite D] {A : Type} [Fintype A] [DecidableEq A] [Nonempty A]
 /-- Find a high-priced block among those indexed by the per-line labels. -/
 theorem proj {s : Finset Plane} (hs : s.Nonempty) (hc : S.c.lay.supp ⊆ s) (hh : Q j S.h j ∈ s)
     (label : Q j D j → A) f :
@@ -342,9 +339,9 @@ theorem proj {s : Finset Plane} (hs : s.Nonempty) (hc : S.c.lay.supp ⊆ s) (hh 
       μ j a if label j F p.2 j = a then f j x <| p.2 j else 0] : S d V S.fam F «F» d total =
         V S.fam f total)]
   apply L.price.exists_term <;> assumption
-end proj
+end -- proj
 
-variable [Finite «X»] [Q j Fintype F D j] [Q j DecidableEq F D j]
+variable [Finite «X»] [ΣK j Fintype D] [ΣK j DecidableEq D]
 
 
 theorem val_half {Y } [Finite Y] «M» («T» d₀ d₁: Y → L.K) : M.Pure d₀ → M.Pure d₁ → (Q y d₀ y ≠ 0) →

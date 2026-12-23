@@ -18,7 +18,7 @@ abbrev Test (L : Series U) I («X» : ι → Type) [Q i Finite <| «X» i] [Q i 
 theorem etype {f : Q i «X» i → Y i} : tail i U X Env.atom I _ Typed I <| f i :=
   .of_forall k Env.typed_atom
 
-variable [Q i Finite F «X» i] [Q i AddCommGroup F «X» i]
+variable [ΣK i Finite «X»] [ΣK i AddCommGroup «X»]
   {«P» «Q» : Probe L I «X»}
 /-- Read probe on fresh letter. -/
 abbrev test («P» : Probe L I «X») : Test L I «X» := P.read k id
@@ -39,8 +39,8 @@ theorem test_tap a : test (Probe.tap a : Probe L I «X») = Read.tap a k id :=
 def eq_of_shift {a } (h : P.shift a = Q.shift a) :=
   le_antisymm F Probe.shift_le_shift_iff.mp h.le <| Probe.shift_le_shift_iff.mp h.ge
 
-variable [Q i Finite F Y i] [Q i AddCommGroup F Y i]
-  {«Z» : ι → Type} [Q i Finite F «Z» i] [Q i Nonempty F «Z» i] {A : Q i Env F «Z» i}
+variable [ΣK i Finite Y] [ΣK i AddCommGroup Y]
+  {«Z» : ι → Type} [ΣK i Finite «Z»] [ΣK i Nonempty «Z»] {A : Q i Env F «Z» i}
 section
 variable («P» : Probe L I «X»)
 theorem read_pull f
@@ -149,7 +149,7 @@ theorem score_pow {«u» } (hu : L.av «u» = exp (-s)) (m : ℕ) : L.av («u» 
 
 variable [Costs]
 section
-variable {«X» : ι «B» → Type} [Q i Finite F «X» i] [Q i Nonempty F «X» i]
+variable {«X» : ι «B» → Type} [ΣK i Finite «X»] [ΣK i Nonempty «X»]
   {A : Q i Env F «X» i}
 section
 variable (hs : Z s) {«u» } (hu : L.av «u» = exp (-s)) {f }
@@ -163,7 +163,7 @@ theorem realizes_scalar (hf : tail i F U «B» V A i Typed I <| f i)
 theorem realizes_select (hf : tail i F U «B» V A i Typed I <| f i) :
     (L.query I «S» 0 c s |>.read f : Read L.series A).Realizes
       ν i weighted «S» «u» (select «S» <| f i ·) |>.atSite c :=
-  realizes_weighted hs hu hf <| .of_forall μ _ _ π_select ..
+  realizes_weighted hs hu hf <| .of_forall k k π_select ..
 end
 
 theorem read_coord [Fintype S.D] (hs : Z s)
@@ -175,7 +175,7 @@ theorem read_coord [Fintype S.D] (hs : Z s)
       G score_pow Res av_scl _ J
       (x := μ i z S.coord G select «S» G f i z d) J) J
   exact hf.mono μ _ hi hi.post (S.coord · d)
-  exact .of_forall μ _ _ by rw [← S.coord_map, π_select]
+  exact .of_forall k k by rw [← S.coord_map, π_select]
   exact .of_forall k by rw [weighted_eq, Leg.place_sum]; rfl
 end
 
@@ -200,7 +200,7 @@ theorem len_coord «S» [Fintype S.D] : Z s → (L.query I «S» 0 c s).len = S 
   let «R» d := test <| L.ask I 0 c <| S.w d * s
   rw [← cost_test <| tap_le_query hs, ← Read.cost_comap he]
   apply Eq.trans _ <| Read.cost_pi «R» |>.trans
-    <| Finset.sum_congr rfl μ _ _ cost_test <| tap_le_ask <| by positivity
+    <| Finset.sum_congr rfl k k cost_test <| tap_le_ask <| by positivity
   congr
   rw [Read.comap_read (he.mono μ _ hi hi.local) etype]
   apply (read_coord hs <| he.mono μ _ hi Env.local_atom.mp hi.local).trans
@@ -224,13 +224,13 @@ theorem cap_query «S» [Fintype S.D] : Z s → (L.query I «S» a c s).«cap» 
   by
   intro hs
   rw [cap_eq_len_query hs, len_coord «S» hs]
-  exact Finset.sum_congr rfl μ _ _ (cap_eq_len_ask <| by positivity).symm
+  exact Finset.sum_congr rfl k k (cap_eq_len_ask <| by positivity).symm
 end
 
 section
 variable [Costs] {L : LocalModel «B» p} {I «S» «T» «V» a c d}
   {s s' t : ℝ}
-section Pull
+section -- Pull
 theorem pull_query_scale {«k» «u» } : Z s → «u» ∈ L.O → L.av «u» = Real.exp (-«k») →
     (L.query I «S» a c s).pull a (S.scale <| L.red · «u») = L.query I «S» a c B s «k» :=
   by
@@ -283,7 +283,7 @@ theorem pull_query_unary {g : Shape.Unary m n ..} : g.Reflects → Z s → (L.qu
   refine le_of_test W Probe.tap_le_pull _ _ _ <| realizes_select hm
     G score_pow Res av_scl m etype |>.le G realizes_unary g hs J
   exact .of_forall k Leg.atSite_mono (le_weighted_unary hg ..) _
-end Pull
+end -- Pull
 
 
 theorem has_query_bilin {«W» : World L.series} {x y} (g : Shape.Bilin ..) : Z s → Z t → W.Has
@@ -314,7 +314,7 @@ theorem has_query_bilin {«W» : World L.series} {x y} (g : Shape.Bilin ..) : Z 
   rw [World.sees_sup, World.sees_read etype, World.sees_read etype, World.sees_read etype] at h
   exact h ⟨.intro ha hx, ha, hy⟩ |>.2
 
-variable {«X» : ι «B» → Type} [Q i Finite F «X» i] [Q i Nonempty F «X» i]
+variable {«X» : ι «B» → Type} [ΣK i Finite «X»] [ΣK i Nonempty «X»]
   {A : Q i Env F «X» i} {f : Q i «X» i → L.R i}
 omit [Costs] in
 theorem select_id {i } (x : L.R i) :
@@ -397,7 +397,7 @@ theorem queryLaws (L : LocalModel «B» p) : L.QueryLaws := .«mk» shift_query 
 end
 
 variable (L : LocalModel «B» p)
-  {«X» : ι «B» → Type} [Q i Finite F «X» i] [Q i Nonempty F «X» i]
+  {«X» : ι «B» → Type} [ΣK i Finite «X»] [ΣK i Nonempty «X»]
 abbrev radial I h s := L.ask I 0 F up h s
 abbrev request I (f : Q i «X» i → L.R i) (h s : ℝ) : Test L.series I «X» :=
   radial L I h s |>.read f
@@ -489,7 +489,7 @@ theorem pot_of_nonpos : h ≤ 0 → OVal s → L.pot I h s = 0 :=
 theorem pot_anti h {t} : OVal s → s ≤ t → L.pot I h t ≤ L.pot I h s := by
   intro hs ht
   rw [← Asymptotic.const_le , ← len_radial _ _ _ hs, ← len_radial _ _ _ <| hs.trans_le ht]
-  exact Probe.len_mono <| query_mono  hs.le ht μ _ _ le_rfl
+  exact Probe.len_mono <| query_mono  hs.le ht k k le_rfl
 
 variable {t}
 /-- Movement along a ray (using score zero at the origin). -/
@@ -538,7 +538,7 @@ theorem angular_pot h : OVal s → Angular (L.pot · h s) := by
   simp_rw [len_radial _ _ _ hs] at he
   exact Asymptotic.const_inj.mp he
 
-variable {«G» : ι «B» → Type} [Q i Finite F «G» i] [Q i AddCommGroup F «G» i]
+variable {«G» : ι «B» → Type} [ΣK i Finite «G»] [ΣK i AddCommGroup «G»]
   (f : Q i «G» i →+ L.R i)
 /-- If the letter labels are additive, the bill itself computes a
 capacity (restricted by pullback). -/

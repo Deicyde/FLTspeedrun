@@ -7,8 +7,8 @@ variable {ι : Type} {«u» : Ultrafilter ι} {L : Series «u»}
 variable {p} {K : Type} [Field K]
 variable {I t}
 namespace ProbeCalculus.BProbe
-variable {«X» Y : ι → Type} [Q i AddCommGroup F «X» i] [Q i Finite F «X» i]
-variable [Q i AddCommGroup F Y i] [Q i Finite F Y i]
+variable {«X» Y : ι → Type} [ΣK i AddCommGroup «X»] [ΣK i Finite «X»]
+  [ΣK i AddCommGroup Y] [ΣK i Finite Y]
 theorem exists_descend {«P» } (hp : P.Ceil t)
     f (hf : Q i Function.Surjective <| f i)
     (d : Q i «X» i →+ «X» i) : P.pull d = ⊥ → (R i x f i x = 0 → E z d i z = x) → ∃ «Q» :
@@ -57,12 +57,11 @@ theorem down_mulBy {m n } [NeZero m] [NeZero n] (hd : m ∣ n)
 end Jets
 
 namespace ProbeCalculus.BProbe
-variable {«X» Y : ι → Type} [Q i Finite F «X» i] [Q i AddCommGroup F «X» i]
-variable [Q i Finite F Y i] [Q i Nonempty F Y i]
-variable (g : Q i Y i → «X» i)
+variable {«X» Y : ι → Type} [ΣK i Finite «X»] [ΣK i AddCommGroup «X»]
+  [ΣK i Finite Y] [ΣK i Nonempty Y] (g : Q i Y i → «X» i)
 theorem read_finset_sup {α } («S» : Finset α) (p : α → BProbe L I «X») :
     V S.sup p read g = S.sup ν i p i |>.read g :=
-  through_sup (read · g) (μ _ _ Probe.read_sup atom_typed ..) F read_bot g ..
+  through_sup (read · g) (k k Probe.read_sup atom_typed ..) F read_bot g ..
 
 /-- Paying above a tap floor is equivalent to paying for the cooled probe. -/
 theorem raise_cool («P» : BProbe L I «X») : Z t → (P.cool t |>.read g).raise t =
@@ -76,8 +75,7 @@ theorem raise_cool («P» : BProbe L I «X») : Z t → (P.cool t |>.read g).rai
     and_iff_right yt, World.shift_at, zero_sub, raw_cool «P» ht, World.has_sup,
     World.has_shift, World.has_tap, World.shift_at, zero_sub, neg_neg]
   use ν h mk h.1 h.2.1, ν h ⟨h.1, h.2, yt.map g, h.1.map g⟩
-end ProbeCalculus.BProbe
-end OAI.NumberTheory.Beal
+end OAI.NumberTheory.Beal.ProbeCalculus.BProbe
 
 namespace OAI.NumberTheory.Beal.Jets
 open ProbeCalculus Cone Filter NumberField ProbeCalculus.BProbe
@@ -86,8 +84,7 @@ section
 variable {p}
 /-! ## Rectangles -/
 
-variable {κ D «B» t «u» H}
-variable {b : Budget p} {g : Strip b}
+variable {κ D «B» t «u» H} {b : Budget p} {g : Strip b}
 theorem Strip.Flat.cool (hf : g.Flat D t) {d } (hd : Z d) :
     g.cool d |>.Flat D <| max C t d 0 := by
   use le_max_right ..
@@ -172,8 +169,7 @@ def cooled (s : Finset <| OAI.NumberTheory.Beal.Slot K) (d : ℝ)  :=
   s.sup ν i jet «T» «C» c i H |>.cool d
 
 section
-variable (hu : v.abv F discr K = 1)
-variable (inB : Local i s i.band ≤ «B»)
+variable (hu : v.abv F discr K = 1) (inB : Local i s i.band ≤ «B»)
 variable (apart : (s : Set F OAI.NumberTheory.Beal.Slot K).Pairwise μ i j i.σ = j.σ →
   Disjoint T i.band F Set ℝ T j.band F Set ℝ)
 variable (hd : Z d) (hd' : d ≤ H)
@@ -197,7 +193,7 @@ theorem joint (y : ScaledModel.sweepTile v → 𝓞 K) (hy : Q z modO _ F y z = 
       intro i hi
       rw [jet, T.jet_cool _ _ _ _ hd, T.cap_two _  <| Nat.zero_le _,
         C.area_cool G inB i hi C.height le_rfl hd, max_eq_left <| sub_nonneg.mpr hd']
-      exact μ _ _ cool_le _ _
+      exact k k cool_le _ _
       intro i hi j hj h eq
       exact C.flat G inB i hi C.height le_rfl |>.onBand.disjoint
         (C.flat G inB j hj C.height le_rfl).onBand

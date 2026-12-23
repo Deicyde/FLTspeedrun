@@ -20,7 +20,7 @@ theorem IsPseudo.nonneg {d } (h : IsPseudo d) (x y : I) : Z d x y := by
   let := h.space
   exact @dist_nonneg I ..
 
-theorem Distance.of_pull_eq {d : Distance «J»} {e } {f }
+theorem Distance.of_pull_eq {d : Distance «J»} {e f}
     (h : d.pull f = e) (x y : I) : d F f x F f y = e x y := congrFun G congrFun h x y
 
 /-- All finite samples belong to F. -/
@@ -98,7 +98,7 @@ def HasPlane («F» : Family)  := «Local» «F» T dist F Distance G EuclideanS
 
 /-! ## Sector geometry -/
 
-section Linear
+section -- Linear
 variable {«E» : Type} [NormedAddCommGroup «E»]
 theorem Local.shifted [NormedSpace ℝ «E»]: «Local» «F» T dist F Distance «E» →
     ShiftedCrossingCost «E»:= by
@@ -120,7 +120,7 @@ theorem isometry_of_dim {E' : Type} [NormedAddCommGroup E'] [InnerProductSpace �
     <| finCongr V LinearMap.finrank_range_of_inj hf symm).toLinearIsometry⟩
 
 
-end Linear
+end -- Linear
 
 /-- Two consequences of realizing the lengths in a Euclidean sector. -/
 structure SectorLaws «F» a c d (D : ℝ → ℝ)  where
@@ -302,7 +302,7 @@ theorem comparisons [Realizable «F»] (hd : F.good d) {t } (ht : t ∈ Icc 0 1)
   by_contra hne
   apply not_lt_of_ge <| isMinOn_iff.mp hm b
     ⟨mk V F.laws hb nonneg hle.trans he, hb, hbo.trans ho, hbxy.trans hxy⟩
-  exact Finset.sum_lt_sum (μ _ _ hle ..) receipt (i,j) F Finset.mem_univ _ hle .. |>.lt_of_ne hne
+  exact Finset.sum_lt_sum (k k hle ..) receipt (i,j) F Finset.mem_univ _ hle .. |>.lt_of_ne hne
   obtain ⟨e, he, hle, hor, hxy, htg⟩ := auxLemma hd ..
   have hx  := F.laws hd |>.comm .. |>.trans ho.1
   obtain ⟨«X», _, p, hX, hp, g⟩ : ∃ («X» : Type) (_ : MetricSpace «X») (f : I → «X»),

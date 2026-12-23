@@ -34,7 +34,7 @@ def runs («G» : Map «V») (t : «V» → Option F Fin b) (name : «V» → Fi
     omega
 
 
-section Criterion
+section -- Criterion
 variable («G» : Map «V») (t : «V» → Option F Fin b) (name : «V» → Fin «M») (hi : Injective name)
 local notation "K" => runs «G» t name hi
 def CountEq (r : Runs _ M 8 «M» b) :=
@@ -42,7 +42,7 @@ def CountEq (r : Runs _ M 8 «M» b) :=
     Nat.card {d // r.mark d ≠ none ∨ r.key d < r.key F G.flip d} + 1
 
 
-end Criterion
+end -- Criterion
 
 def count («P» : Port → Prop) := Nat.card <| Subtype «P»
 
@@ -63,7 +63,7 @@ def Verify [NeZero b] (e : Env <| Data «M» b) :=
   (e.self.1 ≠ none → code F e.nbr 0 = code (e.self,0)) ∧
   R «p» i mark e.self.1 «p» = some i → (nextLabel e «p»).2.2 = some u i
 
-section Data
+section -- Data
 variable («G» : Map «V») (t : «V» → Option F Fin b) (name : «V» → Fin «M»)
 def view : («V» → Tags «M» b) → «V» → Env G Data «M» b := ν c G.env ν x (t x,name x,c x)
 
@@ -128,7 +128,7 @@ theorem verify [Fintype «V»] [NeZero b] (hr : ∃! v, t v = some 0) (conn : G.
       smul_eq_mul,mul_one,Nat.card_eq_fintype_card]
     rfl : S v left _ = S v right _ + 1 ↔ CountEq «G» K)]
   tauto
-end Data
+end -- Data
 
 variable (N : NameScheme «M») («S» : SumScheme «M» 5)
 abbrev alphabet b := N.alphabet × Tags «M» b × S.alphabet × S.alphabet
@@ -149,7 +149,7 @@ def Accept (e : ΣK Local) :=
   Verify W project N «S» e ∧
   S.total e.self.2.2.2.1 = S.total e.self.2.2.2.2 + 1
 
-section Proof
+section -- Proof
 variable [Fintype «V»] («G» : Map «V») (t : «V» → Option F Fin b) (hr : ∃! v, t v = some 0)
 def loc (c : «V» → alphabet N «S» b) (v : «V»)  := G.env (ν x (t x,c x)) v
 
@@ -194,7 +194,7 @@ theorem fill_sound c (hc : Q v Fill N «S» <| L c v) :
   simp  [S.sound «G» _ hu _ (ν v (c v).2.2.1) (hc · |>.lhs),S.sound «G» _ hu _ (ν v (c
     v).2.2.2) (hc · |>.rhs),comp_apply,forall_and,forall_const]
   rfl
-end Proof
+end -- Proof
 
 def cert : PanelCert «M» b where
   alphabet := alphabet ..

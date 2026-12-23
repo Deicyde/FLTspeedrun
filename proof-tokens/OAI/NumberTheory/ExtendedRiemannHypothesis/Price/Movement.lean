@@ -1,6 +1,5 @@
 -- Revised for ShortFLT9, adapted from OpenAI.
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.FlexTopology
-section
 namespace OAI.NumberTheory.Transcendence.Tensor.Layout
 /-- Present a finite, nonempty layout splitting off the leg at `i`. -/
 lemma exists_split {«S» «X» } [Finite «X»] [Nonempty «X»] L i :
@@ -37,7 +36,7 @@ lemma real_on_comap L (e : Y ≃ «X») «T» :
 
 lemma log_card_nonneg («X» : Type) : Z Real.log F Nat.card «X» := by positivity
 
-section general
+section -- general
 variable [DecidableEq «S»]
 lemma move_leg_left L («T» : «X» × Y → K) a b :
     |p.real (atom a «X» |>.prod L) «T» - p.real (atom b «X» |>.prod L) «T»| ≤
@@ -100,7 +99,7 @@ lemma move_on («T» : «X» → K) f g (s : Finset I)
         <| ne_of_mem_of_not_mem hj hi]
 
 
-end general
+end -- general
 
 /-- Continuity as placement varies. -/
 lemma continuous_real_map (p : PlanePrice v) (L : Layout I «X») «T» :

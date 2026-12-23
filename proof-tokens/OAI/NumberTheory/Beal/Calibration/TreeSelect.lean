@@ -107,7 +107,7 @@ variable {U t}
 def gap (s : Input K) (t : ℝ) (v : FinPlace K)  :=
   finrank ℚ K * B M M 2 s.band.len t M V s.flag v «w» F s.S v
 
-section Algebra
+section -- Algebra
 variable {q} [Fintype A] {«S» : State s q A} {base}
 section
 variable («S» : State s q A)
@@ -161,7 +161,7 @@ theorem pureBare (h : Sharp «S» «C» D g ε base)
   linear_combination hh + hl + hg
 
 
-end Algebra
+end -- Algebra
 
 theorem multiple {«P» : ℕ → Prop} {m } : OVal m → (tail d atTop «P» d) → ∃ D : ℕ, m ∣ D ∧ 1 < D ∧ 1
     ≤ log D ∧ «P» D :=
@@ -255,7 +255,7 @@ end
 
 variable {A «J»} {l : ℕ}
 namespace Run
-section Estimates
+section -- Estimates
 variable {x y}
 section
 variable (hl : l ≤ g.n 10000)
@@ -315,10 +315,10 @@ lemma band_apart : (band s g l).hi ≤ (band s g t).lo := by
   linear_combination h + separation  ht
 
 
-end Estimates
+end -- Estimates
 
 variable {r : Run s «C» D g ε} {x : Node K A «J»}
-variable [Fintype A] [DecidableEq A] [Fintype «J»] [IsGalois ℚ K]
+  [Fintype A] [DecidableEq A] [Fintype «J»] [IsGalois ℚ K]
 lemma Valid.count : r.Valid l x → Fintype.card «J» ≤ g.n 12000 := by
   intro hx
   obtain ⟨tag,h,hi⟩ := hx.tags

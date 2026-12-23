@@ -203,21 +203,21 @@ lemma pair_avg : 𝔼 x ∈ grid ι D.m, (D.pair x i j - dist F v i F v j)^2 ≤
 /-- Geometric error budget for the stencil at x. -/
 def bill (x : ι → ℕ)  := S i D.loss x i + S i S j (D.pair x i j - dist F v i F v j)^2
 lemma loss_le_bill x: S i D.loss x i ≤ D.bill x:= le_add_of_nonneg_right
-    <| sum_nonneg μ _ _ sum_nonneg μ _ _ sq_nonneg _
+    <| sum_nonneg k k sum_nonneg k k sq_nonneg _
 
 lemma bill_nonneg x : Z D.bill x :=
-  (sum_nonneg μ _ _ D.loss_nonneg ..).trans <| D.loss_le_bill x
+  (sum_nonneg k k D.loss_nonneg ..).trans <| D.loss_le_bill x
 lemma pair_le_bill x i j : (D.pair x i j - dist F v i F v j)^2 ≤ D.bill x := by
-  apply le_add_of_nonneg_of_le <| sum_nonneg μ _ _ D.loss_nonneg ..
-  apply le_trans _ <| single_le_sum (μ _ _ sum_nonneg μ _ _ sq_nonneg _) <| mem_univ i
+  apply le_add_of_nonneg_of_le <| sum_nonneg k k D.loss_nonneg ..
+  apply le_trans _ <| single_le_sum (k k sum_nonneg k k sq_nonneg _) <| mem_univ i
   exact single_le_sum (f := ν «k» C W D.pair x i «k» Res dist^2)
-    (μ _ _ sq_nonneg _) <| mem_univ j
+    (k k sq_nonneg _) <| mem_univ j
 
 def billBound (v : ι → Vec) (t : ℝ)  := S i lossBound v i t + S i S j pairBound v i j t
 lemma bill_avg : 𝔼 x ∈ grid ι D.m, D.bill x ≤ billBound v t := by
   simp only [bill, expect_add_distrib, expect_sum_comm]
-  exact add_le_add (sum_le_sum μ _ _ D.loss_avg _)
-    <| sum_le_sum μ _ _ sum_le_sum μ _ _ D.pair_avg ..
+  exact add_le_add (sum_le_sum k k D.loss_avg _)
+    <| sum_le_sum k k sum_le_sum k k D.pair_avg ..
 
 variable (v : ι → Vec)
 @[fun_prop] lemma continuous_billBound : Continuous <| billBound v := by
@@ -244,7 +244,7 @@ translations, the means can be taken recursively by averaging the two
 submeans for offsets even and odd on one axis.
 -/
 
-section Regularize
+section -- Regularize
 variable {«X»} [MetricSpace «X»] [Space «X»]
 abbrev Mesh (ι «X» : Type) := (ι → ℕ) → «X»
 def mid (f g : Mesh ι «X») : Mesh ι «X» := ν x chord F f x F g x halfTime
@@ -284,11 +284,11 @@ lemma descent {l } (hl : E «k» l = eK «k») («P» : (ι → ℕ) → Prop) (
     simpa using go univ
 
 
-end Regularize
+end -- Regularize
 
 /-! ### Constructing frames given anchor data -/
 
-section Setup
+-- Setup
 variable {«X» : Type} [MetricSpace «X»] {r b v}
 section
 variable (v : ι → Vec)
@@ -324,7 +324,7 @@ lemma Net.frame_aux {m l } (hm : m ≤ N r b) (hm2 : N r b ≤ 2*m)
       D.m = m ∧ D.F = A ∘ far r ∧ Smooth l f D.g := by
   have auxLemma {m n l p } {f : Mesh ι «X»} : (E «k» l = eK «k») → Axis m n p (k l) f →
     E g Axis m n p (k 1) g ∧ Smooth l f g
-  have auxLemma {m n } {p } {h } «k» {g : Mesh ι «X»}
+  have auxLemma {m n p h} «k» {g : Mesh ι «X»}
     (hg : Axis m n p B h G step «k» F h «k» g) :
     Axis m n p h <| mid g (g <| · + step «k» F h «k»)
   intro i x hx

@@ -204,7 +204,7 @@ namespace Panel
 variable {«G» : Map «V»} {b} {terminal : «V» → Option F Fin b} (h : G.Panel terminal)
 def root (i : Fin b)  := h.each i |>.exists.choose
 theorem terminal_root i : terminal F h.root i = some i := h.each i |>.exists.choose_spec
-theorem eq_root {v } {i } (hv : terminal v = some i) : v = h.root i :=
+theorem eq_root {v i} (hv : terminal v = some i) : v = h.root i :=
   h.each i |>.unique hv <| h.terminal_root i
 theorem root_injective : Function.Injective h.root :=
   by
@@ -216,8 +216,7 @@ theorem root_injective : Function.Injective h.root :=
   apply h.stub
   simp [h.terminal_root]
 theorem disk : G.Disk <| List.ofFn ν i (h.root i,0) := h.disk_of _ h.terminal_root
-end Panel
-end Map
+end Map.Panel
 
 /-!
 ## A local certificate of small cuts: interface
@@ -239,8 +238,7 @@ bounded-patch scale and the intermediate (cutting-across-slabs) scale.
 
 open Function
 namespace Map
-variable {I «V» : Type}
-variable («G» : Map «V»)
+variable {I «V» : Type} («G» : Map «V»)
 open Classical in
 /-- Arcs of a simple cluster graph on clusters in `s`. -/
 def arcs (p : «V» → I) (s : Finset I)  :=

@@ -16,8 +16,7 @@ The round's decisions are unique by priority-order triangularity.
 -/
 
 noncomputable section
-namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal
-namespace Separator
+namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal.Separator
 open Function Finset
 section
 abbrev Trial := Fin 1024
@@ -27,7 +26,7 @@ def Hit (fallback : Fin «M») («k» : Trial) (d : ℕ) (x : Fin «M») (below 
   (d = 0 → x = fallback) ∧
   (d ≠ 0 → 1024 * below ≤ k.val * d ∧ k.val * d < 1024 * B below mass)
 
-section histogram
+section -- histogram
 variable («w» : Fin «M» → ℕ)
 def below (x : Fin «M»)  := S j if j < x then «w» j else 0
 theorem below_plus x : below «w» x + «w» x = S j if j ≤ x then «w» j else 0 := by
@@ -81,7 +80,7 @@ theorem heavy_quantile i x : S j «w» j < 1024 * «w» x → E «k» x = quanti
   have k1 : «k»*d ≤ localVal := Nat.div_mul_le_self ..
   have k2  := Nat.div_lt_iff_lt_mul hd |>.mp <| Nat.lt_succ_self «k»
   grind
-end histogram
+end -- histogram
 
 def Pick (i : Fin «M») (q : Trial → Fin «M») («P» : Trial → Prop) (x : Fin «M»)  :=
   (Q «k» ¬«P» «k») ∧ x = i ∨
@@ -113,7 +112,7 @@ def Rule :=
 end
 theorem rule : ∃! f, Rule «G» p «Q» f := by
   cases isEmpty_or_nonempty <| Fin «M»
-  use id, isEmptyElim, μ _ _ funext isEmptyElim
+  use id, isEmptyElim, k k funext isEmptyElim
   let q := targets «G» p
   let «P» f i «k» := Ok «G» p «Q» f i <| q i «k»
   let «F» f i := (pick i F q i <| «P» f i).exists.choose
@@ -137,8 +136,7 @@ theorem rule : ∃! f, Rule «G» p «Q» f := by
   exact pick .. |>.unique F hg i <| hF ..
 
 
-variable {«G» p «Q»} {f : Fin «M» → Fin «M»}
-variable (h : Rule «G» p «Q» f)
+variable {«G» p «Q»} {f : Fin «M» → Fin «M»} (h : Rule «G» p «Q» f)
 include h
 theorem Rule.light i j : f i = i → f j = j → (Before j i (load «G» p «Q» j)
     <| load «G» p «Q» i) → 1024 * «Q» * wt «G» p i j ≤ load «G» p «Q» i :=
@@ -219,7 +217,7 @@ theorem fiberRoot (hn : Injective n) (hp : Led «G» n p) i : {v // p v = i} →
   use mk y hy.trans x.property, hy'.trans x.property, μ _ h Subtype.ext <| hn <| h.trans
     V hy'.trans x.property symm
 
-section aggregate
+section -- aggregate
 variable {«B»} («S» : SumScheme «M» «B»)
 section
 variable («G» : Map «V») (n p : «V» → Fin «M») («w» : «V» → ℕ)
@@ -244,7 +242,7 @@ theorem total (hn : Injective n) (hp : Led «G» n p) «w» {a} (ha : Checks «S
     _ (checks_iff .. |>.mp ha _) x |>.trans
   rw [← sum_filter]
   exact sum_subtype _ (by simp) «w» |>.symm
-end aggregate
+end -- aggregate
 
 /-- A system of equations for the headers. -/
 structure System «M» «B» (A St : Type) where
@@ -314,7 +312,7 @@ theorem compile: Injective n → Led «G» n p → (∃! h,Solution «R» «G» 
   have each i : ∃! b, onFiber «S» «G» n p «w» i b
   let localVal := {v // p v = i}
   cases isEmpty_or_nonempty localVal with
-  | inl  => use isEmptyElim, isEmptyElim, μ _ _ Subsingleton.elim ..
+  | inl  => use isEmptyElim, isEmptyElim, k k Subsingleton.elim ..
   | inr h =>
     obtain ⟨x⟩ := h
     apply S.valid _ _ _ (fiberRoot hn hp i x) F hp.part i _ (hw ·)
