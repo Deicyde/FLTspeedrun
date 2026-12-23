@@ -1012,7 +1012,7 @@ theorem deficit_frame «R» {b «u» v }
   have h := auxLemma L «R» (Finset.insert_nonempty 0 {up <| -r}) r he
   rwa [this,(by
     simpa [taps_insert,backed,add_right_comm] using fee holds_common «left» _ |>.eq :
-        fee taps backed
+        (taps ..).backed
       .. = .backed ..)] at h
   intro he
   linear_combination auxLemma L «R» hr he + (by

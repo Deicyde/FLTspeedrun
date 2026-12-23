@@ -835,7 +835,7 @@ lemma label_drop {f : I → «S»} {g : «J» → «S»} (hs : Set.range g ⊆ S
   have  := Nonempty.map j inferInstance
   have : (fee Layout.shared prod <| Layout.shared g «X»).«Local» G Layout.shared g «X»
       _ := cap k names e «k» t e.1 F j «k» <| t.trans V hj «k» symm
-  change fee Layout.shared «Res» ..
+  change Layout.shared .. |>.«Res» ..
   rw [Layout.res_iff]
   refine receipt _ G Layout.pure_eq this P Layout.local_snd ν y J
   rw [Layout.sum_shared_mul]
@@ -851,7 +851,7 @@ lemma label_le_bits (f : I → «S») [Nonempty «X»] [Nonempty Y] : bits «X»
   obtain ⟨e⟩ := Function.Embedding.nonempty_of_card_le h
   have : fee Layout.shared «Local» G Layout.shared f Y μ a i e _ :=
     cap k names g i t congrArg _ <| g i t
-  change fee Layout.shared «Res» ..
+  change Layout.shared .. |>.«Res» ..
   convert Layout.res_pull _ this using 1
   ext; simp [shared]
 variable (a b : «S»)
