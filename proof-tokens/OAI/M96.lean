@@ -1404,8 +1404,8 @@ theorem _root_.LE.le.surgery «P» («Q»: cap): L → ∃ «R»: cap, R.res «J
     rw [← s.left_le.res_res _ h, si, rj]
     intro U hu ha
     rcases he U hu ha with hu' | hu'
-    rw [← s.left_le.res_res _ hu', si, rk _ hu' ha, s.left_le.res_res _ hu',
-        ← s.right_le.res_res _ hu', sk, s.right_le.res_res _ hu']
+    rw [← s.left_le.res_res _ hu', si, rk _ hu' ha, s.left_le.res_res _ hu']
+    rw [← s.right_le.res_res _ hu', sk, s.right_le.res_res _ hu']
 def _root_.Cone.Sector.Probe.focus I a :=
   if h : «J» ≤ I then X h.surgery «P» a.probeTap choose else Plane.probeTap a
 theorem _root_.LE.le.res_focus a : L → X P.focus I a res «J» = «P» := by
@@ -1548,7 +1548,7 @@ abbrev _root_.Ultrafilter.probeRequestPack («p» : Q i Ultrafilter.Series.Probe
     Ultrafilter.Series.Raw.pack «u» («p» · |>.«P»), ν z «p» z.1 |>.f z.2⟩
 local notation "L" => «u».asymptoticPack v
 section
-variable {«u» D} [FiniteNE.Each D] {Γ : Ultrafilter.Series.Ctx F «u».seriesPack «L»
+variable {«u» D} [Finite.Each D] [Nonempty.Each D] {Γ : Ultrafilter.Series.Ctx F «u».seriesPack «L»
   D} {Δ} {x : Q z D z → «X» z.1 z.2}
 def _root_.Ultrafilter.Series.Ctx.Slices (Γ : Ultrafilter.Series.Ctx F «u».seriesPack «L» D) (Δ : Q
     i Ultrafilter.Series.Ctx F «L» i ν j D ..) := tail i «u» Q j Γ.A _ = V Δ i A j ∧ Γ.b fee i j = V

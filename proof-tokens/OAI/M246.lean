@@ -594,7 +594,7 @@ theorem _root_.NoCrossing.existence (hc : NoCrossing) [Cone.Costs] : Gauss.Exist
       intro «K» _
       obtain ⟨H,h,m⟩ := Schanuel.Cube.minimal F
           Schanuel.Cube.Geodesic.proper.isCompact_preimage isCompact_singleton <|
-          @TensorPrice.plane hc «K» _ _
+          @TensorPrice.plane hc «K» _
       have h : TensorPrice.Price.Base H := mk h m
       use H, h.dist, h.homog, Function.cubeReduction
           Schanuel.Cube.Challenge.wins h) _ : ∃ H : ExtendedRiemannHypothesis.ColdPrice A,
