@@ -244,3 +244,11 @@ abbrev TyOn α := α → Type
 abbrev FnB α := α → Bool
 abbrev FnP α := α → Prop
 class abbrev NFld («K») := Field «K», NumberField «K», CharZero «K»
+
+-- A finite nonempty type, including the pointwise form FiniteNE.Each.
+class FiniteNE (α : Sort*) : Prop where
+  [fin : Finite α]
+  [inh : Nonempty α]
+attribute [instance 10] FiniteNE.fin FiniteNE.inh FiniteNE.mk
+
+class abbrev FieldZero (α) := Field α, CharZero α

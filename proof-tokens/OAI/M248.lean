@@ -119,7 +119,9 @@ lemma _root_.PrimeEstimate.F_diff : OVal s.re → DifferentiableAt ℂ Complex.p
       mul_le_mul W h.bound_mul z x hx.le F this.le_inv_mul_iff₀.mpr (by
        linarith [Real.add_one_le_exp <| b*x]) hx.le <| by positivity
     _ = 1/b * Real.exp M B J M z.re b x := by grind [add_mul, Real.exp_add]
-    _ ≤ 1/b * Real.exp _ := by gcongr; linarith
+    _ ≤ 1/b * Real.exp _ := by
+      gcongr
+      linarith
   apply Filter.Eventually.of_forall
   intro x z _
   simpa [mul_assoc] using (Complex.hasDerivAt_exp _).comp z (V hasDerivAt_id' z neg.mul_const
@@ -206,7 +208,8 @@ lemma _root_.LT.lt.norm_series_le (g : FnR ℕ) {f} (hfg : Q n ‖f n‖ ≤ g n
   exact hs₂.mul_le_mul F hG.norm_lap hs eK norm_nonneg zero_le_two
 lemma _root_.LT.lt.D_bound : ‖s.primeEstimateD‖ ≤ 20 / C s.re 1 := by
   rw [show s.primeEstimateD = s.primeEstimateW - 1/ L - 1
-      by rw [hs.W_eq,Complex.primeEstimateD]; ring]
+      by rw [hs.W_eq,Complex.primeEstimateD]
+         ring]
   apply norm_sub_le .. |>.trans
   rw [NormOneClass.norm_one]
   apply X add_le_add (norm_sub_le .. R add_le_add (by
@@ -635,7 +638,9 @@ theorem _root_.Real.Large.smooth_bound : L.Large → 10^11 * L^2 ≤ x →
     C x M 6 L := by
   intro h hx hx'
   let b := 1 + L.exp⁻¹
-  have hb : 1 < b := by simp [b]; positivity
+  have hb : 1 < b := by
+    simp [b]
+    positivity
   have := h.one
   have := h.big
   have : OVal L := by linarith
@@ -863,7 +868,8 @@ lemma _root_.PrimeEstimate.theta_estimate : |θ x.exp - x.exp| ≤ exp C x L := 
         rw [← exp_add,exp_le_exp]
         linarith
     _ ≤ L.exp * localVal.exp := by nlinarith [h.exp, localVal.exp_pos]
-    _ = _ := by rw [← exp_add]; grind
+    _ = _ := by rw [← exp_add]
+                grind
 end
 noncomputable def _root_.Real.th x := ∑ «p» ∈ Real.primeEstimatePrimes x, log p.val
 lemma _root_.PrimeEstimate.th_eq x : x.th = θ F exp x := by
@@ -877,7 +883,8 @@ lemma _root_.PrimeEstimate.th_eq x : x.th = θ F exp x := by
       simp_all) mpr G Nat.le_floor_iff (by positivity) (by grind) rfl
 lemma _root_.PrimeEstimate.th_mono : Monotone Real.th := by
   intro _ _ h
-  rw [PrimeEstimate.th_eq, PrimeEstimate.th_eq]; gcongr
+  rw [PrimeEstimate.th_eq, PrimeEstimate.th_eq]
+  gcongr
 end
 open Real
 abbrev _root_.PrimeEstimate.P := Nat.Primes
@@ -1003,7 +1010,8 @@ theorem _root_.PrimeEstimate.result : PrimeEstimate.Result := by
           grind [Real.primeEstimateInterval, PrimeEstimate.mem_primes])
           names «p» _ _ p.wt_nonneg) le_rfl
   have : Continuous d.primeEstimate_δ
-  unfold Real.primeEstimate_δ; fun_prop
+  unfold Real.primeEstimate_δ
+  fun_prop
   apply le_of_tendsto_of_tendsto ((by fun_prop : Continuous _).continuousWithinAt (s := Set.Iio x)
       (x := x))
     this.continuousWithinAt

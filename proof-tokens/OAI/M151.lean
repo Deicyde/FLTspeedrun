@@ -175,7 +175,8 @@ def _root_.IsUnit.xOnly_unit {«M» : P Matrix  L} (hM : IsUnit «M») (h : FnR 
     IsUnit V «M».xOnly h mat := by
   simpa [Matrix.xOnly]
 lemma _root_.Spectral.Input.pure_unit : IsUnit X s.actPure U t mat := IsUnit.xOnly_unit F ν s by
-  rw [Matrix.isUnit_iff_isUnit_det, Spectral.Input.cipher_det]; simp s _
+  rw [Matrix.isUnit_iff_isUnit_det, Spectral.Input.cipher_det]
+  simp s _
 lemma _root_.Spectral.Input.neg_unit : IsUnit (s.actNeg U t «T»).mat := T.unit.xOnly_unit _
 lemma _root_.Nat.Act.mix_unit : IsUnit (s.actMix U t v).mat := by
   simp [Matrix.isUnit_iff_isUnit_det, Spectral.Input.actMix, Calibration.cipherFlag_det]
@@ -383,7 +384,9 @@ theorem _root_.Real.Clear.sum_amount {ε} D (h : Real.Clear «u» ε) {κ} (hk :
                 Echo.mem_primes, Echo.mem_primes]
         grind, ← he]
       have := sub_nonneg.mp <| he.ge.trans' E.len_pos.le
-      exact sub_le_comm.mp p le_of_abs_le by rw [abs_sub_comm]; tauto
+      exact sub_le_comm.mp p le_of_abs_le by
+        rw [abs_sub_comm]
+        tauto
       apply V this.mul_le_mul_of_nonneg_right (by positivity) trans_eq
       simp only [Finset.sum_mul, Finset.sum_filter, f]
       simp_rw [Band.echoProfile]

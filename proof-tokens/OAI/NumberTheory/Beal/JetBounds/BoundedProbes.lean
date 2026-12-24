@@ -300,7 +300,8 @@ theorem _root_.Ultrafilter.Series.BProbe.len_up t : (t.coneUp.probeTap : Cone.Se
 def _root_.Real.bProbeTap : ℝ → L.BProbe I A := by
   intro t
   use Plane.probeTap p Real.coneUp Max.max t 0, Cone.Sector.Probe.tap_mono <| by simp
-  rw [Ultrafilter.Series.BProbe.len_up, Ultrafilter.Series.BProbe.scale_apply]; grind
+  rw [Ultrafilter.Series.BProbe.len_up, Ultrafilter.Series.BProbe.scale_apply]
+  grind
 theorem _root_.LE.le.raw_tap : names → (Real.bProbeTap t : Ultrafilter.Series.BProbe «L» I A).raw =
     t.coneUp.probeTap := ν h congrArg J W Plane.probeTap Real.coneUp h.max_eq_left
 theorem _root_.LE.le.le_tap {«P» : L.BProbe I A} : names → («P» ≤ t.bProbeTap ↔ P.Ceil t) :=

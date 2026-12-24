@@ -108,7 +108,8 @@ lemma _root_.FinPlace.boxTriangle (hd: B.UnitDet v) {«E»}: «E»
   let := a 0 0 * a 1 1 - a 0 1 * a 1 0
   have hD : Real.exp C B.vol M 2 «E» ≤ v.abv this
   rw [show this = «u» 0 * «u» 1 * B.det by
-          simp [this, a, NeutralSubstitution.Box.det]; ring, map_mul, map_mul, hd, mul_one,
+          simp [this, a, NeutralSubstitution.Box.det]
+          ring, map_mul, map_mul, hd, mul_one,
               NeutralSubstitution.Box.vol, Fin.sum_univ_two]
   convert mul_le_mul F hl 0 F hl 1 V Real.exp_pos _ le <| v.abv.nonneg _
   rw [← Real.exp_add]
@@ -638,7 +639,8 @@ theorem _root_.Spectral.Input.neutralSubstitutionAuxiliary :
   exact mul_le_of_le_one_right F v.abv.nonneg _ hx R ha v
   let := b*this - z v*M a x
   change v.abv this ≤ _
-  rw [show this = b*C M C c J C M F z v a b x y by field_simp; ring, map_mul]
+  rw [show this = b*C M C c J C M F z v a b x y by field_simp
+                                                   ring, map_mul]
   refine mul_le_of_le_one_right F v.abv.nonneg _ (J) R hb v
   rw [sub_eq_add_neg]
   refine v.isNonarchimedean .. R max_le J J
@@ -886,7 +888,7 @@ def _root_.Cone.Env.Signals.flagTaps «F» := S j S i Real.testTap W Y.flagArg �
   + if i = 0 then F.w / 2 else -J C F.w 2)
 end
 variable {«K»} [NFld «K»]
-def _root_.Spectral.Input.Supply (s : Spectral.Input «K») {«X» «J»} [Finite «X»] [Nonempty «X»]
+def _root_.Spectral.Input.Supply (s : Spectral.Input «K») {«X» «J»} [FiniteNE «X»]
     [Fintype «J»] {A : Cone.Env «X»} (Y : A.Signals «K» «J») «T» {κ : ℝ} (hk : OVal κ) δ v := J OVal
     a a ≤ 1 → ∀ (L : FinPlace.ScaledModel v κ) «W» x, W.Sees («T» + Y.taps 0 |>.scale a |>.read L) x
     → R j τ L.Feeds «W» Y.cut ⟨τ, s.band.scale κ hk⟩ M a B F Y.t j δ μ i «w» S «k» s.L F s.slot τ
@@ -1001,7 +1003,7 @@ def _root_.Cone.Env.Signals.star hd (hκ : OVal κ) :=
   S i S «k» S j S σ Real.testWin (Y.auxWin a hd i «k» j σ) G V a.D i scale κ hκ F Y.t j
 end
 variable («S»)
-variable {ι : Type} (n : ι → ℝ)
+  {ι : Type} (n : ι → ℝ)
 def _root_.Function.neutralSubstitutionCharge «S» H «C» := 2 + ∑ v ∈ «S», n v + ∑ v ∈ H, n v + «C»
 variable (hn : Q v Z n v)
 include hn
@@ -1077,7 +1079,7 @@ theorem _root_.Angle.tops (h : OVal H) (i : q.Fin) :
 def _root_.Real.quad (H «M» z : ℝ) := z * C H z / 2 + Max.max C «M» z 0 ^ 2
 end
 section
-variable {ι «u» L} {«X» : ι → Type} [Finite.Each «X»] [Nonempty.Each «X»] {A : Cone.Env.Each «X»}
+variable {ι «u» L} {«X» : ι → Type} [FiniteNE.Each «X»] {A : Cone.Env.Each «X»}
   {«J»} {«R» : «J» → Ultrafilter.Series.Read L A} {e : «J» → ℝ} {«T»}
 theorem _root_.Spectral.Input.Taper.collect' {s : Finset «J»} (h : J Local j s V «R» j UB «T» w
     «u».asymptoticConst e j) :
@@ -1255,7 +1257,8 @@ theorem _root_.Angle.leaf_width_sub : V a.leaf D width - 2 * D.width ∈ Set.Icc
   linarith [a.small]
   rw [show V a.leaf D width - 2 * D.width =
       2/C 1 a.η * a.η / D.lo + 2/B 1 a.η * a.η / D.hi by
-        rw [Band.width, Band.width, Angle.leaf_lo, Angle.leaf_hi]; grind]
+        rw [Band.width, Band.width, Angle.leaf_lo, Angle.leaf_hi]
+        grind]
   constructor
   positivity
   calc
@@ -1687,7 +1690,7 @@ section
 -- Revised for ShortFLT9, adapted from OpenAI.
 section
 variable {ι «u»} {L : Ultrafilter.Series «u»}
-  {«X» : ι → Type} [Finite.Each «X»] [Nonempty.Each «X»] {A : Cone.Env.Each «X»}
+  {«X» : ι → Type} [FiniteNE.Each «X»] {A : Cone.Env.Each «X»}
 def _root_.Ultrafilter.Series.Read.Afford («R» «B» : L.Read A) d := R.UB «B» F «u».asymptoticConst d
 section
 variable {«R» R' «B» B' : L.Read A} {d d'}

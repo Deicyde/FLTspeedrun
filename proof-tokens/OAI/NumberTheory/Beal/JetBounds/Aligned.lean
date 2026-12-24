@@ -9,10 +9,11 @@ section
 variable {I}
 section
 variable {m n : ℕ}
-variable (h : m ∣ n)
+  (h : m ∣ n)
 def _root_.Dvd.dvd.jetsReduce : n.ModO «K» →+* m.ModO «K» := by
   apply m.modO.modOLift
-  obtain ⟨_, rfl⟩ := h; simp
+  obtain ⟨_, rfl⟩ := h
+  simp
 @[simp] theorem _root_.Jets.reduce_modO (x : 𝓞 «K») :
     Dvd.dvd.jetsReduce h F n.modO x = m.modO x := rfl
 theorem _root_.Dvd.dvd.surj_reduce : Function.Surjective <| h.jetsReduce («K» := «K») := by
@@ -35,14 +36,15 @@ theorem _root_.Nat.Primes.jetsThreshold_pos «p» m : OVal Nat.Primes.jetsThresh
 variable [NumberField «K»] {b} {«P» : p.Prism «K»} {g : Nat.Primes.Budget.Strip b}
 section
 variable («T» : L.Frame «P» b) (I)
-variable (m d : ℕ)
+  (m d : ℕ)
 local notation "L" => G T.F I g
 theorem _root_.Ultrafilter.Series.Frame.kill_teich_p_pow (hl : g.Low <| d * p.jetsThreshold m) :
     T.C.star (P.teich m p.val^d) L = ⊥ := by
   rw [← T.F_bot , ← hl.tilt_eq_bot]
   let : p.jetsSlot «K» := fee m Classical.ofNonempty
   have he := P.ev_teich m this.2 _ <|
-    by rw [«Local».norm_p  «p»]; exact inv_le_one_of_one_le₀ V Nat.prime_one_lt «p» le
+    by rw [«Local».norm_p  «p»]
+       exact inv_le_one_of_one_le₀ V Nat.prime_one_lt «p» le
   rw [Ultrafilter.Coeff.star, T.teich I this G pow_mem Res P.isTeich_teich _ _ k g.tilt_apply Res
       P.w_nonneg, P.w_pow, (by
     rw [Nat.Primes.Prism.w, he, «Local».norm_p, Real.log_inv,
@@ -692,7 +694,7 @@ theorem _root_.FinPlace.emb_surj [IsGalois ℚ «K»] : v.jetsEmb.Surjective := 
   rw [Embeddings.card, ← Nat.card_eq_fintype_card, IsGalois.card_aut_eq_finrank]
 end
 variable {c}
-variable {A}
+  {A}
 section
 variable («T»)
 def _root_.Ultrafilter.Series.Frame.global i := T.literal i K comp Nat.modO _
@@ -809,7 +811,8 @@ theorem _root_.Ultrafilter.Series.Frame.Ready.mul_two (ht : t ≤ C 1 a.η/2 * M
   simp
   rw [P mul_min_of_nonneg a.stripRatio_pos.le, le_min_iff] at ht
   have : a.Lit ⊥ G v.jetsFreq κ m D 0
-  intro _ ; simp
+  intro _
+  simp
   let hx := h.leaf hm hx
   let hy := h.leaf hm hy
   let receipt x' e receipt hx' he ex := T.correct hm hx
@@ -966,7 +969,7 @@ lemma _root_.Jets.Over.pair_r x : f.overPair g F Algebra.TensorProduct.includeRi
   simp
 end
 variable {n : ℕ}
-variable (hn : T n A = 0)
+  (hn : T n A = 0)
 def _root_.Eq.overLiteral : n.ModO «K» →+* L := by
   apply Jets.Over.r.modOLift
   rw [← map_natCast Jets.Over.l, hn, map_zero]
@@ -978,7 +981,7 @@ section
 open NumberField
 abbrev _root_.Nat.Primes.Branch («p» : Nat.Primes) («K» : Type) [Field «K»] := «K» →+* ℂ_[«p»]
 variable {«p» «K»} [NFld «K»]
-variable (σ : Nat.Primes.Branch «p» «K»)
+  (σ : Nat.Primes.Branch «p» «K»)
 lemma _root_.Nat.Primes.Branch.branch_norm (x : 𝓞 «K») : ‖σ x‖ ≤ 1 := by
   rw [← Nat.abv_ofHom «p»]
   exact RingHom.ofHom .. |>.val.abv_le_one x
@@ -1103,7 +1106,8 @@ lemma _root_.Nat.Primes.Fontaine.xi_dvd (h : Q σ F.ev s σ x = 0) : F.xi «K» 
   apply map_dvd
   exact F.dvd_of_atShift F (Matrix.mulVec_injective_of_det_ne_zero
       (Nat.Primes.Fontaine.branch_det_ne («p» := «p»)) <|
-      by rw [F.ev_repr, Matrix.mulVec_zero]; exact funext h : (ν j F.atShift s _) = 0) τ
+      by rw [F.ev_repr, Matrix.mulVec_zero]
+         exact funext h : (ν j F.atShift s _) = 0) τ
 lemma _root_.Nat.Primes.Fontaine.kernel_prod_bound {s} {σ : p.Branch «K»} {x} : F.ev s σ x = 0 → ∏
     τ, ‖F.ev u s τ x‖ ≤ ‖(p.val : L)‖ := by
   intro h
@@ -1182,13 +1186,14 @@ lemma _root_.Nat.Primes.Fontaine.factor s : ∃ e : Nat.Primes.Branch .. → F.R
         σ.fontaineRadius) |>.exists
   have hyt : F.ev u s τ J G this n = 1
   rw [map_pow, map_mul, Nat.Primes.Fontaine.ev_incl, F.br_spec _ <| by
-      rw [norm_inv]; exact inv_le_one_of_one_le₀ hy,
+      rw [norm_inv]
+      exact inv_le_one_of_one_le₀ hy,
     mul_inv_cancel₀ p norm_pos_iff.mp zero_lt_one.trans_le hy, one_pow]
   refine ⟨x - C x 1*this^n, by simp [hx,this,Nat.Primes.Fontaine.ev_test,hn.ne'], J, J⟩
   simp_all
   intro υ hu
-  rw [map_sub, LT.lt.norm_sub_of_lt, hxm _ hu]
-  rw [hxm _ hu]
+  rw [map_sub, LT.lt.norm_sub_of_lt, hxm _ hu,
+      hxm _ hu]
   apply V P F.norm_ev_le_of_dvd Res dvd_mul_left trans_lt
   simpa using hp' υ hu
   obtain ⟨x,hx,hxt,hxm⟩ := sep Finset.univ

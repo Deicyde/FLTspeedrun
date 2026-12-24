@@ -55,7 +55,7 @@ section
 attribute [local simp] Cone.Env.Test.read_sum Ultrafilter.Series.World.sees_finset_sup
     Cone.Env.Tap.sees_read Cone.Env.Win.sees_read
 end
-variable [Finite «X»] [Nonempty «X»] {A : Cone.Env «X»} {«J»} [Fintype «J»] (Y : A.Signals «K» «J»)
+variable [FiniteNE «X»] {A : Cone.Env «X»} {«J»} [Fintype «J»] (Y : A.Signals «K» «J»)
     {s : Spectral.Input «K»} {«S» d «p» m} (a : s.Aux FinPlace.bealFrob «S» d «p» m) (hd) {κ : ℝ}
     (hk : OVal κ) {v : FinPlace «K»} [Profiles] («P» : WindowPrice.System «K») («T») [IsGalois ℚ
     «K»] [JetAPI «K»]
@@ -431,7 +431,9 @@ theorem _root_.PrimeEstimate.Result.neutralSubstitutionRule [IsGalois ℚ «K»]
   have : -∑ v ∈ this, g v ≤ «C» * ε
   refine le_trans J <| (mul_le_mul_of_nonneg_right (r.cost this R hm.mul_le_mul_of_nonneg_right
       hc.le) (show Z J C ε F Real.log p.val
-      by positivity)).trans p le_of_eq by unfold «C»; field_simp
+      by positivity)).trans p le_of_eq by
+        unfold «C»
+        field_simp
   rw [← Finset.sum_neg_distrib, Finset.sum_mul]
   gcongr with v hv
   have := hout v (by grind) <| by grind

@@ -3,7 +3,7 @@ import OAI.M93
 noncomputable section
 section
 variable {A «X» «S» «B»} [Field A] [Field «B»] {ι : «S» → Type} («R» : ι.Rig A «X»)
-variable [Fintype.Each ι]
+  [Fintype.Each ι]
 lemma _root_.Function.Rig.av_signal_lt («p» : Cone.PriceAt «B») (e : A →+* «B») z s
     {c} (hc : OVal c) (hz : Q i p.av G z s i < c) x : p.av (R.signal e z s x) < c := by
   apply Finset.sum_induction _ (p.av · < c) cap μ h «k» p.ultra .. R h.max_lt «k»
@@ -39,7 +39,7 @@ lemma _root_.Function.charges_mono m α {b ε} (hb : OVal b) (hε : Z ε) (s : �
 section
 variable [Fintype «S»] [Fintype.Each ι] («R» : ι.Rig A «X»)
 section
-variable [Finite «X»] [Nonempty «X»] {a : Gauss.Arena A «B»} {«p»} (ha : a.Generic «p») («w»)
+variable [FiniteNE «X»] {a : Gauss.Arena A «B»} {«p»} (ha : a.Generic «p») («w»)
 def _root_.Function.Rig.bid (a: Gauss.Arena A «B») «p»«w»:= R.trial.price a «p» <|
     Function.Var.powerPriceExtend «X» «w» 0
 include ha
@@ -71,7 +71,7 @@ lemma _root_.Gauss.Arena.Generic.bid_eq : R.bid a «p» «w» = R.cost «p» a.e
 end
 variable [NFld «K»] {e : «K» →+* A} {«P» : e.System}
 section
-variable [Finite «X»] [Nonempty «X»]
+variable [FiniteNE «X»]
 def _root_.Function.Rig.cold («P» : e.System) «w» := R.bid P.arena P.cold «w»
 variable («P» : e.System)
 def _root_.Function.Rig.drop «w» f :=
@@ -129,7 +129,8 @@ theorem _root_.RingHom.System.Zoom.powerPricePf [Cone.Costs] (h : P.Valid) {m} (
   field_simp
   ring
   rw [show α.powerPriceRate = 1/2 + α.lossRate
-      by unfold Real.powerPriceRate Real.lossRate; ring]
+      by unfold Real.powerPriceRate Real.lossRate
+         ring]
   simp_rw [mul_add, ← div_eq_mul_one_div,Finset.sum_add_distrib]
   apply auxLemma
   intro q hq
@@ -199,7 +200,8 @@ theorem _root_.RingHom.System.Zoom.powerPricePf [Cone.Costs] (h : P.Valid) {m} (
         split
         simp_all
         split
-        rw [norm_neg]; tauto
+        rw [norm_neg]
+        tauto
         tauto : ‖_‖ = Real.exp (-b * Real.pen (m s * Real.exp (-2*α)) b V «k» s val))]
       · generalize hr : m s * Real.exp (-2*α) = r
         generalize hz : ‖T _ ℂ‖ = z

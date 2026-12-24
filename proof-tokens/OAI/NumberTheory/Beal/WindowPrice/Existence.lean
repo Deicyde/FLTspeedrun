@@ -7,8 +7,8 @@ variable {ι} («p» : Mean ι) (b : ι → WindowPrice.TestPrice «K»)
 def _root_.Mean.testPriceMean : WindowPrice.TestPrice «K» where
   cost t := «p» ν i b i |>.cost t
 variable [pr : Profiles] [NumberField «K»] {v κ} {b}
-variable (h : Q i V b i At v κ)
-def _root_.Cone.Env.Test.cost_bdd {«X»} [Finite «X»] [Nonempty «X»] {A : Cone.Env «X»} (t : A.Test
+  (h : Q i V b i At v κ)
+def _root_.Cone.Env.Test.cost_bdd {«X»} [FiniteNE «X»] {A : Cone.Env «X»} (t : A.Test
     «K») : Function.Bdd ν i b i |>.cost t := by
   obtain ⟨⟩ := t.exists_ub ..
   apply Function.Bdd.of_interval ν i h i |>.cost_nonneg t
@@ -31,7 +31,7 @@ def _root_.WindowPrice.TestPrice.mean_at := V p.mean_transfer h trans h
 end
 local notation "tail" => WindowPrice.TestPrice.mean_at _ k FinPlace.ScaledModel.testPrice_at _
 section
-variable [NumberField «K»] {«F»} [Field «F»] [CharZero «F»] [IsAlgClosed «F»] {e : «K» →+* «F»} {«S»
+variable [NumberField «K»] {«F»} [FieldZero «F»] [IsAlgClosed «F»] {e : «K» →+* «F»} {«S»
   : e.System} («Z» : «S».Zoom) (v₀) {κ : ℝ}
 def _root_.RingHom.System.Zoom.poolFrozen (g : WindowPrice.Factor) := Z.coldLab v₀ |>.scale g.val
     g.property
@@ -50,12 +50,12 @@ def _root_.RingHom.System.Zoom.poolFrame : WindowPrice.Frame «K» := by
         Mean.mean_transfer _ k FinPlace.ScaledModel.testPrice_at _
   intro v «k» hk
   exact dite_eq_left hk ▸ WindowPrice.TestPrice.mean_at _ k tail
-variable {«X»} [Finite «X»] [Nonempty «X»] {A : Cone.Env «X»} (t : A.Test «K»)
+variable {«X»} [FiniteNE «X»] {A : Cone.Env «X»} (t : A.Test «K»)
 def _root_.RingHom.System.Zoom.poolGap s (hk : OVal κ) g := ∑ v ∈ s, v.place.weight *
   ((«Z».poolFrozen v₀ g).testPrice.cost t - («Z».poolThermal v hk g).cost t) - C w («Z».poolFrozen
   v₀ g).testPrice.cost t.discount κ F («Z».poolFrozen v₀ g).testPrice.cost t
 end
-variable {«X»} [Finite «X»] [Nonempty «X»] {A : Cone.Env «X»} {D} [Fintype D] («P» : A.Mux «K» Unit
+variable {«X»} [FiniteNE «X»] {A : Cone.Env «X»} {D} [Fintype D] («P» : A.Mux «K» Unit
   D 1) [Cone.Costs] [Bose] [Profiles] (hs : S.Valid)
 local notation "L" => «P».covary e _ S.arena rfl ν «k» S.generic_lab _
 lemma _root_.WindowPrice.Pool.stretch g δ : V P.stretch g cost F Z.coldLab v₀ δ = g.val * P.cost G
@@ -240,7 +240,9 @@ theorem _root_.WindowPrice.from_inputs [Cone.Costs] [Degree.PenaltyTheory] [Univ
       congr with f
       erw [rfl.sum_congr Local j hline i f j]
       rw [← Finset.mul_sum, mul_assoc,
-        mul_div_cancel₀ _ (by have := Band.sensorRatio_pos F P.base i; positivity)]
+        mul_div_cancel₀ _ (by
+          have := Band.sensorRatio_pos F P.base i
+          positivity)]
       simp [Cone.Env.Mux.grid, Cone.Env.Mux.stretch, Cone.Env.Mux.weight, div_eq_mul_inv]
       ring
     unfold RingHom.System.Zoom.poolGap at this

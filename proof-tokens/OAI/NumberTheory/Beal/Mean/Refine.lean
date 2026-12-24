@@ -110,8 +110,12 @@ theorem _root_.Set.meanSolve («S»: Set _): 0 ∈ «S» → (K f «S» J Local 
   let receipt «L» hL hC := riesz_extension «C» ⟨{
         carrier := {g | Q y g.val y = g.val x}
         zero_mem' := k rfl
-        add_mem' := by simp; grind only
-        smul_mem' := by simp; grind only
+        add_mem' := by
+          simp
+          grind only
+        smul_mem' := by
+          simp
+          grind only
       },
     mk ⟨ν g g.val.val x, k k rfl⟩ k k rfl⟩ (by
     rintro ⟨g,hg⟩ ⟨d,hd⟩

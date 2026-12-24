@@ -167,7 +167,7 @@ def _root_.Spectral.Input.Row.bwd := s.actNeg r.U r.t r.T
 local notation "L" => Module.finrank ℚ «K»
 local notation "names" => L.Read k A
 section
-variable [Finite «X»] [Nonempty «X»] (a) (h : s.m.calibrationLetter → ℝ) (m : ℕ)
+variable [FiniteNE «X»] (a) (h : s.m.calibrationLetter → ℝ) (m : ℕ)
 def _root_.Spectral.Input.Row.taps : names := Finset.univ.sup ν i r.c.tapMod F h i m (r.ans a · i)
 def _root_.Spectral.Input.Row.path : names := r.taps a (r.d + a.h ·) 0
 def _root_.Spectral.Input.Row.endpt : names := r.path a ⊔ r.taps a r.H m
@@ -187,7 +187,7 @@ def _root_.Spectral.Input.Row.mult : FnN s.m.calibrationLetter
   | .inl <| .inr _ => r.T.N
   | _ => 1
 lemma _root_.Spectral.Input.Row.fwd_h : r.fwd.h i ∈ Set.Icc 0 r.U := r.ht.pure_h_mem _ r.hU _
-variable [Finite «X»] [Nonempty «X»]
+variable [FiniteNE «X»]
 def _root_.Spectral.Input.Row.bundle (i : s.m.calibrationLetter) (d y z : ℝ) : names := r.c.tapMod d
   0 J F r.hybrid i ⊔ r.c.tapMod y r.m (r.ans r.bwd · i) ⊔ r.c.tapMod z M r.m F r.mult i (r.ans
   r.bwd · i)
@@ -315,7 +315,7 @@ end
 -- Revised for ShortFLT9, adapted from OpenAI.
 section
 variable {«K»} [NFld «K»] {s : Spectral.Input «K»} {q A} [Fintype A] {«S» : s.State q A} {v z m H}
-variable [IsGalois ℚ «K»] [JetAPI «K»] [Profiles]
+  [IsGalois ℚ «K»] [JetAPI «K»] [Profiles]
 set_option maxHeartbeats 500000 in
 theorem _root_.WindowPrice.System.spectralBoundRecord [Nonempty A] «P» (hz :
     Spectral.Input.Scene.Prepared z) (hr : Spectral.Input.Scene.Ready z «S» m H)

@@ -2,7 +2,7 @@ import OAI.M178
 noncomputable section
 open Topology Matrix
 -- Revised for ShortFLT9, adapted from OpenAI.
-variable («B») [Field «B»] [CharZero «B»]
+variable («B») [FieldZero «B»]
 structure _root_.Nat.Primes.Trial «p» (Ω I «J» : Type) [Fintype «J»] [DecidableEq «J»] where
   «u» : Ultrafilter Ω
   L : Ω → Nat.Primes.LocalModel «B» «p»
@@ -194,7 +194,8 @@ theorem _root_.Nat.Primes.Trial.gain [DecidableEq I] «M» g («G» : «J» → 
   let L := T.L ω
   let mk x hx := L.onto _ <| Real.exp_pos <| -(1 / T.b ω^2)
   filter_upwards [L.eventually_mem_S <| L.mem_O_of_lt <| by
-    rw [hx, Real.exp_lt_one_iff, neg_lt_zero]; positivity,
+    rw [hx, Real.exp_lt_one_iff, neg_lt_zero]
+    positivity,
     L.tendsto_threshold.eventually <| ge_mem_nhds p Real.exp_pos -T.b ω, bonus,
         hr] with «k» hi he bonus hr
   filter_upwards [hr] with y hz

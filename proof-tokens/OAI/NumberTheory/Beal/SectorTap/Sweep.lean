@@ -10,7 +10,7 @@ open NumberField
 -- Revised for ShortFLT9, adapted from OpenAI.
 -- Revised for ShortFLT9, adapted from OpenAI.
 variable {ι} {«u» : Ultrafilter ι} {«L» : «u».Series} {«W» : L.World} {«K»} [Field «K»] {c :
-    Beal.Cut} {d : ℝ} [NumberField «K»] {«X»} [Finite «X»] [Nonempty «X»] {A : Cone.Env «X»} {f :
+    Beal.Cut} {d : ℝ} [NumberField «K»] {«X»} [FiniteNE «X»] {A : Cone.Env «X»} {f :
     «X» → 𝓞 «K»} (hf : A.Typed c.I f)
 include hf
 theorem _root_.Cone.Env.Typed.mask_ub_any d ε : OVal ε → E s s.Finite ∧
@@ -60,7 +60,8 @@ theorem _root_.Cone.Env.Typed.mask_ub_any d ε : OVal ε → E s s.Finite ∧
   have ht : W.Typed c.J _ := ht.map k g
   have : W.At 0 _ := hf.map k g
   simpa using h.add <| this.hasTapMod_of_at F ht.mono c.le F (c.le.at_of_mask F ht.map _ w V
-      hm.sub F h.send_exact φ congr .of_forall k by ext; simp).of_factors (hi.mono k names hi
+      hm.sub F h.send_exact φ congr .of_forall k by ext
+                                                    simp).of_factors (hi.mono k names hi
       «w» v hi Res Set.mem_range_self Res Set.mem_range_self) <| by simp
 section
 omit hf
@@ -171,7 +172,8 @@ theorem _root_.Ultrafilter.Series.tap_floor_bound {ι «u»} L
         convert hs.int_rec hs using 1
         funext n
         rw [show -Real.sectorTapCharge .. = n.bin * -«E» + (-«E» + -s - Real.log 2)
-            by unfold Real.sectorTapCharge ; ring,
+            by unfold Real.sectorTapCharge
+               ring,
           Real.exp_add, Real.exp_nat_mul, Real.exp_sub, two_pos.exp_log, Real.exp_add]
         cases n <;> rfl).trans
       rw [← mul_add, add_halves, inv_mul_le_iff₀ <| sub_pos.mpr this, mul_one,
@@ -249,13 +251,13 @@ end
 variable {«K»} [Field «K»] [NumberField «K»] {v : FinPlace «K»} {κ} (L : v.ScaledModel κ)
 section
 variable {«X»} {A : Cone.Env «X»}
-variable («w» : A.Win «K»)
+  («w» : A.Win «K»)
 def _root_.Cone.Env.Win.slope (v : FinPlace «K») κ := κ * - Real.log F v.abv w.d
 @[simp] theorem _root_.Cone.Env.Win.slope_zero : w.slope v 0 = 0 := by simp [Cone.Env.Win.slope]
 @[simp] theorem _root_.Eq.slope_one {«w» : A.Win «K»} : w.d = 1 → w.slope v κ = 0 := by
   intro h
   simp [Cone.Env.Win.slope, h]
-variable [Finite «X»] [Nonempty «X»]
+variable [FiniteNE «X»]
 def _root_.Cone.Env.Tap.read : A.Tap «K» → ℝ → L.series.Read k A := μ t h t.cut.tapMod h t.m t.x
 def _root_.Cone.Env.Win.read («w» : A.Win «K») (D : Band) h s :=
   L.view w.cut Profile.Shape.id 0 W D.lid 0 h s |>.read (A := A) μ j x L.glob j <| w.x x
@@ -283,7 +285,7 @@ end
 def _root_.FinPlace.ScaledModel.testPrice : WindowPrice.TestPrice «K» where
   cost t := Ultrafilter.Asymptotic.st V t.read L cost
 section
-variable {«X»} [Finite «X»] [Nonempty «X»] {A : Cone.Env «X»} {L} {«W» : L.series.World} {x}
+variable {«X»} [FiniteNE «X»] {A : Cone.Env «X»} {L} {«W» : L.series.World} {x}
 theorem _root_.Cone.Env.Tap.sees_read {t : A.Tap «K»} {h} : W.Sees G t.read L h x ↔ W.Assigns A x ∧
     W.HasTapMod t.cut h t.m μ j ω t.x <| x j ω := t.typed.sees_tapMod
 def _root_.Cone.Env.Win.glob_typed («w» : A.Win «K») : tail j L.U A.Typed w.cut.I (L.glob j <|
@@ -358,24 +360,25 @@ theorem _root_.Cone.Env.Win.interp_read_top {t H «S»} (ht : t ∈ Set.Icc 0 1)
   simp only [P D.lid_of_mem _ hr]
   have := ht.2
   apply max_le _ <| hle r hr |>.trans ..
-  have := ht.1; positivity
+  have := ht.1
+  positivity
   have := ht.1
   gcongr <;> exact le_max_right ..
   simp [P D.lid_of_notMem _ hr]
 end
 variable (L)
-variable (t : A.Tap «K»)
+  (t : A.Tap «K»)
 theorem _root_.Cone.Env.Tap.read_bot {h} : h ≤ 0 → t.read L h = ⊥ := by
   intro hd
   refine le_bot_iff.mp names «W» x hx hx.assigns.sees_tapMod_of t.typed G hd.hasTapMod_of_nonpos F
       hx.assigns.typed t.typed F hx.assigns.zero.map _
 @[simp] theorem _root_.Cone.Env.Tap.read_zero : t.read L 0 = ⊥ := t.read_bot L le_rfl
-variable {Y} [Finite Y] [Nonempty Y] {«E» : Cone.Env Y} {f} (hf : E.Local A f)
+variable {Y} [FiniteNE Y] {«E» : Cone.Env Y} {f} (hf : E.Local A f)
 theorem _root_.Cone.Env.Test.read_pull (t : Cone.Env.Test ..) : (t.pull hf).read L = V t.read L
     comap f := by
   induction t using Cone.Env.Test.induct
-  rw [map_zero, Cone.Env.Test.read_zero, Cone.Env.Test.read_zero, Filter.Eventually.comap_bot hf]
-  rw [Cone.Env.Test.pull_run, Cone.Env.Test.read_run, Cone.Env.Test.read_run]
+  rw [map_zero, Cone.Env.Test.read_zero, Cone.Env.Test.read_zero, Filter.Eventually.comap_bot hf,
+      Cone.Env.Test.pull_run, Cone.Env.Test.read_run, Cone.Env.Test.read_run]
   rename_i c h
   cases c
   rename_i t
@@ -425,7 +428,7 @@ theorem _root_.Cone.Env.Test.exists_ub (t : A.Test «K») v κ : E c ∀ (L : Fi
   intro L _
   simpa using hc L K sup hd L
 end
-variable [L.WindowLaws] {«X»} [Finite «X»] [Nonempty «X»] {A : Cone.Env «X»}
+variable [L.WindowLaws] {«X»} [FiniteNE «X»] {A : Cone.Env «X»}
 theorem _root_.FinPlace.ScaledModel.const_testPrice (t : A.Test «K») :
     L.U.asymptoticConst F L.testPrice.cost t = V t.read L cost := by
   obtain ⟨c, hc⟩ := t.exists_ub ..

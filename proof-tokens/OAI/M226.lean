@@ -364,7 +364,8 @@ lemma _root_.Real.DualBound.mul {A «B»} {«p» q} : Real.DualBound A B c a «p
     simpa [z] using by
       intro
       use isIntegral_zero
-      simp; positivity
+      simp
+      positivity
     let «F» i := S j f i j * M d F r.val j
     have eq («w» : «X» → «K») : S i «F» i * «w» i = d * S i S j f i j * («w» i * r.val j)
     simp [«F», Finset.sum_mul, Finset.mul_sum, mul_comm, mul_left_comm, mul_assoc]
@@ -448,7 +449,8 @@ lemma _root_.TensorPrice.Alpha.Single.powers : A.Single m x «p» → E D D.Fini
   intro
   simp [mul_add]
   exact V ih _ mul eK t ha eK hb |>.mono (by
-    rintro _ ⟨_,h,_,g,rfl⟩; exact h.word_mul g) le_rfl le_rfl
+    rintro _ ⟨_,h,_,g,rfl⟩
+    exact h.word_mul g) le_rfl le_rfl
 lemma _root_.Layout.of_sum [Finite «X»] «L» t [Fintype I] («w» : I → «X» → «K») (d : I → «K») (e : Q
     i t i = S j d j * «w» j i) (h : Q j A.Single m V L.rawOf F «w» j obj q) : A.Single m X
     Layout.rawOf «L» t obj <| bits I + q := by
@@ -910,7 +912,8 @@ lemma _root_.TensorPrice.Alpha.Complete.elastic_of : A.Complete → Z r → B.Fi
     rw [he.div_lt_iff₀, mul_comm ..] at hM
     have : OVal «M»
     apply Nat.pos_of_ne_zero
-    rintro rfl; grind
+    rintro rfl
+    grind
     let mk D receipt fd sd d := G P h Res Set.mem_insert hm M c «M» (by positivity) ε he
     let mk N₀ d' := Filter.eventually_atTop.1 d
     use D ∪ «E», fd.union fe, sd.union_subset se
@@ -939,7 +942,9 @@ lemma _root_.TensorPrice.Alpha.Complete.elastic_of : A.Complete → Z r → B.Fi
     filter_upwards [t,«u»] with N t «u»
     intro n hn xx hx
     obtain ⟨i,j,z,hz,rfl,rfl⟩ : ∃ i j z, z ∈ B.Words j ∧ n=m*i+j ∧ xx=x^i*z
-    refine hx.word_induction (by use 0,0,1,TensorPrice.word_one; simp) J J
+    refine hx.word_induction (by
+      use 0,0,1,TensorPrice.word_one
+      simp) J J
     rintro n y hn (g|g)
     cases g
     use 1,0,1,TensorPrice.word_one
@@ -1124,7 +1129,7 @@ lemma _root_.Set.AsymptoticOrder.pow (n : ℕ) : Set.AsymptoticOrder J G U n <| 
   intro _ _ _ f m
   rw [Set.image_pow,Set.image_pow,← pow_mul,← pow_mul]
   tauto
-lemma _root_.Set.AsymptoticOrder.buy [Finite «S»] [Nonempty «S»] : x ∈ U → x.AsymptoticSpan
+lemma _root_.Set.AsymptoticOrder.buy [FiniteNE «S»] : x ∈ U → x.AsymptoticSpan
     «V» := by
   intro
   specialize h «S» id 1 x _ 1
@@ -1154,7 +1159,8 @@ lemma _root_.Set.AsymptoticOrder.mul_left «W» : Set.AsymptoticOrder M «W» U 
   gcongr
   exact Set.singleton_subset_iff.mpr G Set.mul_mem_mul rfl hx
 lemma _root_.Set.AsymptoticOrder.mul_right «W» : Set.AsymptoticOrder M U «W» <| «V»*«W» := by
-  rw [mul_comm ,mul_comm «V»]; exact h.mul_left «W»
+  rw [mul_comm ,mul_comm «V»]
+  exact h.mul_left «W»
 end
 def _root_.TensorPrice.Obj.Supplied x («V» : L) «p» := ∃ r : TensorPrice.Raw .., r.obj = x ∧ ∃ («J»
   : Type) (_ : Fintype «J») (_ : Nonempty «J»), bits «J» ≤ «p» ∧ ∃ t : «J» → r.X → «K», (Q i r.val i
@@ -1222,7 +1228,8 @@ section
 variable {x y : TensorPrice.Obj «K» «S»}
 instance : SetLike L  tail := by
   use TensorPrice.Menu.carrier
-  rintro ⟨⟩ _ rfl; rfl
+  rintro ⟨⟩ _ rfl
+  rfl
 variable (m : TensorPrice.Menu «K» «S»)
 lemma _root_.TensorPrice.Menu.finite : (m : Set  tail).Finite := m.2
 lemma _root_.TensorPrice.Menu.live : Set.Live T m F Set tail := m.3
@@ -1400,7 +1407,9 @@ lemma _root_.Function.IsPrice.of_tropical {v} :
     by_cases hy : y = 0
     simp_all
     rw [s hy,s <| h.ne hy]
-    exact hv.mono p Set.Dominated.tx by intro b hb; simp_all
+    exact hv.mono p Set.Dominated.tx by
+      intro b hb
+      simp_all
     intro x «V» hf hl t
     let mk y mk hy e := eq receipt «V» hf hl
     use y, hy
@@ -1665,7 +1674,7 @@ section
 variable [Finite I] [Finite «X»] [Fintype «J»] [Nonempty «J»]
 section
 variable («p» : TensorPrice.Price «K» «S»)
-variable (L) (t : «J» → «X» → «K») (g : I → «S»)
+  (L) (t : «J» → «X» → «K») (g : I → «S»)
 local notation "L" => S j t j
 lemma _root_.TensorPrice.Price.sum_hit : L.supp ⊆ Set.range g → (Layout.rawOf «L» <| L).obj ≠ 0 → E
     j X Layout.rawOf «L» F t j obj ≠ 0 ∧ «p» (Layout.rawOf «L» <| L).obj ≤ «p» X Layout.rawOf «L» F

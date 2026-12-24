@@ -2,7 +2,7 @@ import OAI.NumberTheory.Beal.Profile.ProductBinary
 -- Revised for ShortFLT9, adapted from OpenAI.
 noncomputable section
 section
-variable {«B»} [Field «B»] [CharZero «B»] {«p»} {«L» : Nat.Primes.LocalModel «B» «p»} {I a d f}
+variable {«B»} [FieldZero «B»] {«p»} {«L» : Nat.Primes.LocalModel «B» «p»} {I a d f}
   [Bose] {Ω : L.series.World}
 omit [Bose] in
 def _root_.Real.hLow a d (f : FnR ℝ) := J OVal r r * C F f r a ≤ d
@@ -20,7 +20,7 @@ lemma _root_.Real.Radial.has_low_congr (hf : a.Radial f) {c} (hc : «L».Score c
       Nat.Primes.LocalModel.raster_const).2 |>.congr
   exact hd.mono μ _ hi funext ν «w» Function.invFun_eq <| hi «w» |>.imp μ _ h h.symm
 end
-variable {«B»} [Field «B»] [CharZero «B»] {«p»}
+variable {«B»} [FieldZero «B»] {«p»}
   {«L» : Nat.Primes.LocalModel «B» «p»} {«F» : Type} [Finite «F»] {q : ℕ}
 structure _root_.Nat.Labels («L» : «p».LocalModel «B») q (l : «F» → «B») where
   mem : Q x l x ∈ L.O
@@ -104,7 +104,8 @@ theorem _root_.Nat.Labels.saturationBound: Nat.Labels «L» q l → (E m q = p.v
     have := MeasureTheory.tendsto_measure_iInter_atTop (by simp)
       (cap Set.Ici_subset_Ici.mpr)
       mk 1 MeasureTheory.Measure.Spectrum.tail («μ» := L) _ one_pos |>.ne
-    rw [(by ext; simp [NoMaxOrder.exists_gt] : ⋂ x , Set.Ici x = ∅)] at this
+    rw [(by ext
+            simp [NoMaxOrder.exists_gt] : ⋂ x , Set.Ici x = ∅)] at this
     simpa using!
       (ENNReal.tendsto_toReal <| by simp).comp this : Filter.Tendsto (MeasureTheory.Measure.real L
           <| Set.Ici ·)
@@ -197,7 +198,8 @@ theorem _root_.Nat.Labels.saturationBound: Nat.Labels «L» q l → (E m q = p.v
       simp at eq
       induction n
       exact receipt _ J receipt Ultrafilter.Series.World.has_pull.mp (by
-        erw [eq]; simpa : W.Has (L.raster .. |>.pull F Real.coneUp a
+        erw [eq]
+        simpa : W.Has (L.raster .. |>.pull F Real.coneUp a
           k Nat.wittW.final) x) rfl
       rename_i n ih
       obtain ⟨z, hz, rfl⟩ := ih

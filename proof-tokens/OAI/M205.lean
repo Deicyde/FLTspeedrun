@@ -61,14 +61,16 @@ lemma _root_.Jets.WittBuild.surj_untilt z : ∃ x : p.wittBuildB, x.untilt = z :
   have H (x : p.OC) : E y y ^ p.val = x
   let mk a ha := IsAlgClosed.exists_pow_nat_eq (x : L) p.prop.pos
   use mk a show ‖a‖ ≤ 1 from p.prop.ne_zero.le_of_pow_le_pow_left₀ zero_le_one <| by
-      rw [one_pow, ← norm_pow, ha]; exact x.property, Subtype.ext ha
+      rw [one_pow, ← norm_pow, ha]
+      exact x.property, Subtype.ext ha
   choose f hf using H
   let mk x hx := p.wittBuildSeq.surjective mk (f^[·] z) by
     intro
     dsimp only
     rw [Function.iterate_succ_apply', hf]
   use x
-  erw [← Perfection.coeff_zero_symm_quotientMulEquiv, hx]; rfl
+  erw [← Perfection.coeff_zero_symm_quotientMulEquiv, hx]
+  rfl
 def _root_.Nat.Primes.wittBuild_θ «p» : Nat.Primes.wittBuildW «p» →+* ℂ_[«p»] := Algebra.algebraMap
     .. |>.comp Res WittVector.fontaineTheta
 lemma _root_.Nat.Primes.wittBuildB.θ_t x : p.wittBuild_θ G WittVector.teichmuller «p» x =
@@ -168,7 +170,7 @@ def _root_.Nat.Primes.wittBuildModel : p.Fontaine := ⟨_, _,
 end
 section
 open DualNumber
-variable {«K» : Type} [Field «K»] [CharZero «K»] {«S» : Type} [CommRing «S»]
+variable {«K» : Type} [FieldZero «K»] {«S» : Type} [CommRing «S»]
 open TensorProduct
 lemma _root_.RingHom.dual_surj [IsDomain «S»] (f: «S» →+* «K») «u»: Function.Surjective f → (Q x f x
     = 0 ↔ «u» ∣ x) → «u» ≠ 0 → ∃ g : «S» →+* «K»[ε], (Q x TrivSqZeroExt.fst F g x = f x) ∧
@@ -239,7 +241,8 @@ lemma _root_.Nat.Primes.Fontaine.exists_dual : ∃ g : F.A →+* DualNumber _, (
     use (F.bracket x,1)
     simp [F.bracket_spec hx]
     have hn : x ≠ 0
-    rintro rfl; simp at hx
+    rintro rfl
+    simp at hx
     have := F.bracket_spec <| by rw [norm_inv]; exact inv_le_one_of_one_le₀ V not_le.mp hx le
     use (1, mk _ this.symm ▸ inv_ne_zero hn)
     simp [this,hn]) hk <| X map_ne_zero_iff _ G IsLocalization.injective _
@@ -432,7 +435,8 @@ theorem _root_.Nat.Primes.designEventually «p» D f {A «Z»} (hA : f.w/2 ≤ A
   grind
   have first_le {r} hr : first r ≤ hot r := gap hr R sub_le_self _ w hB.div_nonneg D.mem_pos hr
   let receipt h oh vh := create first (by fun_prop)
-    μ _ hr by have := D.mem_pos hr; positivity
+    μ _ hr by have := D.mem_pos hr
+              positivity
     k first_le
   let ask r := Max.max lo <| hi - f.c/r
   have fc {r} hr : Z f.c/r := f.c_nonneg.div_nonneg V D.mem_pos hr le
@@ -499,7 +503,7 @@ end
 open NumberField
 section
 variable {ι} {«u» : Ultrafilter ι} {L : «u».Series}
-variable {«K»} [NFld «K»] {v : FinPlace «K»} {«P» : v.resPrime.Prism «K»} {s : Spectral.Input «K»}
+  {«K»} [NFld «K»] {v : FinPlace «K»} {«P» : v.resPrime.Prism «K»} {s : Spectral.Input «K»}
   {b : v.resPrime.Budget}
 section
 variable (s) (v : FinPlace «K») (τ)
@@ -566,7 +570,8 @@ theorem _root_.Spectral.Input.exists_clearing s v («P» : v.resPrime.Prism «K�
   have hx  := norm_e _ R (by simpa using hx )
   have er τ : v.jetsEmb τ G s.jetsHot v τ = r
   simp [Spectral.Input.jetsHot, Spectral.Flag.pivot, «k», r,f]
-  have hr : ‖r‖ ≤ 1 := by rw [← er 1,norm_e]; exact v.abv_le_one _
+  have hr : ‖r‖ ≤ 1 := by rw [← er 1,norm_e]
+                          exact v.abv_le_one _
   have ex τ : v.jetsEmb τ G s.jetsCold v τ = r*x
   unfold r x
   rw [← map_mul, Spectral.Flag.slope, this.mul_div_cancel₀ _]
@@ -598,7 +603,8 @@ theorem _root_.Spectral.Input.exists_clearing s v («P» : v.resPrime.Prism «K�
   have ny := norm_pos_iff.mp hp
   have := P.isTeich_teich 0 y
   refine ⟨⟨«Z», neg_nonneg.mpr F hp.le.log_nonpos hy', shift, a,
-    ν ρ by rw [ea]; exact ny.mul_ne_zero nr, J, z, this, J, J, t₀, t₁, J, J, J, J⟩⟩
+    ν ρ by rw [ea]
+           exact ny.mul_ne_zero nr, J, z, this, J, J, t₀, t₁, J, J, J, J⟩⟩
   intro ρ
   simp only [Nat.Primes.Prism.w, ea, norm_mul, hp.ne'.log_mul F norm_ne_zero_iff.mpr nr,
     neg_add, wr, pow_zero, div_one, «Z»]
@@ -696,7 +702,7 @@ end
 end
 section
 variable {ι} {«u» : Ultrafilter ι} {L : «u».Series}
-variable {«K»} [NFld «K»] {v : FinPlace «K»} {«P» : v.resPrime.Prism «K»} {s : Spectral.Input «K»}
+  {«K»} [NFld «K»] {v : FinPlace «K»} {«P» : v.resPrime.Prism «K»} {s : Spectral.Input «K»}
   {b : v.resPrime.Budget}
 section
 variable (c : s.Clearing v «P») («T» : L.Frame «P» b) (I)
@@ -900,7 +906,8 @@ def _root_.Nat.Primes.Fontaine.prism : p.Prism «K» := ⟨_, _, _, ν i F.ev_co
     μ s x receipt _ Res F.br_mem rfl,
     fun s σ x hx => F.ev_incl .. R F.br_spec s hx,
     _,
-    ν s by rw [Nat.Primes.Fontaine.xi, Nat.Primes.Fontaine.ξ, map_sub]; rfl,
+    ν s by rw [Nat.Primes.Fontaine.xi, Nat.Primes.Fontaine.ξ, map_sub]
+           rfl,
     ν i F.eta i.1 i.2,
     F.xi_eq «K»,
     ν i F.kernel i.1 i.2,
@@ -1230,7 +1237,9 @@ theorem _root_.Jets.jets [Profiles] «K» [NFld «K»] [IsGalois ℚ «K»] : Je
     apply le_trans _ <| T.le_envelope c I g σ
     rw [Ultrafilter.Series.Frame.jet, ← Ultrafilter.Coeff.star_mul]
     exact T.C.star_anti (T.stable_block I 0 2 g) Res dvd_mul_right
-    have hj : 1 ≤ b.n := by have := b.big; omega
+    have hj : 1 ≤ b.n := by
+      have := b.big
+      omega
     let := T.extra c «R» β ⊔ «G»
     refine Ultrafilter.Series.BProbe.defect_triangle _ this _ R add_le_add (LE.le.bProbeDefect_mono
         (by
