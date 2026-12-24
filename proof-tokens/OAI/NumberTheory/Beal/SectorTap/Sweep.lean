@@ -36,7 +36,7 @@ theorem _root_.Cone.Env.Typed.mask_ub_any d ε : OVal ε → E s s.Finite ∧
   intro ι «u» L «G» _ _ φ hi H _ _ ψ
   let receipt Y _ receipt _ «B» mk e receipt «p» «k» hs := Ultrafilter.Series.exists_cast
     L this le_rfl G le_max_right d 0 hR hℓ
-    (hf.post μ x (_ : Unit) x) G Function.const _ hR G Function.const _ le_rfl (by tauto)
+    (hf.post μ x (_ : Unit) x) G Function.const _ hR G Function.const _ le_rfl By.tauto
   refine Ultrafilter.Series.Read.UB.weaken (d := «u».asymptoticConst (2 * Real.sectorTapFee _ _ _ _
       ℓ)) J p Ultrafilter.Asymptotic.const_le.mpr
       by rw [mul_comm]; exact (le_div_iff₀ <| by norm_num).mp hsmall
@@ -240,7 +240,7 @@ theorem _root_.Function.Aff.sum {ι} s {f : WindowPrice.TestPrice «K» → ι �
 variable {ι : Sort*} {c : ι → WindowPrice.TestPrice «K»}
 theorem _root_.WindowPrice.TestPrice.Transfer.eq : b.Transfer c → f.Aff → g.Aff → (Q i f F c i = g
     F c i) → f b = g b := names h
-    hf hg ν he le_antisymm W h.le hf hg (by simp_all) <| h.le hg hf <| by simp_all
+    hf hg ν he le_antisymm W h.le hf hg By.simp_all <| h.le hg hf <| by simp_all
 theorem _root_.Eq.transfer_of_eq i : b = c i → b.Transfer c := k ⟨by simp_all⟩
 theorem _root_.WindowPrice.TestPrice.Transfer.trans {ι'} {d : ι' → WindowPrice.TestPrice «K»} :
     b.Transfer c → (Q i WindowPrice.TestPrice.Transfer F c i d) →
@@ -349,7 +349,7 @@ theorem _root_.Cone.Env.Win.read_ub_top {a} : Z a → (K r D h + s / r ≤ h' + 
   simpa
 theorem _root_.Cone.Env.Win.read_ub_bot: Z h → Z s → (w.read «L» D h s).UB ⊥ F L.U.asymptoticConst M
     w.cut.J.mass B M D.len h M s D.width := μ hh hs w.read_zero .. ▸ w.read_ub_excess «L» (μ _ hr
-    hh.add_nonneg w hs.div_nonneg D.mem_pos hr) (by simp)
+    hh.add_nonneg w hs.div_nonneg D.mem_pos hr) By.simp
 theorem _root_.Cone.Env.Win.interp_read_top {t H «S»} (ht : t ∈ Set.Icc 0 1)
     (hle : K r D H + «S»/r ≤ C 1 t * B h J C s r + t * B h' J C s' r) :
     Ultrafilter.Series.Read.Interp t (w.read «L» D h s) (w.read «L» D h' s') <| L H «S» := by

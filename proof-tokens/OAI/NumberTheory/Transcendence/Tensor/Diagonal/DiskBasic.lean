@@ -66,7 +66,7 @@ def _root_.Codec.sum (d : Codec β) := by
   rintro (x|x) (y|y) <;> simp
 end
 def _root_.LE.le.finBit_hi {m i} (x : m.Fin) (hi : Nat.clog 2 m ≤ i) :=
-  Nat.testBit_lt_two_pow F x.isLt.trans_le G Nat.clog_le_iff_le_pow (by decide) hi
+  Nat.testBit_lt_two_pow F x.isLt.trans_le G Nat.clog_le_iff_le_pow By.decide hi
 def _root_.Nat.codecFin m : Codec <| Fin m where
   idx := Fin _
   val x i := x.val.testBit i
@@ -83,7 +83,7 @@ def _root_.Codec.tiny α [Finite α] := Nat.codecFin _ K equiv Finite.equivFin �
 abbrev _root_.Nat.Signed n := {z : ℤ // z.natAbs ≤ J B n}
 theorem _root_.testBit_hi {x : ℤ} {n i} : x.natAbs ≤ J B n → n < i → x.testBit i = (x < 0) := by
   intro hx hi
-  have := hx.trans_lt <| Nat.pow_lt_pow_right (by decide) hi
+  have := hx.trans_lt <| Nat.pow_lt_pow_right By.decide hi
   cases x
   exact this.testBit_lt_two_pow
   rename_i x
@@ -223,7 +223,7 @@ theorem _root_.Nat.Makes.range [Finite I] {a : I → FnB σ} (h : Q i «w».Bit 
   simpa using aux Finset.univ
 theorem _root_.Nat.Makes.gateFin {D} (h : «w».Makes «S» «k» D) {n} (hn : n ≤ Max.max 4 «w») (a :
     n.Fin → FnB σ) (ha : Q i a i ∈ D) (f : FnB _) : «w».Bit «S» u «k» ν s f J F a s := h.trans <|
-    .step hn a (by tauto) f p .stop by tauto
+    .step hn a By.tauto f p .stop by tauto
 section
 variable {a b c} (h : Nat.Bit «w» «S» «k» a)
 include h
@@ -594,7 +594,7 @@ lemma _root_.TensorPrice.Price.stretch_finite {«K» «S» S' I : Type} [Field �
         simpa [r,Function.objMap_map, ν j V hf j id,TensorPrice.Obj.map_id,← Finset.sum_mul,hone]
             using p.le_pay hx, by
         rintro _ _ _ _ ⟨A,rfl,rfl⟩ ⟨«B»,rfl,rfl⟩
-        exact receipt _ (by simp) p.pay_mul .., by
+        exact receipt _ By.simp p.pay_mul .., by
         rintro m n a b ha hb _ ⟨x,hx,y,hy,rfl⟩
         apply le_trans _ <| add_le_add G ha x hx <| hb y hy
         rw [← Finset.sum_add_distrib]
@@ -613,7 +613,7 @@ lemma _root_.TensorPrice.Price.stretch_finite {«K» «S» S' I : Type} [Field �
     unfold U r at hb
     let «W» := Finset.univ.sup' Finset.univ_nonempty ν j Function.menuMap F f j Y
     have mem j y (hy : y ∈ Y)  :=
-      (Finset.le_sup' _ F Finset.mem_univ j : _ ≤ «W») (by tauto)
+      (Finset.le_sup' _ F Finset.mem_univ j : _ ≤ «W») By.tauto
     let «M» := p.pay «W»
     apply Tensor.Tropical.le_of_amortized «M»
     intro «k» hk
@@ -624,7 +624,7 @@ lemma _root_.TensorPrice.Price.stretch_finite {«K» «S» S' I : Type} [Field �
         obtain ⟨j,hj⟩ := auxLemma _
         refine receipt _ ⟨mem j y hy |>.pow_mem_pow (n := «k»),J⟩ by simp_all
         simp
-        exact mul_le_mul_of_nonneg_left F hj.trans (by simp_all) (by
+        exact mul_le_mul_of_nonneg_left F hj.trans By.simp_all (by
             positivity) R le_add_of_nonneg_right eK p.pay_nonneg from
       p.pay_tx H R p.pay_le.mpr μ _ hx hx.2
     have g (m : ℕ) y (hy : y ∈ J G (Y ) «k»^m) : E j Function.objMap F f j y ∈ this^m := by
@@ -636,7 +636,7 @@ lemma _root_.TensorPrice.Price.stretch_finite {«K» «S» S' I : Type} [Field �
       let := (Function.objMap F f j <| «w» ·)
       let cost l := «p» F this l
       have hw' l : cost l ∈ Set.Icc 0 «M» := mk eK p.nonneg p.le_pay <| by tauto
-      have h := hj.trans <| Finset.sum_le_sum (g := ν _ b) (by tauto)
+      have h := hj.trans <| Finset.sum_le_sum (g := ν _ b) By.tauto
       simp at h
       obtain _|«k» := «k»
       omega
@@ -644,7 +644,7 @@ lemma _root_.TensorPrice.Price.stretch_finite {«K» «S» S' I : Type} [Field �
       have he i : S l cost F e fee i l ≤ (u «k» : ℕ)*b + «M» := by
         have dif i' : S j cost F e fee i j ≤ S j cost F e fee i' j + «M»
         rw [Fin.sum_univ_castSucc, Fin.sum_univ_succ _]
-        apply add_le_add w (Finset.sum_le_sum Local j J).trans le_add_of_nonneg_left (by grind)
+        apply add_le_add w (Finset.sum_le_sum Local j J).trans le_add_of_nonneg_left By.grind
         grind
         apply Tuple.monotone_sort cost
         change i.val + m*j.val ≤ i'.val + m*u j.val
@@ -653,7 +653,7 @@ lemma _root_.TensorPrice.Price.stretch_finite {«K» «S» S' I : Type} [Field �
         have := Finset.sum_le_sum (s := Finset.univ) Local i' dif i'
         simp [Finset.sum_add_distrib, Fintype.sum_prod_type _ K symm.trans e.sum_comp _] at this
         grind
-      use j, Set.mem_pow_iff_prod.mpr receipt _ (ν «u» mk F Set.mem_pow_iff_prod.mpr (by tauto)
+      use j, Set.mem_pow_iff_prod.mpr receipt _ (ν «u» mk F Set.mem_pow_iff_prod.mpr By.tauto
           p.prod_le .. R he «u») J
       rw [map_prod]
       exact Fintype.prod_prod_type _ K symm.trans e.prod_comp _
@@ -738,7 +738,7 @@ theorem _root_.TensorPrice.Price.geodesicStretch [Finite «T»] [Nonempty «T»]
     «K» «T», q.pull i = «p» ∧ (Q x q x ≤ C 1 t * «p» F f.objMap x + t * «p» F g.objMap x) ∧ Q z
     q.d.wireGeometryBetween w i f z w i g z z t := by
   intro 
-  let receipt q eq h := p.stretch_finite i (cond · f g) (by grind) (cond · (1-t) t) (by grind) <|
+  let receipt q eq h := p.stretch_finite i (cond · f g) By.grind (cond · (1-t) t) By.grind <|
       by simp
   simp at h
   use q, eq, h
@@ -954,7 +954,7 @@ def _root_.TensorPrice.Price.Base.homog (h : TensorPrice.Price.Base «p») := (b
     exact TensorPrice.Price.colocate ..
     rcases le_total t 1 with le|le
     tauto
-    have := small _ (by positivity) le.inv_le_one_of_one_le₀ G Function.objMap (t • ·) x
+    have := small _ By.positivity le.inv_le_one_of_one_le₀ G Function.objMap (t • ·) x
     rw [TensorPrice.Price.pull_apply, Function.objMap_map, show _ ∘ (t • ·) = id from
       funext k ht.ne'.inv_smul_smul₀ _, TensorPrice.Obj.map_id] at this
     exact ht.ne'.inv_mul_eq_iff_eq_mul₀.mp this.symm : TensorPrice.Price.Homog «p»)
@@ -991,14 +991,14 @@ lemma _root_.Function.cubeReduction (win : ∀ {ι} [Fintype ι] [Nonempty ι] (
   have ta := Filter.tendsto_fst.mono_left f
   have tb := Filter.tendsto_snd.mono_left f
   choose «p» hd hb hlo using fun i : this => bad i.1 i.2.1 G Min.min J C 1 T u i.2.2 ℝ _
-      (by positivity) Res min_le_right
+      By.positivity Res min_le_right
   have := by
     have := tendsto_one_div_add_atTop_nhds_zero_nat.comp F V Filter.tendsto_snd.comp
         Filter.tendsto_snd mono_left f K min tendsto_const_nhds (x := T 1 ℝ /4)
     rwa [min_eq_left <| by norm_num] at this
   let receipt q hq lq := Schanuel.Cube.Geodesic.proper.ultrafilter_le_nhds_of_tendsto (by
     refine Filter.tendsto_map'_iff.mpr F tendsto_pi_nhds.mpr ν a tendsto_pi_nhds.mpr ν b
-        tendsto_iff_dist_tendsto_zero.mpr G this.squeeze_zero' (by simp)
+        tendsto_iff_dist_tendsto_zero.mpr G this.squeeze_zero' By.simp
             J
     filter_upwards [ta.eventually <| Filter.eventually_finset_mem_atTop a,
       ta.eventually <| Filter.eventually_finset_mem_atTop b] with i ha hb'
@@ -1140,7 +1140,7 @@ abbrev _root_.Schanuel.Cube.Challenge.outline : Schanuel.Cube.Batch → c.H.Outl
               J Local «W» c.L r.h * p.pull F Schanuel.Cube.Batch.cubeFar r «W» ≤ c.price «W» + c.η)]
       tauto : tail «p» w 𝓝 c.ref r c.Near «p»),
     TensorPrice.Price.cubeBaseline <| c.ref r,
-    mul_nonneg (by positivity) <| sum_nonneg cap c.ref r |>.width_nonneg _,
+    mul_nonneg By.positivity <| sum_nonneg cap c.ref r |>.width_nonneg _,
     r.cubeBudget ι⟩
 def _root_.Schanuel.Cube.Challenge.allowance := Fintype.card F Schanuel.Cube.Corner ι * u
     c.v.extent + c.price c.T
@@ -1282,7 +1282,7 @@ lemma _root_.TensorPrice.plane [NoCrossing] «K» [Field «K»] [CharZero «K»]
       obtain ⟨x,z⟩ := r.exists_ne z
       refine receipt _ G add_nonneg eK Tensor.bits_nonneg le_rfl L.of_sum s.val (μ i j if j = i
           then
-          r.val x else 0) (ν i s.val i / r.val x) (by simp_all) ν i hm.atom J
+          r.val x else 0) (ν i s.val i / r.val x) By.simp_all ν i hm.atom J
       refine ⟨r, _, hx, rfl, _, Layout.Local.layoutPure_eq V r.lay.prod L local_id G V r.lay.prod L
           local_const _ fee x i, J, J⟩
       omega
@@ -1320,7 +1320,7 @@ lemma _root_.TensorPrice.plane [NoCrossing] «K» [Field «K»] [CharZero «K»]
       positivity
       simpa [Tensor.bits_le_iff] using le_trans (by exact_mod_cast hB) np
     intro A D hD
-    obtain ⟨«B»,_,sub,bought⟩ := h u A (by positivity) J C 1 M 2 D <|
+    obtain ⟨«B»,_,sub,bought⟩ := h u A By.positivity J C 1 M 2 D <|
         by positivity
     filter_upwards [bought, Filter.eventually_ge_atTop (2*D)] with n tk hn
     rw [one_mul, zero_add] at tk
@@ -1328,7 +1328,7 @@ lemma _root_.TensorPrice.plane [NoCrossing] «K» [Field «K»] [CharZero «K»]
     have rep (i : «W») : E t Q x i.val x = x.squareRel t := by
       have h := sub.words_mono G mem _ i.property
       have h : fee n V V n.squareTarget «K» lay.rawOf i.val obj ∈ «V».MaskedPackets := by
-        refine h.word_induction J (by tauto) J
+        refine h.word_induction J By.tauto J
         refine ⟨.one ..,_,by simp,rfl,_,Layout.pure_const .., k .inr rfl, J⟩
         simp [finsum_eq_sum_of_fintype]
         rintro m _ n _ ⟨a,b,ha,rfl,i,hi,zi,ei⟩ ⟨c,d,hc,rfl,j,hj,zj,ej⟩
@@ -1903,9 +1903,9 @@ theorem _root_.Nat.Window.Subs.pull {x «u»} : newW.Admissible x «u» → E u'
   cases h with
   | refl => tauto
   | replace _ h₁ h₂ lift disk =>
-    have : newW.G.Flow F List.ofFn newW.stub «u» := mk hu.sum μ d hd hu.neg d (by simp_all) k h₂ _
+    have : newW.G.Flow F List.ofFn newW.stub «u» := mk hu.sum μ d hd hu.neg d By.simp_all k h₂ _
     rw [disk _ this]
-    let mk v receipt hv he ha := lift _ (by simp) <|
+    let mk v receipt hv he ha := lift _ By.simp <|
         this.boundary_sum F List.nodup_ofFn.mpr newW.inj <|
       by simp [newW.fixed]
     refine receipt v receipt hv.sum names d hd _ hv.neg d <| by simp_all by simp_all mk J ha
@@ -2550,12 +2550,12 @@ theorem _root_.Nat.NameScheme.fill_sound c (hc : Q v Nat.NameScheme.Fill N «S»
     simpa [Finset.sum_add_distrib, r.perm.sum_comp, hj] using rfl.sum_congr (s₁ :=
       Finset.univ) Local d he d
     have := by simpa [ExistsUnique,r,Map.runs,Port.panelCheckerMark] using allMarks
-    use conn, this, stub, μ f hf aux this stub f hf |>.mpr (by tauto) : G.Panel t ↔
+    use conn, this, stub, μ f hf aux this stub f hf |>.mpr By.tauto : G.Panel t ↔
       (Q v t v ≠ none → G.flip .. = (v,0)) ∧
       this), (by
     constructor
     exact ν h ⟨μ v hv r.inj <| h v |>.1 hv, ν d h d.1 |>.2 d.2⟩
-    exact fun ⟨hs,ho⟩ v => mk (congrArg r.key <| hs v ·) (by tauto) :
+    exact fun ⟨hs,ho⟩ v => mk (congrArg r.key <| hs v ·) By.tauto :
       (Q v PanelChecker.Verify _) ↔
         (Q v t v ≠ none → G.flip _ = (v,0)) ∧ r.Ordered), (by
     rw [Map.CountEq, ← auxLemma, ← auxLemma]
@@ -2585,7 +2585,7 @@ def _root_.PanelChecker.cert : «M».PanelCert b where
         ≤ «u» by omega) _ G Nat.mul_le_mul G Nat.pow_le_pow_left G Nat.mul_le_mul hM G
         Nat.mul_le_mul hM (by simp
                               omega: u b ≤ «u»^1) 4 G Nat.mul_le_mul this this trans
-    simpa only [← pow_add, ← pow_mul] using Nat.pow_le_pow_right (by omega) <| by decide
+    simpa only [← pow_add, ← pow_mul] using Nat.pow_le_pow_right By.omega <| by decide
   name x := N.name x.1
   test e := N.Fill «S» e ∧ N.panelCheckerAccept «S» e
   valid := by
@@ -2847,7 +2847,7 @@ theorem _root_.Map.Valid.topDown {«P» : FnP «V»} (base : Q v root v → «P�
   have : Port.sends .. := mk F hr.mt V h.root_iff v mpr rfl
   simpa using step _ J receipt G.flip fee v J receipt «p» v (by simpa [Map.parentChild])
       G ih _ X h.send_eq fee v J receipt «p» v this le
-def _root_.Map.Valid.reached v := h.topDown («P» := ν v E x root x ∧ G.Reach v x) (by tauto)
+def _root_.Map.Valid.reached v := h.topDown («P» := ν v E x root x ∧ G.Reach v x) By.tauto
   (fun v i _ receipt x e h => receipt x e G.reach_flip _ |>.symm.trans h) v
 theorem _root_.Map.Valid.preconn (hr : ∃! x, root x) : G.Preconn := by
   intro x y
@@ -2866,7 +2866,7 @@ theorem _root_.Map.Valid.le {q} : «G».Valid root q → «p» ≤ q := by
   have := hq.send_eq _ hc
   exact this ▸ (h _ |>.1 _).trans (by simpa :
     u w Nat.parentLabel.parentDepth «p» (G.flip <| G.flip _).1 ≤ _)
-  have this x := le_antisymm (by tauto) W dep hq h x
+  have this x := le_antisymm By.tauto W dep hq h x
   intro v
   use V this v le
   cases e : root v
@@ -2881,7 +2881,7 @@ theorem _root_.LE.le.exists_valid [Finite «V»] (hm : Nat.card «V» ≤ «M»)
   classical
   obtain ⟨r⟩ := hr
   have hex v := by
-    apply hg r v |>.induct («P» := ν v E n Map.Path «G» root v n) (by tauto)
+    apply hg r v |>.induct («P» := ν v E n Map.Path «G» root v n) By.tauto
     exact fun x i mk n h => mk _ .step V G.adj_flip _ symm h
   let d v := Nat.find <| hex v
   have path v : Map.Path «G» root v <| d v := Nat.find_spec _
@@ -2967,7 +2967,7 @@ theorem _root_.Map.Totals.bound v : s v ≤ S «u» wt «u» := by
   intro v i hc ih
   rw [ht] at ih
   have : Map.subpay .. ≤ S j «G».subpay «p» s v j :=
-    Finset.single_le_sum (by omega) <| Finset.mem_univ i
+    Finset.single_le_sum By.omega <| Finset.mem_univ i
   grind [Map.subpay]
 end
 section
@@ -3032,7 +3032,7 @@ theorem _root_.Separator.Parent.row_card «M» t «u» «X» : 2 ≤ «X» → �
     «X»^2 → Nat.card G «M».parentRow t «u» ≤ «X»^10 := by
   intro hX h ht hu
   simp only [Nat.card_prod, Nat.card_fin]
-  refine le_trans (b := «X» ^ 7) J <| Nat.pow_le_pow_right (by omega) <| by decide
+  refine le_trans (b := «X» ^ 7) J <| Nat.pow_le_pow_right By.omega <| by decide
   exact Nat.mul_le_mul G Nat.mul_le_mul h F hX.pow_le_pow_left 2 G Nat.mul_le_mul ht hu R le_of_eq
       <| by ring
 variable {t «u»}
@@ -3068,7 +3068,7 @@ def _root_.Nat.sumScheme «M» «B» : Nat.SumScheme «M» «B» where
     let receipt s ht uniq := hp.parentTotals wt
     let c v : Nat.parentRow .. :=
       («p» v, mk _ Nat.lt_succ_of_le <| ht.bound hp hr v R this, mk _ this.lt_succ_of_le)
-    use c, ν v receipt (by tauto) (ht.root_val hp hr v · |>.symm) k rfl
+    use c, ν v receipt By.tauto (ht.root_val hp hr v · |>.symm) k rfl
     intro b hb'
     let mk hp' ht' := Separator.Parent.checked b J T hb'
     let mk r er := hr.exists
@@ -3114,7 +3114,7 @@ def _root_.Nat.nameScheme «M» : Nat.NameScheme «M» where
     have rangeS v := Nat.lt_succ_of_le <| le_trans (by simpa using this.bound hp hr v) hm
     let c v : Nat.parentRow .. := («p» v, mk _ rangeS v,
       mk _ hm.lt_of_lt_of_le <| hn.numbering hp this hr |>.2 v)
-    use c, ν v mk (by tauto) hn v
+    use c, ν v mk By.tauto hn v
     intro b hb
     let mk hp' ht' := Separator.Parent.checked b J T hb
     have p_eq := le_antisymm F hp'.le hp F hp.le hp'

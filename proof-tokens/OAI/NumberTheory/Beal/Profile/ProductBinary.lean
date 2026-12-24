@@ -83,7 +83,7 @@ lemma _root_.Real.Radial.raster_completion {L : Nat.Primes.LocalModel «B» «p�
     apply V xp.sup yp congr
     grind [Real.bend, Pi.sup_apply]) (by
     intro r hr t ha ht
-    let mk _ receipt ⟨_, _, _, hs, rfl⟩ h «k» := hg.local_tent hg' hr ha (by grind)
+    let mk _ receipt ⟨_, _, _, hs, rfl⟩ h «k» := hg.local_tent hg' hr ha By.grind
     exact receipt _ hs.radial_tent mk (mk hs.cert_tent h) «k») this
   refine receipt _ _ receipt c «k» hj.cost_triangle «K» hg hf |>.trans J
   rwa [Nat.Primes.LocalModel.G.cost_of_le _ h, zero_add]
@@ -100,7 +100,7 @@ lemma _root_.Real.Radial.raster_completion {L : Nat.Primes.LocalModel «B» «p�
   have pair a b (ha : δ a ≤ δ j) (hb : δ b ≤ δ j) := by
     have : V «R» a defect F «R» b ≤ Ultrafilter.asymptoticConst _ B F δ j F δ j
     rw [hc a K defect hc b, Ultrafilter.Asymptotic.const_le]
-    exact Real.Radial.cost_triangle «K» V hc a radial hf V hc b radial R add_le_add (by grind) (hfε
+    exact Real.Radial.cost_triangle «K» V hc a radial hf V hc b radial R add_le_add By.grind (hfε
         b R
         hb)
     rw [← Cone.Sector.Probe.mk_rep F «R» a, ← Cone.Sector.Probe.mk_rep F «R» b,
@@ -195,8 +195,8 @@ lemma _root_.LE.le.raster_pull : a ≤ b → «L».Score c «k» → (L).pull b.
     have := this.radial
     have := cg.radial
     apply MeasureTheory.Measure.integral_le
-    apply Real.Radial.cost_int <;> exact Real.Radial.radial_bend (by tauto) hh hc.nonneg
-    exact Real.Radial.cost_int _ (by tauto) <| by tauto
+    apply Real.Radial.cost_int <;> exact Real.Radial.radial_bend By.tauto hh hc.nonneg
+    exact Real.Radial.cost_int _ By.tauto <| by tauto
     grind [Real.bend]
 lemma _root_.Real.Radial.raster_shift t : (L).shift t.coneUp = K B a t (f · + t) := by
   refine Real.Completion.uniq (J) w Real.Radial.raster_completion hf.shift t
@@ -242,7 +242,7 @@ lemma _root_.Real.Radial.raster_mono : b.Radial g → (J OVal r f r ≤ g r) →
   exact hf.raster_mono_ae hg (hf.le hr R h r hr R e) F MeasureTheory.Measure.Spectrum.positive.mono
       h
 lemma _root_.Nat.Primes.LocalModel.raster_congr : b.Radial g → (J OVal r f r = g r) → L = K
-    b g := μ hg h le_antisymm G hf.raster_mono hg (by simp_all) <| hg.raster_mono hf <| by simp_all
+    b g := μ hg h le_antisymm G hf.raster_mono hg By.simp_all <| hg.raster_mono hf <| by simp_all
 lemma _root_.Real.Radial.tap_le_raster : a.coneUp.probeTap ≤ L := by
   rw [← Nat.Primes.LocalModel.raster_const]
   exact Real.Radial.raster_mono eK Real.radialConst hf μ _ hr hf.le hr
@@ -337,7 +337,7 @@ lemma _root_.Nat.Primes.LocalModel.Score.eventual_transfer_lines (hc : «L».Sco
   dsimp [Real.bend, Real.gLine]
   grind
   simpa only [this] using!
-    hc.eventual_transfer (f := f) hs (by fun_prop) ν b this b ▸ ht.radial_line
+    hc.eventual_transfer (f := f) hs By.fun_prop ν b this b ▸ ht.radial_line
 end
 variable {«B»} [Field «B»] [CharZero «B»] {«p»}
   {«L» : Nat.Primes.LocalModel «B» «p»} {I «J»} {«S» «T» : Profile.Shape} {a d f}
@@ -785,7 +785,7 @@ lemma _root_.Profile.Shape.Bilin.product_lsc {I «J» «S»} [Bose] {«T» «V»
     let receipt «w» uw vw := hz
     convert P add (hx.2 _ uw) (hy.2 _ vw) using 1
     ext
-    simp [scale]) (by tauto)
+    simp [scale]) By.tauto
   intro z hz
   refine H.2 z F hz.mono G H.1.raster_mono this J
   intro r hr

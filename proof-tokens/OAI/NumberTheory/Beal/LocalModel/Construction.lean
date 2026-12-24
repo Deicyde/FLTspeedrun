@@ -321,10 +321,10 @@ lemma _root_.FinPlace.ScaledModel.exists_spec (L : FinPlace.ScaledModel v κ) i 
       x y J, fun {x y} hx hy => J⟩
   exact congrArg g (exact_ _ _ (UniformSpace.Completion.extensionHom_coe .. R this.commutes F ii G
       WithAbs.toAbs _ x R hgi _)) R he _
-  rw [← hf, gn, Real.rpow_inv_rpow (by simp) V L.t_pos i ne']
+  rw [← hf, gn, Real.rpow_inv_rpow By.simp V L.t_pos i ne']
   rfl
   all_goals
-    apply Real.rpow_le_rpow_iff (by simp) hpos.le ht |>.mp
+    apply Real.rpow_le_rpow_iff By.simp hpos.le ht |>.mp
     simp only [Function.comp_apply, ← map_add, ← map_sub, ← map_mul]
     erw [← gn, ← norm, map_sub, ← dist_eq_norm]
     refine IsUltrametricDist.dist_triangle_max _ eK ι _ R max_le (by
@@ -393,7 +393,7 @@ variable {«Z» x y d e}
 lemma _root_.FinPlace.ScaledModel.Val.nonneg : Z.Val x d → Z d := by
   intro mk c receipt hc _ ht
   exact ht.ge_of_tendsto F hc.mono μ i hi mul_nonneg F Z.b_pos i F neg_nonneg.mpr G Real.log_nonpos
-      (by simp) F V Z.lab i av_le_one hi.1
+      By.simp F V Z.lab i av_le_one hi.1
 lemma _root_.FinPlace.ScaledModel.Val.mul : Z.Val x d → Z.Val y e → Z.Val (ν j x j * y j) B d
     e := by
   intro ⟨a, ha, hx, ht⟩ mk b receipt hb hy ht'
@@ -407,4 +407,4 @@ lemma _root_.FinPlace.ScaledModel.Val.mul : Z.Val x d → Z.Val y e → Z.Val (�
   simpa [hx, hy] using Z.lab i |>.red_mul ha hb
   apply ht.add ht' |>.congr'
   filter_upwards [ha, hb] with i ha hb
-  rw [map_mul, Real.log_mul (by simp_all) <| by simp_all, neg_add, mul_add]
+  rw [map_mul, Real.log_mul By.simp_all <| by simp_all, neg_add, mul_add]

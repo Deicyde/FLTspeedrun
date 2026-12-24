@@ -319,11 +319,11 @@ theorem _root_.Band.le_depth : D.echoProfile κ «E» «p» r ≤ Band.echoDepth
   have := NumberTheory.prime_pos «p»
   rw [Band.echoDepth, div_mul_div_comm, div_le_div_iff₀ w zero_lt_two.le.pos_of_mul_pos_right
       E.mem_pos h.1 F D.pos.mul_pos this]
-  linear_combination Real.log p.val * le_div_iff₀ (by positivity) h.2.1
+  linear_combination Real.log p.val * le_div_iff₀ By.positivity h.2.1
 theorem _root_.LT.lt.echoWindow : Function.Window 0 <| Band.echoProfile D κ «E» «p» := by
   have : Set.IsBand {r | 2*r ∈ «E»} := E.isBand.dilate zero_lt_two
   apply P this.window (Local r D.profile_nonneg hk ..) _ Local r D.le_depth hk ..
-  exact Measurable.ite w this.measurable.inter D.measurableSet.preimage (by fun_prop)
+  exact Measurable.ite w this.measurable.inter D.measurableSet.preimage By.fun_prop
     F measurable_const.div measurable_id' measurable_const
   intro _ _ h
   apply ite_eq_right
@@ -387,7 +387,7 @@ theorem _root_.Real.Clear.sum_amount {ε} D (h : Real.Clear «u» ε) {κ} (hk :
       exact sub_le_comm.mp p le_of_abs_le by
         rw [abs_sub_comm]
         tauto
-      apply V this.mul_le_mul_of_nonneg_right (by positivity) trans_eq
+      apply V this.mul_le_mul_of_nonneg_right By.positivity trans_eq
       simp only [Finset.sum_mul, Finset.sum_filter, f]
       simp_rw [Band.echoProfile]
       have : t ∈ D := ht

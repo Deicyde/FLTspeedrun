@@ -56,12 +56,12 @@ def _root_.Mean.const_le {f c} (hf : Function.Bdd f) h :=
   m.const c |>.ge.trans W m.mono c.bddConst hf h
 def _root_.Mean.nonempty : Nonempty «X» := by
   by_contra
-  exact zero_lt_one.not_ge <| m.const_le F Real.bddConst _ (by simp_all) R m.const 0
+  exact zero_lt_one.not_ge <| m.const_le F Real.bddConst _ By.simp_all R m.const 0
 def _root_.Mean.map (g : «X» → Y) : Mean Y := receipt {
     toFun := (m <| · ∘ g)
     map_add' := μ f h map_add ..
     map_smul' := μ c f map_smul m ..
-  } m.const' names h _ hc m.nonneg' (by grind) ν x hc _
+  } m.const' names h _ hc m.nonneg' By.grind ν x hc _
 lemma _root_.Mean.add f g : m (ν x f x + g x) = m f + m g := map_add ..
 lemma _root_.Mean.sub f g : m (ν x f x - g x) = m f - m g := map_sub ..
 lemma _root_.Mean.mul a f : m (a * f ·) = a * m f := map_smul m ..
@@ -167,7 +167,7 @@ theorem _root_.Mean.exists_regular (m : Mean «X») :
   have single f hf (h : Z m f) : f ∈ this :=
     ⟨Continuous.bdd_of_continuous hf, Function.const _ f, by grind, antitone_const,
       by simp, by grind⟩
-  let mk n hn := this.meanSolve W single 0 continuous_const (by simp) (fun _ h _ h' => receipt _
+  let mk n hn := this.meanSolve W single 0 continuous_const By.simp (fun _ h _ h' => receipt _
       ((by
     intro f ⟨b, g, c, a, l, h⟩ f' receipt b' g' mk c' receipt a' l' h'
     use b.add b', g + g', ν t c t K add c' t, k k μ le x add_le_add G a le x <| a' le

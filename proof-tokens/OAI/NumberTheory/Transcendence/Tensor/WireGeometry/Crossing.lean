@@ -97,7 +97,7 @@ theorem _root_.Function.Price.price_laws («P» : Ω.Price F ExtendedRiemannHypo
       simp at «u»
       apply u.congr'
       filter_upwards [Filter.eventually_gt_atTop 0] with n hn
-      rw [Real.logb_div (by positivity) <| by positivity, Real.logb_pow, Real.logb_pow]
+      rw [Real.logb_div By.positivity <| by positivity, Real.logb_pow, Real.logb_pow]
       grind
       apply (by simpa using hQ.add hD :).congr'
       filter_upwards [hD.eventually_const_lt hv] with n hn
@@ -105,7 +105,7 @@ theorem _root_.Function.Price.price_laws («P» : Ω.Price F ExtendedRiemannHypo
       intro e
       simp [e] at hn
       simp [H]
-      rw [Real.logb_mul (by positivity) (by positivity), add_div]
+      rw [Real.logb_mul By.positivity By.positivity, add_div]
       let «E» := Nat.fermionCut <| «u»^2
       let rate (f : ℤ → ℤ → ℤ) n := Real.logb 2 (u F H n^3 * (Int.states' <| f B F «E» n F H n M 2
           F s n).card :) / n
@@ -423,7 +423,7 @@ theorem _root_.Function.Price.price_laws («P» : Ω.Price F ExtendedRiemannHypo
                     SpectralBooks.Fermion.normal_matrix_apply, ← Finset.sum_sub_distrib]
                 simp only [ha, hb, Function.fullContractions, Finset.sum_mul, Finset.mul_sum,
                     sub_mul, mul_sub, AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
-                exact rfl.sum_congr (by tauto))
+                exact rfl.sum_congr By.tauto)
           have hF : F.entry i j a b = if i=j ∧ a=b then 1 else 0
           trans S l «B» i l * d.entry l j a b
           simp only [«F», SpectralBooks.Fermion.Factors.rowMap, SpectralBooks.Fermion.Factors.entry,
@@ -452,7 +452,7 @@ theorem _root_.Function.Price.price_laws («P» : Ω.Price F ExtendedRiemannHypo
             WireGeometry.rev, SpectralBooks.Fermion.Factors.entry, he'] using congrArg (Int.cast : ℤ
             → «K») hF.symm⟩
       all_goals apply prod (Real.sqrt_pos.mpr <| by linarith) <|
-          SpectralBooks.Fermion.tendsto_states_log (by linarith) ..
+          SpectralBooks.Fermion.tendsto_states_log By.linarith ..
       convert h.add <| this.const_mul 2 using 1
       funext
       unfold s
@@ -482,7 +482,7 @@ theorem _root_.Function.Price.price_laws («P» : Ω.Price F ExtendedRiemannHypo
     have ne {A v} (hv : OVal v) (he : bits A = v*n) : Nonempty A
     by_contra!
     rw [Tensor.bits_subsingleton] at he
-    exact V hv.mul_pos (by positivity) ne he
+    exact V hv.mul_pos By.positivity ne he
     have := ne ha hX
     have := ne hb hY
     have := ne hc hR

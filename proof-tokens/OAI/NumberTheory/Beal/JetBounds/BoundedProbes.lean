@@ -98,7 +98,7 @@ theorem _root_.LE.le.eq_of_cap_le : «P» ≤ «Q» → Q.cap ≤ P.cap → «P�
   exact Eq.raw_injective F h.eq_of_len_le hc
 @[simp] theorem _root_.Ultrafilter.Series.BProbe.cap_le_zero : P.cap ≤ 0 ↔ «P» = ⊥ := by
   constructor
-  exact ν h V bot_le.eq_of_cap_le (by simpa) symm
+  exact ν h V bot_le.eq_of_cap_le By.simpa symm
   simp_all
 @[simp] theorem _root_.Ultrafilter.Series.BProbe.cap_eq_zero : P.cap = 0 ↔ «P» = ⊥ := by
   rw [← Ultrafilter.Series.BProbe.cap_le_zero, le_antisymm_iff, and_iff_left P.cap_nonneg]
@@ -291,7 +291,7 @@ theorem _root_.LE.le.ceil_finset_sup {«p» : κ → L} : names → (J Local i s
   exact Finset.sup'_le_iff .. |>.mpr h
 theorem _root_.Ultrafilter.Series.BProbe.Ceil.pull (h : F.Ceil t) (ht : names) (f : Q i «X» i →+ Y
     i) : F.pull f |>.Ceil t := J P hx Ultrafilter.Series.BProbe.has_pull.mpr mk w hx.mono
-    Cone.Sector.Probe.tap_mono (by simp_all) V hx.tap_map _ mono h
+    Cone.Sector.Probe.tap_mono By.simp_all V hx.tap_map _ mono h
 variable {A} [Finite A] [AddCommGroup A]
 theorem _root_.Ultrafilter.Series.BProbe.len_up t : (t.coneUp.probeTap : Cone.Sector.Probe «L» I
     A).len = «u».bProbeScale I M t w Real.log Nat.card A := by

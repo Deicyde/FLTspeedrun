@@ -761,7 +761,7 @@ def _root_.Filter.Model.flexPriceOfTendsto [l.NeBot] (m : Filter.Model l φ) (tr
       cases isEmpty_or_nonempty <| «X» × Y
       simpa [q.val_eq_bot.mpr Res Subsingleton.elim]
       let mk z hz := Finite.exists_max («w» i <| this ·)
-      exact q.val_pure (by use s, φ i c, μ a x φ i <| g a x, (by tauto); simp [this, he, hi]) z hz
+      exact q.val_pure (by use s, φ i c, μ a x φ i <| g a x, By.tauto; simp [this, he, hi]) z hz
           ▸ le_rfl.le_soft (ν z Real.logBot <| «w» i <| this z) z : q.val F L.prod
             «M»
           this ≤ Real.soft ..)
@@ -812,7 +812,7 @@ theorem _root_.Filter.Model.price_limit_of_tendsto
   rw [(funext ν y by simp [«E»] : r = S x «E» x)]
   apply q.val_sum_le Res Finset.insert_nonempty this
   intro x
-  simpa [«E», q.val_smul, q.val_delta, r] using LE.le.logBot_mono (by simp) F hi x R hb mk x rfl
+  simpa [«E», q.val_smul, q.val_delta, r] using LE.le.logBot_mono By.simp F hi x R hb mk x rfl
   let := CompactIccSpace.isCompact_Icc.ultrafilter_le_nhds F u.map g <|
       Filter.le_principal_iff.mpr this
   tauto
@@ -892,7 +892,7 @@ lemma _root_.Function.Price.move_leg_left L («T» : «X» × Y → «K») a b :
   cases nonempty_fintype «X»
   rw [← p.val_tmul]
   exact p.val_le_of_pull_contract _ (ν q fee fee q.2 q.1.2 fee q.2 q.1.1) 1 (k cap ν h receipt
-      ⟨h.2, h.1.2⟩ h.2 h.1.1) Res Layout.pure_const (by simp) k by simp [wire]
+      ⟨h.2, h.1.2⟩ h.2 h.1.1) Res Layout.pure_const By.simp k by simp [wire]
   exact abs_sub_le_iff.mpr ⟨by
     rw [Finset.pair_comm]
     tauto, h ..⟩
@@ -918,5 +918,5 @@ lemma _root_.Function.Price.move_on («L» : Layout ..) («T» : «X» → «K»
       simp [p.real_on_comap, R.map_congr μ j hj this j F hj.ne_of_mem_of_not_mem hR]
       exact p.move_leg_left .. : |p.real .. - p.real ..| ≤
       «W» {f i,«k» i} * Real.log ..)
-  exact ih «k» (by grind) R rfl.sum_congr μ j hj by
+  exact ih «k» By.grind R rfl.sum_congr μ j hj by
      grind

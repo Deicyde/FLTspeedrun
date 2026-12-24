@@ -157,7 +157,7 @@ theorem _root_.Cone.Sector.Probe.mk_shift («P» : L.Raw «X») s : I.probeMk F 
 abbrev _root_.Ultrafilter.Series.Raw.ask: L.Raw «X» → L.Raw Y → (Q i «X» i →+ Y i) → L.Raw «X»:=
     names «P» «Q» f {P.prod «Q» with
     b := ν i V V P.prod «Q» b i comap ν a fee fee a.1 G f i a.1 a.2
-    valid := Ultrafilter.Series.probeCalculusValid.valid_comap V P.prod «Q» valid (by simp) k k by
+    valid := Ultrafilter.Series.probeCalculusValid.valid_comap V P.prod «Q» valid By.simp k k by
         simp}
 abbrev _root_.Ultrafilter.Series.Raw.tr («P» : L.Raw «X») (I : Cone.Sector) («Q» : L.Raw Y) (f : Q
     i «X» i →+ Y i) : L.Raw Y where
@@ -802,7 +802,7 @@ theorem _root_.Ultrafilter.Series.Read.Interp.eval : L → t ∈ Set.Icc 0 1 →
   apply Ultrafilter.Asymptotic.mk_mono
   filter_upwards [k.slide, X Γ.request k.p x sep, X Γ.request F k.p.rebody k.v₁ x sep, X Γ.request
       F k.p.rebody k.vm x sep] with i hi h₀ h₁ hm
-  exact Cone.Costs.cost_slide _ (by tauto) ht h₀ h₁ hm
+  exact Cone.Costs.cost_slide _ By.tauto ht h₀ h₁ hm
   have := this.trans <| add_le_add G smul_le_smul_of_nonneg_left F h₀ hx F sub_nonneg.mpr ht.2
     <| smul_le_smul_of_nonneg_left F h₁ hx ht.1
   rw [smul_add, smul_add, add_add_add_comm, ProbeCalculus.mix_eq] at this
@@ -1510,7 +1510,7 @@ theorem _root_.Ultrafilter.Series.World.Has.mask_map (hx : W.Has (a.probeMask «
 theorem _root_.LE.le.has_mask_of_injective (h : L) (f : Q i «X» i →+ Y i) (hf : tail i «u»
     Function.Injective <| f i) (hx : W.Has (a.probeMask «J» b : Cone.Sector.Probe «L» I Y) μ i «w» f
     i <| x i «w») : W.Has (Plane.probeMask «J» a b : Cone.Sector.Probe «L» I «X») x := by
-  have : W.Typed I x := hx.typed.of_factors <| hf.mono (by tauto)
+  have : W.Typed I x := hx.typed.of_factors <| hf.mono By.tauto
   let receipt c hc r := (W.eventually_root_le.and this.1).exists
   let mk t ht := W.ctx c |>.exists_at
   have hp := Ultrafilter.Series.World.has_tapSeq.mpr mk this V hc.lift_at w ht.map c.eval x congr F
@@ -1519,7 +1519,7 @@ theorem _root_.LE.le.has_mask_of_injective (h : L) (f : Q i «X» i →+ Y i) (h
   intro «W» z hz
   obtain ⟨hq,hc⟩ := le_rfl.has_ask.mp hz
   exact Ultrafilter.Series.World.has_tap.mpr mk hq.typed (Ultrafilter.Series.World.has_tap.mp
-      hc).2.of_factors <| hf.mono (by tauto)
+      hc).2.of_factors <| hf.mono By.tauto
   exact P (by
     apply h.le_of_res
     simpa [Plane.probeMask, P Cone.Sector.Probe.res_ask _ h, h.res_focus] using P key
@@ -1558,7 +1558,7 @@ variable (h : Γ.Slices Δ)
 include h
 theorem _root_.Ultrafilter.Series.Ctx.Slices.price : Γ.price = L (Δ · |>.price) := by
   simp [Ultrafilter.Series.Ctx.price, Ultrafilter.pack_mk]
-  exact Ultrafilter.Asymptotic.mk_congr w Beal.eventually_tensor h.mono (by simp_all)
+  exact Ultrafilter.Asymptotic.mk_congr w Beal.eventually_tensor h.mono By.simp_all
 theorem _root_.Ultrafilter.Series.Ctx.Slices.charge «p» (x : Q z D z → «X» ..) : Γ.charge F
     «u».probeRequestPack «p» x = L ν i V Δ i charge F «p» i ν j x _ := by
   have : «u».probeRequestPack «p» |>.P.seed.Slices («p» · |>.P.seed) := .of_forall <| by tauto

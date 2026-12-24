@@ -520,10 +520,10 @@ theorem _root_.WindowPrice.System.spectralBoundRecord [Nonempty A] «P» (hz :
         assumption
         all_goals
           first | apply hf 0 |>.congr | apply hf 1 |>.congr
-          exact .of_forall (by tauto)
+          exact .of_forall By.tauto
       · intro i
         simpa [Pi.sub_def] using! V hb i sub (hz j i)
-      exact j.feeds_scaled (r := 1) (by simpa) <| by simp; exact hr.top _
+      exact j.feeds_scaled (r := 1) By.simpa <| by simp; exact hr.top _
       rw [Spectral.Input.State.flagTest, Spectral.Input.State.neutralTest, add_assoc,
           Spectral.Input.State.lockTest, add_right_comm ..,
         Cone.Env.Signals.flagTaps, Spectral.Input.State.marks, add_assoc, Cone.Env.Test.read_add,
@@ -763,7 +763,7 @@ theorem _root_.Spectral.inequality : NoCrossing → Spectral.SpectralInequality 
             rw [← sub_add_cancel x _]
             refine Ultrafilter.Series.World.Has.add (this.has_view_of_dvd L.val_p hl F ht₀.sub F
                 ht₁.map f F (Cone.up_zero.symm ▸
-                ha₀).sub G Ultrafilter.Series.World.At.cool F ha₁.map f (by simp_all) J) <| hy.mono
+                ha₀).sub G Ultrafilter.Series.World.At.cool F ha₁.map f By.simp_all J) <| hy.mono
                     G (μ hf h
                     FinPlace.ScaledModel.view_le_win hf
                 K trans
@@ -876,11 +876,11 @@ theorem _root_.Spectral.inequality : NoCrossing → Spectral.SpectralInequality 
                 Cone.Env.Test.read_add, path]
             choose «D» hI hu using (ν j (r j).polar (L := L.series))
             rw [map_sum]
-            apply (Ultrafilter.Series.Read.ub_finset_sup (by tauto)).sup_left (S.oldMarks.read L)
+            apply (Ultrafilter.Series.Read.ub_finset_sup By.tauto).sup_left (S.oldMarks.read L)
                 |>.cost.trans
             apply add_le_add _ le_rfl
             convert (Real.interp_refl _ (S.oldMarks.read L) K sup
                 Ultrafilter.Series.Read.interp_finset_sup (d := Finset.univ) Local j hI j).cost
-                (by norm_num) using 3
+                By.norm_num using 3
             all_goals norm_num [r, Spectral.Input.Row.fwd, Spectral.Input.Row.bwd]) Res
                 Calibration.taper

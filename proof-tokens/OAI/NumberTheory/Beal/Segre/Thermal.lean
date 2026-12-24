@@ -169,7 +169,7 @@ lemma _root_.Angle.exists_gain_gt g D {t b} : Z t → b < D.len * t → ∃ «M�
         have := D.pos
         field_simp
         nlinarith [hx.1, abs_le.mp hclose]
-        apply le_trans _ <| Finset.single_le_sum (by grind) <| Finset.mem_univ j
+        apply le_trans _ <| Finset.single_le_sum By.grind <| Finset.mem_univ j
         unfold «p»
         rw [Function.segreLoad, ite_eq_left hj]
         exact hr.le_div_iff₀.mpr this
@@ -223,7 +223,7 @@ lemma _root_.Angle.periods (g : Angle) {q «k» t} : 2 ≤ q → OVal «k» → 
   intro r hr
   by_cases h : r ∈ D
   rw [P D.up_of_mem h, ht.max_eq_right]
-  linarith [lt_div_iff₀ (by positivity) h.2]
+  linarith [lt_div_iff₀ By.positivity h.2]
   simpa [P D.up_of_notMem h] using hk.le
   intro b x hx y hy z hz r₁ r₂ r h₁ _ hr hadd hs
   simp
@@ -231,7 +231,7 @@ lemma _root_.Angle.periods (g : Angle) {q «k» t} : 2 ≤ q → OVal «k» → 
   have : r₁ ∈ Set.Icc M c r M d r
   cases b
   exact g.radii_wide hx hy hz hr.le hadd hs |>.1
-  exact (g.radii_wide hy hx hz hr.le (by linarith) <| add_comm .. R hs).2
+  exact (g.radii_wide hy hx hz hr.le By.linarith <| add_comm .. R hs).2
   rw [P D.up_of_mem h, P E.up_of_mem ⟨hc.div_le_iff₀'.mp h.1 R this.1, this.2.trans_lt F
      h.2.mul_lt_mul_of_pos_left hd⟩, ht.max_eq_right, max_eq_right <| by positivity, ← mul_assoc]
   apply mul_le_mul_of_nonneg_right _ ht
@@ -267,7 +267,7 @@ lemma _root_.FinPlace.ScaledModel.realizes_roof [Z.WindowLaws] {I} {«X»} [Fini
       FinPlace.ScaledModel.win_sup F hf j <|
     P Finset.sup'_induction (names _ hx _ hx.sup) <| by tauto]
   rfl
-  rw [← funext ν z funext (hy z · |>.2), Segre.roof_as_sup, auxLemma F .of_forall (by tauto) _ J w P
+  rw [← funext ν z funext (hy z · |>.2), Segre.roof_as_sup, auxLemma F .of_forall By.tauto _ J w P
       LT.lt.hinge hs]
   exact Ultrafilter.Series.Read.realizes_finset_sup Local j FinPlace.ScaledModel.realizes_hinge F hs
       j (.of_forall ν i Z.lab i |>.lab.av_scl _) <| .of_forall ν z mk F hx z ν «w» hy .. |>.1
@@ -300,7 +300,7 @@ lemma _root_.FinPlace.ScaledModel.meshCompare [Z.WindowLaws] {«M» : Segre.Mesh
     simpa [FinPlace.ScaledModel.view_full,FinPlace.ScaledModel.win_const] using!
       Z.interp_view (c := Cone.Sector.cutFull _) («S» := .id) F Real.radialConst 0 M.radial_G2
           M.radial_G Segre.half_mem (by unfold Segre.Mesh.G2
-                                        simp) F .of_forall (by tauto)
+                                        simp) F .of_forall By.tauto
     simpa [Segre.Mesh.trial] using hLocal.sup ho
   let «P» := Z.win g.all .id 0 M.F
   let good I := E «Q» «C» «Q» ∧ P.res I ≤ Q.res I
@@ -324,7 +324,7 @@ lemma _root_.FinPlace.ScaledModel.meshCompare [Z.WindowLaws] {«M» : Segre.Mesh
   have := by
     have h : Real.Radial 0 (2 * M.F ·)
     simpa using M.radial_F.const_mul <| by simp
-    exact h.of_le w measurable_const.max h.measurable.sub hw.measurable (by simp)
+    exact h.of_le w measurable_const.max h.measurable.sub hw.measurable By.simp
       μ _ hr max_le F h.le hr <| sub_le_self _ <| hw.le hr
   refine Ultrafilter.Series.Read.Interp.mono J useWindow.outputs_le (show g.outputs n (Z.view ⟨_,
       _, hi⟩ .id 0
@@ -418,7 +418,7 @@ lemma _root_.FinPlace.ScaledModel.meshCompare [Z.WindowLaws] {«M» : Segre.Mesh
     («p» : Q z M.J → D → Cone.PriceModel.Leg _ (Bool × n.Fin → Z.R z))
     (h : Q d «R» d |>.Realizes ν z S j («p» z j d).atSite w Real.coneUp M.h j) :
     Finset.univ.sup «R» |>.Realizes ν z S j (S d «p» z j d).atSite w Real.coneUp M.h j
-  refine V Ultrafilter.Series.Read.realizes_finset_sup (by tauto) congr F .of_forall ν z J
+  refine V Ultrafilter.Series.Read.realizes_finset_sup By.tauto congr F .of_forall ν z J
   rw [Finset.sum_comm]
   congr with j
   exact map_sum (⟨mk (·.atSite _) Cone.PriceModel.Leg.atSite_zero _, by simp⟩ : Cone.PriceModel.Leg
@@ -428,7 +428,7 @@ lemma _root_.FinPlace.ScaledModel.meshCompare [Z.WindowLaws] {«M» : Segre.Mesh
       Real.coneUp M.h j
   apply aux ..
   intro i
-  exact «Z».realizes_roof «M» M.spos _ _ (by tauto) Local z ⟨Z.lab z.1
+  exact «Z».realizes_roof «M» M.spos _ _ By.tauto Local z ⟨Z.lab z.1
       |>.lift_mem _, by simp⟩
   have hLocal : localVal''.Realizes ν z S j (M.trialLegs «Z» n z j).atSite w Real.coneUp M.h j
   refine (hr.sup <| aux (D := Fin C L 1) _ ν «k» «Z».realizes_roof «M» M.sopos _ _ (k Segre.typed _)
@@ -447,7 +447,7 @@ lemma _root_.FinPlace.ScaledModel.meshCompare [Z.WindowLaws] {«M» : Segre.Mesh
       have auxLemma' {I} [Fintype I]
         (y : I → (Bool × n.Fin → Z.R z) → L.K) (hy : R i x y i x ∈ L.int) {s} (hs : OVal s) i :
         L.scl J C s F Z.b z.1 • y i ∈ (S j L.legPower (L.scl J C s F Z.b z.1 • y j)).space
-      apply Cone.PriceModel.Leg.le_iff.mp <| Finset.single_le_sum (by simp) <| Finset.mem_univ i
+      apply Cone.PriceModel.Leg.le_iff.mp <| Finset.single_le_sum By.simp <| Finset.mem_univ i
       exact Cone.PriceModel.Leg.mem_power ν x L.int.mul_mem w L.scl_mem_int.mpr hs.le.div_nonneg F
           Z.b_pos z.1 Res hy
       apply L.shrink (b := L.scl J M e ^ «k».segreCount)
@@ -505,7 +505,7 @@ lemma _root_.FinPlace.ScaledModel.meshCompare [Z.WindowLaws] {«M» : Segre.Mesh
           simp [bump, Finset.sum_add_distrib]
       rw [← hk, total, total] at hd
       have hbase := ih «u» <| by omega
-      have mono : Antitone «w» := names i j h Nat.pow_le_pow_right (by decide) <| by omega
+      have mono : Antitone «w» := names i j h Nat.pow_le_pow_right By.decide <| by omega
       let «L» «p» := «w» F «u» «p» - «w» u F «u» «p»
       have drop c : pen F bump c + S b «L» fee b F c b = pen «u» := by
         rw [show (S b «L» fee b F c b) = S b S i if i = c b then «L» fee b i else 0 by simp]
@@ -513,7 +513,7 @@ lemma _root_.FinPlace.ScaledModel.meshCompare [Z.WindowLaws] {«M» : Segre.Mesh
         congr with b
         congr with i
         by_cases h : i = c b <;> simp [bump,h,«L»,«w»]
-        exact Nat.add_sub_of_le <| Nat.pow_le_pow_right (by decide) <| by omega
+        exact Nat.add_sub_of_le <| Nat.pow_le_pow_right By.decide <| by omega
       have big b : «L» fee b F a b < «w» t := by
         have := mono <| show t ≤ «u» fee b F a b by grind
         grind

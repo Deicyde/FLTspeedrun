@@ -403,7 +403,7 @@ theorem _root_.Sensor.ae_winner N : ∀ᵐ r ∂Profile.logHaar, r < B.lo ∨ �
   obtain ⟨j,hj⟩ := Finite.exists_min fun j : this => Band.lead ..
   have := auxLemma hr he hj
   refine .inr ⟨j, hr, this, ν hk J⟩
-  exact lt_of_not_ge ν h hk <| Sensor.region_unique (by grind) this
+  exact lt_of_not_ge ν h hk <| Sensor.region_unique By.grind this
 end
 structure _root_.Nat.Trajectory (N : ℕ) where
   «B» : Band

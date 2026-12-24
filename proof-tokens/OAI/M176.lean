@@ -483,7 +483,7 @@ theorem _root_.Cone.Env.Mux.Schedule.Run.cost_full : V R.transcript R.full cost 
     simpa [LE.le.raise_bot <| R.level_nonneg «u»] using Plane.realizes_tap ..
     apply V (((Ultrafilter.Series.Read.realizes_finset_sup Local j hp j K comap .of_forall k by
         tauto).comap
-        (by simp)).sup w (Ultrafilter.Series.Read.realizes_finset_sup Local j hn j K comap
+        By.simp).sup w (Ultrafilter.Series.Read.realizes_finset_sup Local j hn j K comap
             .of_forall k
         by tauto).comap
         .of_forall ν «k» Cone.Env.local_snd).add_tap_zero _ congr
@@ -512,7 +512,7 @@ theorem _root_.Cone.Env.Mux.Schedule.Run.cost_full : V R.transcript R.full cost 
        apply FinPlace.ScaledModel.Codes.add
        simp [Fin.sum_univ_castSucc,Cone.Env.Mux.rig,Cone.Env.Mux.coefficient,Cone.Env.Mux.carrier]
        refine Finset.sum_hom_rel Cone.Env.Mux.Schedule.Run.codes_zero names j _ _
-           FinPlace.ScaledModel.Codes.add (FinPlace.ScaledModel.Codes.mul (by tauto) J)
+           FinPlace.ScaledModel.Codes.add (FinPlace.ScaledModel.Codes.mul By.tauto J)
        change FinPlace.ScaledModel.Codes L (m,jj) w R.σ R.e _ _
        rw [Cone.Env.Mux.Schedule.Run.sig]
        split <;> simp_all [auxLemma', Cone.Env.Mux.Schedule.Run.codes_zero]
@@ -523,8 +523,8 @@ theorem _root_.Cone.Env.Mux.Schedule.Run.cost_full : V R.transcript R.full cost 
            _ _ FinPlace.ScaledModel.Codes.add J)
        change FinPlace.ScaledModel.Codes L _ M _ F R.σ M eK R.e _ _
        rw [map_mul, ← mul_assoc]
-       exact FinPlace.ScaledModel.Codes.mul (FinPlace.ScaledModel.Codes.mul (by tauto) Res
-           auxLemma') (by tauto)
+       exact FinPlace.ScaledModel.Codes.mul (FinPlace.ScaledModel.Codes.mul By.tauto Res
+           auxLemma') By.tauto
        have : R.send i F R.full i =
            (L.win V P.win i cut.I .id 0 <| R.full i <| P.core i).read F R.mix i := by
          apply Ultrafilter.Series.Read.ext
@@ -538,7 +538,7 @@ theorem _root_.Cone.Env.Mux.Schedule.Run.cost_full : V R.transcript R.full cost 
          refine ⟨names h j _ h.mono <| L.view_le_win hf, ν h J⟩
          let «p» j : Cone.Sector.Probe L.series V P.win i cut.I L.R := L.view (P.runFocus i j) .id 0
              (R.full i j)
-         refine Ultrafilter.Series.World.Has.mono (Ultrafilter.Series.World.has_sup'.mpr (by tauto)
+         refine Ultrafilter.Series.World.Has.mono (Ultrafilter.Series.World.has_sup'.mpr By.tauto
              : W.Has G Finset.univ.sup'
              Finset.univ_nonempty «p» _) F hp.le_partition.mpr μ «J» hJ J
          refine le_trans J <| LE.le.res_mono F hp.le hJ <| Finset.le_sup' «p»
@@ -886,7 +886,7 @@ theorem _root_.Cone.Env.Mux.near_bid {«F»} [Field «F»] [CharZero «F»] [IsA
     hε.half_pos] with «T» hok this ha live «L» b hb a h₁ h₂
   let «R» : S.Run .. :=
     ⟨hok, live, b, hb, «F», e, a.emb, h₁, ν «k» Gauss.Arena.vars w P.Assign b «k» a G
-        Real.powerPriceWt _ F L.b «k», (by tauto)⟩
+        Real.powerPriceWt _ F L.b «k», By.tauto⟩
   unfold Cone.Env.Mux.bid
   simp_rw [Gauss.Arena.Generic.bid_eq _ <| h₂ _]
   have h := R.bracket_of_cost

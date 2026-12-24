@@ -190,7 +190,7 @@ lemma _root_.Band.denominators_eventually I {«Q» : fee → Prop} (h : tail v F
   intro D hD v hv
   by_contra
   exact I.hi_pos.le_of_mul_le_mul_right F hD.trans V D.lt.trans F
-      NeutralSubstitution.mem_denominators.mp hv le K not_gt ha (by tauto) R lt_add_one _
+      NeutralSubstitution.mem_denominators.mp hv le K not_gt ha By.tauto R lt_add_one _
 section
 variable («F» : Spectral.Flag) (D : Band)
 def _root_.Spectral.Flag.flagRate (i : Fin 2) :=
@@ -410,7 +410,7 @@ theorem _root_.Spectral.Input.neutralSubstitutionAuxiliary :
     intro v hv
     dsimp [f, NeutralSubstitution.Row.neutralSubstitutionSigned]
     split
-    refine hx.flag_sup v hv |>.trans <| le_add_of_le_of_nonneg (by linarith) J
+    refine hx.flag_sup v hv |>.trans <| le_add_of_le_of_nonneg By.linarith J
     exact div_nonneg G add_nonneg hn F hc v v.place.weight_pos.le
     rename_i hne
     refine hc' v x hne |>.trans <| add_le_add_left J _
@@ -478,25 +478,25 @@ theorem _root_.Spectral.Input.neutralSubstitutionAuxiliary :
   use «F»
   simp [hp, hn, hv, hu, he]
   intro x hx
-  use (by tauto), (by tauto), k hl _ hx
+  use By.tauto, By.tauto, k hl _ hx
   by_cases hv : v ∈ «S»
   use D.flagBox F s.flag v
   simp [NeutralSubstitution.Box.UnitDet, det, hv, hp]
   simp [NeutralSubstitution.Box.vol, Band.flagBox, Spectral.Flag.flagRate, sub_eq_add_neg, add_mul]
   intro x hx
-  use Function.const _ hx, (by tauto), (by tauto)
+  use Function.const _ hx, By.tauto, By.tauto
   use NeutralSubstitution.Box.std
   simp [hv, hp]
   intro x hx
   have this i : v.abv F x i ≤ 1
   obtain ⟨c, hc, rfl⟩ := hx
   simpa [NeutralSubstitution.Box.std, Pi.single_apply] using hc i
-  use (by tauto), this, Function.const _ ⟨0, x, by
+  use By.tauto, this, Function.const _ ⟨0, x, by
      simpa using V Real.exp_pos _ le, this, by simp⟩
   choose «F» hu he hf hstd hlocal using h
   have hc : tail v Filter.cofinite «F» v = NeutralSubstitution.Box.std :=
     (S.finite_toSet.eventually_cofinite_notMem.and V Finset.finite_preimage _
-    eventually_cofinite_notMem |>.mono (by tauto))
+    eventually_cofinite_notMem |>.mono By.tauto)
   rw [Band.denLog, Finset.mul_sum, Spectral.Input.flagTotal] at hd
   unfold «C» at hd
   choose l t z hs hv hl ht hbox using ν v by
@@ -588,7 +588,7 @@ theorem _root_.Spectral.Input.neutralSubstitutionAuxiliary :
     let f «u» i : ℝ := b.repr M c w z v «u» i
     let g «u» i := Int.fract G f «u» i * this
     let bin «u» i : this.Fin := ⟨⌊g «u» i⌋₊, (Nat.floor_lt <| by positivity).mpr
-      <| mul_lt_of_lt_one_left (by positivity) <| Int.fract_lt_one _⟩
+      <| mul_lt_of_lt_one_left By.positivity <| Int.fract_lt_one _⟩
     obtain ⟨«u»,t,ne,e⟩ := Fintype.exists_ne_map_eq_of_card_lt bin <| by
       simp
       exact Nat.pow_lt_pow_left this.lt_succ_self Fintype.card_pos.ne'
@@ -844,7 +844,7 @@ theorem _root_.Spectral.Input.neutralSubstitutionAuxiliary :
   use «p», le_trans Res le_max_left hp, this
   constructor
   rw [add_mul, one_div_mul_eq_div]
-  simpa [this] using add_le_add F Nat.floor_le (by positivity) hL
+  simpa [this] using add_le_add F Nat.floor_le By.positivity hL
   intro «B»
   choose t ht ha ht' using fun i : Fin this => hc «B» <| i.val * d - g/2
   choose χ hχ using ha
@@ -959,7 +959,7 @@ lemma _root_.PrimeEstimate.Result.cooling_plan (hpnt : PrimeEstimate.Result)
     use hδ.cooling_pos.le, hpmin _ <| by
       let mk i hi := hv
       exact I.hi_pos.le_of_mul_le_mul_right <|
-          le_trans (by grind) V V D i lt.trans F NeutralSubstitution.mem_denominators.mp hi le
+          le_trans By.grind V V D i lt.trans F NeutralSubstitution.mem_denominators.mp hi le
   simp
   intro v i hi
   constructor
@@ -967,7 +967,7 @@ lemma _root_.PrimeEstimate.Result.cooling_plan (hpnt : PrimeEstimate.Result)
   apply ite_eq_left
   grind
   intro «V»
-  have := Finset.sum_le_sum μ i (_ : i ∈ Finset.univ) hB F D i (by grind) «V»
+  have := Finset.sum_le_sum μ i (_ : i ∈ Finset.univ) hB F D i By.grind «V»
   rw [Finset.sum_comm, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at this
   refine le_trans (Finset.sum_le_sum Local v J) this
   rw [← Finset.mul_sum]
@@ -1319,7 +1319,7 @@ theorem _root_.Spectral.Input.eventually_old_fee :
         apply mul_le_mul_of_nonneg_left _ <| by positivity
         have hk := S.κ_pos
         have := S.P.angle.leaf z.1.band |>.width_pos
-        apply P mul_le_mul_of_nonneg (by positivity) Res le_max_left
+        apply P mul_le_mul_of_nonneg By.positivity Res le_max_left
         apply mul_le_mul_of_nonneg_left _ <| by norm_num
         apply mul_le_mul_of_nonneg_left eK S.P.angle.leaf_width_crude hk.le |>.trans
         rw [← mul_div_assoc, mul_comm S.κ, ← div_div_eq_mul_div]
@@ -1711,7 +1711,7 @@ theorem _root_.Ultrafilter.Series.Read.Afford.sum {c : FnR «J»} (h : Q j
     Ultrafilter.Series.Read.Afford F f j «B» <| c j) :
     Ultrafilter.Series.Read.Afford F Finset.univ.sup f «B» S j c j := by
   rw [Ultrafilter.Series.Read.Afford, map_sum]
-  apply V Ultrafilter.Series.Read.ub_finset_sup (by tauto) mono le_rfl
+  apply V Ultrafilter.Series.Read.ub_finset_sup By.tauto mono le_rfl
   simp
 end
 end
@@ -1778,7 +1778,7 @@ theorem _root_.Prod.feeds_scaled {r t} (h : W.Sees (S.newMarks.scale r |>.read L
     τ := by
   simp [Spectral.Input.State.newMarks_eq_sum,
     Ultrafilter.Series.World.sees_finset_sup, Nat.Packet.sees_marker] at h
-  exact FinPlace.ScaledModel.Feeds.pointwise_sum k k S.P.feeds_out x _ le (by simp_all) _ |>.smul _
+  exact FinPlace.ScaledModel.Feeds.pointwise_sum k k S.P.feeds_out x _ le By.simp_all _ |>.smul _
 end
 section
 variable {L : v.ScaledModel S.κ} {«W» : L.series.World} {x z} {m : ℕ} [NeZero m] {H}
@@ -1896,7 +1896,7 @@ theorem _root_.FinPlace.ScaledModel.Plan.bound {z m H d coupon} (h : L.Plan l d 
         split
         rw [← mul_sub]
         grind
-        simpa using! Ultrafilter.Series.Read.UB.mono (L.win_full l j b hl t o this) le_rfl (by simp)
+        simpa using! Ultrafilter.Series.Read.UB.mono (L.win_full l j b hl t o this) le_rfl By.simp
       simpa using this : Ultrafilter.Series.Read.Afford (SpectralBound.Cell.full L l j b) ⊥
       <| S.P.angle.ω * (Multiset.card F S.old j.1 * M w Fintype.card Nat.calibrationLetter s.m G
           Spectral.Input.State.cellLimit «S» l - ∑ o : S.old j.1, coupon o + _))

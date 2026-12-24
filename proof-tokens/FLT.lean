@@ -70,14 +70,14 @@ theorem _root_.fermatLastTheorem : FermatLastTheorem := by
     have hv : OVal «V» := hy.pow_pos _
     change «T» = U + «V» at eq
     have upper : Real.log (√U + √«V») ≤ (Real.log 2 + Real.log «T»)/2
-    rw [← Real.log_mul (by norm_num) <| by
+    rw [← Real.log_mul By.norm_num <| by
         positivity, ← Real.log_sqrt <| by positivity, eq, Nat.cast_add]
     apply Real.log_le_log _ Res Real.le_sqrt_of_sq_le
     positivity
     linarith [sq_nonneg <| √U - √«V», U.cast_nonneg.sq_sqrt, «V».cast_nonneg.sq_sqrt]
     let «X» : ℤ := U
     let Y := - T «V» ℤ
-    have := Real.log_le_log (by positivity) <| show T 2 ℝ ^75 ≤ «T» by exact_mod_cast ge
+    have := Real.log_le_log By.positivity <| show T 2 ℝ ^75 ≤ «T» by exact_mod_cast ge
     rw [Real.log_pow] at this
     norm_num at this
     have hT := «T».hasPrimeSumFactorization
@@ -92,7 +92,7 @@ theorem _root_.fermatLastTheorem : FermatLastTheorem := by
     have : 0.5507 * Real.log «T» ≤ (Real.log 2 + Real.log «T»)/2 + expense
     unfold expense
     rw [← add_assoc, ← add_assoc, ← sub_le_iff_le_add, ← this.eq]
-    refine global «X» Y 2 _ _ (by omega) (by omega) (by norm_num) le_rfl this.fin J J
+    refine global «X» Y 2 _ _ By.omega By.omega By.norm_num le_rfl this.fin J J
       <| by linarith [this, Real.log_two_gt_d9]
     simpa [«X», Y] using upper
     intro l
@@ -123,7 +123,7 @@ theorem _root_.fermatLastTheorem : FermatLastTheorem := by
     rw [← Nat.cast_min]
     change T F (U.factorization ⊓ V.factorization) l.val ℝ = 0
     simp [← Nat.factorization_gcd hu.ne' hv.ne', show U.gcd «V» = 1 from cop.pow ..]
-    have ht := nc (n:=«T») (by omega)
+    have ht := nc (n:=«T») By.omega
     nth_rw 1 [eq] at ht
     rw [Nat.cast_add, ← sub_neg_eq_add] at ht
     let gain b := Real.shapeScore 2 F Bool.weightLog b 1 <| 4/5
@@ -131,10 +131,10 @@ theorem _root_.fermatLastTheorem : FermatLastTheorem := by
       have := Real.le_sqrt_of_sq_le <| show 1.38563^2 ≤ 2 * M J C 4 5 C 2 J C 4 5 by norm_num
       simp at this
       have := mul_le_mul (by
-        apply pow_le_pow_iff_left₀ (by norm_num) (by positivity) (by decide : 4 ≠ 0) |>.mp
+        apply pow_le_pow_iff_left₀ By.norm_num By.positivity (by decide : 4 ≠ 0) |>.mp
         rw [← Real.exp_nat_mul, show (4:) * (-J C F Real.log 2 2/2) = -Real.log 2 by ring,
             Real.exp_neg, Real.exp_log <| by norm_num]
-        norm_num : 0.84089 ≤ Real.exp _) this (by norm_num) <| by positivity
+        norm_num : 0.84089 ≤ Real.exp _) this By.norm_num <| by positivity
       simp [gain, Real.shapeScore, Bool.weightLog]
       grind
     simp only [«X»,Y, Int.cast_neg, Int.cast_natCast]
@@ -164,7 +164,7 @@ theorem _root_.fermatLastTheorem : FermatLastTheorem := by
     grind [Nat.wild]
     have good b r (hr : Real.JExact C r b.ε C t l.val.wild C C t l.val.wild 1) :
         Nat.Primes.shapeLocal l 2 r (2*l.val.vf b + z*gain b)
-    · refine Nat.Primes.shapeLocal.active b z M z J C 4 5 hr J J J (by positivity) (by grind) J
+    · refine Nat.Primes.shapeLocal.active b z M z J C 4 5 hr J J J By.positivity By.grind J
       all_goals try solve | grind [Nat.wild,Nat.shapeDepth,Nat.vf]
       nth_rw 2 [← mul_one z]
       rw [LE.le.shapeScore_scale 2 _ _ _ this]
@@ -189,7 +189,7 @@ theorem _root_.fermatLastTheorem : FermatLastTheorem := by
         grind [Nat.wild]
     grind [(by
       have := Real.log_le_sub_one_of_pos <| show OVal 4.001 / J B 2 by norm_num
-      rw [Real.log_div (by positivity) <| by positivity, Real.log_pow] at this
+      rw [Real.log_div By.positivity <| by positivity, Real.log_pow] at this
       norm_num [expense, Real.cyclicBudget]
       grind [Real.log_two_lt_d9] : expense ≤ 2.283), Real.log_two_gt_d9]
   have xz : x < z
@@ -288,9 +288,9 @@ theorem _root_.fermatLastTheorem : FermatLastTheorem := by
       test «p» p.index' ∧ J B 75 ≤ (u M «p» p.index')^«p» := by decide +kernel
   let mk hq hb := tab ⟨«p»,by
     by_contra! h'
-    exact small.not_ge F V h'.pow_le_pow_right (by decide) trans G Nat.pow_le_pow_left (by omega)
+    exact small.not_ge F V h'.pow_le_pow_right By.decide trans G Nat.pow_le_pow_left By.omega
         «p»⟩ (by
     grind) hp
   have : z < u M «p» p.index' := p.lt_of_pow_lt_pow_left' F small.trans_le hb
   rcases aux p.index' hq with h|h|h <;>
-    have := Nat.le_of_dvd (by omega) h <;> omega
+    have := Nat.le_of_dvd By.omega h <;> omega

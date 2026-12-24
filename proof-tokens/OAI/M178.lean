@@ -78,7 +78,7 @@ theorem _root_.AbsoluteValue.av_det_le (hv : tail) (A : Matrix ..)
   apply hv.av_sum_le F Finset.prod_nonneg Local i v.nonneg _ R h i i
   intro
   simp
-  exact Finset.prod_le_prod₀ (by simp) <| by tauto
+  exact Finset.prod_le_prod₀ By.simp <| by tauto
 variable {v} {A «B» : GL n «K»} {a b}
 theorem _root_.AbsoluteValue.Size.det_le : v.Size A a → tail → Real.exp F v.lcd A ≤ a
     ^ Fintype.card n := by
@@ -174,7 +174,7 @@ theorem _root_.IsNonarchimedean.exists_sing_tri (hv : tail) (A : L) : E d v.Sing
   let := GeneralLinearGroup.swap «K» i j
   let «B» := A * this
   have b «k» l : «B» «k» l = A «k» _ := congrFun Res vecMul_swap l
-  have bz «k» l hk hl := b «k» l R (by tauto)
+  have bz «k» l hk hl := b «k» l R By.tauto
   have bm «k» l hl : v G «B» «k» l ≤ v G «B» i i
   by_cases hk : «k» ∈ s
   rw [b, b, Equiv.swap_apply_left]
@@ -187,7 +187,7 @@ theorem _root_.IsNonarchimedean.exists_sing_tri (hv : tail) (A : L) : E d v.Sing
   rename_i hl
   simpa using div_le_one_of_le₀ F P bm hl.1 eK v.nonneg
   simp
-  let receipt Y iy Hy := hv.iso_rank_one G Pi.single i 1 x (by grind) hx <| by simp [x]
+  let receipt Y iy Hy := hv.iso_rank_one G Pi.single i 1 x By.grind hx <| by simp [x]
   let U := this * Y
   have col «k» l : M A U «k» l = «B» «k» l + «B» «k» i * x l
   unfold U
@@ -219,7 +219,7 @@ theorem _root_.IsNonarchimedean.exists_sing_tri (hv : tail) (A : L) : E d v.Sing
   grind
   let receipt «Q» iq receipt _ hb ht := ech A Finset.univ <| by simp
   let «B» := A*«Q»
-  have t : B.val.Tri := μ σ h Equiv.ext ν i ht σ (by tauto) i <| Finset.mem_univ _
+  have t : B.val.Tri := μ σ h Equiv.ext ν i ht σ By.tauto i <| Finset.mem_univ _
   have hn : B.val.det ≠ 0 := GeneralLinearGroup.det «B» |>.ne_zero
   rw [t.det, Finset.prod_ne_zero_iff] at hn
   let d i := Units.mk0 _ <| hn i <| Finset.mem_univ _
@@ -314,13 +314,13 @@ def _root_.IsNonarchimedean.mid_energy r m : v.Sing M F Degree.dia r A d → (Q 
       apply Finset.sum_le_sum
       intro j _
       rw [← le_sub_iff_add_le', ← Finset.sum_sub_distrib]
-      apply le_trans _ <| Finset.single_le_sum (by grind)
+      apply le_trans _ <| Finset.single_le_sum By.grind
         <| Finset.mem_univ j
       grind
     _ ≤ S j S i 2 * Max.max w v.sp d i w v.sp e j := Finset.sum_le_sum <| by simp_all
     _ ≤ _ := by
       rw [Finset.sum_comm]
-      exact Finset.sum_le_sum Local j le_trans F Finset.sum_le_sum (by grind) eK high
+      exact Finset.sum_le_sum Local j le_trans F Finset.sum_le_sum By.grind eK high
 variable {«J» «K» : Type} [Fintype «J»] [Field «K»]
   {D : «J» → Type} [Fintype.Each D] [DecidableEq.Each D]
 structure _root_.AbsoluteValue.MatrixPrice v (f : (Q j GL F D j «K») → ℝ → Prop) where
@@ -455,9 +455,9 @@ theorem _root_.Cone.PriceModel.Stage.det [Nonempty.Each D] {Γ} (U : Γ → Q j 
     WithBot.coe_le_coe]
   all_goals try exact Function.ne_iff.mpr mk y by simp_all
   have := L.core.diag (M.map ν a (a,a)) «T» F d r F d s
-    (t := 1/2) (by norm_num) eK V pure r map eK V pure s map F ne r F ne s ν «p» by
+    (t := 1/2) By.norm_num eK V pure r map eK V pure s map F ne r F ne s ν «p» by
       rw [sub_half, ← mul_add, map_prod, map_prod, Real.log_prod, Real.log_prod, ←
-          Finset.sum_add_distrib, Finset.sum_eq_zero (by tauto), MulZeroClass.mul_zero] <;> simp
+          Finset.sum_add_distrib, Finset.sum_eq_zero By.tauto, MulZeroClass.mul_zero] <;> simp
   simp [← Layout.map_comp, Function.comp_def, ← add_smul,
      show M.map (·) = «M» from M.map_id] at this
   grind
@@ -535,7 +535,7 @@ theorem _root_.Cone.PriceModel.Stage.det [Nonempty.Each D] {Γ} (U : Γ → Q j 
   grind [Finset.sum_le_sum]
   let receipt _ ⟨«B», d, hBA, hBl, hBd, rfl⟩ hmin := exists_lt_of_csInf_lt (by
     choose d hd _ using J w hv.exists_sing_tri A
-    exact receipt _ A receipt d hi receipt (by simp) hd rfl : S.Nonempty) <|
+    exact receipt _ A receipt d hi receipt By.simp hd rfl : S.Nonempty) <|
         lt_add_of_pos_right _ hδ
   suffices h : pr 1 (bound δ) from WithBot.coe_le_coe.mp <| lo.trans <| by simpa using h w₀
   rw [← inv_mul_cancel «B»]
@@ -573,7 +573,7 @@ theorem _root_.Cone.PriceModel.Stage.det [Nonempty.Each D] {Γ} (U : Γ → Q j 
           |>.le]).mul hv J mk hq j
   intro i
   rw [← div_le_iff₀' <| by norm_num, ← hm ..]
-  exact le_abs_self _ K trans Finset.single_le_sum (by simp) F Finset.mem_univ i K trans
+  exact le_abs_self _ K trans Finset.single_le_sum By.simp F Finset.mem_univ i K trans
       Finset.single_le_sum
       μ _ _ by positivity F Finset.mem_univ j K trans le_of_add_le_add_left <| (by
     rw [AbsoluteValue.degreeTotal, ← Finset.sum_add_distrib]
@@ -583,7 +583,7 @@ theorem _root_.Cone.PriceModel.Stage.det [Nonempty.Each D] {Γ} (U : Γ → Q j 
     simpa [endpoint] using (hBd j |>.right hv <| hu j).left hv V hp j inv :
         AbsoluteValue.degreeTotal .. + S j Dm j ≤
       AbsoluteValue.degreeTotal ..).trans <| hmin.le.trans <| add_le_add_left (csInf_le lower
-          receipt «C» e receipt this (by grind) mk he rfl) _
+          receipt «C» e receipt this By.grind mk he rfl) _
   let A := «B» j
   let mk (r,i) hm := Finite.exists_max (fun «p» : D j × D j => L.av <| A «p».1 «p».2)
   intro «k» l
@@ -977,7 +977,7 @@ theorem _root_.Cone.PriceModel.Scene.Good.gain {q ε a t} (h : C.Good s ε n d) 
       have aux n {z} (hz : z ∈ «S») (hm : n+n ≤ d) :
           E t #t = u n ∧ (K x t x ∈ «S») ∧ AbsoluteValue.Spread L.av (L.av ϖ ^
               d) t ∧ K x t L.av C x z < 1 := by
-        let receipt s hsd mk hsm hsp := ih n (by omega)
+        let receipt s hsd mk hsm hsp := ih n By.omega
         let : L.K ↪ L.K := ⟨(z + ϖ*·), J P h mul_left_cancel₀ F L.av.pos_iff.mp hp
             h.add_left_cancel⟩
         refine ⟨s.map this, by simp_all, J, J, J⟩
@@ -993,7 +993,7 @@ theorem _root_.Cone.PriceModel.Scene.Good.gain {q ε a t} (h : C.Good s ε n d) 
         simpa [pow_add] using mul_le_mul_of_nonneg_left G hsp x hx <| pow_nonneg hp.le _
         change L.av C B z M ϖ x z < 1
         simp
-        exact hp.le.mul_le_of_le_one_right (by tauto) R hl
+        exact hp.le.mul_le_of_le_one_right By.tauto R hl
       let receipt s₁ hc₁ receipt hm₁ hp₁ hn₁ := aux J C d 2 S.one_mem <| by omega
       let receipt s₀ hc₀ receipt hm₀ hp₀ hn₀ := aux J C C d 1 2 S.zero_mem <| by omega
       simp at hn₀
@@ -1016,7 +1016,7 @@ theorem _root_.Cone.PriceModel.Scene.Good.gain {q ε a t} (h : C.Good s ε n d) 
       have e y (hy : y ∈ s₁.erase x) : L.av C x y = 1
       rw [← neg_sub y, L.av.map_neg, hd y hy.mem_of_mem_erase x hx]
       simpa [Finset.prod_eq_one e] using hp₀ x hx
-      use s, ν x (∏ y ∈ s.erase x.val, C x.val y)⁻¹, (by simp_all)
+      use s, ν x (∏ y ∈ s.erase x.val, C x.val y)⁻¹, By.simp_all
       constructor
       intro x
       rw [map_inv₀, map_prod, ← one_div]
@@ -1045,7 +1045,7 @@ theorem _root_.Cone.PriceModel.Scene.Good.gain {q ε a t} (h : C.Good s ε n d) 
       constructor
       intro
       rw [map_prod, ← m.property, Nat.cast_sum, Finset.mul_sum, Real.exp_sum]
-      exact Finset.prod_le_prod₀ (by simp) k k hw ..
+      exact Finset.prod_le_prod₀ By.simp k k hw ..
       intro «R» _ φ «P» «Q» l
       have auxLemma i «k» (hk : «k» ≤ m.val i) :
         S x φ G «w» i x * B F «P» i M F φ x «Q»^«k» = if «k» = m.val i then «Q»^«k» else 0
@@ -1065,7 +1065,7 @@ theorem _root_.Cone.PriceModel.Scene.Good.gain {q ε a t} (h : C.Good s ε n d) 
       rename_i h
       obtain ⟨i,hi⟩ : E i l.val i < m.val i
       by_contra! hh
-      exact h F Subtype.ext G le_antisymm (ν i Finset.sum_eq_sum_iff_of_le (by tauto) F m.2.trans
+      exact h F Subtype.ext G le_antisymm (ν i Finset.sum_eq_sum_iff_of_le By.tauto F m.2.trans
           l.2.symm
           i
           F Finset.mem_univ i |>.ge) hh
@@ -1079,13 +1079,13 @@ theorem _root_.Cone.PriceModel.Scene.Good.gain {q ε a t} (h : C.Good s ε n d) 
             apply hv.degreeNorm_one
             simp
             exact (mul_le_of_le_one_right F L.av.nonneg _ F hs F S.sum_mem μ i _ S.mul_mem
-                (by tauto)
+                By.tauto
                 <|
                 F hx x i).trans_lt <| by simpa [hp']
       refine ⟨this × Q j s j, inferInstance, ν z b z.1 * «w» z.2, ν z «G» z.1 z.2,
         (ν z mk Res hI μ i j by
         rw [he, Matrix.add_apply, Matrix.one_apply]
-        apply AddMemClass.add_mem _ G MulMemClass.mul_mem (by tauto) w hπ.mul_mem F hy z.1 j
+        apply AddMemClass.add_mem _ G MulMemClass.mul_mem By.tauto w hπ.mul_mem F hy z.1 j
         split <;> simp), J, μ i j J⟩
       intro
       rw [map_mul, two_mul, add_mul, Real.exp_add]
@@ -1153,12 +1153,12 @@ theorem _root_.Cone.PriceModel.Scene.Good.gain {q ε a t} (h : C.Good s ε n d) 
     let N := Nat.multinomial s f
     let «k» := N / «p» ^ N.factorization «p»
     have ek : L.av «k» = 1 := by
-        apply (show L.av «k» ≤ 1 from hs (by simp)).eq_or_lt.resolve_right
+        apply (show L.av «k» ≤ 1 from hs By.simp).eq_or_lt.resolve_right
         intro hm
         let receipt x y e := X Nat.coprime_ordCompl hp (Nat.multinomial_pos s f).ne' isCoprime
         have small (a : ℤ) {b} (hb : L.av b < 1) : L.av M a b < 1
         simp
-        exact mul_le_of_le_one_left F L.av.nonneg _ F hs (by simp) R hb
+        exact mul_le_of_le_one_left F L.av.nonneg _ F hs By.simp R hb
         have := hv .. R max_lt G small x hl G small y hm
         have h : T x L.K * «p» + T y L.K * «k» = 1 := by exact_mod_cast e
         simp [h] at this
@@ -1180,7 +1180,7 @@ theorem _root_.Cone.PriceModel.Scene.Good.gain {q ε a t} (h : C.Good s ε n d) 
       exact_mod_cast hp.two_le
       induction s generalizing m
       simp [Nat.degreeDefect]
-      exact le_trans G div_le_self (by positivity) (by linarith) <| by simp
+      exact le_trans G div_le_self By.positivity By.linarith <| by simp
       rename_i s ih
       let localVal := m/«p»
       have : p.degreeDefect m ≤ p.degreeDefect localVal + 1
@@ -1265,7 +1265,7 @@ theorem _root_.Cone.PriceModel.Scene.Good.gain {q ε a t} (h : C.Good s ε n d) 
       have h := (by
         refine P Cone.PriceModel.Body.frameLE_pay_sum μ j _ P Cone.PriceModel.Body.frameLE_pay_sum
             μ r _ P Cone.PriceModel.Body.frameLE_pay_sum Local i
-            hq.wire_power (by simp) (by tauto) ..: «T»
+            hq.wire_power By.simp By.tauto ..: «T»
             + S j S r S i X Cone.PriceModel.legPower L W C.err «w» r i atSite _ |>.FrameLE
           «T» <| S j S _ S _ Real.boseCost G dist C.d F C.h j q) id this F V
               Cone.PriceModel.Body.sep_pi C.sep_base
@@ -1410,7 +1410,7 @@ theorem _root_.Cone.Sector.penaltyTransfer [Cone.Costs] [Nonempty «X»] [Nonemp
   simp [this,mix,y', recovers «u» v h, h.inj.1, h.inj.2]
   rw [add_left_comm, ← add_assoc <| L.bodyTap d <| z ∘ Prod.fst, ← Cone.PriceModel.Body.tap_pair,
     add_left_comm <| Cone.PriceModel.legSeries .. |>.atSite _]
-  apply hb.wire_power err_key (by tauto) .. |>.add_right _ |>.sandwich _ le_rfl
+  apply hb.wire_power err_key By.tauto .. |>.add_right _ |>.sandwich _ le_rfl
   rw [add_assoc]
   apply add_le_add <| P Cone.PriceModel.Body.tap_mono recovers
   simp [add_left_comm _, ← Cone.PriceModel.Leg.atSite_add]

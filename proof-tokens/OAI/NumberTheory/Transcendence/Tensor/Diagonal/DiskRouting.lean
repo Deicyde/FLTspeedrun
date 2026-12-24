@@ -71,14 +71,14 @@ theorem _root_.Map.Preconn.exists_routing [Finite «V»] (conn : G.Preconn) («p
   exact mk inc ν h he F h X wide a Res .refl symm
   have vertex d (hd : σ.SameCycle a d) r := by
     simpa using Fin.cycle_induction («P» := fun i : Port => σ.SameCycle a (d.1,d.2+i))
-      (by simpa) (μ i hi by
+      By.simpa (μ i hi by
         rw [← add_assoc]
         change σ.SameCycle a <| Map.Euler.rot (d.1,d.2+i)
         rcases choice _ with h|h
         exact h.1 ▸ hi.apply_right
         exact h.2 ▸ X closed _ hi apply_right) <| r - d.2
   have full d : σ.SameCycle a d := conn .. |>.induct («P» := ν v Q r σ.SameCycle ..)
-    (by tauto) (names «u» i hu vertex _ <| by tauto) d.2
+    By.tauto (names «u» i hu vertex _ <| by tauto) d.2
   have : σ.IsCycleOn ↑ T Finset.univ w Finset Dart «V» :=
     ⟨σ.bijOn <| by simp, fun x _ y _ => full x K symm.trans full y⟩
   let f (i : Fin F Fintype.card F Dart «V») := J G σ i.val a
@@ -102,7 +102,7 @@ theorem _root_.Map.Preconn.exists_routing [Finite «V»] (conn : G.Preconn) («p
   let mk «C» hC := Map.Euler.linear_potential ν i «Z» <| e i
   let c d := «C» <| e.symm d
   have arc x (hx) i : c F e u i x - c F e i x = «Z» F e i x
-  simpa [c] using (by tauto)
+  simpa [c] using By.tauto
   have delta x (hx) d : c F σ d x - c d x = «Z» d x
   simpa [next_eq] using arc x hx <| e.symm d
   let := LinearMap.pi ν d if «p» d then LinearMap.proj d else c F Map.Euler.rot d - c d
@@ -229,7 +229,7 @@ theorem _root_.SparseGenus.assemblyStep : SparseGenus where
       apply nod i |>.map_on
       intro d hd this he' eq
       have := Res mem hd
-      have := V P he (by tauto) unique (by tauto) receipt F Res mem he' Res src eq.symm
+      have := V P he By.tauto unique By.tauto receipt F Res mem he' Res src eq.symm
       exact Prod.ext F Subtype.ext G congrArg Prod.fst this <| congrArg (·.2) this
       intro i j
       constructor
@@ -273,7 +273,7 @@ theorem _root_.SparseGenus.assemblyStep : SparseGenus where
       congr with i
       calc
         _ = Function.totalArea G Function.mapPair G piece i x G piece i y := List.map_map ▸ X P V r
-            i area_eq (by tauto) (by tauto) symm
+            i area_eq By.tauto By.tauto symm
         _ = Function.totalArea (P Function.mapPair ∘ emb i) := by
           congr 1
           funext

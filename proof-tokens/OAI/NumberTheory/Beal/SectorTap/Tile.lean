@@ -56,7 +56,7 @@ theorem _root_.Function.log_range_le {Y: Type} [Fintype «J»] (f: «X»→Y) (c
   have hp j : OVal T w Nat.card s j ℝ := Nat.cast_pos.mpr Nat.card_pos
   rw [Nat.card_pi, Nat.cast_prod, Real.log_prod <| by grind]
   refine Finset.sum_le_sum Local j Real.log_le_log F hp j J
-  rw [ProbeCalculus.SectorTap.card_Icc (by simp_all)]
+  rw [ProbeCalculus.SectorTap.card_Icc By.simp_all]
   linarith [Int.le_ceil <| lo j, Int.floor_le <| hi j]
 theorem _root_.ProbeCalculus.SectorTap.log_le_log_add {x y δ} : OVal x → OVal y → x ≤ y + y * δ →
     x.log ≤ Real.log y + δ := by
@@ -137,7 +137,7 @@ theorem _root_.Ultrafilter.Series.exists_one b
   let φ r := Max.max G Real.temp r «p» 0
   have hφ : Cone.slopeVol.Integrable φ := p.integrable_temp.sup <| by simp
   have : I.width φ ≤ H * B 1 M s D
-  refine le_trans (J) G mul_le_of_le_one_left (by positivity) I.mass_le_one
+  refine le_trans (J) G mul_le_of_le_one_left By.positivity I.mass_le_one
   rw [← I.width_const]
   refine I.measurableSet.setIntegral_mono_on hφ.integrableOn V MeasureTheory.integrable_const _
       integrableOn μ r hr max_le J <| by positivity
@@ -155,7 +155,7 @@ theorem _root_.Ultrafilter.Series.exists_one b
   intro r mk hr hn
   unfold φ
   rcases le_or_gt F r.temp «p» 0 with h | h
-  exact h.max_le le_rfl R Set.indicator_nonneg (by grind) _
+  exact h.max_le le_rfl R Set.indicator_nonneg By.grind _
   rw [hp] at h ⊢
   have := hH.pos_of_mul_pos_right h
   let mk hrq hre := hq r hr hn <| by
@@ -212,7 +212,7 @@ theorem _root_.Ultrafilter.Series.exists_one b
       he.congrFun fee j i) (-hi ·) hi J |>.trans J
   rintro ⟨x,y⟩ _
   simp only [g,c, Pi.sub_apply, map_sub, Int.cast_sub]
-  exact abs_le.mp <| abs_sub .. R add_le_add (by grind) Res y.val_bound
+  exact abs_le.mp <| abs_sub .. R add_le_add By.grind Res y.val_bound
   rw [this,nn,← Finset.sum_add_distrib]
   refine Finset.sum_le_sum Local i J
   have hr := hr i.1
@@ -230,9 +230,9 @@ theorem _root_.Ultrafilter.Series.exists_one b
   calc
     _ = «w» * C x y + C «w» v*y := by ring
     _ ≤ H * M s B 1 D * M M n 4 F Real.exp J M ℓ + H * s⁻¹ * M n B L 2 := by
-      apply add_le_add _ <| mul_le_mul (by grind) hb hy <| by positivity
+      apply add_le_add _ <| mul_le_mul By.grind hb hy <| by positivity
       rw [mul_comm «w», mul_comm <| H * _]
-      exact mul_le_mul (by grind) (by nlinarith) hw <| by positivity
+      exact mul_le_mul By.grind (by nlinarith) hw <| by positivity
     _ = H*n * M (4 * B 1 D + B L 2) s⁻¹ := by
       have : s * Real.exp J M ℓ = s⁻¹
       unfold s
@@ -291,7 +291,7 @@ theorem _root_.Ultrafilter.Series.exists_cast b : c.I.hi - c.I.lo ≤ D → Z H 
   let : Cone.Sector := .«mk» c.J.lo c.I.hi <| c.J.lt.trans_le hh
   have ho : this ≤ c.I := Cone.Sector.le_iff.mpr mk hl le_rfl
   have : c.J ≤ this := Cone.Sector.le_iff.mpr mk le_rfl hh
-  let receipt e₁ k₁ s₁ := L.exists_one b le_rfl ho this F .inr rfl hD hH hR hℓ hf hr (by grind) hx
+  let receipt e₁ k₁ s₁ := L.exists_one b le_rfl ho this F .inr rfl hD hH hR hℓ hf hr By.grind hx
   let receipt e₂ k₂ s₂ := L.exists_one
     b ho this le_rfl F .inl rfl (sub_le_sub_left hl _ |>.trans hD) hH hR hℓ (J P h congrArg
       F Function.Box.val b <| h.2 le_rfl : (A.prod <| Cone.Sector.atom ..).Typed ..)

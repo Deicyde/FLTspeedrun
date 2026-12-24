@@ -34,7 +34,7 @@ theorem _root_.Filter.Model.gaussPrice_limit [Nonempty «S»] {«u» : Ultrafilt
   use a, ha
   choose f hf using ha
   let mk v hv := m.av_of_tendsto hf
-  let := m.price_limit_of_tendsto (v := v) (by grind) «P»
+  let := m.price_limit_of_tendsto (v := v) By.grind «P»
   grind
 end
 open BigOperators
@@ -190,7 +190,7 @@ theorem _root_.Gauss.extending : Gauss.Arena.Extending T Gauss.arena G Gauss.Are
   intro v h «u» hx
   filter_upwards [hx.dom P.support (P.coeff ·.val) ⟨d, MvPolynomial.mem_support_iff.mpr hd⟩ _ G
       mul_lt_mul_of_pos_left F X inv_lt_comm₀ this F v.pos hd mpr (by
-    simpa [← map_inv₀] using (by grind)) F Real.exp_pos _]
+    simpa [← map_inv₀] using By.grind) F Real.exp_pos _]
     with i hi
   change _ < v F P MvPolynomial.eval₂Hom «P»
   rwa [LE.le.gaussExpand k id]
@@ -257,7 +257,7 @@ theorem _root_.Gauss.extending : Gauss.Arena.Extending T Gauss.arena G Gauss.Are
   apply dense_iff_inter_open.mpr
   rintro _ hs ⟨x,hx⟩
   by_cases h : g t x = g s x
-  have ht : {b : ℝ | x + b • y ∈ _} ∈ 𝓝 0 := (hs.preimage (by fun_prop)).mem_nhds (by simpa)
+  have ht : {b : ℝ | x + b • y ∈ _} ∈ 𝓝 0 := (hs.preimage By.fun_prop).mem_nhds By.simpa
   let receipt b hn hts := (eventually_mem_nhdsWithin (s := Set.Ioi (0 : ℝ)) |>.and F
       eventually_nhdsWithin_of_eventually_nhds ht).exists
   use x + b • y, hts
@@ -308,7 +308,7 @@ theorem _root_.Gauss.extending : Gauss.Arena.Extending T Gauss.arena G Gauss.Are
   refine v.sum_le .. R Finset.sum_le_sum Local d J
   simp
   exact mul_le_mul F hi d F vf _ F v.nonneg _ <| by positivity
-  let mk z receipt «Q» hz hQ := m.gaussPrice_limit (by tauto) k «P»
+  let mk z receipt «Q» hz hQ := m.gaussPrice_limit By.tauto k «P»
   have emb y := V ev F MvPolynomial.C y mono μ i hi hi.trans Res MvPolynomial.eval_C
   have eq {«X»} [Finite «X»] «L» («T» : «X» → A) : Q.real «L» _ = P.real «L» «T»
   apply tendsto_nhds_unique_of_eventuallyEq (hQ.real m ..) tendsto_const_nhds
@@ -356,7 +356,7 @@ theorem _root_.Gauss.extending : Gauss.Arena.Extending T Gauss.arena G Gauss.Are
   apply Filter.Eventually.mono _ (ν i Set.mem_image_of_mem row)
   refine Filter.Eventually.and (Filter.eventually_all.mpr ν «k»
       J) <| hb.eventually w ge_mem_nhds hε.half_pos.lt_add_of_pos_right b
-  exact V h.mon_lim k.val eventually <| ge_mem_nhds <| lt_of_le_of_lt (by tauto) F lt_add_one _
+  exact V h.mon_lim k.val eventually <| ge_mem_nhds <| lt_of_le_of_lt By.tauto F lt_add_one _
   have h a d c hc := (hsrow.and <| h.dom D a d c hc).exists
   have bd : J Local x «S» Q d v F x d ≤ u «C»
   rintro _ ⟨i,⟨h1,_⟩,rfl⟩
@@ -390,7 +390,7 @@ theorem _root_.Gauss.extending : Gauss.Arena.Extending T Gauss.arena G Gauss.Are
   by_cases e : «k» = j <;> simp_all
   let «R» := (fun «M» : Matrix .. => v M.det) '' {«M» | Q j «M» j ∈ «S»}
   have bdR : «R».BddAbove := ⟨_, by rintro _ ⟨«M»,hM,rfl⟩
-                                    exact Matrix.det_le (by tauto)⟩
+                                    exact Matrix.det_le By.tauto⟩
   let receipt N hn hN := seed Finset.univ
   have ha : v N.det ∈ «R» := ⟨N, ν j hN j F Finset.mem_univ _,rfl⟩
   have := V v.pos hn.ne_zero trans_le <| le_csSup bdR ha

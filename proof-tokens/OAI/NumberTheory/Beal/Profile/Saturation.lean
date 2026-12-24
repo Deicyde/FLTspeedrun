@@ -77,7 +77,7 @@ theorem _root_.Nat.Labels.saturationBound: Nat.Labels «L» q l → (E m q = p.v
   let mk «k» receipt hk hlow this := ((eventually_mem_nhdsWithin (a := T 0 ℝ) (s := Set.Ioi 0)).and
       <| (V eventually_le_nhds F neg_pos.mpr G Real.log_neg L.av_p_pos L.av_p_lt and <|
       Filter.eventually_all.mpr ν x V ContinuousNeg.continuous_neg.rexp.tendsto 0 eventually p
-          lt_mem_nhds V hl.fixed x trans_eq (by simp)).filter_mono nhdsWithin_le_nhds).exists
+          lt_mem_nhds V hl.fixed x trans_eq By.simp).filter_mono nhdsWithin_le_nhds).exists
   change OVal «k» at hk
   let mk c hc := Nat.Primes.LocalModel.exists_score «L» hk
   have hdiv : tail i F Nat.Primes.LocalModel.U «B» Q x Q n L.red i c ∣ K i x - K i x ^ q ^ n
@@ -101,7 +101,7 @@ theorem _root_.Nat.Labels.saturationBound: Nat.Labels «L» q l → (E m q = p.v
   intro ε hε
   let receipt D hD hD' := (Filter.eventually_gt_atTop 0 |>.and
     <| (by
-    have := MeasureTheory.tendsto_measure_iInter_atTop (by simp)
+    have := MeasureTheory.tendsto_measure_iInter_atTop By.simp
       (cap Set.Ici_subset_Ici.mpr)
       mk 1 MeasureTheory.Measure.Spectrum.tail («μ» := L) _ one_pos |>.ne
     rw [(by ext
@@ -194,7 +194,7 @@ theorem _root_.Nat.Labels.saturationBound: Nat.Labels «L» q l → (E m q = p.v
       intro hx
       have := p.prop.pos
       have eq n := hf.raster_pull_unary («L» := «L») (I :=
-          I) (by positivity) one_pos _ G Nat.reflects_final «p» n
+          I) By.positivity one_pos _ G Nat.reflects_final «p» n
       simp at eq
       induction n
       exact receipt _ J receipt Ultrafilter.Series.World.has_pull.mp (by
@@ -240,7 +240,7 @@ theorem _root_.Nat.Labels.saturationBound: Nat.Labels «L» q l → (E m q = p.v
       simp
       refine Filter.Eventually.of_forall μ i ω J
       simp [Nat.wittW.ghost, RingHom.ofDesc, Nat.wittW.ghostFun, Fin.sum_univ_succ, Nat.wittW.base]
-      exact Finset.dvd_sum Local i dvd_mul_of_dvd_left (by simp) _
+      exact Finset.dvd_sum Local i dvd_mul_of_dvd_left By.simp _
     use hf, hf.has_low_congr hc this (aux hf (μ r hr this r hr R hlow) F hx.mono
         J) F hx.mono hs.saturationRadial.tap_le_raster p hdiv.mono by simp_all
     simp

@@ -106,7 +106,7 @@ theorem _root_.FinPlace.ScaledModel.buildPlace : P.Lifts → E «C» «Z».Place
   obtain ⟨φ,hφ⟩ : E φ «Z».PlacedGerm b φ
   let : WittVector .. →+* K F «Z».buildX b :=
     (Filter.GermRing.map k Jets.Over.l).comp Filter.GermRing.witt
-  obtain ⟨φ, ho, ht⟩ := h.lift _ F Filter.GermRing.cast_zero (by simp) G «Z».sectionRed b G
+  obtain ⟨φ, ho, ht⟩ := h.lift _ F Filter.GermRing.cast_zero By.simp G «Z».sectionRed b G
       dvd_pow_self _
       (by have:= b.big
           omega) (L |>.comp F RingHom.pi k Jets.Over.r) this
@@ -297,7 +297,7 @@ lemma _root_.Nat.Primes.Budget.buildEnough : s ≤ b.shifts → Local * b.energy
   intro hs
   let mk d receipt hd h _ := b.enough
   exact mul_le_mul_of_nonneg_right G pow_le_pow_right₀ V Nat.prime_one_lt _ le hs b.pos.le R
-      h.trans G mul_le_mul_of_nonneg_right (by simp_all) V Nat.prime_log_pos _ le
+      h.trans G mul_le_mul_of_nonneg_right By.simp_all V Nat.prime_log_pos _ le
 include hκ
 lemma _root_.FinPlace.ScaledModel.buildHigh: s ≤ b.shifts → «Z».Project b (κ * Local) .id (Y:=
     «Z».buildQ b) k Nat.redMk _ |>.toAddMonoidHom := by
@@ -561,14 +561,14 @@ lemma _root_.Nat.Primes.Period.saturate_main {D t}: Nat.Primes.Period v.resPrime
     simpa [Nat.mod_one] using «W».at_const ..
     rename_i «k» ih
     let «M» := «Z».deep hκ b hk
-    have hy := ih (by omega) <| by
+    have hy := ih By.omega <| by
       let receipt y hy he := Ultrafilter.Series.World.has_push M.surj hx
       rw [← Z.view_full] at hy
       have := hy.mono G Z.view_pull_trunc_le F «M».pos.radial_strip g k.le_succ
       have := Ultrafilter.Series.World.has_pull.mp this |>.2
       rw [Z.view_full] at this
       refine Ultrafilter.Series.World.has_push («Z».deep hκ b
-          (by omega)).surj |>.mpr receipt _ this funext ν j funext ν ω J
+          By.omega).surj |>.mpr receipt _ this funext ν j funext ν ω J
       exact congrArg k.le_succ.wTrunc G he.congrFun j ω R map_natCast ..
     let d m := T (m / tail^«k» :) F ZMod ΣK k
     have he m : m % tail^ u «k» = m % tail^«k» + tail^«k» * V d m val

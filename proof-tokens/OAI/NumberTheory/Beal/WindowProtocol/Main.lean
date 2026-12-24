@@ -17,7 +17,7 @@ theorem _root_.RingHom.System.hasQbar : Nonempty <| AlgebraicClosure ℚ →+* S
 variable {«S»} («Q» : «S».Zoom)
 def _root_.RingHom.System.Zoom.coldLab v :=
   FinPlace.ofPrices v 0 F S.arena.emb.comp i S.hasQbar Q.U _ _ Q.t Q.b_pos_real Q.t_pos
-      Q.tendsto_b_real Q.tendsto_t (by simp) ν j S.av_base F Q.t_pos j Res Q.cold
+      Q.tendsto_b_real Q.tendsto_t By.simp ν j S.av_base F Q.t_pos j Res Q.cold
 def _root_.RingHom.System.Zoom.thermalLab {v κ} (hκ : OVal κ) (z : Q.Z v κ) := v.ofPrices κ F
   S.arena.emb.comp i S.hasQbar Q.U (ν j S.lab _) _ (κ / Q.b ·) Q.b_pos_real J w hκ.div_pos
   Q.b_pos_real Q.tendsto_b_real (by simp only [Q.thermal_bt]
@@ -101,7 +101,7 @@ lemma _root_.Cone.Env.Mux.rms_rig h «T» : P.rig e h «T» Bool.true b |>.RMS e
   let := Real.exp <| 2*B W P.rad τ i j w.tau
   rw [Fintype.sum_option]
   refine le_trans (b := this * _ + w.cut.partsBound * (r * d^2)) G add_le_add G
-      mul_le_mul_of_nonneg_left (auxLemma τ ..) (by positivity) J J
+      mul_le_mul_of_nonneg_left (auxLemma τ ..) By.positivity J J
   refine le_trans (b := S _o r * d^2) F Finset.sum_le_sum J J
   have norm (x : b.Seed) : ‖σ F x.value «F»‖ = 1 := V σ.toMonoidHom.isOfFinOrder Res
       Real.Seed.value_finOrder norm_eq_one
@@ -126,7 +126,7 @@ lemma _root_.Cone.Env.Mux.rms_rig h «T» : P.rig e h «T» Bool.true b |>.RMS e
   rw [← Finset.expect_mul, Finset.expect_add_distrib, Fintype.expect_const, ← Finset.mul_expect]
   let «E» := w.cut.partsBound + Real.exp M 2 w.tau * 𝔼 σ, RingHom.muxMoment «w» σ
   have : OVal «E» := add_pos_of_pos_of_nonneg (by grind [Beal.Cut.partsBound])
-    <| mul_nonneg (by positivity)
+    <| mul_nonneg By.positivity
       <| Finset.expect_nonneg cap Finset.expect_nonneg cap sq_nonneg _
   change «E» * (Real.exp <| 2 * J C F Real.log «E» 2)⁻¹ = 1
   rw [mul_div_cancel₀ _ <| by norm_num, this.exp_log, this.ne'.mul_inv_cancel₀]
@@ -254,7 +254,7 @@ lemma _root_.RingHom.zoomNet e (L : FinPlace.ScaledModel v κ) (a : Gauss.Arena 
 lemma _root_.Cone.Env.Mux.covary e (L : FinPlace.ScaledModel v κ) (a : Gauss.Arena «F» L.B) (he :
     a.emb.comp e = L.emb) (ha : Q «k» a.Generic V L.lab «k» toPriceAt) δ {g} hg : P.cost G L.scale g
     hg δ = g⁻¹ * (P.scale g g⁻¹ <| inv_pos.mpr hg).cost L δ := by
-  apply e.zoomNet «P» Res L.scale F a.scale g he (ν «k» ha «k» |>.scale hg) L.b (by tauto) one_pos
+  apply e.zoomNet «P» Res L.scale F a.scale g he (ν «k» ha «k» |>.scale hg) L.b By.tauto one_pos
       δ |>.eq w (e.zoomNet _ L a he ha L.b receipt 1 one_pos by simp F hg.mul_pos one_pos δ).smul
       inv_pos.mpr hg
   intro «T»
@@ -362,7 +362,7 @@ theorem _root_.RingHom.System.Zoom.sheet v₀ {«V»} (hc : P.Covered «V») hk 
       have hq' := «B».ratio_lt
       have := sub_pos.mpr hq'
       induction N
-      simpa [Fin.prob] using add_nonpos F this.le.log_nonpos (by linarith) G
+      simpa [Fin.prob] using add_nonpos F this.le.log_nonpos By.linarith G
           div_nonpos_of_nonpos_of_nonneg w hq.le.mul_nonpos_of_nonneg_of_nonpos hq.le.log_nonpos
           hq'.le this.le
       rename_i ih

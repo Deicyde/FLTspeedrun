@@ -479,7 +479,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stag
     subst n
     tauto
   rw [E.roots_eq g f hf] at hr
-  obtain ⟨x, hx⟩ := (Multiset.Bal.existsUnique_valid (E.bal_iff g f hf hb) (by omega) <| by simpa [←
+  obtain ⟨x, hx⟩ := (Multiset.Bal.existsUnique_valid (E.bal_iff g f hf hb) By.omega <| by simpa [←
       Multiset.card_eq_zero] using hne).exists
   choose pick _ hpick using (E.each f hx · _)
   let j : A.Job := .«mk» «k» n (E.packet p g pick ·)
@@ -908,11 +908,11 @@ theorem _root_.Recut.assemblyStep : Diagonal.CompressionImpliesPhaseB := by
         diag_bound s [B'.data.row_fast.len_le]
         have hn : B'.publicCodec.Emits s.recutWidth localVal'.src this ν g -B'.summary (B'.job n g)
         refine (Codec.Emits.sum ν i Codec.Easy.single ((hp n i).fst.mono <| Nat.zero_le _)
-          ((Codec.easy_signed_iff.mp (hp n i).snd).neg s.amountFuel (by grind)) J
+          ((Codec.easy_signed_iff.mp (hp n i).snd).neg s.amountFuel By.grind) J
               J).mono J |>.congr μ g a J
         intro g
         simp
-        exact (g.1.2 _).2.property.trans <| Nat.pow_le_pow_right (by decide) (by grind)
+        exact (g.1.2 _).2.property.trans <| Nat.pow_le_pow_right By.decide By.grind
         grind
         rw [← Nat.card_eq_fintype_card]
         diag_bound s [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Index'.slots_card n]
@@ -954,7 +954,7 @@ theorem _root_.Recut.assemblyStep : Diagonal.CompressionImpliesPhaseB := by
           OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.word] using e.congrFun F
           j.index.recutTerminal (i, b)
   have := read 0
-  exact h <| Prod.ext (by grind) (by grind)
+  exact h <| Prod.ext By.grind By.grind
   let «E» : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage B' := .«mk» «S» spec
       «C»
   refine ⟨E.output, J, E.fast, ν x J⟩

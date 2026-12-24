@@ -149,7 +149,7 @@ def _root_.LT.lt.W_eq : s.primeEstimateW = 1/ L - logDeriv Complex.primeEstimate
   rw [Complex.primeEstimateW, ArithmeticFunction.LSeries_vonMangoldt_eq_deriv_riemannZeta_div hs,(by
     rw [logDeriv_apply,this.deriv_eq,hs.F_eq]
     rfl : logDeriv .. = logDeriv (_ * riemannZeta) s),
-    hs.sub_one_ne.logDeriv_mul s hs.riemannZeta_ne_zero_of_one_lt_re (by fun_prop) w
+    hs.sub_one_ne.logDeriv_mul s hs.riemannZeta_ne_zero_of_one_lt_re By.fun_prop w
         differentiableAt_riemannZeta sub_ne_zero.mp hs.sub_one_ne,
     logDeriv_apply,logDeriv_apply,deriv_sub_const,deriv_id'']
   ring
@@ -282,7 +282,7 @@ theorem _root_.PrimeEstimate.disk_free (hR : OVal «R») (hL : OVal «L») (hf :
   let receipt g hc0 hg := this.isExactOn_ball.with_val_at c 0
   have hgd : DifferentiableOn .. := μ «w» hw hg «w» hw |>.differentiableAt.differentiableWithinAt
   let receipt a ha he := logDeriv_eqOn_iff hf hgd.cexp Metric.isOpen_ball (convex_ball
-      ..).isPreconnected (by simp) hn <| by
+      ..).isPreconnected By.simp hn <| by
     intro «w» hw
     symm
     simp [logDeriv_apply, hg «w» hw |>.cexp.deriv]
@@ -307,11 +307,11 @@ theorem _root_.PrimeEstimate.disk_free (hR : OVal «R») (hL : OVal «L») (hf :
     have : Set.MapsTo (· + c) F «R».ball 0 L
     intro
     simpa
-    have := Complex.borelCaratheodory_zero hL (by fun_prop) (μ «u» hu hre _ <| this hu) hR
+    have := Complex.borelCaratheodory_zero hL By.fun_prop (μ «u» hu hre _ <| this hu) hR
       (mem_ball_zero_iff.mpr <| by linarith) <| by simpa
     simp at this
     exact this.trans <| (div_le_iff₀ <| by linarith).mpr
-      <| mul_le_mul_of_nonneg_left (by linarith) <| by positivity
+      <| mul_le_mul_of_nonneg_left By.linarith <| by positivity
   rw [← X hg z F hsub this deriv, show 16 * «L» / «R» = 4 * «L» / J C «R» 4 by ring]
   apply Complex.norm_deriv_le_div_of_mapsTo_ball F hgd.mono hsub _ <| by positivity
   intro «w» hw
@@ -329,12 +329,12 @@ variable (h : Real.Large L)
 include h
 def _root_.Real.Large.pos := zero_lt_one.trans_le h.one
 lemma _root_.Real.Large.exp : 10^24 ≤ L.exp :=
-  le_mul_of_one_le_right (by norm_num) h.one.one_le_pow₀ R h.big
+  le_mul_of_one_le_right By.norm_num h.one.one_le_pow₀ R h.big
 lemma _root_.Real.Large.width_pos : OVal L.primeEstimateWidth := by
   have := h.pos
   simp_all [Real.primeEstimateWidth]
 lemma _root_.Real.Large.width_le : L.primeEstimateWidth ≤ 1 / 10^9 :=
-  one_div_le_one_div_of_le (by norm_num) <| le_mul_of_one_le_right (by norm_num) h.one
+  one_div_le_one_div_of_le By.norm_num <| le_mul_of_one_le_right By.norm_num h.one
 lemma _root_.Real.Large.height : 1 ≤ L.primeEstimateHeight := by
   apply Real.one_le_exp
   linarith [h.one]
@@ -342,7 +342,7 @@ end
 lemma _root_.PrimeEstimate.eventually_large : tail L Filter.atTop Real.Large L := by
   filter_upwards [Filter.eventually_ge_atTop 1,
     Real.tendsto_exp_div_pow_atTop 2 K eventually Filter.eventually_ge_atTop _] with L hL hh
-  use hL, le_div_iff₀ (by positivity) hh
+  use hL, le_div_iff₀ By.positivity hh
 variable {c : ℂ}
 lemma _root_.Membership.mem.disk_re {z r} : z ∈ r.ball c → c.re - r < z.re := by
   have := Complex.re_le_norm <| c-z
@@ -373,7 +373,7 @@ lemma _root_.Real.Large.primeEstimateRatio_bound : K z G Metric.ball c
       field_simp
       norm_num
     _ ≤ _ := h.big.mul_le_mul (by
-    have : L.primeEstimateWidth^2 ≤ C c.re 1^2 := h.width_pos.le.pow_le_pow_left₀ (by linarith) 2
+    have : L.primeEstimateWidth^2 ≤ C c.re 1^2 := h.width_pos.le.pow_le_pow_left₀ By.linarith 2
     rw [div_le_iff₀ <| by norm_num, mul_comm]
     apply this.trans
     have hpos := sub_pos.mpr hs
@@ -394,13 +394,13 @@ lemma _root_.Real.Large.primeEstimateRatio_bound : K z G Metric.ball c
             simp [Real.primeEstimateA]) hs
       intro
       norm_cast
-      exact ArithmeticFunction.abs_moebius_le_one) <| by positivity) (by positivity) <| by
+      exact ArithmeticFunction.abs_moebius_le_one) <| by positivity) By.positivity <| by
           positivity
   refine le_trans (b := ‖z‖ * B 1 M u ‖z‖ 2) J J
   swap
   calc
     _ ≤ 7 * L.primeEstimateHeight * M 20 L.primeEstimateHeight :=
-      hzsmall.mul_le_mul (by linarith) (by positivity) <| by linarith
+      hzsmall.mul_le_mul By.linarith By.positivity <| by linarith
     _ = L.primeEstimateHeight^2 * 140 := by ring
     _ ≤ L.primeEstimateHeight^2 * localVal := by gcongr
     _ = _ := by
@@ -413,7 +413,7 @@ lemma _root_.Real.Large.primeEstimateRatio_bound : K z G Metric.ball c
   simp
   gcongr
   simpa using norm_sub_le z 1
-  apply PrimeEstimate.growth_floorErr.norm_lap (by linarith) |>.trans
+  apply PrimeEstimate.growth_floorErr.norm_lap By.linarith |>.trans
   rw [div_le_iff₀ <| by linarith]
   linarith
 end
@@ -439,7 +439,7 @@ theorem _root_.Real.Large.D_strip {z} : 1 - L.primeEstimateWidth ≤ z.re → z.
   have := Complex.abs_im_le_norm <| «w»-c
   grind [Complex.sub_im,Complex.dist_eq,Metric.mem_ball]
   have auxLemma σ t (ht : 1/4 ≤ |t|) : ‖ T G .«mk» σ t ℂ - 1‖⁻¹ ≤ 4
-  apply (inv_anti₀ (by norm_num) p ht.trans by
+  apply (inv_anti₀ By.norm_num p ht.trans by
       simpa using Complex.abs_im_le_norm <| .«mk» .. - 1).trans
   norm_num
   intro he
@@ -477,11 +477,11 @@ theorem _root_.Real.Large.D_strip {z} : 1 - L.primeEstimateWidth ≤ z.re → z.
         obtain ⟨hc₁,hc₂⟩ := mul_ne_zero_iff.mp <| by rwa [hprod]
         have hg := V Complex.differentiableOn_dslope w Metric.isOpen_ball.mem_nhds hsub hr mpr hf
         rw [pow_succ] at hn
-        have := logDeriv_mul (f := (·-ρ)) c hc₁ hc₂ (by fun_prop)
+        have := logDeriv_mul (f := (·-ρ)) c hc₁ hc₂ By.fun_prop
           p hg.differentiableAt Metric.ball_mem_nhds c hR
         rw [show _ * g = f from funext hprod] at this
         rw [this,logDeriv_apply,deriv_sub_const,deriv_id'']
-        refine le_rfl.add_le_add <| ih hg hc₂ (by grind) (m/2) (by linarith) J (by
+        refine le_rfl.add_le_add <| ih hg hc₂ By.grind (m/2) By.linarith J (by
             positivity) <| by linarith
         intro z hz
         have hn «w» : ‖f «w»‖ = Dist.dist «w» ρ * ‖dslope f ..‖
@@ -511,11 +511,11 @@ theorem _root_.Real.Large.D_strip {z} : 1 - L.primeEstimateWidth ≤ z.re → z.
         apply (bonus ρ this h0).trans'
         simp
         exact div_nonneg F sub_nonneg.mpr W hl ρ F hsub this h0 <| Complex.normSq_nonneg _
-      let mk h₁ h₂ := auxLemma (by norm_num) (by positivity) (μ _ hz V PrimeEstimate.F_diff
+      let mk h₁ h₂ := auxLemma By.norm_num By.positivity (μ _ hz V PrimeEstimate.F_diff
           (by linarith [hz.disk_re]) differentiableWithinAt) hc'.F_ne (names z
           _
           he le_of_not_gt ν hg LT.lt.F_ne F hc'.trans hg he) W
-          h.primeEstimateRatio_bound (by grind) (by grind) hi
+          h.primeEstimateRatio_bound By.grind By.grind hi
       have := Complex.re_le_norm <| 1/C c 1
       rw [norm_div, NormOneClass.norm_one, one_div] at this
       rw [hc'.W_eq,Complex.sub_re]
@@ -548,7 +548,7 @@ theorem _root_.Real.Large.D_strip {z} : 1 - L.primeEstimateWidth ≤ z.re → z.
           linarith]
       unfold σ Real.primeEstimateWidth
       grind : ‖ T Res .«mk» ℂ - 1‖⁻¹ = 1000000 * L),(by
-      rw [le_div_iff₀ (by linarith)]
+      rw [le_div_iff₀ By.linarith]
       have := mul_le_mul_of_nonneg_left (by linarith : σ - «w».re ≤ 1100 * L.primeEstimateWidth)
           h.pos.le
       unfold Real.primeEstimateWidth at *
@@ -566,14 +566,14 @@ theorem _root_.Real.Large.D_strip {z} : 1 - L.primeEstimateWidth ≤ z.re → z.
   simp at this
   field_simp at this
   nlinarith [norm_nonneg («w»-1)]
-  use LT.lt.D_diff (by linarith) <| hn z p Metric.mem_ball.mpr by linarith
+  use LT.lt.D_diff By.linarith <| hn z p Metric.mem_ball.mpr by linarith
   apply norm_sub_le .. |>.trans
   simp
-  refine le_rfl.add_le_add (PrimeEstimate.disk_free (by positivity) (by positivity) (μ _ hz V
+  refine le_rfl.add_le_add (PrimeEstimate.disk_free By.positivity By.positivity (μ _ hz V
       PrimeEstimate.F_diff
       (by linarith [hz.disk_re]) differentiableWithinAt)
-      hn (μ «w» hw h.primeEstimateRatio_bound rfl.ge (by linarith) (by
-      grind) «w» (Metric.ball_subset_ball (by linarith) hw)) <| by linarith) R le_trans J h.big
+      hn (μ «w» hw h.primeEstimateRatio_bound rfl.ge By.linarith (by
+      grind) «w» (Metric.ball_subset_ball By.linarith hw)) <| by linarith) R le_trans J h.big
   unfold Real.primeEstimateWidth
   field_simp
   nlinarith [h.one]
@@ -827,13 +827,13 @@ lemma _root_.PrimeEstimate.desmooth {d «B»}:
   have : ∫ t in x-d..x, t.primeEstimateError ≤ ∫ _t in x-d..x, x.primeEstimateError + d*exp _ :=
     intervalIntegral.integral_mono_on (by
         linarith) Res hi intervalIntegrable_const μ t ht auxLemma ht.2 R le_rfl.add_le_add <|
-            mul_le_mul (by grind) F exp_le_exp.mpr this (by positivity) hd.le
+            mul_le_mul By.grind F exp_le_exp.mpr this By.positivity hd.le
   simp at this
   apply hd.le_of_mul_le_mul_left _
   grind
   have :=
     this.integral_mono_on intervalIntegrable_const Res hi μ t ht sub_le_iff_le_add.mpr <| auxLemma
-        ht.1 R le_rfl.add_le_add <| mul_le_mul (by grind) F exp_le_exp.mpr ht.2 (by positivity)
+        ht.1 R le_rfl.add_le_add <| mul_le_mul By.grind F exp_le_exp.mpr ht.2 By.positivity
         hd.le
   simp at this
   apply hd.le_of_mul_le_mul_left _
@@ -851,12 +851,12 @@ lemma _root_.PrimeEstimate.theta_estimate : |θ x.exp - x.exp| ≤ exp C x L := 
   let localVal := x-2*L
   have : |ψ this - θ this| ≤ localVal.exp
   apply V hz.trans G mul_le_mul_of_nonneg_right (show 2*x ≤ L.exp
-      by nlinarith [h.big]) (by positivity) trans
+      by nlinarith [h.big]) By.positivity trans
   rw [← exp_add, exp_le_exp]
   nlinarith
   calc
     _ ≤ |θ _ -  _| + |x.primeEstimateError| := abs_sub_le ..
-    _ ≤ localVal.exp + 3 * localVal.exp := add_le_add (by grind) <| by
+    _ ≤ localVal.exp + 3 * localVal.exp := add_le_add By.grind <| by
         have : exp (-3*L) ≤ 1
         apply exp_le_one_iff.mpr
         linarith
@@ -880,7 +880,7 @@ lemma _root_.PrimeEstimate.th_eq x : x.th = θ F exp x := by
   intro «p» hp
   let mk h hp := Finset.mem_filter.mp hp
   exact receipt G .«mk» «p» hp F PrimeEstimate.mem_primes.mpr F V log_le_iff_le_exp (by
-      simp_all) mpr G Nat.le_floor_iff (by positivity) (by grind) rfl
+      simp_all) mpr G Nat.le_floor_iff By.positivity By.grind rfl
 lemma _root_.PrimeEstimate.th_mono : Monotone Real.th := by
   intro _ _ h
   rw [PrimeEstimate.th_eq, PrimeEstimate.th_eq]

@@ -71,7 +71,7 @@ lemma _root_.Nat.Primes.Prism.common_teich {ι} s (f : ι → Nat.Primes.jetsSlo
   grind
   obtain ⟨b, hb⟩ : c ∣ (∏ i ∈ s, t i) ^ n - (∏ i ∈ s, C F t i c) ^ n
   simp [← Ideal.Quotient.eq_zero_iff_dvd]
-  refine ⟨(∏ i ∈ s, t i) ^ n, b, pow_mem F prod_mem (by tauto) _, J, J, J⟩
+  refine ⟨(∏ i ∈ s, t i) ^ n, b, pow_mem F prod_mem By.tauto _, J, J, J⟩
   let : p.jetsSlot «E» := fee 0 Classical.ofNonempty
   refine ne_zero_of_map (f := P.ev this) J
   rw [map_pow, map_prod]
@@ -235,7 +235,7 @@ lemma _root_.Nat.Primes.Fontaine.atShift_ξ_ne {s t} : t ≠ s → F.atShift t F
       (hi : F.atShift i G F.br s p.val = p.val) (hj : F.atShift j G F.br s p.val = p.val) : False
   obtain ⟨n, rfl⟩ := h.le.exists_eq_add_of_le
   rw [P F.atShift_add_T Res F.br_mem, hi] at hj
-  exact V LT.lt.normP_pow_lt F p.prop.one_lt.one_lt_pow₀ (by omega) ne G congrArg Norm.norm hj
+  exact V LT.lt.normP_pow_lt F p.prop.one_lt.one_lt_pow₀ By.omega ne G congrArg Norm.norm hj
   grind
 lemma _root_.Nat.Primes.Fontaine.ξ_ne : F.ξ s ≠ 0 := by
   intro
@@ -418,7 +418,7 @@ def _root_.Nat.Primes.Budget.Strip.measurable := g.win.measurable
 def _root_.Nat.Primes.Budget.Strip.On := ∀ ⦃r⦄, r ∉ D → g r = 0
 variable {D}
 theorem _root_.Nat.Primes.Budget.Strip.on_of_pos {g : b.Strip} (h : Q r OVal r → r ∉ D → g r = 0) :
-    g.On D := k ν hr lt_or_ge .. |>.elim (by tauto) g.off
+    g.On D := k ν hr lt_or_ge .. |>.elim By.tauto g.off
 theorem _root_.Nat.Primes.Budget.Strip.exists_on : E D g.On D := by
   let receipt l «u» receipt hl hlu hu := g.win.band.compactRange
   use .«mk» l _ hl w hlu.trans lt_add_one _, Nat.Primes.Budget.Strip.on_of_pos names r hr hd J
@@ -498,7 +498,7 @@ def _root_.Nat.Primes.Budget.stripClip (b : p.Budget) φ (hφ : Function.Window 
   win := hφ.of_le W Measurable.ite measurableSet_Ioi w hφ.measurable.min measurable_const.div
     measurable_id' measurable_const μ r hr by
       exact ite_eq_left hr ▸ le_min F hφ.le hr G div_nonneg b.pos.le hr.le
-    (by simp_all)
+    By.simp_all
   low hr := by rw [ite_eq_left hr, ← hr.le_div_iff₀']
                simp
   off hr := hr.not_gt.ite_eq_right
@@ -539,7 +539,7 @@ theorem _root_.LE.le.rect_flat : Z t → D.hi * t ≤ b.energy → X b.stripRect
   simpa [P D.up_of_notMem hd] using b.pos.le
 variable (g)
 def _root_.Nat.Primes.Budget.Strip.lower φ : Measurable φ → (Q r OVal r → Z φ r ∧ φ r ≤ g r) → (∀ r
-    ≤ 0 , φ r = 0) → b.Strip := names hm h ho ⟨φ, g.win.of_le hm (by simp_all) <| by simp_all,
+    ≤ 0 , φ r = 0) → b.Strip := names hm h ho ⟨φ, g.win.of_le hm By.simp_all <| by simp_all,
     fun {r} hr => mul_le_mul_of_nonneg_left G h r hr hr.le R g.low hr, ho _⟩
 def _root_.Nat.Primes.Budget.Strip.cool t := by
   apply g.lower (Max.max 0 <| g · - Max.max t 0) w measurable_const.max g.measurable.sub
@@ -803,7 +803,7 @@ theorem _root_.LE.le.has_mask_of_ker_le {«X» «G» H} [AddGroup.Each «X»]
   let f i := «p» i |>.rangeRestrict.liftOfSurjective V «p» i rangeRestrict_surjective
     mk _ μ z hz h i z <| congrArg Subtype.val hz
   refine (hle.has_mask_of_injective («p» · |>.range.subtype)
-      (by simp) hp ).mask_map hle f K congr
+      By.simp hp ).mask_map hle f K congr
             .of_forall ν i funext k AddMonoidHom.liftOfRightInverse_comp_apply ..
 theorem _root_.Ultrafilter.Series.World.HasTapMod.of_mul [NumberField «K»] {a : 𝓞 «K»} (hx :
     W.HasTapMod c d 0 μ i «w» a * x i «w») (ha : a ≠ 0) : W.HasTapMod c d 0 x where
@@ -1296,7 +1296,7 @@ theorem _root_.Jets.Curved.cost_sat {«Z» : ι → Type} [Finite.Each «Z»] [N
   let t := a / B 1 a
   have ht := ha.div_pos ha1
   let f := r.lower (ν x r x - a * g x) w r.measurable.sub measurable_const.mul g.measurable (μ x hx
-      mk (by grind) sub_le_self _ w ha.le.mul_nonneg g.nonneg _) μ _ hx
+      mk By.grind sub_le_self _ w ha.le.mul_nonneg g.nonneg _) μ _ hx
       by simp [r.off hx, g.off hx]
   let «k» := b.stripRect D this
   have hc : f.Chord t g «k» := by
@@ -1551,10 +1551,10 @@ lemma _root_.FinPlace.ScaledModel.win_res : «J» ≤ I → (Z.win I «S» a f).
     let receipt g «R» receipt cg h₁ receipt h₂ h₃ h₄ := this.raster_completion.step («L» := «L»)
         (I := I) («S» := «S») ε hε
     refine ⟨_, _, J,
-      MeasureTheory.integral_mono_measure hm F Filter.Eventually.of_forall (by simp) G
+      MeasureTheory.integral_mono_measure hm F Filter.Eventually.of_forall By.simp G
           this.cost_int _
           cg.radial R h₁,
-      MeasureTheory.integral_mono_measure hm F Filter.Eventually.of_forall (by simp) G
+      MeasureTheory.integral_mono_measure hm F Filter.Eventually.of_forall By.simp G
           cg.radial.cost_int _
           this R h₂, P h.defect_res_le R h₃, P h.defect_res_le R h₄⟩
     let receipt h₀ s receipt c₀ k₀ mk hs receipt hc₀ hk he := cg.test
@@ -1714,7 +1714,7 @@ lemma _root_.FinPlace.ScaledModel.win_pull_scale (hf : a.Radial f) {c d} : Z.Val
   rw [h.indicator_of_mem]
   apply max_le F (max_sub_max_le_max ..).trans _ <| by positivity
   rw [sub_self, sub_sub_sub_cancel_left, ← sub_div, ← div_eq_mul_inv]
-  exact max_le (by positivity) G div_le_div_of_nonneg_right F le_abs_self _ hr.le
+  exact max_le By.positivity G div_le_div_of_nonneg_right F le_abs_self _ hr.le
   simp [h.indicator_of_notMem, MulZeroClass.mul_zero, hfm r hr <| not_le.mp h,
     max_eq_left G sub_le_self _ F hk.div_nonneg hr.le]
   intro hc
@@ -1952,7 +1952,7 @@ theorem _root_.FinPlace.ScaledModel.at_of_win (hl : tail i Z.u (Q x l i x ∈ V 
             C F Nat.card «F» 1 * J C A F Z.b i * max 0 t) = 0)]
     apply Ultrafilter.Series.Read.ub_pack
     filter_upwards [hl] with i hi
-    apply Nat.Labels.saturationBound hi (by tauto) w hs.dilate Z.b_pos i <| div_pos hA <|
+    apply Nat.Labels.saturationBound hi By.tauto w hs.dilate Z.b_pos i <| div_pos hA <|
         Z.b_pos i
     intro r this
     have := (div_le_iff₀' (Z.b_pos i)).mp this

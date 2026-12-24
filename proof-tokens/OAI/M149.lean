@@ -20,7 +20,7 @@ lemma _root_.Ultrafilter.Series.World.RealizesRow.of_linearCombination {ι : Typ
     (hle : Q i a i ≠ 0 → K r D t * r + κ * Real.log w v.abv a i ≤ f i r * r) : «W».RealizesRow
     c D t χ y := by
   let := χ.clearRow.d
-  refine Finset.univ.linearCombination (this * a ·) (by tauto) J (Local i hf i |>.toRadial)
+  refine Finset.univ.linearCombination (this * a ·) By.tauto J (Local i hf i |>.toRadial)
       (D.window_lid ..).toRadial J
   push_cast
   simp [NeutralSubstitution.Cleared.eqn, mul_assoc, ← Finset.mul_sum, hy, this]
@@ -169,7 +169,7 @@ lemma _root_.Cone.Env.Signals.neutralSubstitutionGap «T» (ht : Q j
   let mk R' hy := hy _ hε.half_pos
   use Max.max «R» R'
   intro «p» hp m a «T»
-  have := hy «p» (by simp_all) a <| «T»+x
+  have := hy «p» By.simp_all a <| «T»+x
   grind
   have : this 0
   intro ε hε
@@ -315,7 +315,7 @@ theorem _root_.PrimeEstimate.Result.neutralSubstitutionRule [IsGalois ℚ «K»]
   obtain rfl : a = 1-t
   linarith
   simp only [smul_eq_mul]
-  exact P.C_transfer.mix (by grind) <| Cone.Env.Test.Mix.refl .. K add sum cap sum cap .run <|
+  exact P.C_transfer.mix By.grind <| Cone.Env.Test.Mix.refl .. K add sum cap sum cap .run <|
       by grind
   apply ge_of_tendsto <| this.continuousWithinAt (s := Set.Iio
       s.band.width).tendsto.sub_const _ |>.add_const _
@@ -323,7 +323,7 @@ theorem _root_.PrimeEstimate.Result.neutralSubstitutionRule [IsGalois ℚ «K»]
       Not.eventually_one w Int.cast_ne_zero.mpr discr_ne_zero
       «K»).and hs K and show tail v Filter.cofinite v ∉ H by simp
   filter_upwards [s.neutralSubstitutionAuxiliary FinPlace.bealFrob «S» hpnt (μ v hv of_not_not
-      (by tauto)), mem_nhdsWithin_of_mem_nhds s.band.width_pos.lt_mem_nhds] with d h hd'
+      By.tauto), mem_nhdsWithin_of_mem_nhds s.band.width_pos.lt_mem_nhds] with d h hd'
   let mk z receipt «C» hC h := h
   let «C» := c * «C»
   have hC := hc.mul_pos hC
@@ -331,7 +331,7 @@ theorem _root_.PrimeEstimate.Result.neutralSubstitutionRule [IsGalois ℚ «K»]
   have weight : Q v Z n v := ν v v.place.weight_pos.le
   have hpos : OVal Function.neutralSubstitutionCharge n «S» H «C»
   unfold Function.neutralSubstitutionCharge
-  linarith [«S».sum_nonneg (by tauto), H.sum_nonneg (by tauto)]
+  linarith [«S».sum_nonneg By.tauto, H.sum_nonneg By.tauto]
   apply le_of_forall_pos_le_add
   intro e he
   let ε := e / n.neutralSubstitutionCharge «S» H «C»
@@ -426,7 +426,7 @@ theorem _root_.PrimeEstimate.Result.neutralSubstitutionRule [IsGalois ℚ «K»]
       ∑ v ∈ A, n v * C c0 F f v ≤ (∑ v ∈ A, g v) + (∑ v ∈ A, n v) * ε
   rw [Finset.sum_mul, ← Finset.sum_add_distrib]
   gcongr with v hv
-  simpa [g, ← mul_add] using mul_le_mul_of_nonneg_left (by grind) <| weight _
+  simpa [g, ← mul_add] using mul_le_mul_of_nonneg_left By.grind <| weight _
   let := «V» \ («S» ∪ H)
   have : -∑ v ∈ this, g v ≤ «C» * ε
   refine le_trans J <| (mul_le_mul_of_nonneg_right (r.cost this R hm.mul_le_mul_of_nonneg_right
@@ -436,7 +436,7 @@ theorem _root_.PrimeEstimate.Result.neutralSubstitutionRule [IsGalois ℚ «K»]
         field_simp
   rw [← Finset.sum_neg_distrib, Finset.sum_mul]
   gcongr with v hv
-  have := hout v (by grind) <| by grind
+  have := hout v By.grind <| by grind
   rw [← mul_neg, mul_assoc]
   apply mul_le_mul_of_nonneg_left _ <| weight _
   linarith [hδ.mul_le_mul_of_nonneg_left J mk r.range v]
@@ -444,7 +444,7 @@ theorem _root_.PrimeEstimate.Result.neutralSubstitutionRule [IsGalois ℚ «K»]
   unfold Function.neutralSubstitutionCharge
   linarith [inside «S» wf hS, inside H w0 hH]
   refine balance («w» := ν v P.W v κ K cost «T» + Y.star a hd'.le hk)
-    (by tauto) J J J <| names v hv _ Cone.Env.Signals.neutralSubstitutionCooled Y a hd'.le hk «P»
+    By.tauto J J J <| names v hv _ Cone.Env.Signals.neutralSubstitutionCooled Y a hd'.le hk «P»
         «T» hv ht hT hδ F r.range v
     μ i hi mk (r.hits v i hi).1.1 r.hits v i hi |>.2
   all_goals

@@ -126,7 +126,7 @@ theorem _root_.Finset.linearCombination s (a : ι → «K») {x : ι → W.Val _
   unfold f'
   split
   next pos =>
-    rw [hn _ hi, map_mul, Real.log_mul V v.abv.pos (by simpa) ne' F v.abv.pos this]
+    rw [hn _ hi, map_mul, Real.log_mul V v.abv.pos By.simpa ne' F v.abv.pos this]
     unfold d
     linear_combination h i hi this r hr pos
   exact add_nonneg F hh.le hr <| by positivity
@@ -218,7 +218,7 @@ structure _root_.FinPlace.ScaledModel.LeafPack (L : v.ScaledModel κ) (hk : OVal
       loss
   supply {«W»} (x : s.Rows → W.Val _) (htyped : Q i W.Typed I <| x i) (hfloor : Q i W.At 0 <| x i)
       (hp : W.Has probe names i «w» j N.modO W x j i «w») τ :
-      L.RealizesProfile «W» I.cutFull G X s.band.scale J C κ 2 (by positivity) up 0 t <| τ⁻¹ • x F
+      L.RealizesProfile «W» I.cutFull G X s.band.scale J C κ 2 By.positivity up 0 t <| τ⁻¹ • x F
       s.slot τ
 attribute [instance] FinPlace.ScaledModel.LeafPack.ne
 structure _root_.FinPlace.ScaledModel.FlagOverlap (L : v.ScaledModel κ) hk (s : Spectral.Input «K»)

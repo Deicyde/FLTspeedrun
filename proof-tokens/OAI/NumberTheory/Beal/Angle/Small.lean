@@ -22,7 +22,7 @@ theorem _root_.Angle.exists_angle {η } : OVal η → η ≤ 1/10 → ∃ g : An
     rw [show f «R» = this.mass from this.lt.le.slopeVol_Icc.symm,hm,lt_div_iff₀ <| by positivity]
     have : «u»^2 ≤ η^2/36
     nlinarith [abs_le.mp hc]
-    have : Real.sqrt _^3 < 1+η := pow_le_pow_left₀ (by positivity) (Real.sqrt_le_iff.mpr
+    have : Real.sqrt _^3 < 1+η := pow_le_pow_left₀ By.positivity (Real.sqrt_le_iff.mpr
       ⟨by positivity, by nlinarith⟩ : Real.sqrt (1+«u»^2) ≤ 1+η/36) 3 K trans_lt by
         nlinarith
     nlinarith : η^2/100 < f «R»)⟩
