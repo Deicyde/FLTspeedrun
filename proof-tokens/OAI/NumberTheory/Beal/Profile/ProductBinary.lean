@@ -3,7 +3,7 @@ noncomputable section
 section
 -- Revised for ShortFLT9, adapted from OpenAI.
 section
-variable {«B»} [Field «B»] [CharZero «B»] {«p»} {L : Nat.Primes.LocalModel «B» «p»} {I «J» «S»}
+variable {«B»} [FieldZero «B»] {«p»} {L : Nat.Primes.LocalModel «B» «p»} {I «J» «S»}
     {a h «k» : ℝ} {f g : ℝ → ℝ} {«P» «R» : L.Screen I «S»}
 local notation "ΣK" "k" => Ultrafilter.asymptoticConst F Nat.Primes.LocalModel.U «B»
 local notation "K" => L.μShape I «S» 1
@@ -54,7 +54,7 @@ lemma _root_.Real.Completion.uniq : a.Completion f «R» → «P» = «R» := by
   simpa using hg.defect hf
 end
 end
-variable {«B»} [Field «B»] [CharZero «B»] {«p»}
+variable {«B»} [FieldZero «B»] {«p»}
 def _root_.Nat.Primes.LocalModel.raster (L : Nat.Primes.LocalModel «B» «p») I «S» :
     ℝ → FnR ℝ → L.Screen I «S» := μ a f haveI : Nonempty <| L.Screen I «S» := ⟨a.coneUp.probeTap⟩
   Classical.epsilon F a.Completion f
@@ -132,7 +132,7 @@ section
 -- Revised for ShortFLT9, adapted from OpenAI.
 section
 section
-variable {«B»} [Field «B»] [CharZero «B»] {«p»}
+variable {«B»} [FieldZero «B»] {«p»}
   {«L» : Nat.Primes.LocalModel «B» «p»} {I «J»} {«S» : Profile.Shape}
 section
 abbrev _root_.Nat.Primes.LocalModel.layer («L» : «p».LocalModel «B») (D : Beal.Cut) «S» :
@@ -284,7 +284,7 @@ lemma _root_.Real.Radial.layer_raise : a ≤ b → L a f ⊔ b.coneUp.probeTap =
   rw [D.le.focus_raise _ hab.up_le, hab.raster_raise hf]
 end
 end
-variable {«B»} [Field «B»] [CharZero «B»] {«p»} {«L» : Nat.Primes.LocalModel «B» «p»} {I «J» «S»} {a
+variable {«B»} [FieldZero «B»] {«p»} {«L» : Nat.Primes.LocalModel «B» «p»} {I «J» «S»} {a
   h «k» s t : ℝ} {c} {f g : ℝ → ℝ} [Bose]
 def _root_.Real.transferred «k» (f g : FnR ℝ) r := Min.min F f r <| g r + «k» / r
 local notation "K" => L.raster I «S»
@@ -339,7 +339,7 @@ lemma _root_.Nat.Primes.LocalModel.Score.eventual_transfer_lines (hc : «L».Sco
   simpa only [this] using!
     hc.eventual_transfer (f := f) hs (by fun_prop) ν b this b ▸ ht.radial_line
 end
-variable {«B»} [Field «B»] [CharZero «B»] {«p»}
+variable {«B»} [FieldZero «B»] {«p»}
   {«L» : Nat.Primes.LocalModel «B» «p»} {I «J»} {«S» «T» : Profile.Shape} {a d f}
 def _root_.Real.hRe d (f : FnR ℝ) r := f <| d * r
 lemma _root_.Nat.Primes.LocalModel.H.re_line a b s d : d.hRe G a.gLine b s = Real.gLine a b J C s
@@ -560,7 +560,7 @@ structure _root_.Nat.Primes.LocalModel.H.Demand where
 def _root_.Nat.Primes.LocalModel.H.Demand.eligible (d : Nat.Primes.LocalModel.H.Demand) (f : FnR ℝ)
     r := r * C d.height F f r < d.score
 end
-variable {«B»} [Field «B»] [CharZero «B»] {«p»} {«L» : Nat.Primes.LocalModel «B» «p»} («W» :
+variable {«B»} [FieldZero «B»] {«p»} {«L» : Nat.Primes.LocalModel «B» «p»} («W» :
     L.series.World) («S» : Profile.Shape)
 abbrev _root_.Ultrafilter.Series.World.hVal := W.Val J w S.X L.R
 variable {D : Type} («W» : L.series.World)

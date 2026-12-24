@@ -1,8 +1,8 @@
 import OAI.NumberTheory.Beal.Profile.RasterDensity
 noncomputable section
 -- Revised for ShortFLT9, adapted from OpenAI.
-variable {ι «u»} {«L» : Ultrafilter.Series «u»} {I} {«X» Y : ι → Type} [Finite.Each «X»]
-    [AddCommGroup.Each «X»] [Finite.Each Y] [AddCommGroup.Each Y] {a} {«P» : Cone.Sector.Probe L I
+variable {ι «u»} {«L» : Ultrafilter.Series «u»} {I} {«X» Y : ι → Type} [FiniteAdd.Each «X»]
+     [FiniteAdd.Each Y] {a} {«P» : Cone.Sector.Probe L I
     «X»} (f : Q i «X» i →+ Y i)
 theorem _root_.LE.le.pull_push_of_kernel : (Q i Function.Surjective <| f i) → a.probeTap ≤ «P» →
     (∀ («W» : L.World) x, W.Has (a.probeTap : Cone.Sector.Probe L I «X») x → (R i «w» f i G x i
@@ -249,8 +249,8 @@ variable («P»)
 @[simp] theorem _root_.Ultrafilter.Series.BProbe.pull_id : P.pull (ν i .id _) = «P» := by
   apply Ultrafilter.Series.BProbe.eq_semantic
   simp_all [Ultrafilter.Series.BProbe.has_pull]
-theorem _root_.Ultrafilter.Series.BProbe.pull_pull {«X» Y «Z»} [Finite.Each «X»] [AddCommGroup.Each
-    «X»] [Finite.Each Y] [AddCommGroup.Each Y] [Finite.Each «Z»] [AddCommGroup.Each «Z»] («F» :
+theorem _root_.Ultrafilter.Series.BProbe.pull_pull {«X» Y «Z»} [FiniteAdd.Each «X»]
+     [FiniteAdd.Each Y] [FiniteAdd.Each «Z»] («F» :
     L.BProbe I «Z») f (g : Q i «X» i →+ Y i) : V F.pull f pull g = F.pull ν i f i K comp g i := by
   apply Ultrafilter.Series.BProbe.eq_semantic
   intro «W» x hx

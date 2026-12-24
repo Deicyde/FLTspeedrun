@@ -170,7 +170,7 @@ def _root_.Nat.Primes.wittBuildModel : p.Fontaine := ⟨_, _,
 end
 section
 open DualNumber
-variable {«K» : Type} [Field «K»] [CharZero «K»] {«S» : Type} [CommRing «S»]
+variable {«K» : Type} [FieldZero «K»] {«S» : Type} [CommRing «S»]
 open TensorProduct
 lemma _root_.RingHom.dual_surj [IsDomain «S»] (f: «S» →+* «K») «u»: Function.Surjective f → (Q x f x
     = 0 ↔ «u» ∣ x) → «u» ≠ 0 → ∃ g : «S» →+* «K»[ε], (Q x TrivSqZeroExt.fst F g x = f x) ∧
@@ -1106,7 +1106,7 @@ section
 variable {c : Beal.Cut} {d}
 section
 variable {ι «u»} {L : Ultrafilter.Series «u»} {«W» : L.World} {«X» Y : ι → Type} [Finite.Each «X»]
-  [AddCommGroup.Each «X»] [Finite.Each Y] [AddCommGroup.Each Y] {«P» «Q»} {«G» : L.BProbe c.J Y} {x
+  [AddCommGroup.Each «X»] [FiniteAdd.Each Y] {«P» «Q»} {«G» : L.BProbe c.J Y} {x
   : W.Val «X»}
 def _root_.Ultrafilter.Series.World.Gets («W» : L.World) (c : Beal.Cut) d («P» : L.BProbe c.J «X»)
     x := W.Has G V P.raw.shift F Real.coneUp d focus c.I 0 x

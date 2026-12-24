@@ -896,7 +896,7 @@ def _root_.Ultrafilter.Series.World.Side.all := hx.typed.mono <| g.side_le b
 end
 theorem _root_.Ultrafilter.Series.World.Side.combine (hx : Ultrafilter.Series.World.Side «W» g
     Bool.false s x) (hy : Ultrafilter.Series.World.Side «W» g Bool.true t y) (hh : 2 * h ≤ s + t)
-    {«G» } [Finite.Each «G»] [AddCommGroup.Each «G»] (f : Q i «X» → Y → «G» i) : W.Has
+    {«G» } [FiniteAdd.Each «G»] (f : Q i «X» → Y → «G» i) : W.Has
     (Plane.probeMask (I := g.all) g.mid 0 h.coneUp) μ i «w» f i G x i «w» <| y i «w» := by
   let mk a receipt ha hb hc : E a (K r g.left r.temp a ≤ g.widthWiden s) ∧ (K r g.right
       r.temp a ≤ g.widthWiden t) ∧ K r g.mid h ≤ r.temp a := by
@@ -993,7 +993,7 @@ def _root_.Nat.Setup.Run.digits a i (z : r.large.Assign) (j : Bool × Fin F P.N 
 def _root_.Nat.Setup.Run.pfx a i («k» : P.CO i) z :=
   P.L.clip i J C k.val P.q <| r.large.out a F P.slot «k» z
 variable {ι} {«u» : Ultrafilter ι} {L : Ultrafilter.Series «u»}
-def _root_.Nat.Setup.Run.mask {«G»} [Finite.Each «G»] [AddCommGroup.Each «G»]
+def _root_.Nat.Setup.Run.mask {«G»} [FiniteAdd.Each «G»]
     (s : ℝ) i : P.CO i → Cone.Sector.Probe L P.angle.all «G» :=
         ν «k» Plane.probeMask P.angle.mid 0 p Real.coneUp Nat.og F P.N i s r.H «k»
 variable («W» : Ultrafilter.Series.World L) (x : W.Val r.large.Assign)

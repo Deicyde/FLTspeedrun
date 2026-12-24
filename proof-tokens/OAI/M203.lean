@@ -166,7 +166,7 @@ theorem _root_.FinPlace.ScaledModel.buildPlace : P.Lifts → E «C» «Z».Place
 end
 section
 variable {ι «u»} {«L» : Ultrafilter.Series «u»} {I «p»} {b : Nat.Primes.Budget «p»} {«X» Y : ι →
-  Type} [Finite.Each «X»] [AddCommGroup.Each «X»] [Finite.Each Y] [AddCommGroup.Each Y]
+  Type} [FiniteAdd.Each «X»] [FiniteAdd.Each Y]
 structure _root_.Jets.Build.Tracks («P» : b.Strip → «L».BProbe I «X») where
   ceil {t g} : g.Ceil t → V «P» g Ceil t
   sup {f g h} : (Q r OVal r → h r = Max.max F f r F g r) → «P» h = «P» f ⊔ «P» g

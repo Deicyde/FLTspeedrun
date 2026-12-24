@@ -2,7 +2,7 @@ import OAI.NumberTheory.Beal.Profile.ProductBinary
 -- Revised for ShortFLT9, adapted from OpenAI.
 noncomputable section
 section
-variable {«B»} [Field «B»] [CharZero «B»] {«p»} {«L» : Nat.Primes.LocalModel «B» «p»} {I a d f}
+variable {«B»} [FieldZero «B»] {«p»} {«L» : Nat.Primes.LocalModel «B» «p»} {I a d f}
   [Bose] {Ω : L.series.World}
 omit [Bose] in
 def _root_.Real.hLow a d (f : FnR ℝ) := J OVal r r * C F f r a ≤ d
@@ -20,7 +20,7 @@ lemma _root_.Real.Radial.has_low_congr (hf : a.Radial f) {c} (hc : «L».Score c
       Nat.Primes.LocalModel.raster_const).2 |>.congr
   exact hd.mono μ _ hi funext ν «w» Function.invFun_eq <| hi «w» |>.imp μ _ h h.symm
 end
-variable {«B»} [Field «B»] [CharZero «B»] {«p»}
+variable {«B»} [FieldZero «B»] {«p»}
   {«L» : Nat.Primes.LocalModel «B» «p»} {«F» : Type} [Finite «F»] {q : ℕ}
 structure _root_.Nat.Labels («L» : «p».LocalModel «B») q (l : «F» → «B») where
   mem : Q x l x ∈ L.O

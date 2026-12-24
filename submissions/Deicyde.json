@@ -1,5 +1,5 @@
 {
   "submitter": "Deicyde",
   "models": ["GPT-6 (Codex)"],
-  "summary": "Build on #65 by grouping finite and nonempty assumptions into one proposition for both single types and indexed families."
+  "summary": "Extend #65 by combining recurring assumptions on finite nonempty types, indexed finite additive groups and fields of characteristic zero."
 }

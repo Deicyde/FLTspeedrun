@@ -1252,7 +1252,7 @@ abbrev _root_.Nat.crossingLabel.squareDiag {«u» v} (i j : «u».crossingLabel)
 abbrev _root_.Nat.crossingLabel.squareSame : n.crossingLabel → Nat.squareX n := ν t fee fee t t fee
     t t
 def _root_.Prod.squareRel (t : Nat.Term n) (x : n.squareX) := t.contract x.1.1 x.2.1 x.1.2 x.2.2
-lemma _root_.TensorPrice.plane [NoCrossing] «K» [Field «K»] [CharZero «K»] :
+lemma _root_.TensorPrice.plane [NoCrossing] «K» [FieldZero «K»] :
     ∃ q : TensorPrice.Price «K» Plane, q.d = Dist.dist := by
   obtain ⟨«p»,h⟩ := (by
     by_contra! h

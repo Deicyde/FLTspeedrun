@@ -31,7 +31,7 @@ def _root_.WindowPrice.TestPrice.mean_at := V p.mean_transfer h trans h
 end
 local notation "tail" => WindowPrice.TestPrice.mean_at _ k FinPlace.ScaledModel.testPrice_at _
 section
-variable [NumberField «K»] {«F»} [Field «F»] [CharZero «F»] [IsAlgClosed «F»] {e : «K» →+* «F»} {«S»
+variable [NumberField «K»] {«F»} [FieldZero «F»] [IsAlgClosed «F»] {e : «K» →+* «F»} {«S»
   : e.System} («Z» : «S».Zoom) (v₀) {κ : ℝ}
 def _root_.RingHom.System.Zoom.poolFrozen (g : WindowPrice.Factor) := Z.coldLab v₀ |>.scale g.val
     g.property

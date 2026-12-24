@@ -755,7 +755,7 @@ theorem _root_.Cone.Env.Mux.Schedule.Run.bracket_of_cost [Cone.Costs] : R.Bracke
         + R.excess) le_rfl le_rfl
   simpa [add_sub_add_right_eq_sub] using (abs_le.mp <| auxLemma Bool.false).2
 open Topology Classical in
-theorem _root_.Cone.Env.Mux.near_bid {«F»} [Field «F»] [CharZero «F»] [IsAlgClosed «F»]
+theorem _root_.Cone.Env.Mux.near_bid {«F»} [FieldZero «F»] [IsAlgClosed «F»]
     [Cone.Costs] («P» : Cone.Env.Mux «K» A «J» ..) e v κ
     {h } (hh : OVal h) δ (β : D → Fin u N → ℝ) {ε } : OVal ε → tail «T» Filter.atTop ∀ live («L» :
         FinPlace.ScaledModel v κ) b, (∃ g > 0, Q «k» L.b «k» = g * b «k») →

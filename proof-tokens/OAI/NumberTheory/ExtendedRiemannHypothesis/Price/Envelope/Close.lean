@@ -1872,7 +1872,7 @@ lemma _root_.Function.finite_arch («T» : «X» → «K») : «T».logArch.HasF
   tauto
   tauto
 open IntermediateField
-variable {A : Type} [Field A] [CharZero A] [Algebra.IsAlgebraic ℚ A] {I : Type} {«F» : I → Type}
+variable {A : Type} [FieldZero A] [Algebra.IsAlgebraic ℚ A] {I : Type} {«F» : I → Type}
     [Field.Each «F»]
 def _root_.Ultrafilter.Grows («u» : Ultrafilter I) (φ : Q i A → «F» i) := ∀ {«K» : Type} [NFld «K»]
   (j : «K» →+* A), tail i «u» ∃ e : «K» →+* «F» i, φ i ∘ j = e

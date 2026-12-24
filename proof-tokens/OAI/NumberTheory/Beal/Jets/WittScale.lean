@@ -367,8 +367,8 @@ structure _root_.Ultrafilter.Coeff [CommRing «R»] [CommRing.Each «X»] where
 variable {«u» «R» «X»}
 def _root_.Ultrafilter.Coeff.act [CommRing «R»] [CommRing.Each «X»]
     («C» : «u».Coeff «R» «X») (a : «R») i : «X» i →+ «X» i := .mulLeft <| C.rep a i
-def _root_.Jets.Curved {b : Nat.Primes.Budget «p»} {L : «u».Series} {I «X»} [Finite.Each «X»]
-    [AddCommGroup.Each «X»] («P» : b.Strip → L.BProbe I «X») := ∀ {t f g h}, f.Chord t g h → ∀ {Y}
+def _root_.Jets.Curved {b : Nat.Primes.Budget «p»} {L : «u».Series} {I «X»} [FiniteAdd.Each «X»]
+     («P» : b.Strip → L.BProbe I «X») := ∀ {t f g h}, f.Chord t g h → ∀ {Y}
     [Finite.Each Y] [Nonempty.Each Y] x, Ultrafilter.Series.Read.Interp t («P» f |>.raw.read x :
     L.Read (I.atom <| Y ·)) F («P» g).raw.read x <| «P» h |>.raw.read x
 variable {«K»} [Field «K»] [NumberField «K»]
@@ -762,8 +762,8 @@ theorem _root_.Ultrafilter.Series.World.HasTapMod.dvd : L x → n ∣ m → W.Ha
     obtain ⟨«k», rfl⟩ := h
     intro i z
     rw [SemigroupAction.mul_smul, hφ]
-theorem _root_.Ultrafilter.Series.World.HasTapMod.send_exact {«G»} [Finite.Each «G»]
-    [AddCommGroup.Each «G»] (hx : W.HasTapMod c d 0 x) (φ : Q i 𝓞 «K» →+ «G» i) : W.Has
+theorem _root_.Ultrafilter.Series.World.HasTapMod.send_exact {«G»} [FiniteAdd.Each «G»]
+     (hx : W.HasTapMod c d 0 x) (φ : Q i 𝓞 «K» →+ «G» i) : W.Has
     (Plane.probeMask (I := c.I) c.J 0 d.coneUp) μ i «w» φ i <| x i «w» := by
   apply hx.send
   simp
@@ -795,7 +795,7 @@ theorem _root_.Ultrafilter.Series.World.hasTapMod_pointwise_sum {κ} {x : κ →
   exact (h j <| by simp).add <| by simp_all
 end
 theorem _root_.LE.le.has_mask_of_ker_le {«X» «G» H} [AddGroup.Each «X»]
-    [Finite.Each «G»] [AddCommGroup.Each «G»] [Finite.Each H] [AddCommGroup.Each H]
+    [FiniteAdd.Each «G»] [FiniteAdd.Each H]
     {I «J»} (hle : «J» ≤ I) {a b} {x : W.Val «X»}
     («p» : Q i «X» i →+ «G» i) (q : Q i «X» i →+ H i) (h : R i z «p» i z = 0 → q i z = 0)
     (hp : W.Has (a.probeMask (I := I) «J» b) μ i «w» «p» i <| x i «w») :
@@ -852,14 +852,14 @@ theorem _root_.LE.le.hasTapMod_of_nonpos : W.Typed c.I x → W.At 0 x → d ≤ 
   intro ht hf hd
   apply hf.hasTapMod_of_at ht hf
   simp_all
-theorem _root_.LE.le.at_of_mask {«G»} [Finite.Each «G»] [AddCommGroup.Each «G»] {x : W.Val «G»} {I
+theorem _root_.LE.le.at_of_mask {«G»} [FiniteAdd.Each «G»] {x : W.Val «G»} {I
     «J» a b} : «J» ≤ I → W.Typed «J» x → W.Has (Plane.probeMask (I := I) «J» a b) x → W.At b x := by
   intro h ht hx
   have := h.has_res.mpr mk ht hx
   erw [h.res_focus] at this
   exact Ultrafilter.Series.World.has_tap.mp this |>.2
-theorem _root_.Ultrafilter.Series.World.Has.change_focus {«G»} [Finite.Each «G»] [AddCommGroup.Each
-    «G»] {x I «J» a b} {«P» : Cone.Sector.Probe L «J» «G»} : W.Has G P.focus I a x → «J» ≤ I → W.At
+theorem _root_.Ultrafilter.Series.World.Has.change_focus {«G»} [FiniteAdd.Each «G»]
+     {x I «J» a b} {«P» : Cone.Sector.Probe L «J» «G»} : W.Has G P.focus I a x → «J» ≤ I → W.At
     b x → W.Has G P.focus I b x := by
   intro hx h hb
   apply Ultrafilter.Series.World.has_sup.mpr ⟨hx, Ultrafilter.Series.World.has_tap.mpr mk hx.typed
@@ -1221,8 +1221,8 @@ end
 end
 variable {ι} {«u» : Ultrafilter ι} {L : «u».Series} {I}
 section
-variable {«X» Y «Z» : ι → Type} [Finite.Each «X»] [AddCommGroup.Each «X»] [Finite.Each Y]
-  [AddCommGroup.Each Y] [FiniteNE.Each «Z»]
+variable {«X» Y «Z» : ι → Type} [FiniteAdd.Each «X»] [FiniteAdd.Each Y]
+   [FiniteNE.Each «Z»]
 local notation "L" => L.BProbe I «X»
 def _root_.Ultrafilter.Series.BProbe.read : L → (Q i «Z» i → «X» i) → L.Read (I.atom <| «Z» ·) :=
     ν «P» P.raw.read
@@ -1257,8 +1257,8 @@ theorem _root_.LE.le.cost_read_eq_of_le {«P» «Q»: L}: «P» ≤ «Q» → V 
 end
 variable {«p»} {b : Nat.Primes.Budget «p»} {t «E» f g «k»}
 section
-variable {«X» Y : ι → Type} [Finite.Each «X»] [AddCommGroup.Each «X»] [Finite.Each Y]
-  [AddCommGroup.Each Y] {«P» : b.Strip → L.BProbe I «X»}
+variable {«X» Y : ι → Type} [FiniteAdd.Each «X»] [FiniteAdd.Each Y]
+   {«P» : b.Strip → L.BProbe I «X»}
 theorem _root_.Jets.Curved.pull (h : Jets.Curved «P») (e : Q i Y i →+ «X» i) : Jets.Curved ν g «P»
     g |>.pull e := by
   intro t f g «k» hc «Z» _ _ z
@@ -2213,7 +2213,7 @@ open NumberField
 -- Revised for ShortFLT9, adapted from OpenAI.
 variable {ι} {«u» : Ultrafilter ι} {«L» : «u».Series} {t}
 theorem _root_.LE.le.interp_read_mask {«X» Y } [FiniteNE.Each «X»] {A }
-    [Finite.Each Y] [AddCommGroup.Each Y] {I «J»} {f : Q i «X» i → Y i} (hf :
+    [FiniteAdd.Each Y] {I «J»} {f : Q i «X» i → Y i} (hf :
     tail i «u» V A i Typed I F f i) (hle : «J» ≤ I) {a b c} (h : c = C 1 t • a + t • b) :
     Ultrafilter.Series.Read.Interp t (Plane.probeMask (I := I) «J» 0 a |>.read f : L.Read A) F
     (Plane.probeMask (I := I) «J» 0 b).read f <| Plane.probeMask (I := I) «J» 0 c |>.read f := by
@@ -2301,7 +2301,7 @@ end
 -- Revised for ShortFLT9, adapted from OpenAI.
 section
 section
-variable [Bose] {«B»} [Field «B»] [CharZero «B»] {«p»} (L : Nat.Primes.LocalModel «B» «p») (I b)
+variable [Bose] {«B»} [FieldZero «B»] {«p»} (L : Nat.Primes.LocalModel «B» «p») (I b)
 def _root_.Sensor.μ_ae_pos := Profile.logHaar_ae_pos.filter_mono F MeasureTheory.ae_mono G
     L.bose.μ_le_logHaar I b
 theorem _root_.Cone.Sector.integral_ready {f} : Real.Radial 0 f → MeasureTheory.Integrable f G L.μ

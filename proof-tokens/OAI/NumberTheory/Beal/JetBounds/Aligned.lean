@@ -489,7 +489,7 @@ variable {ι} {«u» : Ultrafilter ι} {L : «u».Series} {«p» «K»} [Field �
 section
 variable {c : Beal.Cut} {«W» : L.World}
 section
-variable {«X» Y} [Finite.Each «X»] [AddCommGroup.Each «X»] [Finite.Each Y] [AddCommGroup.Each Y]
+variable {«X» Y} [FiniteAdd.Each «X»] [FiniteAdd.Each Y]
   {«P» «Q»} {«F» : L.BProbe c.J Y} {x x' : W.Val «X»}
 def _root_.Ultrafilter.Series.World.SuppliesAtCut («W» : L.World) (c : Beal.Cut) («P» : L.BProbe c.J
     «X») x := W.Has G P.raw.focus c.I 0 x

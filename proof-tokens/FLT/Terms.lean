@@ -250,3 +250,11 @@ class FiniteNE (α : Sort*) : Prop where
   [fin : Finite α]
   [inh : Nonempty α]
 attribute [instance 10] FiniteNE.fin FiniteNE.inh FiniteNE.mk
+
+-- A finite additive group bundles the same two assumptions for every index.
+class FiniteAdd (α : Type*) extends AddCommGroup α where
+  [fin : Finite α]
+attribute [instance 10] FiniteAdd.fin FiniteAdd.toAddCommGroup FiniteAdd.mk
+
+class abbrev FieldZero (α) := Field α, CharZero α
+attribute [instance 10] FieldZero.toField FieldZero.toCharZero FieldZero.mk

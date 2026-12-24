@@ -411,7 +411,7 @@ theorem _root_.Nat.Primes.LocalModel.tendsto_prec : Filter.Tendsto Nat.Primes.Lo
     Nat.Primes.LocalModel.U «B» toFilter Filter.atTop :=
   Filter.tendsto_atTop.2 ν «k» V «k».eventually_ge_mem ∅ mono μ _ hi hi.1
 end
-variable [Field «B»] [CharZero «B»] («p» : Nat.Primes)
+variable [FieldZero «B»] («p» : Nat.Primes)
 structure _root_.Nat.Primes.LocalModel extends Cone.PriceAt «B» where
   av_p_lt : av p.val < 1
   hasQbar : Nonempty <| AlgebraicClosure ℚ →+* «B»
@@ -497,7 +497,7 @@ abbrev _root_.Nat.Primes.Modp («p» : Nat.Primes) («R» : Type) [CommRing «R�
     p.val «R»}
 abbrev _root_.Nat.Primes.modp «p» {«R»} [CommRing «R»] : «R» →+* Nat.Primes.Modp «p» «R» :=
     Ideal.Quotient.mk _
-lemma _root_.Segre.labels {«B»} [Field «B»] [CharZero «B»] {«p»} («L» : Nat.Primes.LocalModel «B»
+lemma _root_.Segre.labels {«B»} [FieldZero «B»] {«p»} («L» : Nat.Primes.LocalModel «B»
     «p») («F» : Type) [Field «F»] [Finite «F»] [p.val.CharP «F»] : ∃ l : «F» → «B»,
       ((Q x l x ∈ L.O) ∧
        (Q x L.av (l x ^ Nat.card «F» - l x) < 1) ∧

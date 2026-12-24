@@ -41,7 +41,7 @@ def _root_.Cone.Env.Mux.baseline h «T» («L» : v.ScaledModel κ) (b : FnR L.I
   L.u.asymptoticMk ν «k» P.baseCost h «T» F b «k» 0 ν I L.lab «k» |>.«μ» I <| L.b «k»
 def _root_.Cone.Env.Mux.correction v κ (β : D → L) :=
   S i P.weight i * (S j j.prob F P.base i * β i j + V P.win i slope v κ)
-def _root_.Cone.Env.Mux.bid {«F»} [Field «F»] [CharZero «F»] [IsAlgClosed «F»] h δ β live (e : «K»
+def _root_.Cone.Env.Mux.bid {«F»} [FieldZero «F»] [IsAlgClosed «F»] h δ β live (e : «K»
     →+* «F») («L» : v.ScaledModel κ) a (b : FnR L.I) «T» := L.u.asymptoticMk ν i P.rig e h «T» live
     F b i |>.bid a V L.lab i toPriceAt G Real.powerPriceWt (P.score h «T» δ β) F L.b i
 def _root_.Cone.Env.Mux.core i : P.Piece i := mk _ P.win i |>.cut.mem_parts

@@ -143,7 +143,7 @@ variable [Finite «X»]
 def _root_.Cone.Env.Mux.offset κ α σ := S i P.weight i * S j j.prob F P.base i * P.beta κ α σ i j
 end
 variable {«K» «X» «J» D} [NFld «K»] [FiniteNE «X»] [Fintype «J»] [Fintype D] {A :
-  Cone.Env «X»} {N} («P» : A.Mux «K» «J» D N) {«F»} [Field «F»] [CharZero «F»] [IsAlgClosed «F»]
+  Cone.Env «X»} {N} («P» : A.Mux «K» «J» D N) {«F»} [FieldZero «F»] [IsAlgClosed «F»]
 variable {v : FinPlace «K»} {κ} (h δ β live)
   (e)
 variable {e : «K» →+* «F»} {«S» : e.System} («Z» : «S».Zoom)
@@ -241,7 +241,7 @@ lemma _root_.Cone.Env.Mux.eventually_payable: FinPlace «K» → S.Valid → tai
 end
 -- Revised for ShortFLT9, adapted from OpenAI.
 open BigOperators
-variable {«K»} [NFld «K»] {«F»} [Field «F»] [CharZero «F»] [IsAlgClosed «F»] {e : «K» →+* «F»} {«S»
+variable {«K»} [NFld «K»] {«F»} [FieldZero «F»] [IsAlgClosed «F»] {e : «K» →+* «F»} {«S»
   : e.System} («Z» : «S».Zoom) {«X»} [FiniteNE «X»] {A : Cone.Env «X»} {«J» D} [Fintype
   «J»] [Fintype D] {N} («P» : A.Mux «K» «J» D N) {v κ h} [Cone.Costs] [Bose] [Profiles]
 lemma _root_.RingHom.zoomNet e (L : FinPlace.ScaledModel v κ) (a : Gauss.Arena «F» L.B) (he :

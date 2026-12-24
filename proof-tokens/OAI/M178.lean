@@ -1434,7 +1434,7 @@ theorem _root_.Cone.Sector.penaltyTransfer [Cone.Costs] [Nonempty «X»] [Nonemp
   simpa using hb.le
 end
 open Topology BigOperators
-variable {«B»} [Field «B»] [CharZero «B»] {«p»}
+variable {«B»} [FieldZero «B»] {«p»}
 def _root_.Ultrafilter.degreeRate {Ω : Type} («u» : Ultrafilter Ω) (L : Ω → Nat.Primes.LocalModel
     «B» «p») b := Filter.Tendsto b «u» Filter.atTop ∧ E «C» tail ω «u» b ω * -Real.log F V L ω av
     p.val ≤ «C»

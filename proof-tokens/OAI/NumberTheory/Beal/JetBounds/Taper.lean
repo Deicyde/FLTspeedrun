@@ -42,7 +42,7 @@ theorem _root_.Jets.down_mulBy {m n} [NeZero m] [NeZero n] (hd : m ∣ n) («Q»
   simp [NumberField.RingOfIntegers.mulBy, Dvd.dvd.jetsDown]
 end
 section
-variable {«X» Y : ι → Type} [Finite.Each «X»] [AddCommGroup.Each «X»] [FiniteNE.Each Y]
+variable {«X» Y : ι → Type} [FiniteAdd.Each «X»] [FiniteNE.Each Y]
    (g : Q i Y i → «X» i)
 theorem _root_.Ultrafilter.Series.BProbe.raise_cool («P» : L.BProbe I «X») : Z t → V V P.cool t read
     g raise t = t.coneUp.readTap J k id ⊔ P.read g := by
