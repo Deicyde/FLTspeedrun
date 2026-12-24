@@ -174,7 +174,7 @@ def _root_.Cone.Env.Mux.Schedule.Run.channel : L → Bool → D → N.Fin → Fn
   names _R lower i S.port «T» i |>.channel W S.curve «T» i F P.core i lower
 theorem _root_.Cone.Env.Mux.Schedule.Run.sees_pages [Profiles] [Fintype D] lower :
     W.Sees F R.pages lower x ↔ W.Sees R.pageBase x ∧
-      Q i Q j W.Has (L.view V P.win i cut .id 0 <| R.channel lower i j) <| R.sOut «W» x i j := by
+      R i j W.Has (L.view V P.win i cut .id 0 <| R.channel lower i j) <| R.sOut «W» x i j := by
   have auxLemma hx i j : W.Has _ (R.sOut «W» x i j) ↔
     (W.shift <| -Real.coneUp G S.raiseBy «T» G P.page i j).Has
     (L.view V P.win i cut .id 0 <| S.depth «T» lower i j) _
@@ -245,7 +245,7 @@ end
 variable [Fintype «J»] [Fintype D] [Finite «X»] [Nonempty «X»]
 theorem _root_.Cone.Env.Mux.Schedule.Run.sees_transcript {«W» : L.series.World} {z} f : W.Sees F
     R.transcript f z ↔ W.Sees R.pageBase μ «k» «w» z «k» «w» |>.1 ∧ W.Sees R.noiseBase μ «k» «w» z
-    «k» «w» |>.2 ∧ Q i Q a W.Has (L.view G «P».runFocus i a .id 0 G f i a) <| R.sMix «W» (μ «k» «w»
+    «k» «w» |>.2 ∧ R i a W.Has (L.view G «P».runFocus i a .id 0 G f i a) <| R.sMix «W» (μ «k» «w»
     z «k» «w» |>.1) i + R.nMix «W» (μ «k» «w» z «k» «w» |>.2) i := by
   rw [Cone.Env.Mux.Schedule.Run.transcript, Ultrafilter.Series.World.sees_sup, ← and_assoc, ←
       Ultrafilter.Series.World.sees_prod]
@@ -693,7 +693,7 @@ theorem _root_.Cone.Env.Mux.Schedule.Run.bracket_of_cost [Cone.Costs] : R.Bracke
       R.sig_typed i mpr mk hx.assigns J
   simp_all [Cone.Env.Mux.Schedule.Run.sig, W.has_const]
   rfl
-  have auxLemma {f g} (h: Q i Q j (L.view _ .id 0 <| f i j).defect
+  have auxLemma {f g} (h: R i j (L.view _ .id 0 <| f i j).defect
       (L.view V P.win i cut .id 0 <| g i j) ≤ L.U.asymptoticConst (S.slotErr «T» lower i j)) :
     S s X R.pageRead f s cost ≤ S s X R.pageRead g s cost + L.U.asymptoticConst G S.error «T» lower
   rw [Cone.Env.Mux.Schedule.error, map_sum, ← Finset.sum_add_distrib]

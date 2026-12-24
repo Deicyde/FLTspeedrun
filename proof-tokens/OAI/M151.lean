@@ -20,9 +20,9 @@ structure _root_.Nat.Act.Vol (a : Nat.Act «K» m) «w» where
   len : («K» →+* ℂ) → m.calibrationLetter → ℝ
   lo : («K» →+* ℂ) → P Matrix ℂ
   rank : m.calibrationLetter → ℕ
-  diag : Q σ Q i lo σ i i = 1
+  diag : R σ i lo σ i i = 1
   tri : ∀ σ i j, lo σ i j ≠ 0 → i = j ∨ rank j < rank i ∧ a.h i ≤ a.h j
-  norm_sq : Q σ Q i S j ‖(lo σ * a.mat.map (σ ·)) i j‖^2 * Real.exp M 2 G Real.logScale «w» j
+  norm_sq : R σ i S j ‖(lo σ * a.mat.map (σ ·)) i j‖^2 * Real.exp M 2 G Real.logScale «w» j
       ≤ Real.exp M 2 G len σ i
   total : Q σ S i len σ i = ∑ j : m.calibrationLetter, «w».logScale j
 def _root_.Nat.Act.Vol.pred {a : Nat.Act «K» m} {«w»} (v : a.Vol «w») := S i a.h i * S σ v.len σ i
@@ -145,7 +145,7 @@ structure _root_.Spectral.Input.State.Good «C» U t (small : Finset _)
   sharp : S.cost «C» B S.oldMarks F S.taps .idle + S.resCost .idle m F g.r 500000 ≤ S.cost «C»
     (S.oldMarks + S.taps .idle + S.reserve .idle m F g.r 500000) + ε
 variable (s)
-def _root_.Spectral.Input.Calibrated «C» := Q U Q t s.band.width < t → t < U → (Q v V s.flag v «w» /
+def _root_.Spectral.Input.Calibrated «C» := R U t s.band.width < t → t < U → (Q v V s.flag v «w» /
   2 < t) → (Q v t + V s.flag v «w» / 2 < U) → Q small J OVal «M» ∀ᶠ r : OAI.NumberTheory.Beal.Rate
   in Filter.atTop, tail g Filter.atTop E q E A ∃ (_ : Fintype A) (_ : Nonempty A) («S» : s.State q
   A) , J E m «M» ∣ m ∧ S.Good «C» U t small g (r.r <| -500) m
@@ -262,7 +262,7 @@ theorem _root_.Spectral.Input.State.sees_ask {x m H} {f} : W.Sees (S.ask f H m |
   rw [Spectral.Input.State.ask, Cone.Env.Test.read_tap]
   exact Cone.Env.Typed.sees_tapMod <| S.P.typed f
 theorem _root_.Spectral.Input.State.sees_taps {x a} : W.Sees (S.taps a |>.read L) x ↔ W.Assigns
-    S.P.env x ∧ Q j Q i W.HasTapMod S.P.angle.cut (S.d j.1 + a.h i) 0 μ n «w» S.resp a j G x n «w»
+    S.P.env x ∧ R j i W.HasTapMod S.P.angle.cut (S.d j.1 + a.h i) 0 μ n «w» S.resp a j G x n «w»
     i := by
   rw [Spectral.Input.State.taps, Spectral.Input.State.packet_taps_eq, Cone.Env.Test.read_sum,
       Ultrafilter.Series.World.sees_finset_sup, and_congr_right_iff]
@@ -335,7 +335,7 @@ theorem _root_.Echo.mem_primes : «p» ∈ «u».echoPrimes «w» ↔ «u» ≤ 
     «w» := by
   rw [Real.echoPrimes, Finset.mem_filter, PrimeEstimate.mem_primes]
   grind
-def _root_.Real.Clear «u» ε := Q x Q y «u» ≤ x → x ≤ y →
+def _root_.Real.Clear «u» ε := R x y «u» ≤ x → x ≤ y →
     |∑ «p» ∈ x.echoPrimes y, Real.log p.val / p.val - C y x| ≤ ε
 theorem _root_.Real.Clear.sum_amount {ε} D (h : Real.Clear «u» ε) {κ} (hk : OVal κ) «E» : «u» ≤
     Real.log J C E.lo κ - D.hi.log → Real.log J C E.lo κ - D.lo.log + E.len ≤ «w» → C E.len ε * M 2

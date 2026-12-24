@@ -422,7 +422,7 @@ end
 open Classical
 variable {«K»} [NFld «K»] {«X»} {A : Cone.Env «X»}
 def _root_.Cone.Env.Tap.Literal (a : A.Tap «K») := a.m ≠ 0 ∧ a.cut.J = a.cut.I
-def _root_.Cone.Env.Test.Literal (t : A.Test «K») := Q a Q h fee F .tap a h ∈ t → a.Literal
+def _root_.Cone.Env.Test.Literal (t : A.Test «K») := R a h fee F .tap a h ∈ t → a.Literal
 variable {J' «T» : Cone.Sector} (a : A.Tap «K») (s : J'.Bisect a.cut.J «T») (hi)
 def _root_.Cone.Env.Tap.grow : Cone.Env.Tap «K» F A.prod w «T».atom a.m.ModO «K» := ⟨.«mk» a.cut.I
   J' hi, ν z V Nat.ModO.modO_surjective B w a.m.modO a.x z.1 z.2 choose, by

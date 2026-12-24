@@ -66,7 +66,7 @@ theorem _root_.Nat.clip_prod [DecidableEq I] {«J» : TyOn I} [Fintype.Each «J�
     (e v : (i : I) → «J» i → ℤ) (x : FnR I) : OVal «B» → OVal «w» → 8*«B»*B «C» 2 ≤ «L» → d ≤ 0 →
         Fintype.card I ≤ N → (Q i Fintype.card F «J» i ≤ J B M «C» «w») → (Q i |x i|
             ≤ J B M «C» «w») →
-        (Q i Q j |v i j| ≤ J B M «C» «w») → (Q i x i = S j 2 ^ e i j * T G v i j ℝ) →
+        (R i j |v i j| ≤ J B M «C» «w») → (Q i x i = S j 2 ^ e i j * T G v i j ℝ) →
             Real.Near F Nat.diagonalErr M M «C» «w» N (J B d * ∏ i, x i) (∑ j : Q i «J» i with
                 «B».Clip «L» «w» N d ν i e i <| j i,
         J B (d + S i e i F j i) * ∏ i, v i F j i) := by
@@ -381,7 +381,7 @@ structure _root_.Nat.Knit.Valid x m where
 def _root_.Nat.Knit.cost (m : Multiset L.R) := m.map L.charge |>.sum
 variable {«L»} {x m} {«V» : Type} [Finite «V»]
 @[simp] theorem _root_.Nat.Knit.exposes_tab {f : «V» → L.R} :
-    L.Exposes x f.multisetTab ↔ Q v Q i L.terminal F f v = Option.some i → L.bit F f v = x i := by
+    L.Exposes x f.multisetTab ↔ R v i L.terminal F f v = Option.some i → L.bit F f v = x i := by
   simp [Nat.Knit.Exposes]
 section
 variable (h : L.Valid x m) {f : «V» → L.R}
@@ -490,7 +490,7 @@ theorem _root_.Nat.Slab.Small.mono {s: b.Slab} {n «w» n' w'} : s.Small n «w»
     s.Small n' w' := names h hn hw mk F h.size.trans hn ν v h.small v |>.mono hw
 def _root_.Nat.Slab.value (x : FnB b.Fin) := ∑ᶠ «u» ,
     if s.G.Match F s.rule.messages «u» ∧
-        Q v Q i s.terminal v = Option.some i → s.bit v F «u» v = x i
+        R v i s.terminal v = Option.some i → s.bit v F «u» v = x i
     then ∏ᶠ v, V s.rule v wt F «u» v
     else 0
 end
@@ -593,7 +593,7 @@ structure _root_.Nat.Kit.Refines (U «L» : Nat.Kit b D) extends U.toKnit.Proj L
 def _root_.Function.SameMatches {«X» «K» K' : Type} (s : «X» → Port → Socket «K») (t : «X» → Port →
     Socket K') := ∀ {x i y j}, s x i = X s y j swap ↔ t x i = X t y j swap
 theorem _root_.Function.recode {«X» «K»} [Finite «X»] (s : «X» → Port → Socket «K») («P» : FnP «X»)
-    : E t s.SameMatches t ∧ (Q x Q i Max.max (t x i).1 (t x i).2 < Nat.card «X» * 16) ∧ J Q x «P» Q
+    : E t s.SameMatches t ∧ (R x i Max.max (t x i).1 (t x i).2 < Nat.card «X» * 16) ∧ J Q x «P» Q
     i Max.max (t x i).1 (t x i).2 < Nat.card {x // «P» x} * 8 := by
   have auxLemma {«X» Y «K»} [Finite «X»] [Finite Y] f  (g : Y → «K») :
     E enc Set.InjOn enc F Set.range f ∧ (Q x enc F f x < Nat.card Y + Nat.card «X») ∧
@@ -751,13 +751,13 @@ theorem _root_.Map.Match.transfer [Finite «V»] [Finite «W»] {«G» : Map «V
     simpa [Map.rename] using hu.neg fee F e.symm d.1 d.2 <| by
       grind⟩
 theorem _root_.Multiset.Bal.count_eq [DecidableEq «X»] {sock : «X» → Port → tail} {m} (h :
-    Multiset.Bal sock m) {x y «p» q} : (Q z Q i sock z i = sock x «p» → z = x ∧ i = «p») → (Q z Q i
+    Multiset.Bal sock m) {x y «p» q} : (R z i sock z i = sock x «p» → z = x ∧ i = «p») → (R z i
     sock z i = sock y q → z = y ∧ i = q) → sock y q = X sock x «p» swap → m.count x = m.count
     y := by
   intro hx hy he
   classical
   obtain ⟨«V»,_,f,rfl⟩ := m.exists_tab
-  have aux {x «p»} (hx : Q y Q q sock y q = sock x «p» → y = x ∧ q = «p») :
+  have aux {x «p»} (hx : R y q sock y q = sock x «p» → y = x ∧ q = «p») :
     V sock.sockets f.multisetTab count G sock x «p» = f.multisetTab.count x
   simp only [Diagonal.sockets_tab, Multiset.count_tab]
   exact Nat.card_congr {
@@ -791,7 +791,7 @@ theorem _root_.Nat.Window.embedStub_injective : Function.Injective <| Sigma.wind
   apply «w» i |>.inj
   simpa [Sigma.mapEmbedStub, Prod.ext_iff] using h
 theorem _root_.Nat.Window.stub_bijective {«p» : Dart F Nat.Window.Vert «w» → Prop}
-    (hp : Q i Q d «p» F d.embedDart i ↔ d ∈ Set.range V «w» i stub) :
+    (hp : R i d «p» F d.embedDart i ↔ d ∈ Set.range V «w» i stub) :
     ∃ e : «k».Stubs ≃ Subtype «p», Q s ↑ F e s = Sigma.windowEmbedStub «w» s := by
   use Equiv.ofBijective (ν s mk F s.windowEmbedStub «w» hp .. |>.mpr mk _ rfl) J, k rfl
   use J P h Nat.Window.embedStub_injective «w» <| congrArg Subtype.val h
@@ -800,7 +800,7 @@ theorem _root_.Nat.Window.stub_bijective {«p» : Dart F Nat.Window.Vert «w» �
   use .«mk» i s
   simp_rw [Sigma.mapEmbedStub, he]
 theorem _root_.Multiset.InBal.inBal_boundary [Finite I] {s : Dart F Nat.Window.Vert «w» → tail} («p»
-    : tail → Prop) (hp : Q «k» «p» k.swap ↔ «p» «k») (h : Q i Q d «p» w s d.embedDart i ↔ d ∈
+    : tail → Prop) (hp : Q «k» «p» k.swap ↔ «p» «k») (h : R i d «p» w s d.embedDart i ↔ d ∈
     Set.range V «w» i stub) (hb : s.multisetTab.InBal) : Multiset.InBal p Function.multisetTab s ∘
     Sigma.windowEmbedStub «w» := by
   classical
@@ -1267,7 +1267,7 @@ structure _root_.Nat.CutDeck.Desc.Alt (d : L.Desc) where
   subs : d.W.Subs «W»
   bit : W.V → Bool
   roots : V Function.multisetTab W.terminal count (Option.some mk 0 L.pos) = L.roots d.rows
-  exposes x : (Q v Q i W.terminal v = Option.some i → bit v = x i) ↔ L.Exposes x d.rows
+  exposes x : (R v i W.terminal v = Option.some i → bit v = x i) ↔ L.Exposes x d.rows
   heat : W.V → ℕ
   rule : W.V → LocalRule
   cheap v s : |V rule v wt s| ≤ 1
@@ -1705,7 +1705,7 @@ theorem _root_.Grammar.Init.rows_map : c.rows.map Sigma.fst = id.multisetTab := 
 abbrev _root_.Nat.Slab.Assignment := (v : S.V) → S.rule v |>.state
 abbrev _root_.Nat.Slab.initTile : «S».Assignment → S.V → «S».initR := μ a v mk v a v
 def _root_.Nat.Slab.initGood (x : FnB b.Fin) (a : «S».Assignment) := S.G.Match F S.rule.messages a ∧
-    Q v Q i S.terminal v = Option.some i → S.bit v F a v = x i
+    R v i S.terminal v = Option.some i → S.bit v F a v = x i
 theorem _root_.Grammar.Init.value x :
     S.value x = ∑ c : (Nat.Slab.initKit ..).Cfg x, X «S».initKit hb hs weight c.rows := by
   have auxLemma x a :
@@ -2866,10 +2866,10 @@ def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.sparsity :=
     Nat.card {c // S.charges G S.group m «k» c ≠ 0})
 structure _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.SmallA where
   «cap» : S.cap ≤ s.N * s.B (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak + 10^20)
-  sparse : Q x Q m S.Valid x m → S.sparsity m ≤ s.N * s.B C
+  sparse : R x m S.Valid x m → S.sparsity m ≤ s.N * s.B C
       OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak
       OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap
-  group : Q x Q m S.Valid x m → Q «k» X S.group m «k» card ≤ s.B (10^950)
+  group : R x m S.Valid x m → Q «k» X S.group m «k» card ≤ s.B (10^950)
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.SmallB := S.cap ≤ s.N * s.B C
     OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak J C
     OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap 10
@@ -2913,7 +2913,7 @@ structure _root_.Codec.Emissions (c : Codec «C») «w» «S» «k»
   amount : I → σ → ℤ
   dst_easy : Q i c.Easy «w» «S» «k» <| dst i
   amount_easy : Q i «S».Digits «w» «k» F amount i
-  small : Q i Q x X amount i x natAbs ≤ J B «k»
+  small : R i x X amount i x natAbs ≤ J B «k»
   spec : Q x charge x = S i Int.postAt G dst i x G amount i x
 def _root_.Codec.Emits (c : Codec «C») «w» («S» : Signals σ) «k» charge := ∃ (I : Type) (_ : Fintype
   I), Fintype.card I ≤ «k» ∧ Nonempty (c.Emissions «w» «S» «k» charge I)
@@ -2980,7 +2980,7 @@ section
 section
 variable (h : c.Emits «w» «S» «k» q)
 include h
-theorem _root_.Codec.Emits.congr {q'} (he : Q x Q b q x b = q' x b) :
+theorem _root_.Codec.Emits.congr {q'} (he : R x b q x b = q' x b) :
     L «k» q' := funext J w funext he ▸ h
 theorem _root_.Codec.Emits.mono {k'} : «k» ≤ k' → L k' q := by
   intro hk
@@ -3024,13 +3024,13 @@ theorem _root_.Codec.Emits.sum {I} [Fintype I] {f : I → σ → FnZ «C»} (h :
   simpa [ha.sum_insert, ha.card_insert_of_notMem, Nat.succ_mul, add_comm] using V h i add ih
   tauto
 theorem _root_.Codec.Emits.dense [Fintype «C»] (hq : Q b «S».Digits «w» «k» J F q b)
-    (hm : Q x Q b X q x b natAbs ≤ J B «k») : Fintype.card «C» ≤ «k» → L «k» q := ν hs
+    (hm : R x b X q x b natAbs ≤ J B «k») : Fintype.card «C» ≤ «k» → L «k» q := ν hs
     ⟨«C», _, hs, ν b b, μ b x q .., ν b Codec.idx.const b, hq, by tauto, k by
         ext; simp [Diagonal.postAt_apply]⟩
 variable {D} {d : Codec D} (h : c.Emits «w» «S» «k» q)
 def _root_.Codec.Emits.embed send (h_inj : Function.Injective.Each send) (h_easy : Q f c.Easy «w»
-    «S» «k» f → d.Easy «w» «S» «k» ν x send x <| f x) q' (h_send : Q x Q a q' x G send x a = q x a)
-    (h_zero : Q x Q b b ∉ Set.range F send x → q' x b = 0) : d.Emits «w» «S» «k» q' := by
+    «S» «k» f → d.Easy «w» «S» «k» ν x send x <| f x) q' (h_send : R x a q' x G send x a = q x a)
+    (h_zero : R x b b ∉ Set.range F send x → q' x b = 0) : d.Emits «w» «S» «k» q' := by
   let mk I receipt _ hI ⟨r⟩ := h
   refine ⟨I,_,hI,_, r.amount, (h_easy _ <| r.dst_easy ·), r.amount_easy, r.small, ν x J⟩
   ext b

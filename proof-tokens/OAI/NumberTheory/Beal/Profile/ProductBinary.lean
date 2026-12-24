@@ -701,7 +701,7 @@ lemma _root_.Profile.Shape.Bilin.product_lsc {I «J» «S»} [Bose] {«T» «V»
     exists_Icc_mem_subset_of_mem_nhds G Filter.inter_mem hr.Ioi_mem_nhds this
   let s := Set.Icc l d
   have hs := LT.lt.isBand_Icc J mk near w Set.left_mem_Icc.mpr hld.1.trans hld.2 d
-  have hcov : Q x Q y Z x → Z y → ∃ «p» ∈ «E», p.left.eligible f x ∧ p.right.eligible g y
+  have hcov : R x y Z x → Z y → ∃ «p» ∈ «E», p.left.eligible f x ∧ p.right.eligible g y
   intro x y hx hy
   rcases lt_or_ge «M» x with h | hx'
   use leftPair, Or.inl rfl, hf.low_eligible Res min_le_left hx h.neg_lt_neg, hg.low_eligible Res
@@ -718,8 +718,8 @@ lemma _root_.Profile.Shape.Bilin.product_lsc {I «J» «S»} [Bose] {«T» «V»
   let := hE.fintype
   have loc {a f} (hf : Real.Radial a f) (d : ↥«E» → Nat.Primes.LocalModel.H.Demand) I «S» :
     tail b Filter.atBot ∀ «p» : Ultrafilter.Series.World.hVal .. → Prop,
-    (Q x Q y «p» x → «p» y → «p» B x y) →
-    (Q r Z r → Q c Q «k» Nat.Primes.LocalModel.Score L c «k» → Q x
+    (R x y «p» x → «p» y → «p» B x y) →
+    (Q r Z r → R c «k» Nat.Primes.LocalModel.Score L c «k» → Q x
     Ultrafilter.Series.World.hReady «W» I «S» f d b r «k» x → «p» μ i «w» L.sc «S» c i G x i «w») →
     Q x W.Has (L.raster I «S» a f) x → «p» x
   let mk n hn := _root_.Finite.exists_le ν j - V d j score

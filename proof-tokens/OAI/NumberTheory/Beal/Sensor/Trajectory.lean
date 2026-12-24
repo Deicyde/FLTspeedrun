@@ -79,11 +79,11 @@ variable (t t' : A.Test «K»)
 section
 omit [NumberField «K»]
 @[elab_as_elim] theorem _root_.Cone.Env.Test.induct {«p» : Cone.Env.Test .. → Prop} (t : L) (zero :
-    «p» 0) (run : Q c Q h «p» <| Cone.Env.Cmd.testRun c h) (add : Q a Q b «p» a → «p» b → «p» B a b)
+    «p» 0) (run : R c h «p» <| Cone.Env.Cmd.testRun c h) (add : R a b «p» a → «p» b → «p» B a b)
     : «p» t := t.induction_on zero k k P add Res run
 @[elab_as_elim] theorem _root_.Cone.Env.Test.induct2 {«p» : Cone.Env.Test .. → Prop} (t : L) (zero :
-    «p» 0) (tap : Q x Q h «p» <| Real.testTap x h) (win : ∀ x D h, «p» <| Real.testWin x D h) (add :
-    Q a Q b «p» a → «p» b → «p» B a b) : «p» t := t.induct zero G Cone.Env.Cmd.rec tap win add
+    «p» 0) (tap : R x h «p» <| Real.testTap x h) (win : ∀ x D h, «p» <| Real.testWin x D h) (add :
+    R a b «p» a → «p» b → «p» B a b) : «p» t := t.induct zero G Cone.Env.Cmd.rec tap win add
 @[simp] theorem _root_.Cone.Env.Test.scale_run g (c : Cone.Env.Cmd «K» A) h :
     (Cone.Env.Cmd.testRun c h).scale g = Cone.Env.Cmd.testRun c M g h := rfl
 @[simp] theorem _root_.Cone.Env.Test.discount_run κ (c : Cone.Env.Cmd «K» A) h :
@@ -289,7 +289,7 @@ def _root_.WindowPrice.TapList.scale : ℝ → WindowPrice.TapList «X» →+ Wi
 @[elab_as_elim]
 theorem _root_.WindowPrice.TapList.induct {«P» : WindowPrice.TapList «X» → Prop} t (zero : «P» 0)
     (ask : ∀ {Y} (f : «X» → Y) h, «P» F f.tapListAsk h)
-    (add : Q s Q t «P» s → «P» t → «P» B s t) : «P» t := t.induction_on zero k k P add Res ask
+    (add : R s t «P» s → «P» t → «P» B s t) : «P» t := t.induction_on zero k k P add Res ask
 end
 structure _root_.Cone.Env.Mux «K» [Field «K»] {«X»} (A : Cone.Env «X») («J» D : Type) (N : ℕ) where
   off : «J» → ℝ
@@ -300,7 +300,7 @@ structure _root_.Cone.Env.Mux «K» [Field «K»] {«X»} (A : Cone.Env «X») (
   start : D → ℝ
   start_gt : Q i N < start i
   page : D → N.Fin → «J»
-  page_off : Q i Q j off G page i j = start i - j.val
+  page_off : R i j off G page i j = start i - j.val
   top : D → N.Fin → ℝ
 variable {«K»} [Field «K»] {«X»} {A : Cone.Env «X»} {«J» D N} («P» : A.Mux «K» «J» D N)
 variable (i)
@@ -585,7 +585,7 @@ variable {«K» «X» «J» D} [NFld «K»] {A : Cone.Env «X»} {N} («P» : A.
 def _root_.Cone.Env.Mux.fee [Finite «X»] [Fintype D] := S i P.weight i * B w Real.windowPricePsi
     Band.ratio F P.base i V P.win i rms
 def _root_.Cone.Env.Mux.discount κ i := -κ * V P.win i tau
-def _root_.Cone.Env.Mux.Covered («V» : Finset <| FinPlace «K») := Q i Q v v ∉ «V» → v.abv V P.win i
+def _root_.Cone.Env.Mux.Covered («V» : Finset <| FinPlace «K») := R i v v ∉ «V» → v.abv V P.win i
     d = 1
 def _root_.Cone.Env.Mux.weight_pos i : OVal P.weight i := div_pos V P.win i cut.I.mass_pos V P.base
     i pos

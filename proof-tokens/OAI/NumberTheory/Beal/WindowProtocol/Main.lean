@@ -166,7 +166,7 @@ lemma _root_.Cone.Env.Mux.eventually_payable: FinPlace «K» → S.Valid → tai
       mul_div_mul_left ht
   have auxLemma («P» : (Z.I → D → FnR ℕ) → Z.U.Asymptotic) f (g : D → Z.U.Asymptotic)
     (h : ∀ s a b, (Q j a j s = 0) → (Q j b j s = f j s) →
-    (Q j Q t t ≠ s → b j t = a j t) → «P» a ≤ «P» b + g s) : «P» 0 - «P» f ≤ S s g s
+    (R j t t ≠ s → b j t = a j t) → «P» a ≤ «P» b + g s) : «P» 0 - «P» f ≤ S s g s
   classical
   suffices ∀ «T» : Finset D, «P» 0 ≤ «P» ((«T» : Set D).indicator <| f ·) + ∑ s ∈ «T», g s by
     rw [sub_le_iff_le_add']

@@ -1,4 +1,5 @@
 import OAI.M226
+open scoped BoundedQuantifier
 noncomputable section
 section
 open Classical
@@ -293,7 +294,7 @@ lemma _root_.TensorHeight.WeightedPrices.tensorHeightBatch b a δ : Function.Bat
         Submonoid.mul_mem _ hr hs
 variable {«P»}
 theorem _root_.Set.Finite.tensorHeightStock {b : FnR I} {a δ} [Finite «S»] {A : TensorPrice.Alpha
-    ..} (hf : A.Finite) (hb : Q n Q x fee n x ∈ A → «P».PowerBound x M n a ν i n * b i) : OVal δ → E
+    ..} (hf : A.Finite) (hb : R n x fee n x ∈ A → «P».PowerBound x M n a ν i n * b i) : OVal δ → E
     «M» M.FG ∧ «M» ≤ P.bank b ∧ E c Q n J Local x F A.Words n x.HasSpanBound B M n a B M n δ c B M n
     δ c F n.issues «M» := by
   intros
@@ -317,7 +318,7 @@ theorem _root_.Set.Finite.tensorHeightStock {b : FnR I} {a δ} [Finite «S»] {A
       Submonoid.subset_closure receipt G hs t i F (g t i).2 hx J V hn.ne' elim⟩
   have «B» := «P».tensorHeightBatch b a δ
   have : A.generators.Finite := hf.inter_of_left _ |>.image _
-  have g : J Local x A.generators E s s.Finite ∧ E c Q n «P».Cashable b a δ J G x n s c
+  have g : K x A.generators E s s.Finite ∧ E c Q n «P».Cashable b a δ J G x n s c
   rintro _ ⟨⟨n,x⟩, ⟨hx, hn⟩, rfl⟩
   change OVal n at hn
   by_cases hz : x = 0
@@ -505,7 +506,7 @@ theorem _root_.Set.Finite.tensorHeightStock {b : FnR I} {a δ} [Finite «S»] {A
   simp
   rfl
 def _root_.TensorHeight.WeightedPrices.UniformBound {I} («P» : TensorHeight.WeightedPrices «K» «S»
-    I) (U : Set <| TensorPrice.Obj «K» «S») a b := J Local x U «P».PowerBound x a b
+    I) (U : Set <| TensorPrice.Obj «K» «S») a b := K x U «P».PowerBound x a b
 end
 section
 variable [NumberField «K»] [TensorHeight.Places «K»] {I} {«P» : TensorHeight.WeightedPrices «K» «S»
@@ -608,7 +609,7 @@ lemma _root_.TensorPrice.Menu.Finance.tx (h : ∀ {«T»} [Finite «T»] [Nonemp
   exact w V V q.pull i res rel trans V q.pull i le_pay G Set.mul_mem_mul rfl hx
   let mk g hg := hi.hasLeftInverse
   let receipt D fd mk hd tickets := this M c «J» M J C ε 2 «J» <| by positivity
-  have hb : Q n Q y (n, y) ∈ «J».tensorPricePad D → TensorHeight.WeightedPrices.PowerBound «P» y M
+  have hb : R n y (n, y) ∈ «J».tensorPricePad D → TensorHeight.WeightedPrices.PowerBound «P» y M
       n a (n * (·.pay Y) ·)
   intro n y receipt ⟨m, z⟩ hz e
   let mk rfl rfl := e.inj
@@ -693,9 +694,9 @@ lemma _root_.TensorPrice.Menu.Finance.tx (h : ∀ {«T»} [Finite «T»] [Nonemp
 end
 end
 theorem _root_.TensorPrice.Price.tensorHeightPenalty «p» base (pos : OVal p.pay base) {«R»} (compact
-    : IsCompact «R») (norm : J Local q «R» q.pay base = p.pay base) (away : «p» ∉ «R») {f :
+    : IsCompact «R») (norm : K q «R» q.pay base = p.pay base) (away : «p» ∉ «R») {f :
     TensorPrice.Price .. → ℝ} : Continuous f → ∃ x y , p.pay x = p.pay y ∧ (∀ q : L, q.pay x ≤ q.pay
-    y) ∧ J Local q «R» f q ≤ q.pay y - q.pay x := by
+    y) ∧ K q «R» f q ≤ q.pay y - q.pay x := by
   intro cont
   apply compact.induction_on ..
   use 1, 1

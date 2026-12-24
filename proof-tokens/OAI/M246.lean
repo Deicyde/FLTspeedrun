@@ -143,7 +143,7 @@ theorem _root_.ExtendedRiemannHypothesis.ColdPrice.Box.loss_prod q  s :
   ring
 end
 def _root_.ExtendedRiemannHypothesis.ColdPrice.Box.Base (b : H.Box a) (i : «K» →+* A) (v : FinPlace
-    «K») (t : ℝ) := Q s Q x V b.lab s av w a.emb i x = v.abv x ^ t
+    «K») (t : ℝ) := R s x V b.lab s av w a.emb i x = v.abv x ^ t
 def _root_.Real.gaussCharge t (b : FinPlace «K» → H.Box a) (r : i.Test) «V» (s : Q v b v |>.Ω) := t
     * 𝔼 σ, r.M σ - ∑ v ∈ «V», v.place.weight * V b v loss r F s v
 variable [CharZero A] [Algebra.IsAlgebraic ℚ A]

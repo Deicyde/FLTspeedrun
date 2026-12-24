@@ -220,7 +220,7 @@ structure _root_.FinPlace.ScaledModel.Project («Z» : v.ScaledModel κ) (b : v.
   surj j : Function.Surjective <| q j
   mul : ∃ β : Profile.Shape.Bilin .., ∀ j x y, q j G β.f x y = q j x * q j y
   kills I (g : b.Strip) («W» : Z.series.World) x : W.Has (Plane.probeTap 0 : I.Probe Z.series _) x →
-    (Q j Q ω q j G x j ω = 0) → W.Has (Z.win I «S» 0 (g <| ·/a)) x
+    (R j ω q j G x j ω = 0) → W.Has (Z.win I «S» 0 (g <| ·/a)) x
 lemma _root_.LT.lt.radial_strip (ha : OVal a) (g : b.Strip) : Real.Radial 0 (g <| ·/a) := by
   simpa [div_eq_inv_mul] using g.win.toRadial.dilate <| inv_pos.mpr ha
 section

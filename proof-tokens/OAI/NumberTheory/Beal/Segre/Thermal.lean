@@ -252,7 +252,7 @@ def _root_.FinPlace.ScaledModel.segreFresh : FnR ℝ → Z.series.Read G g.envs 
 def _root_.Segre.Mesh.trial := «Z».segreFresh g n M.G ⊔ g.outputs n (Z.win g.all .id 0 M.F)
 lemma _root_.FinPlace.ScaledModel.realizes_roof [Z.WindowLaws] {I} {«X»} [Finite.Each «X»]
     [Nonempty.Each «X»] {A} [Bose] {s} (hs : Q j OVal s j) (x : J Q z «X» Z.B) (y : J Q z «X» Z.R z)
-    (hx : Q z A z |>.Typed I <| x z) (hy : Q z Q «w» x z «w» ∈ V Z.lab z.1 «S» z.2 ∧ Z.red z G x z
+    (hx : Q z A z |>.Typed I <| x z) (hy : R z «w» x z «w» ∈ V Z.lab z.1 «S» z.2 ∧ Z.red z G x z
     «w» = y z «w») : (Z.win I .id 0 F M.h.roof s |>.read y : Z.series.Read A) |>.Realizes ν z S j
     (Cone.PriceModel.legPower _ <| V Z.series.lab z scl (s j / Z.b z.1) • x z).atSite w Real.coneUp
     M.h j := by
@@ -443,7 +443,7 @@ lemma _root_.FinPlace.ScaledModel.meshCompare [Z.WindowLaws] {«M» : Segre.Mesh
       let s := M.s j / Z.b z.1
       let e := M.e j / Z.b z.1
       have auxLemma' {I} [Fintype I]
-        (y : I → (Bool × n.Fin → Z.R z) → L.K) (hy : Q i Q x y i x ∈ L.int) {s} (hs : OVal s) i :
+        (y : I → (Bool × n.Fin → Z.R z) → L.K) (hy : R i x y i x ∈ L.int) {s} (hs : OVal s) i :
         L.scl J C s F Z.b z.1 • y i ∈ (S j L.legPower (L.scl J C s F Z.b z.1 • y j)).space
       apply Cone.PriceModel.Leg.le_iff.mp <| Finset.single_le_sum (by simp) <| Finset.mem_univ i
       exact Cone.PriceModel.Leg.mem_power ν x L.int.mul_mem w L.scl_mem_int.mpr hs.le.div_nonneg F

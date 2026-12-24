@@ -25,7 +25,7 @@ variable {«B»} [Field «B»] [CharZero «B»] {«p»}
 structure _root_.Nat.Labels («L» : «p».LocalModel «B») q (l : «F» → «B») where
   mem : Q x l x ∈ L.O
   fixed : Q x L.av (l x ^ q - l x) < 1
-  sep : Q x Q y x ≠ y → L.av (l x - l y) = 1
+  sep : R x y x ≠ y → L.av (l x - l y) = 1
 variable {l : «F» → «B»}
 def _root_.Nat.Primes.LocalModel.saturationCode («L» : «p».LocalModel «B») (l : «F» → «B») i x :=
     L.red i <| l x

@@ -288,7 +288,7 @@ theorem _root_.TensorHeight.tint_pi {A : TyOn I} [Fintype.Each A] [DecidableEq I
   tauto
 theorem _root_.Layout.Pure.mask_pow {«K»} [Field «K»] [Fintype «S»] {m} (hm : L.Pure m) n : ∃ («B» :
     Type) (_ : Fintype «B»), Fintype.card «B» ≤ u n ^ Fintype.card «X» ∧ ∃ c : «B» → «K», ∃ mask :
-    «B» → FnZ _, (Q z n.tpow m z = S i c i * mask i z) ∧ (Q i L.pow n K Pure mask i) ∧ Q i Q z mask
+    «B» → FnZ _, (Q z n.tpow m z = S i c i * mask i z) ∧ (Q i L.pow n K Pure mask i) ∧ R i z mask
     i z = 0 ∨ mask i z = 1 := by
   classical
   let mk r receipt f hf h := hm.factor Finset.univ <| by simp
@@ -479,7 +479,7 @@ def _root_.TensorPrice.Obj.HasSpanBound (r : TensorPrice.Obj «K» «S») a b «
 variable {L : Layout «S» «X»} {«M» v} {z : Y → «K»}
   {a b a' b' : ℝ} {«W» W' W'' : TensorHeight.WeightTest «K» «S»}
 local notation "L" => «W».LocalExpansion «L» v a b
-theorem _root_.TensorHeight.WeightTest.LocalExpansion.mono : L → a ≤ a' → b ≤ b' → (Q r Q j «W» r j
+theorem _root_.TensorHeight.WeightTest.LocalExpansion.mono : L → a ≤ a' → b ≤ b' → (R r j «W» r j
     → W' r j) → W'.LocalExpansion «L» v a' b' := by
   rintro ⟨hv, «u», hu, h⟩ ea eb ew
   use hv, «u», hu.trans ea
@@ -549,7 +549,7 @@ theorem _root_.Layout.SpanBound.liquid : L.SpanBound v a b «W» → TensorPrice
   exact (show z = 0 from hz) ▸ Layout.SpanBound.zero
 section
 variable {x y}
-theorem _root_.TensorPrice.Obj.HasSpanBound.mono : x.HasSpanBound a b «W» → a ≤ a' → b ≤ b' → (Q r Q
+theorem _root_.TensorPrice.Obj.HasSpanBound.mono : x.HasSpanBound a b «W» → a ≤ a' → b ≤ b' → (R r
     j «W» r j → W' r j) → TensorPrice.Obj.HasSpanBound x a' b' W' := fun h ea eb ew _ _ «L» v e
     => by
     let receipt I tI receipt hi c receipt y e g := h «L» v e
@@ -560,7 +560,7 @@ theorem _root_.TensorPrice.Obj.HasSpanBound.zero: TensorPrice.Obj.HasSpanBound 0
 end
 variable {c A}
 theorem _root_.TensorHeight.WeightTest.LocalExpansion.exit : L → Z b → Z c → a + B B b c F bits «X»
-    < 0 → (Q r Q j «W» r j → r ≠ 0 → Z j → r ∈ A) → Set.Tests A c B w bits TensorHeight.LocalIndex
+    < 0 → (R r j «W» r j → r ≠ 0 → Z j → r ∈ A) → Set.Tests A c B w bits TensorHeight.LocalIndex
     «K» b «L» v := by
   rintro ⟨hv, «u», hu, h⟩ _ _ _ _
   choose I tI hi «w» j e g using h

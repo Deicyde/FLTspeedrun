@@ -1934,7 +1934,7 @@ lemma _root_.Ultrafilter.Grows.pf [Q i NumberField F «F» i] (g : Ultrafilter.G
     gcongr with z
     exact z.val.place.weight_pos.le
     tauto
-    rfl : tail i «u» ∃ «P» : s → Real.towerLocal .., (Q v Q x («P» v).2.av F (φ i ∘ j) x = v.val.abv
+    rfl : tail i «u» ∃ «P» : s → Real.towerLocal .., (R v x («P» v).2.av F (φ i ∘ j) x = v.val.abv
       x ^ t) ∧ Z S v v.val.place.weight * ((«P» v).2.price.real L (φ i ∘ j ∘ «T») - V «p» i real L
       (φ i ∘ j ∘ «T»)) + t * Function.priceArch «T»)
   have aux i : Nonempty G Real.towerLocal F «p» i t

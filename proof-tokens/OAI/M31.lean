@@ -271,7 +271,7 @@ abbrev _root_.Nat.Net.traceCodec : Codec α → Codec N.Trace := ν c Function.E
 def _root_.Nat.Net.trace (x : s.pid → h.Block α) : s.pid → N.Trace :=
     ν «p» μ t i N.run G s.hostFlatten h x t F L fee «p» i
 def _root_.Nat.Net.Check «p» (x : Nat.Block ..) (v : s.Dir → N.Trace) :=
-  (Q i v Option.none 0 i = x i) ∧ Q t Q i let := s.partnerIndex h F N.dir t i
+  (Q i v Option.none 0 i = x i) ∧ R t i let := s.partnerIndex h F N.dir t i
   v Option.none t.succ i =
   N.upd t F L fee «p» i W v Option.none t.castSucc i W v this.1 t.castSucc this.2
 theorem _root_.Nat.Net.trace_check x «p» : N.Check «p» F x «p» w p.hostStar N.trace x := by
@@ -336,7 +336,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.sorter_
     [LinearOrder α] : X Nat.sorter b α depth ≤ b ^ 2 := by
   have h a «k» h ha : (b.strides a «k» h ha).length = «k»
   induction «k» <;> simp [Nat.strides, *]
-  suffices Q a Q h X b.phases a h length ≤ a ^ 2 from this ..
+  suffices R a h X b.phases a h length ≤ a ^ 2 from this ..
   intro a
   induction a <;> grind [Nat.phases]
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.pid.CheckSorted («p» : s.pid) (x :
@@ -526,7 +526,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.Cargo.c
   simp only [Nat.testBit_eq_decide_div_mod_eq, Nat.succ_div]
   grind
   have hp z :
-    (Q «p» Q i Nat.Pos.cargoStep G s.hostSlot _ fee «p» i W x.message z «p» i G s.shiftNet.last G
+    (R «p» i Nat.Pos.cargoStep G s.hostSlot _ fee «p» i W x.message z «p» i G s.shiftNet.last G
     s.shiftNet.trace F x.message z «p» i) ↔ z = x.cargoTotals ∧ x.hostFits
   have sum d : S i d.hostCharge F x.cargoSorted i = S «p» S i
       OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Addr.hostCharge G x «p» i d
@@ -768,7 +768,7 @@ def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Plans.hostWeight
 section
 variable (x) (i : s.Pin)
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Input.Permitted (v : s.Plans) :=
-  Q «p» Q a OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Input.hostAllowed x F a.hostTag G
+  R «p» a OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Input.hostAllowed x F a.hostTag G
       x.hostHeader i «p» G v «p» a
 structure _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Input.Admissible x i (v :
     s.Plans) where
@@ -991,7 +991,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.verifier_fas
     tauto
     simpa [LE.le.hostTestBit_hi _ <| le_of_not_gt hj'] using Bool.bitConst _
     have sq {«p» j h «k» α} {c : Codec α} [LinearOrder α]:
-      s.pidCodec.Easy «w» s.siteCodec.src «k» «p» → (Q x Q y c.Easy «w» s.siteCodec.src «k» x →
+      s.pidCodec.Easy «w» s.siteCodec.src «k» «p» → (R x y c.Easy «w» s.siteCodec.src «k» x →
       c.Easy «w» s.siteCodec.src «k» y →
         Nat.Test «w» s.siteCodec.src j ν a x a ≤ y a) → X Nat.sorter B s.L h α Quick c «w»
             s.siteCodec.src «p» «k» B B M 4 «k» j 3

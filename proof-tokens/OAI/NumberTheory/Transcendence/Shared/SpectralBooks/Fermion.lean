@@ -404,9 +404,9 @@ theorem _root_.SpectralBooks.Fermion.wickSum_normal_cons : κ.wickSum («C».fer
       Finset.smul_sum,
   Finset.sum_add_distrib, hs, smul_add, mul_smul_comm, smul_mul_assoc, smul_smul, mul_comm]
 section
-variable (hac : Q x Q y A x * «C» y + «C» y * A x = Algebra.algebraMap «k» «E» G κ x y)
+variable (hac : R x y A x * «C» y + «C» y * A x = Algebra.algebraMap «k» «E» G κ x y)
 include hac
-theorem _root_.SpectralBooks.Fermion.normal_mul_normal (haa : Q x Q y A x * A y + A y * A x = 0) l r
+theorem _root_.SpectralBooks.Fermion.normal_mul_normal (haa : R x y A x * A y + A y * A x = 0) l r
     : L B l * L B r = ∑ «p» : l.Matching r, p.weight κ • L B p.residual := by
   have auxLemma x r : A x * L B r = L ^ r.length • («C».fermionNormal «k» A r * A x) +
     ∑ j : r.length.Fin, (J M 1 ^ j.val * κ x ..) • «C».fermionNormal «k» A ..
@@ -430,7 +430,7 @@ theorem _root_.SpectralBooks.Fermion.normal_mul_normal (haa : Q x Q y A x * A y 
   rw [add_mul, smul_mul_assoc, mul_assoc, mul_assoc, auxLemma, mul_add,
     smul_add, Finset.mul_sum, Finset.smul_sum, mul_assoc, add_assoc]
   simp only [mul_smul_comm, smul_smul]
-theorem _root_.SpectralBooks.Fermion.wickSum_reverse (hcc : Q x Q y «C» x * «C» y + «C» y * «C» x =
+theorem _root_.SpectralBooks.Fermion.wickSum_reverse (hcc : R x y «C» x * «C» y + «C» y * «C» x =
     0) l r : Function.wickSum (μ x y -κ y x) L B l r = L^ M l.length r.length • («C».fermionNormal
     «k» A r * L B l) := by
   have auxLemma x r : L ^ r.length • («C».fermionNormal «k» A r * «C» x) = «C» x * L B r +

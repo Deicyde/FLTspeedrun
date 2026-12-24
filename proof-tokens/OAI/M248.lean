@@ -1,4 +1,5 @@
 import OAI.M151
+open scoped BoundedQuantifier
 noncomputable section
 section
 -- From OAI/NumberTheory/Beal/PrimeEstimate/Laplace.lean:
@@ -271,7 +272,7 @@ section
 variable {f : ℂ → ℂ} {c «R» L}
 local notation "L" => «R».ball c
 theorem _root_.PrimeEstimate.disk_free (hR : OVal «R») (hL : OVal «L») (hf : DifferentiableOn ℂ f L)
-    (hn : J Local z L f z ≠ 0) (hb: J Local z L ‖f z‖ ≤ L.exp * ‖f c‖) {z}: Dist.dist z c ≤ «R»/4 →
+    (hn : K z L f z ≠ 0) (hb: K z L ‖f z‖ ≤ L.exp * ‖f c‖) {z}: Dist.dist z c ≤ «R»/4 →
     ‖logDeriv f z‖ ≤ 16 * «L» / «R» := by
   intro hz
   have : DifferentiableOn ℂ F logDeriv f _ := hf.deriv Metric.isOpen_ball |>.div hf hn
@@ -348,7 +349,7 @@ variable (h : Real.Large L) (hc : 1 + L.primeEstimateWidth ≤ c.re) (hc₂ : c.
     4 *
     L.primeEstimateHeight)
 include h hc hc₂ hi
-lemma _root_.Real.Large.primeEstimateRatio_bound : J Local z G Metric.ball c
+lemma _root_.Real.Large.primeEstimateRatio_bound : K z G Metric.ball c
     J C 1 2 ‖z.primeEstimateF‖ ≤ Real.exp M 21 L * ‖c.primeEstimateF‖ := by
   intro z hz
   have hs : 1 < c.re
@@ -451,9 +452,9 @@ theorem _root_.Real.Large.D_strip {z} : 1 - L.primeEstimateWidth ≤ z.re → z.
       have hc' : 1 < c.re := by grind
       have auxLemma {f : ℂ → ℂ} {«R»
           L} : OVal «R» → OVal L → W DifferentiableOn ℂ f F «R».ball c → f c ≠ 0 →
-          (J Local z F «R».ball c f z = 0 → z.re ≤ c.re) → (J Local z F «R».ball c ‖f z‖ ≤ L.exp
+          (K z F «R».ball c f z = 0 → z.re ≤ c.re) → (K z F «R».ball c ‖f z‖ ≤ L.exp
           * ‖f c‖) → -J C M 64 L «R» ≤ X logDeriv f c re ∧
-          J Local ρ G Metric.ball c J C «R» 4 f ρ = 0 →
+          K ρ G Metric.ball c J C «R» 4 f ρ = 0 →
           (1 / C c ρ).re - 64 * L / «R» ≤ X logDeriv f c re := by
         intro hR hL hf hc hl hb
         let mk n hn := pow_unbounded_of_one_lt L.exp (by norm_num : T 1 ℝ < 2)
@@ -496,7 +497,7 @@ theorem _root_.Real.Large.D_strip {z} : 1 - L.primeEstimateWidth ≤ z.re → z.
         field_simp
         nlinarith [norm_nonneg (dslope f ρ c)]
         refine mk J bonus
-        by_cases hnz : J Local z G Metric.ball c J C «R» 4 f z ≠ 0
+        by_cases hnz : K z G Metric.ball c J C «R» 4 f z ≠ 0
         exact show 64 * L / «R» = 16 * L / J C «R» 4 by
             ring ▸ (abs_le.mp <| Complex.abs_re_le_norm _ R PrimeEstimate.disk_free
             (by
@@ -797,7 +798,7 @@ section
 open Real Chebyshev
 variable {L x}
 lemma _root_.PrimeEstimate.desmooth {d «B»}:
-    OVal d → (J Local t G Set.Icc C x d B x d |t.smooth| ≤ d
+    OVal d → (K t G Set.Icc C x d B x d |t.smooth| ≤ d
     * «B») →
     |x.primeEstimateError|
     ≤ 2*«B»

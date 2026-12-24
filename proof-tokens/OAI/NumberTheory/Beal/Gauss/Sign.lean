@@ -267,7 +267,7 @@ theorem _root_.Function.reflect_le :
 end
 variable [Fintype «X»] {«J» : Type} [Fintype «J»] {i : «K» →+* A}
 def _root_.RingHom.SignArch i («P» : «X» → MvPolynomial «ν» A) (r : («K» →+* ℂ) → FnR «ν») («M» :
-    FnR _) (sign : «J» → FnB «ν») := Q σ Q z (Q j ‖z j‖ = Real.exp G r F σ.comp i j) → ∏ j,
+    FnR _) (sign : «J» → FnB «ν») := R σ z (Q j ‖z j‖ = Real.exp G r F σ.comp i j) → ∏ j,
     RingHom.anorm σ G Function.gaussSigned F sign j z «P» ≤ Real.exp M F Fintype.card «J» w «M»
     σ.comp i
 theorem _root_.RingHom.System.Core.pf_sign [Finite «ν»] [Nonempty «J»] {«S» : i.System} (hs :

@@ -145,7 +145,7 @@ theorem _root_.Nat.SumScheme.blockTotal (hn :
 end
 structure _root_.Nat.System «M» «B» (A St : Type) where
   weight : Env (Fin «M» × A) → St → ℕ
-  bound : Q e Q s weight e s ≤ «B»
+  bound : R e s weight e s ≤ «B»
   check : «M».Fin → A → (St → ℕ) → Prop
 variable {«B» St} («S» : «M».SumScheme «B») («R» : «M».System «B» A St)
 def _root_.Nat.System.blockPay («G» : Map «V») («p» : «V» → «M».Fin) (a : «V» → A) s v := R.weight G

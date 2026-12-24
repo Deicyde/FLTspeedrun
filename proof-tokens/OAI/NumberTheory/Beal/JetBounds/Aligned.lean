@@ -1,4 +1,5 @@
 import OAI.NumberTheory.Beal.ScaledModel.ProfileClosure
+open scoped BoundedQuantifier
 noncomputable section
 section
 -- Revised for ShortFLT9, adapted from OpenAI.
@@ -341,7 +342,7 @@ theorem _root_.Ultrafilter.Series.Frame.le_cap_star_jet (hs : s.1 ≤ b.shifts) 
 end
 variable [NumberField «K»] {b} {«P» : p.Prism «K»} («T» : L.Frame «P» b) (I) {j : ℕ} {f g : b.Strip}
   {t D α}
-def _root_.Nat.Primes.Budget.Strip.High (g : b.Strip) D t := g.On D ∧ J Local r D t ≤ r * g r
+def _root_.Nat.Primes.Budget.Strip.High (g : b.Strip) D t := g.On D ∧ K r D t ≤ r * g r
 theorem _root_.Nat.Primes.Budget.Strip.High.mono (h : g.High D t) {v} : v ≤ t → g.High D v := ν hle
     mk h.1 μ r hr hle.trans <| h.2 r hr
 section
@@ -370,9 +371,9 @@ def _root_.Ultrafilter.Series.Frame.joint j («S» : Finset α) (σ : α → p.j
 theorem _root_.Ultrafilter.Series.Frame.joint_le j «S» (σ : α → Nat.Primes.jetsSlot ..) g :
     T.joint I j «S» σ g ≤ T.F I g := Finset.sup_le cap P P T.jet_le
 local notation "L" => P.charge j «S» σ
-theorem _root_.Ultrafilter.Series.Frame.loss_joint_of : (J Local i «S» J mk σ i ≤ b.shifts) → 1 ≤ j
+theorem _root_.Ultrafilter.Series.Frame.loss_joint_of : (K i «S» J mk σ i ≤ b.shifts) → 1 ≤ j
     → j ≤ 2 → Z t → (Q g g.High D t → (T.joint I j «S» σ g).«cap» = j * M S.card g.area - D.width *
-    t) → (J Local i «S» P.ev F σ i a ≠ 0) → g.High D (t + L a) → T.C.loss a (T.joint I j «S» σ g) =
+    t) → (K i «S» P.ev F σ i a ≠ 0) → g.High D (t + L a) → T.C.loss a (T.joint I j «S» σ g) =
     D.width * L a := by
   intro hs hj₀ hj ht «cap» ha hg
   let receipt z c mk hz receipt hn hw hd := P.common_teich «S» σ j a ha
@@ -441,7 +442,7 @@ theorem _root_.Ultrafilter.Series.Frame.loss_joint_of : (J Local i «S» J mk σ
     rw [Pi.sub_apply, g.tilt_apply Res P.w_nonneg F D.mem_pos hr]
     grind
 variable [LinearOrder α]
-theorem _root_.Ultrafilter.Series.Frame.cap_joint : (J Local i «S» J mk σ i ≤ b.shifts) → Set.InjOn
+theorem _root_.Ultrafilter.Series.Frame.cap_joint : (K i «S» J mk σ i ≤ b.shifts) → Set.InjOn
     σ «S» → 1 ≤ j → j ≤ 2 → g.High D (j^2 * P.contacts «S» σ) → (T.joint I j «S» σ g).«cap» = j * M
     S.card g.area - D.width * (j^2 * P.contacts «S» σ) := by
   intro hs inj hj₀ hj hg
@@ -516,7 +517,7 @@ theorem _root_.Ultrafilter.Series.World.SuppliesAtCut.image {f} : L F F.pull f x
 theorem _root_.Ultrafilter.Series.World.supplies_sup : L («P» ⊔ «Q») x ↔ L «P» x ∧ L «Q» x := by
   simp [Ultrafilter.Series.World.SuppliesAtCut, P Cone.Sector.Probe.focus_sup _ c.le]
 theorem _root_.Ultrafilter.Series.World.SuppliesAtCut.supplies_finset_sup {α} {«S» : Finset α} {«p»}
-    (hx : L ⊥ x) : L F S.sup «p» x ↔ J Local i «S» L F «p» i x := by
+    (hx : L ⊥ x) : L F S.sup «p» x ↔ K i «S» L F «p» i x := by
   classical
   induction «S» using Finset.induction_on
   all_goals simp_all [Ultrafilter.Series.World.supplies_sup]
@@ -595,7 +596,7 @@ theorem _root_.Ultrafilter.Series.Frame.joint_unram I g :
   simp [T.additive_unram hu hm hj₀ hj, T.cap_block I hm <| hj.trans b.big,
       T.cap_jet I (s := fee m _) hm hj, NumberField.Embeddings.card, mul_left_comm]
 theorem _root_.Ultrafilter.Series.Frame.additive_slots (σ : α → «K» →+* ℂ_[«p»]) (g : α → b.Strip)
-    (A : α → Ultrafilter.Series.BProbe ..) (hle : J Local i «S» A i ≤ T.jet I fee m F σ i j F g i)
+    (A : α → Ultrafilter.Series.BProbe ..) (hle : K i «S» A i ≤ T.jet I fee m F σ i j F g i)
     (hd : («S» : Set α).Pairwise μ i «k» σ i = σ «k» → Disjoint F g i F g «k») : V S.sup A «cap» = ∑
     i ∈ «S», V A i «cap» := by
   classical
@@ -625,7 +626,7 @@ theorem _root_.Ultrafilter.Series.Frame.additive_slots (σ : α → «K» →+* 
   congr with z
   have hd : («F» z : Set α).Pairwise μ i «k» Disjoint F g i F g «k»
   grind [Set.Pairwise]
-  have : J Local i F «F» z A i ≤ T.F I F g i := μ i hi hle i F Finset.mem_filter.mp hi R P P
+  have : K i F «F» z A i ≤ T.F I F g i := μ i hi hle i F Finset.mem_filter.mp hi R P P
       T.jet_le
   unfold «F» at *
   generalize «S».filter (σ · = z) = s at *
@@ -1154,7 +1155,7 @@ lemma _root_.Nat.Primes.Fontaine.factor s : ∃ e : Nat.Primes.Branch .. → F.R
   exact (sub_add_cancel F τ x _ ▸ IsUltrametricDist.norm_add_le_max ..) R max_lt F h x <| by
     simpa using hx.pow_lt_one₀ eK norm_nonneg p.prop.ne_zero
   have sep («T» : Finset {τ // ¬ Nat.Primes.Branch.Match σ τ}) :
-    E x F.ev s σ x = 0 ∧ (J Local τ «T» F.ev u s τ x = 1) ∧
+    E x F.ev s σ x = 0 ∧ (K τ «T» F.ev u s τ x = 1) ∧
        Q υ Nat.Primes.Branch.Match σ υ → ‖F.ev u s υ x‖ = σ.fontaineRadius
   induction «T» using Finset.induction_on
   let mk y hy := σ.fontaineV.valuation_exists_uniformizer' «K»

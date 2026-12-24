@@ -1,6 +1,7 @@
 import OAI.M203
 import OAI.NumberTheory.Beal.JetBounds.Taper
 import OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Signs
+open scoped BoundedQuantifier
 -- From OAI/NumberTheory/Beal/Jets/FontaineWitt.lean:
 -- Revised for ShortFLT9, adapted from OpenAI.
 /-
@@ -361,15 +362,15 @@ structure _root_.Nat.Primes.Budget.Design (b : Nat.Primes.Budget «p») D (f : S
 section
 open Classical
 variable {b : Nat.Primes.Budget «p»} {g h : b.Strip} {t : ℝ}
-def _root_.Nat.Primes.Budget.Strip.On.le (hg : g.On D) (hle : J Local r D g r ≤ h r) :=
+def _root_.Nat.Primes.Budget.Strip.On.le (hg : g.On D) (hle : K r D g r ≤ h r) :=
   ν r if hr : r ∈ D then hle r hr else hg hr R h.nonneg _
 section
 variable (hg : g.On D) (ht : Z t)
 include hg ht
-def _root_.Nat.Primes.Budget.Strip.On.tilt_le (hle : J Local r D g r ≤ h r + t/r) := V hg.of_le F
+def _root_.Nat.Primes.Budget.Strip.On.tilt_le (hle : K r D g r ≤ h r + t/r) := V hg.of_le F
   g.tilt_le t le μ r hr Nat.Primes.Budget.Strip.tilt_apply g ht F D.mem_pos hr ▸ max_le eK h.nonneg
   <| sub_le_iff_le_add.mpr <| hle r hr
-theorem _root_.Nat.Primes.Budget.Strip.On.ceil_tilt {v} : Z v → (J Local r D g r ≤ v + t/r) → V
+theorem _root_.Nat.Primes.Budget.Strip.On.ceil_tilt {v} : Z v → (K r D g r ≤ v + t/r) → V
     g.tilt t Ceil v := by
   intro hv hle r _
   by_cases hr : r ∈ D
@@ -402,9 +403,9 @@ theorem _root_.Nat.Primes.designEventually «p» D f {A «Z»} (hA : f.w/2 ≤ A
       Jets.ample_energy .. |>.mono k hlo.rect_flat (D := D)] with b he ht hfree
   let hot r := U + 2*«Z»/r
   have peak {r} hr : U ≤ hot r := le_add_of_nonneg_right F hc.div_nonneg V D.mem_pos hr le
-  have create φ (hm : Measurable φ) (hn : J Local r D Z φ r)
-      (hle : J Local r D φ r ≤ hot r) : ∃ g : b.Strip, g.On D ∧ J Local r D g r = φ r := by
-    have he : J Local r D r * φ r ≤ b.energy := by
+  have create φ (hm : Measurable φ) (hn : K r D Z φ r)
+      (hle : K r D φ r ≤ hot r) : ∃ g : b.Strip, g.On D ∧ K r D g r = φ r := by
+    have he : K r D r * φ r ≤ b.energy := by
       intro r hr
       have := D.mem_pos hr
       refine mul_le_mul_of_nonneg_left G hle r hr this.le R le_trans J he
@@ -1113,7 +1114,7 @@ theorem _root_.Jets.FlagOverlap.gets_bot : L ⊥ x ↔ W.Has (Plane.probeMask c.
     «L» «X») x := by
   rw [Ultrafilter.Series.World.Gets, Ultrafilter.Series.BProbe.raw_bot,
       Cone.Sector.Probe.shift_tap, zero_add]; rfl
-theorem _root_.Jets.FlagOverlap.gets_all {α} {«S»: Finset α} {f} : L ⊥ x → (J Local i «S» L F f i x)
+theorem _root_.Jets.FlagOverlap.gets_all {α} {«S»: Finset α} {f} : L ⊥ x → (K i «S» L F f i x)
     → L F S.sup f x := by
   classical
   induction «S» using Finset.induction_on
@@ -1122,7 +1123,7 @@ theorem _root_.Jets.FlagOverlap.gets_all {α} {«S»: Finset α} {f} : L ⊥ x �
   grind
 theorem _root_.LE.le.gets_pull (hd : Z d) {f} (hx : L ⊥ x) :
     L F G.pull f x ↔ L «G» μ i «w» f i <| x i «w» := by
-  have : J Local r c.J r.temp 0 ≤ r.temp d.coneUp
+  have : K r c.J r.temp 0 ≤ r.temp d.coneUp
   simp_all
   rw [Jets.FlagOverlap.gets_bot] at hx
   unfold Ultrafilter.Series.World.Gets
@@ -1290,7 +1291,7 @@ theorem _root_.Jets.jets [Profiles] «K» [NFld «K»] [IsGalois ℚ «K»] : Je
     exact P T.block_one_le_two _ R T.block_mono I _ _ R.shorter
     exact T.block_mono I _ _ <| R.order.trans R.shorter
     have hg := R.high
-    have hs : J Local i Finset.univ V e i «fst» ≤ b.shifts := by tauto
+    have hs : K i Finset.univ V e i «fst» ≤ b.shifts := by tauto
     have inj : Set.InjOn e ↑(Finset.univ : Finset (v.resPrime.Branch
         «K»)) := k k k k congrArg Prod.snd
     rw [Ultrafilter.Series.Frame.envelope, Ultrafilter.Coeff.cap_star, T.loss_joint_of I hs hj2
@@ -1448,7 +1449,7 @@ theorem _root_.Jets.jets [Profiles] «K» [NFld «K»] [IsGalois ℚ «K»] : Je
     apply (via hx).mpr
     have auxLemma {t} (ht : Z t)
       (f : Spectral.Input.flagOverlapCoord .. →+ b.alphabet «K») {y} (hy : W.HasTapMod c B d t 0 y)
-      (he : Q i Q «w» f («W».reduceTuple _ x i «w») = Nat.modO _ G y i «w») :
+      (he : R i «w» f («W».reduceTuple _ x i «w») = Nat.modO _ G y i «w») :
       Ultrafilter.Series.World.Gets «W» c d F t.flagOverlapListen f G «W».reduceTuple _ x
     rw [Real.flagOverlapListen, hd.gets_pull G Nat.flagOverlapBasal hx _,
         Ultrafilter.Series.World.Gets, ht.raw_tap,

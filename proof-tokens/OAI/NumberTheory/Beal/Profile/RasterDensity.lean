@@ -509,7 +509,7 @@ theorem _root_.Nat.Primes.LocalModel.BoseImpl.tends_fee «S» a c :
       .of_forall L.threshold_pos) const_mul _
 end
 theorem _root_.LE.le.change_lift [Cone.Costs] (hu : L.av «u» ≤ 1) {x y} (h : Q e S.map F L.π i F x e
-    = S.map F L.π i F y e) {v : «E» → «F»} (hx : Q e Q e' v e = v e' → x e = x e') (hy : Q e Q e' v
+    = S.map F L.π i F y e) {v : «E» → «F»} (hx : R e e' v e = v e' → x e = x e') (hy : R e e' v
     e = v e' → y e = y e') a c : (L.lab.bodyTap a v + X «S».weighted «u» x atSite c).FrameLE
     (L.lab.bodyTap a v + X «S».weighted «u» y atSite c) <| L.boseImplFee «S» a c i := by
   let := Fintype.ofFinite
@@ -856,8 +856,8 @@ structure _root_.Nat.Primes.LocalModel.Extn [AddCommGroup «R»] where
 instance [AddCommGroup «R»] [AddCommGroup «X»] : Nonempty <| Nat.Primes.LocalModel.Extn «R» «X» :=
     ⟨.«mk» 0⟩
 theorem _root_.Nat.Primes.LocalModel.extn_aux {m} {i} {c : m.Fin → L.R i} {«Z» : AddSubgroup _} (hz
-    : E j c j = 0) (hadd : Q x Q y E z c x + c y - c z ∈ «Z») (hinj : Pairwise μ x y c x - c y ∉
-    «Z») : ∃ e : Nat.Primes.LocalModel.Extn _ <| Fin m × «Z», Q j Q y e.f fee j y = c j +
+    : E j c j = 0) (hadd : R x y E z c x + c y - c z ∈ «Z») (hinj : Pairwise μ x y c x - c y ∉
+    «Z») : ∃ e : Nat.Primes.LocalModel.Extn _ <| Fin m × «Z», R j y e.f fee j y = c j +
     y.val := by
   let r : m.Fin × «Z» → L.R i := ν «p» c «p».1 + «p».2
   let H : AddSubmonoid _ := {
@@ -996,8 +996,8 @@ theorem _root_.Ultrafilter.Series.World.sees_prod :
 variable («R» «S»)
 theorem _root_.Ultrafilter.Series.Read.prod_cost : V R.prod «S» cost = R.cost + S.cost :=
   Ultrafilter.Series.Read.cost_prod ..
-variable {κ} [Fintype κ] {«X» : κ → ι → Type} [Q j Q i Finite G «X» j i] [Q j Q i Nonempty G «X» j
-    i] {A : Q j Q i Cone.Env G «X» j i} («R» : Q j L.Read F A j)
+variable {κ} [Fintype κ] {«X» : κ → ι → Type} [R j i Finite G «X» j i] [R j i Nonempty G «X» j
+    i] {A : R j i Cone.Env G «X» j i} («R» : Q j L.Read F A j)
 def _root_.Ultrafilter.Series.Read.pi : L.Read ν i Function.Each.envPi J F A i :=
   Finset.univ.sup ν j «R» j |>.comap μ _ x x j
 section
@@ -2123,7 +2123,7 @@ lemma _root_.Segre.inputs_cost (A : L.Sides g «R») : X g.segreInputs n A cost 
     apply Ultrafilter.Series.Read.comap_read («B» := L) <| .of_forall k by tauto
     simp : Angle.segreInputs .. = Ultrafilter.Series.Read.pi «F»), Ultrafilter.Series.Read.pi_cost]
   exact rfl.sum_congr Local i Cone.Sector.Probe.cost_read_id _
-lemma _root_.Segre.has_coeff_diff (h : Q i Q j W.Has «P» <| «W».segreGet x fee Bool.false i *
+lemma _root_.Segre.has_coeff_diff (h : R i j W.Has «P» <| «W».segreGet x fee Bool.false i *
     «W».segreGet x fee Bool.true j - «W».segreGet y fee Bool.false i * «W».segreGet y fee Bool.true
     j) «k» : W.Has «P» <| «W».prodCoeff x «k» - «W».prodCoeff y «k» := by
   let «p» (x : «W».Vector n «R») i j := «W».segreGet x fee Bool.false i * «W».segreGet x fee

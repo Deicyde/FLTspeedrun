@@ -1,4 +1,5 @@
 import FLT.Terms
+open scoped BoundedQuantifier
 noncomputable section
 section
 -- Revised for ShortFLT9, adapted from OpenAI.
@@ -18,7 +19,7 @@ def _root_.WireGeometry.Distance.pull {I «J»} : WireGeometry.Distance «J» �
 variable {I} (d : WireGeometry.Distance I)
 structure _root_.WireGeometry.Distance.IsPseudo where
   self : Q x d x x = 0
-  comm : Q x Q y d x y = d y x
+  comm : R x y d x y = d y x
   triangle : ∀ x y z, d x z ≤ d x y + d y z
 section
 variable {d}
@@ -31,7 +32,7 @@ end
 def _root_.Function.NonTree := ∃ a b c e, Max.max (d a c + d b e) (d a e + d b c) < d a b + d c e
 def _root_.Function.wireGeometryBetween a b z t := d a z = t * d a b ∧ d z b = C 1 t * d a b
 structure _root_.Function.WireLaws extends d.IsPseudo where
-  convex : ∀ a b z a' b' z', J Local t G Set.Icc 0 1 d.wireGeometryBetween a b z t →
+  convex : ∀ a b z a' b' z', K t G Set.Icc 0 1 d.wireGeometryBetween a b z t →
       d.wireGeometryBetween a' b' z' t → d z z' ≤ C 1 t * d a a' + t * d b b'
   crossing : ∀ x y z «w», ∀ t «u» δ , OVal t → OVal «u» → -(t^2+«u»^2) < δ → δ < t^2+«u»^2 → ∀ «p»
     p' m m', t * d x y + «u» * d z «w» ≤ Max.max (t * (d x «p» + d y p') + «u» * (d z «p» + d «w»
@@ -44,7 +45,7 @@ structure _root_.WireGeometry.Family where
     {d}, good d → ∀ f : I → «J», good <| d.pull f
   smul : ∀ {I} [Fintype I] [Nonempty I] {d : WireGeometry.Distance I}, good d →
     ∀ s : ℝ, OVal s → good (s • d)
-  insert : ∀ {I} [Fintype I] [Nonempty I] {d}, good d → Q a Q b J Local t G Set.Icc 0 1 ∃ d' :
+  insert : ∀ {I} [Fintype I] [Nonempty I] {d}, good d → R a b J Local t G Set.Icc 0 1 ∃ d' :
     WireGeometry.Distance <| Option I, good d' ∧ d'.pull Option.some = d ∧ d'.wireGeometryBetween F
     Option.some a F Option.some b Option.none t
   laws : ∀ {I} [Fintype I] [Nonempty I] {d : WireGeometry.Distance I}, good d → d.WireLaws
@@ -259,13 +260,13 @@ structure _root_.Function.Frame (v : tail) r b t («X» : Type) [MetricSpace «X
   g : (ι → ℕ) → «X»
   «F» : ι → «X»
   tol : r.h ≤ t
-  axis : J Local x F m.cubeGrid ι Q i r.cubeN b * Dist.dist F g x F g B x G Nat.cubeStep i 1 ≤ ‖v i‖
+  axis : K x F m.cubeGrid ι Q i r.cubeN b * Dist.dist F g x F g B x G Nat.cubeStep i 1 ≤ ‖v i‖
       + t
-  geo : J Local x F m.cubeBox ι Q i |Dist.dist F g x F «F» i - Dist.dist G v.cubePos F r.cubeN b x
+  geo : K x F m.cubeBox ι Q i |Dist.dist F g x F «F» i - Dist.dist G v.cubePos F r.cubeN b x
       (T
       r.n ℝ • v
       i)| ≤ t
-  span : Q i Q j r.h * Dist.dist F «F» i F «F» j ≤ Dist.dist F v i F v j + t
+  span : R i j r.h * Dist.dist F «F» i F «F» j ≤ Dist.dist F v i F v j + t
 section
 variable {v : ι → Schanuel.Cube.Vec} {r b t «X»} [MetricSpace «X»] (D : v.Frame r b t «X») {x} (i j)
 lemma _root_.Function.Frame.m_pos : OVal D.m := by grind [D.twice, Schanuel.Cube.Batch.N_pos]
@@ -362,9 +363,9 @@ lemma _root_.Function.Frame.bill_avg : 𝔼 x ∈ D.m.cubeGrid ι, D.bill x ≤ 
   symm
   let perm : (ι → ℕ) × ℕ → _ := ν a (Function.update a.1 i a.2, a.1 i)
   let t := D.m.cubeGrid ι ×ˢ D.m.range
-  have inv : J Local a t perm F perm a = a
+  have inv : K a t perm F perm a = a
   simp [perm]
-  have : J Local a t perm a ∈ t
+  have : K a t perm a ∈ t
   grind [Schanuel.Cube.mem_grid]
   rw [← expect_product']
   apply (expect_nbij' (g := ν «p» f «p».1) perm perm this this inv inv <| by grind).trans
@@ -463,17 +464,17 @@ abbrev _root_.Schanuel.Cube.Mesh (ι «X» : Type) := FnN ι → «X»
 def _root_.Schanuel.Cube.Mesh.cubeMid (f g : Schanuel.Cube.Mesh ι «X») : Schanuel.Cube.Mesh ι
     «X» := ν x CAT.halfTime.cATChord F f x F g x
 def _root_.Nat.Axis (m n : ℕ) («p» : FnR ι) (h : FnN ι) (g : Schanuel.Cube.Mesh ι «X») :=
-  Q i Q x (Q j B x G Nat.cubeStep i F h i j ≤ m + h j) →
+  R i x (Q j B x G Nat.cubeStep i F h i j ≤ m + h j) →
     n * Dist.dist F g x F g B x G Nat.cubeStep i F h i ≤ h i * «p» i
 def _root_.Nat.Smooth l (f g : Schanuel.Cube.Mesh ι «X») := ∀ «P» : Schanuel.Cube.Mesh .. → Prop, (J
-  Local y G Nat.cubeBox ι l «P» (f <| · + y)) → (Q «u» Q v «P» «u» → «P» v → «P» F «u».cubeMid v) →
+  Local y G Nat.cubeBox ι l «P» (f <| · + y)) → (R «u» v «P» «u» → «P» v → «P» F «u».cubeMid v) →
   «P» g
 variable {«X» : Type} [MetricSpace «X»] {r b v}
 section
 variable (v : ι → Schanuel.Cube.Vec)
 def _root_.Function.cubeTol «C» h := h * B B M 2 «C» 2 M 4 v.extent
 def _root_.Function.Net (A : Schanuel.Cube.Batch.cubeBoundary ι r → «X») :=
-  Q a Q b |Dist.dist F A a F A b - Dist.dist G r.refPos v a G r.refPos v b| ≤ r.h^3
+  R a b |Dist.dist F A a F A b - Dist.dist G r.refPos v a G r.refPos v b| ≤ r.h^3
 end
 def _root_.Schanuel.Cube.Batch.cubeMark (r b : Schanuel.Cube.Batch) (x : FnN ι)
     := r.cubeAnchor F b.n.cubeCell x
@@ -494,7 +495,7 @@ include h
 local notation "L" => r.cubeMark b
 lemma _root_.Function.Net.frame_aux {m l} (hm : m ≤ r.cubeN b) (hm2 : r.cubeN b ≤ 2*m) (hl : E «k» l
     = J B «k») (hd : E d l = d*b.n) (pad : m+l ≤ r.cubeN b + b.n) (vlo : r.h^2 ≤ l/ r.cubeN b) (vhi
-    : l/ r.cubeN b ≤ r.h) {«C»} (hc : Z «C») {f} (hf : J Local x G Nat.cubeBox ι B m l Dist.dist F f
+    : l/ r.cubeN b ≤ r.h) {«C»} (hc : Z «C») {f} (hf : K x G Nat.cubeBox ι B m l Dist.dist F f
     x F A F L x ≤ l/ r.cubeN b * M «C» r.h) : ∃ D : v.Frame r b G v.cubeTol «C» r.h «X», D.m = m ∧
     D.F = A ∘ r.cubeFar ∧ l.Smooth f D.g := by
   let localVal := r.cubeN b
@@ -535,7 +536,7 @@ lemma _root_.Function.Net.frame_aux {m l} (hm : m ≤ r.cubeN b) (hm2 : r.cubeN 
   unfold Function.cubeTol
   linear_combination hf x hx0 + this + hf y hy + r.h*vlo +
       (by positivity: Z q*r.h*B 1 M 4 F Function.extent v)
-  have move : Q h Q i «P» B h G Nat.cubeStep i F h i → «P» h
+  have move : R h i «P» B h G Nat.cubeStep i F h i → «P» h
   intro h «k» receipt g hg H
   let := Nat.cubeStep «k» F h «k»
   refine receipt F g.cubeMid (g <| · + this) J J
@@ -643,7 +644,7 @@ open Topology
 -- Revised for ShortFLT6, adapted from OpenAI.
 variable («E») [NormedAddCommGroup «E»]
 def _root_.SpectralBooks.ShiftedCrossingCost :=
-  Q x Q y ‖x‖ = 1 → ‖y‖ = 1 → ∀ t «u» δ , OVal t → OVal «u» →
+  R x y ‖x‖ = 1 → ‖y‖ = 1 → ∀ t «u» δ , OVal t → OVal «u» →
     -(t ^ 2 + «u» ^ 2) < δ → δ < t ^ 2 + «u» ^ 2 → ∀ «p» m : «E»,
     t + «u» ≤ Max.max (t * ‖x - «p»‖ + «u» * ‖y - «p»‖ + ‖«p»‖ * Real.sqrt (t ^ 2 + «u» ^ 2 + δ))
       (t * ‖x - m‖ + «u» * ‖-y - m‖ + ‖m‖ * Real.sqrt (t ^ 2 + «u» ^ 2 - δ))
@@ -723,14 +724,14 @@ open Topology
 -- Revised for ShortFLT9, adapted from OpenAI.
 -- OAI/Geometry/HyperbolicGroups/Basic
 variable {«X»} [MetricSpace «X»]
-def _root_.Function.IsSegment (γ : ℝ → «X») x y := γ 0 = x ∧ γ 1 = y ∧ J Local s L J Local t L
+def _root_.Function.IsSegment (γ : ℝ → «X») x y := γ 0 = x ∧ γ 1 = y ∧ K s L J Local t L
   Dist.dist F γ s F γ t = |s - t| * Dist.dist x y
 def _root_.SpectralBooks.IsGeodesic «X» [MetricSpace «X»] := ∀ x y : «X», E γ Function.IsSegment γ
     x y
 def _root_.Real.SectorFraction (a b z : «X») t :=
   Dist.dist a z = t * Dist.dist a b ∧ Dist.dist z b = C 1 t * Dist.dist a b
 variable («X»)
-def _root_.SpectralBooks.SectorBusemann := ∀ a b a' b' z «w» : «X», J Local t L t.SectorFraction a b
+def _root_.SpectralBooks.SectorBusemann := ∀ a b a' b' z «w» : «X», K t L t.SectorFraction a b
   z → t.SectorFraction a' b' «w» → Dist.dist z «w» ≤ C 1 t * Dist.dist a a' + t * Dist.dist b b'
 def _root_.Set.sectorDomain (D : Set ℝ) : Set <| ℝ × ℝ :=
     {«p» | Z «p».1 ∧ Z «p».2 ∧ «p».1 + «p».2 ∈ D}
@@ -740,12 +741,12 @@ theorem _root_.LE.le.sectorRatio_mem {«u» v : ℝ} : Z «u» → Z v → v / B
   simp [← h]
   use hv.div_nonneg h.le, h.div_le_one.mpr <| by linarith
 theorem _root_.Function.convex_seminorm_of_affine {«X» «E» } [PseudoMetricSpace «X»]
-    [NormedAddCommGroup «E»] [NormedSpace ℝ «E»] {«C» } (H : «E» → «X») (hseg : J Local «p»
+    [NormedAddCommGroup «E»] [NormedSpace ℝ «E»] {«C» } (H : «E» → «X») (hseg : K «p»
     «C» J Local q «C» ∀ t : ℝ, t ∈ L → Dist.dist F H «p» F H (C 1 t • «p» + t • q) = t *
-    Dist.dist F H «p» F H q) (hcon : J Local z «C» J Local «p» «C» J Local q «C» ∀ t : ℝ, t ∈ L →
+    Dist.dist F H «p» F H q) (hcon : K z «C» J Local «p» «C» J Local q «C» ∀ t : ℝ, t ∈ L →
     Dist.dist F H (C 1 t • z + t • «p») F H (C 1 t • z +
     t • q) ≤ t * Dist.dist F H «p» F H q) : Convex ℝ «C» → V interior «C» Nonempty → ∃ N :
-    Seminorm ℝ «E», J Local «p» «C» J Local q «C» Dist.dist F H «p» F H q = N C «p» q := by
+    Seminorm ℝ «E», K «p» «C» J Local q «C» Dist.dist F H «p» F H q = N C «p» q := by
   have chord {«p» q r s} hp hq hr hs {c} (hc : OVal c) (he : q - «p» = c • C s
       r) : Dist.dist F H «p» F H q ≤ c * Dist.dist F H r F H s
   have hh z hz := hcon z hz r F interior_subset hr s F interior_subset hs
@@ -844,7 +845,7 @@ theorem _root_.WireGeometry.Family.wireGeometryLocal.laws (h :
 class _root_.WireGeometry.Family.Realizable «F» where
   embed {I: Type} [Fintype I] [Nonempty I] {d}: F.good d → ∃ («X»: Type) (_ : MetricSpace «X») (f :
       I → «X»), WireGeometry.Family.wireGeometryLocal «F» T Dist.dist F WireGeometry.Distance «X» ∧
-      (Q x Q y Dist.dist F f x F f y = d x y) ∧ ∀ x y : «X», J Local t L E z
+      (R x y Dist.dist F f x F f y = d x y) ∧ ∀ x y : «X», K t L E z
       Dist.dist.wireGeometryBetween x y z t
 def _root_.WireGeometry.Family.HasPlane «F» := WireGeometry.Family.wireGeometryLocal «F» T
     Dist.dist F WireGeometry.Distance G EuclideanSpace ℝ F Fin 2
@@ -856,7 +857,7 @@ theorem _root_.WireGeometry.isometry_of_dim {«E» : Type} [NormedAddCommGroup �
   exact ⟨f.range.subtypeₗᵢ.comp (stdOrthonormalBasis .. |>.equiv Res stdOrthonormalBasis
     <| finCongr V LinearMap.finrank_range_of_inj hf symm).toLinearIsometry⟩
 structure _root_.WireGeometry.Family.SectorLaws «F» a c d (D : ℝ → ℝ) where
-  quadratic : J Local t L D t ^2 = C 1 t*a^2 + t*d^2 - t*C 1 t*c^2
+  quadratic : K t L D t ^2 = C 1 t*a^2 + t*d^2 - t*C 1 t*c^2
   acute : ¬WireGeometry.Family.HasPlane «F» → d < a+c → d^2 < a^2+c^2
 def _root_.WireGeometry.Family.Tight [Fintype I] [Nonempty I] («F» : WireGeometry.Family) (o x y :
     I) d := J Q e F.good e ≤ d → e o = d o → e x y = d x y → e = d
@@ -903,12 +904,12 @@ theorem _root_.WireGeometry.Family.good.comparisons
   rw [abs_sub_comm, abs_of_pos <| sub_pos.mpr hst, hh hs ht hst]
   simp
   rw [abs_of_pos <| sub_pos.mpr hts, dist_comm, hh ht hs hts]
-  have sec {o x z} {a b: ℝ → «X»}: a.IsSegment o x → b.IsSegment o z → (J Local t L Dist.dist F a
+  have sec {o x z} {a b: ℝ → «X»}: a.IsSegment o x → b.IsSegment o z → (K t L Dist.dist F a
       t F b t = Dist.dist x z * t) → «F».SectorLaws G Dist.dist o x G Dist.dist o z G Dist.dist x z
             (Dist.dist x <| b ·)
   have sect {«E»} [NormedAddCommGroup «E»] [NormedSpace ℝ «E»]
     [FiniteDimensional ℝ «E»] (h : «F».wireGeometryLocal T Dist.dist F WireGeometry.Distance «E»)
-    (x y : «E») {D} (hD : J Local t L D t = ‖x - t • y‖) : «F».SectorLaws ‖x‖ ‖y‖ ‖x-y‖ D
+    (x y : «E») {D} (hD : K t L D t = ‖x - t • y‖) : «F».SectorLaws ‖x‖ ‖y‖ ‖x-y‖ D
   let : InnerProductSpace ℝ «E»
   apply InnerProductSpace.ofNorm ℝ
   have : SpectralBooks.ShiftedCrossingCost «E»
@@ -946,7 +947,7 @@ theorem _root_.WireGeometry.Family.good.comparisons
   ring
   have auxLemma {«E»} [AddCommGroup «E»] [Module ℝ «E»] [FiniteDimensional ℝ «E»]
     (N : Seminorm ℝ «E») (h : «F».wireGeometryLocal μ x y N <| x-y)
-    x y {D} (hD : J Local t L D t = N (x - t • y)) : «F».SectorLaws F N x F N y F N C x y D
+    x y {D} (hD : K t L D t = N (x - t • y)) : «F».SectorLaws F N x F N y F N C x y D
   let := N.toAddGroupSeminorm.toSeminormedAddCommGroup
   let : NormedSpace .. := ⟨μ r z SeminormClass.map_smul_eq_mul N r z⟩
   let := SeparationQuotient.mkCLM ℝ «E» |>.toLinearMap

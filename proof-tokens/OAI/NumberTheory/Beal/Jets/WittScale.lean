@@ -2,6 +2,7 @@ import OAI.NumberTheory.Beal.JetBounds.BoundedProbes
 import OAI.NumberTheory.Beal.LocalModel.Construction
 import OAI.NumberTheory.Beal.Rate.Tactic
 import OAI.NumberTheory.Beal.Profile.Saturation
+open scoped BoundedQuantifier
 noncomputable section
 section
 open NumberField Classical
@@ -166,9 +167,9 @@ structure _root_.Nat.Primes.Fontaine («p» : Nat.Primes) where
   frob_mem s {x} : x ∈ «T» → V frob s symm x ∈ «T»
   frob_teich s {x} : x ∈ «T» → frob s x = x ^ p.val ^ s
   lift m {«B» : Type} [CommRing «B»] (hp : T p.val «B» = 0) (c : p.OC →+* «B») : ∃ f: A →+*
-    WittVector ..,J Local x «T» E z f x = WittVector.teichmuller «p» F c z ∧ θ x = z ^ p.val ^ m
+    WittVector ..,K x «T» E z f x = WittVector.teichmuller «p» F c z ∧ θ x = z ^ p.val ^ m
   hom_ext {«B» : Type} [CommRing «B»] (hp : IsNilpotent T p.val «B») (f g : A →+* «B») :
-    (J Local x «T» f x = g x) → f = g
+    (K x «T» f x = g x) → f = g
 attribute [instance] Nat.Primes.Fontaine.ring Nat.Primes.Fontaine.domain
 variable («F» : Nat.Primes.Fontaine «p»)
 def _root_.Nat.Primes.Fontaine.T_zero_of {x} h (hx : F.θ x = 0) :=
@@ -614,9 +615,9 @@ structure _root_.Calibration.Rebate.Valid (r : Calibration.Rebate «K» A) («B�
     (h : A → ℝ) where
   factor : r.F * «B» = r.C
   inv : r.D * r.C = 1
-  active_C : J Local a r.active Q b r.C a b ≠ 0 → b ∈ r.active
-  active_D : J Local a r.active Q b r.D a b ≠ 0 → b ∈ r.active
-  tri : J Local a r.active Q b r.F a b ≠ 0 → r.f a ≤ h b
+  active_C : K a r.active Q b r.C a b ≠ 0 → b ∈ r.active
+  active_D : K a r.active Q b r.D a b ≠ 0 → b ∈ r.active
+  tri : K a r.active Q b r.F a b ≠ 0 → r.f a ≤ h b
 variable («K»)
 structure _root_.Nat.SweepData q (A «J» : Type) where
   «P» : Nat.Packet «K» q A
@@ -647,16 +648,16 @@ structure _root_.Nat.SweepData.Valid (g : OAI.NumberTheory.Beal.Rate) where
   rebate : Q j V s.reb j Valid s.B s.h
   freq_lo : Q j Real.exp (-g.r 70000) ≤ V s.reb j slot.band.lo
   freq_hi : Q j V s.reb j slot.band.hi ≤ Real.exp F g.r 70000
-  apart : Q j Q «k» j ≠ «k» → V s.reb j slot.band = V s.reb «k» slot.band ∧ V s.reb j slot.σ ≠ V
+  apart : R j «k» j ≠ «k» → V s.reb j slot.band = V s.reb «k» slot.band ∧ V s.reb j slot.σ ≠ V
     s.reb «k» slot.σ ∨ V s.reb j slot.band.hi ≤ V s.reb «k» slot.band.lo ∨ V s.reb «k» slot.band.hi
     ≤ V s.reb j slot.band.lo
   count : Fintype.card «J» ≤ g.n 12000
-  diag : Q σ Q a s.lo σ a a = 1
+  diag : R σ a s.lo σ a a = 1
   tri : ∀ σ a b, s.lo σ a b ≠ 0 → a = b ∨ s.rank b < s.rank a ∧ s.h a ≤ s.h b
-  norm_sq : Q σ Q a S b ‖(s.lo σ * s.B.map (σ ·)) a b‖ ^ 2 *
+  norm_sq : R σ a S b ‖(s.lo σ * s.B.map (σ ·)) a b‖ ^ 2 *
       Real.exp M 2 M 2 V s.P.leaf b width ≤ Real.exp M 2 G s.len σ a
   total : Q σ S a s.len σ a = S a 2 * V s.P.leaf a width
-  len : Q σ Q a s.len σ a ∈ Set.Icc 0 F g.r 600000
+  len : R σ a s.len σ a ∈ Set.Icc 0 F g.r 600000
   mean : 𝔼 a, s.h a ≤ s.base + g.r 6000
   «tail» : 𝔼 a, Max.max C s.base F s.h a 0 ≤ g.r (-9000000)
 end
@@ -702,7 +703,7 @@ structure _root_.Ultrafilter.Series.World.HasTapMod («W» : L.World) (c : Beal.
   typed : W.Typed c.I x
   floor : W.At 0 x
   send {«G» : ι → Type} [Finite.Each «G»] [AddCommGroup.Each «G»]
-    (φ : Q i 𝓞 «K» →+ «G» i) : (Q i Q z φ i (m • z) = 0) → W.Has (Plane.probeMask
+    (φ : Q i 𝓞 «K» →+ «G» i) : (R i z φ i (m • z) = 0) → W.Has (Plane.probeMask
         (I := c.I) c.J 0
         <| Real.coneUp d) μ i «w» φ i <| x i «w»
 def _root_.Ultrafilter.sectorTapSeq («u» : Ultrafilter ι) i := by
@@ -776,7 +777,7 @@ def _root_.Ultrafilter.Series.World.HasTapMod.sub (hy : L y) :=
 def _root_.Ultrafilter.Series.World.HasTapMod.mul_left a := hx.map k AddMonoidHom.mulLeft a
 end
 theorem _root_.Ultrafilter.Series.World.hasTapMod_pointwise_sum {κ} {x : κ → W.Val k 𝓞 «K»} {s}
-    (h : J Local j s L <| x j) : L μ i «w» ∑ j ∈ s, x j i «w» := by
+    (h : K j s L <| x j) : L μ i «w» ∑ j ∈ s, x j i «w» := by
   classical
   induction s using Finset.induction
   exact Ultrafilter.Series.World.hasTapMod_const ..
@@ -787,7 +788,7 @@ end
 theorem _root_.LE.le.has_mask_of_ker_le {«X» «G» H} [AddGroup.Each «X»]
     [Finite.Each «G»] [AddCommGroup.Each «G»] [Finite.Each H] [AddCommGroup.Each H]
     {I «J»} (hle : «J» ≤ I) {a b} {x : W.Val «X»}
-    («p» : Q i «X» i →+ «G» i) (q : Q i «X» i →+ H i) (h : Q i Q z «p» i z = 0 → q i z = 0)
+    («p» : Q i «X» i →+ «G» i) (q : Q i «X» i →+ H i) (h : R i z «p» i z = 0 → q i z = 0)
     (hp : W.Has (a.probeMask (I := I) «J» b) μ i «w» «p» i <| x i «w») :
     W.Has (Plane.probeMask (I := I) «J» a b) μ i «w» q i <| x i «w» := by
   let f i := «p» i |>.rangeRestrict.liftOfSurjective V «p» i rangeRestrict_surjective
@@ -827,7 +828,7 @@ theorem _root_.Ultrafilter.Series.World.hasTapMod_iff_mod : W.Typed c.I x → W.
   simp_all
 end
 theorem _root_.Ultrafilter.Series.World.At.hasTapMod_of_at (ht : W.Typed c.I x) (hf : W.At 0 x) {a}
-    (ha : W.At a x) (hd : J Local r c.J d ≤ r.temp a) : W.HasTapMod c d m x where
+    (ha : W.At a x) (hd : K r c.J d ≤ r.temp a) : W.HasTapMod c d m x where
   typed := ht
   floor := hf
   send φ _ := by
@@ -1339,7 +1340,7 @@ theorem _root_.Ultrafilter.Series.Frame.cap_split (hd: Disjoint f g) {A «B»}: 
       at this
   simp [← aux , le_bot_iff.mp <| (inf_le_inf ha hb).trans_eq this]
 theorem _root_.Ultrafilter.Series.Frame.saturation {A} (curved : Jets.Curved A)
-    (sub : Q g A g ≤ L g) (sup : Q f Q g A (f ⊔ g) = A f ⊔ A g) c (hE : OVal «E»)
+    (sub : Q g A g ≤ L g) (sup : R f g A (f ⊔ g) = A f ⊔ A g) c (hE : OVal «E»)
     (upper : Q g V A g «cap» ≤ c * g.area) (lower : ∀ g {D t}, p.Period D → g.Flat D t → g.Low «E» →
     c * g.area ≤ V A g «cap») g : V A g «cap» = c * g.area := by
   have base f hs : V A f «cap» = c * f.area
@@ -1900,7 +1901,7 @@ variable [Profiles] (hs : s.IsBand) (hq : ∃ n : ℕ, OVal n ∧ q = v.resPrime
 include hs hq hc
 variable {«Z»}
 theorem _root_.FinPlace.ScaledModel.at_of_win (hl : tail i Z.u (Q x l i x ∈ V Z.lab i O) ∧ (Q x V
-      Z.lab i av (l i x ^ q - l i x) < 1) ∧ Q x Q y x ≠ y → V Z.lab i av (l i x - l i y) = 1) {«W» :
+      Z.lab i av (l i x ^ q - l i x) < 1) ∧ R x y x ≠ y → V Z.lab i av (l i x - l i y) = 1) {«W» :
       Ultrafilter.Series.World Z.series} {x} (hx : W.Has (Z.win I .id 0 <| Real.rise 0 t s) μ j ω
       Z.red j <| l j.1 <| x j ω) : W.At F Real.coneUp t x := by
   have hl : tail i Z.u Nat.Labels _ q <| l i := hl.mono μ _ h receipt h.1 h.2.1 h.2.2
@@ -2206,7 +2207,7 @@ theorem _root_.LE.le.interp_read_mask {«X» Y } [Finite.Each «X»] [Nonempty.E
   have hm r (hr : r ∈ I) := by
     simpa [g] using hM <| Set.mem_image_of_mem g hr
   have := hf.interp_read_shift G P.focus I F Real.coneUp (-«M») h
-  have aux a b (h : J Local r I r.temp B b a ≤ 0) :
+  have aux a b (h : K r I r.temp B b a ≤ 0) :
       (P.focus I b |>.shift a |>.read f : L.Read A) = X V P.shift a focus I 0 read f := by
     rw [P Cone.Sector.Probe.shift_focus _ hle]
     apply Ultrafilter.Series.Read.ext

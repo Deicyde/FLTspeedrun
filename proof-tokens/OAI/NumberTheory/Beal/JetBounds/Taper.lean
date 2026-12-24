@@ -8,7 +8,7 @@ section
 variable {«X» Y : ι → Type} [AddCommGroup.Each «X»] [Finite.Each «X»]
   [AddCommGroup.Each Y] [Finite.Each Y]
 theorem _root_.Ultrafilter.Series.BProbe.exists_descend {«P»} (hp : P.Ceil t) f (hf : Q i
-    Function.Surjective <| f i) (d : Q i «X» i →+ «X» i) : P.pull d = ⊥ → (Q i Q x f i x = 0 → E z d
+    Function.Surjective <| f i) (d : Q i «X» i →+ «X» i) : P.pull d = ⊥ → (R i x f i x = 0 → E z d
     i z = x) → ∃ «Q» : L.BProbe I Y, Q.pull f = «P» ∧ Q.Ceil t := by
   intro kill hk
   have hF := P.floor.tap_le_push hf

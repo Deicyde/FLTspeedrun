@@ -882,7 +882,7 @@ theorem _root_.Nat.Primes.LocalModel.slot_bound : OVal h → OVal s → L.pot I 
   exact V V V ha i add F ha j sub F ha this mul (isIntegral_natCast ..).isAlgebraic.inv
   have := L.av.pos_iff.mp L.av_p_pos
   grind
-  let «P» i (e : Nat.Primes.LocalModel.Extn _ <| D × L.Noise i) := Q j Q y e.f fee j y = L.red i F
+  let «P» i (e : Nat.Primes.LocalModel.Extn _ <| D × L.Noise i) := R j y e.f fee j y = L.red i F
       c j + y.val
   let e i := Classical.epsilon F «P» i
   have he : tail i F Nat.Primes.LocalModel.U «B» «P» i F e i

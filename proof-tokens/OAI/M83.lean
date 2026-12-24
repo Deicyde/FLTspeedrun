@@ -267,9 +267,9 @@ theorem _root_.Cone.Fam.total_apply [Fintype «X»] (t : L) i :
 end
 variable [CommRing «K»] {«R»} {t «u» v : Cone.Fam «K» «X»}
 def _root_.Cone.Fam.Sim («R» : Subring «K») (t «u» : L) := ∃ f : t.idx × u.idx → «R», V t.lay.prod
-  u.lay Pure f ∧ Q x Q j u.coeff x j = ∑ᶠ i, t.coeff x i * f fee i j
+  u.lay Pure f ∧ R x j u.coeff x j = ∑ᶠ i, t.coeff x i * f fee i j
 theorem _root_.Cone.Fam.sim_iff [Fintype t.idx] : t.Sim «R» «u» ↔ ∃ f : t.idx × u.idx → «R», V
-    t.lay.prod u.lay Pure f ∧ Q x Q j u.coeff x j = S i t.coeff x i * f fee i j := by
+    t.lay.prod u.lay Pure f ∧ R x j u.coeff x j = S i t.coeff x i * f fee i j := by
   simp only [Cone.Fam.Sim, finsum_eq_sum_of_fintype]
 theorem _root_.Cone.Fam.Sim.trans : t.Sim «R» «u» → u.Sim «R» v → t.Sim «R» v := by
   intro h «k»
@@ -283,7 +283,7 @@ theorem _root_.Cone.Fam.Sim.trans : t.Sim «R» «u» → u.Sim «R» v → t.Si
       fee x.2 x.1.2) contract μ x j J
   simp [e', e, Finset.sum_mul, Finset.mul_sum, mul_assoc]
   exact Finset.sum_comm
-theorem _root_.Function.sim_pull e: u.lay.Local t.lay e → (Q x Q j u.coeff x j = t.coeff x F e j) →
+theorem _root_.Function.sim_pull e: u.lay.Local t.lay e → (R x j u.coeff x j = t.coeff x F e j) →
     t.Sim «R» «u»:= by
   intro hl hc
   let := Fintype.ofFinite
@@ -330,7 +330,7 @@ theorem _root_.Cone.Fam.Init.map f : t.map f |>.Init «R» :=
   Cone.Fam.Sim.map h f K trans Cone.Fam.init_coord () k rfl
 end
 theorem _root_.Equiv.sim_equiv (e : t.idx ≃ u.idx) (hl : ∀ a i j, t.lay.rel a i j ↔ u.lay.rel a F e
-    i F e j) (hc : Q x Q i t.coeff x i = u.coeff x F e i) : t.Sim «R» «u» ∧ u.Sim «R» t := by
+    i F e j) (hc : R x i t.coeff x i = u.coeff x F e i) : t.Sim «R» «u» ∧ u.Sim «R» t := by
   use Function.sim_pull e.symm J J
   exact Function.sim_pull e (k cap hl ..) hc
   intro
@@ -400,7 +400,7 @@ theorem _root_.Cone.PriceModel.Leg.Gen.comap (h : M.Gen f) (g : Y → «X») : M
   rfl
 def _root_.Cone.PriceModel.tapSpace («L» : Cone.PriceModel) (v : «X» → Y) :
     Submodule L.int <| «X» → L.K where
-  carrier := {f | (Q x f x ∈ L.int) ∧ Q x Q x' v x = v x' → f x = f x'}
+  carrier := {f | (Q x f x ∈ L.int) ∧ R x x' v x = v x' → f x = f x'}
   zero_mem' := by simp
   add_mem' hf hg := mk (ν x L.int.add_mem F hf.1 x <| hg.1 x)
     names x x' h congrArg₂ (· + ·) W hf.2 x x' h <| hg.2 x x' h
@@ -561,7 +561,7 @@ variable {«X» Y I «J» : Type}
 section
 variable {«K»} [CommRing «K»] {«R» : Subring «K»} [Finite I] {D} {e : «X» → I}
 theorem _root_.Cone.Fam.sim_basis_kernel {t : Cone.Fam «K» «X»} {«k» : «X» × t.idx → «R»} :
-    V V D.view.comap e prod t.lay.view Pure «k» → (Q x Q j t.coeff x j = «k» fee x j) →
+    V V D.view.comap e prod t.lay.view Pure «k» → (R x j t.coeff x j = «k» fee x j) →
     V e.famBasis D Sim «R» t := by
   intro receipt s c receipt g hg he
   intro
@@ -653,7 +653,7 @@ variable {«Z»} (a «S» «T») (f : «X» → Y)
 local notation "names" => L.bodyTap a f
 @[simp] theorem _root_.Cone.PriceModel.Body.tap_add_self : names + names = Cone.PriceModel.bodyTap
     «L» a f := Cone.PriceModel.Body.view_add_self ..
-theorem _root_.Cone.PriceModel.Body.tap_mono {f : «X» → Y} {g : «X» → «Z»} (h : Q x Q x' g x = g x'
+theorem _root_.Cone.PriceModel.Body.tap_mono {f : «X» → Y} {g : «X» → «Z»} (h : R x x' g x = g x'
     → f x = f x') : L.bodyTap a f ≤ Cone.PriceModel.bodyTap «L» a g := L.bodyView_mono k by tauto
 theorem _root_.Cone.PriceModel.Body.tap_pair (g : «X» → «Z») : L.bodyTap a (ν x (f x, g x)) = names
     + Cone.PriceModel.bodyTap «L» a g := by

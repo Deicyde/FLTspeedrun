@@ -25,9 +25,9 @@ variable [Fintype A] [Fintype A'] [DecidableEq A] [DecidableEq A']
   (x : Calibration.Tree.Frame «K» A «J») (y : Calibration.Tree.Frame «K» A' J')
 structure _root_.Calibration.Tree.Frame.Sound where
   unit : IsUnit x.mat
-  diag : Q σ Q a x.lo σ a a = 1
+  diag : R σ a x.lo σ a a = 1
   tri : ∀ σ a b, x.lo σ a b ≠ 0 → a = b ∨ x.rank b < x.rank a ∧ x.h a ≤ x.h b
-  norm_sq : Q σ Q a S b ‖(x.lo σ * x.mat.map (σ ·)) a b‖ ^ 2 * Real.exp M 2 F x.scale b ≤
+  norm_sq : R σ a S b ‖(x.lo σ * x.mat.map (σ ·)) a b‖ ^ 2 * Real.exp M 2 F x.scale b ≤
       Real.exp M 2 G x.len σ a
   total : Q σ S a x.len σ a = S a x.scale a
   rebate : Q j x.reb j |>.Valid x.mat x.h
@@ -160,7 +160,7 @@ structure _root_.Spectral.Input.Move (s : Spectral.Input «K») (D : ℕ) where
   mark : Bool
   t : ℝ
   unit : IsUnit act.mat
-  cover : mark → Q i Q j act.mat⁻¹ F .inl i j ≠ 0 → t ≤ act.h j
+  cover : mark → R i j act.mat⁻¹ F .inl i j ≠ 0 → t ≤ act.h j
 section
 variable {s : Spectral.Input «K»} {D} (a : s.Move D) (b)
 def _root_.Spectral.Input.Move.active : Gal(«K»/ℚ) → Finset s.m.calibrationLetter :=
@@ -482,7 +482,7 @@ lemma _root_.Function.Embedding.Orth.total [DecidableEq i] : S x O.len x = A.gSV
   rw [det_of_isLowerTriangular eK Matrix.gSGram J P h O.off <| ne_of_lt h, norm_prod,
     Real.log_prod Local x O.nz x]
 lemma _root_.Function.Embedding.Orth.initial {«k»} [Fintype «k»] [DecidableEq «k»] (f : «k» → i) :
-    f.Injective → (Q x Q y y ∉ Set.range f → r F f x < r y) → S x O.len F f x = Matrix.gSVol G
+    f.Injective → (R x y y ∉ Set.range f → r F f x < r y) → S x O.len F f x = Matrix.gSVol G
     A.submatrix f id := by
   intro hf h
   have : O.L.submatrix f f * A.submatrix f id = (O.L * A).submatrix f id
@@ -516,7 +516,7 @@ lemma _root_.Real.exists_lift (a : Nat.Act «K» m) «w» c h r
     («M» : («K» →+* ℂ) → Matrix ..) («P» : FnR _) (hmat : Q σ a.mat.map (σ ·) =
     fromBlocks F «M» σ (c • «M» σ) 0 1)
     (hdet : Q σ V «M» σ det = 1) (hh : a.h = Sum.elim h k 0) (hc : c ≠ 0 → Q j Z h j)
-    (hr : Q i Q j r j < r i → h i ≤ h j) (hpred : ∀ σ (O : Function.Embedding.Orth r <| «M» σ), S i
+    (hr : R i j r j < r i → h i ≤ h j) (hpred : ∀ σ (O : Function.Embedding.Orth r <| «M» σ), S i
     h i * O.len i = «P» σ) :
     ∃ «V» : a.Vol «w», V.pred = S σ «P» σ + Module.finrank ℚ «K» * (S i h i) * «w».gSToll c := by
   let O σ : Function.Embedding.Orth r <| «M» σ := (Calibration.GS.orth_exists <| by

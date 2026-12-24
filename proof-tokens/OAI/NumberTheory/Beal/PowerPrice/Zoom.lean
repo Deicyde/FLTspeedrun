@@ -20,7 +20,7 @@ def _root_.Function.Rig.body := p.lab.bodyView R.tap + S s (R.leg «p» e z s <|
     Real.coneUp R.top s
 def _root_.Function.Rig.charge := R.body «p» e z f |>.cost R.env
 def _root_.Function.Rig.cost := R.charge «p» e z 0
-lemma _root_.Function.Rig.cost_eq_power (h : Q s Q x p.av (R.signal e z s x) ≤ 1) : R.cost «p» e z =
+lemma _root_.Function.Rig.cost_eq_power (h : R s x p.av (R.signal e z s x) ≤ 1) : R.cost «p» e z =
     (p.lab.bodyView R.tap + S s V p.lab.legPower W R.signal e z s atSite w Real.coneUp R.top s).cost
     R.env := by
   simp [Function.Rig.cost, Function.Rig.charge, Function.Rig.body, Function.Rig.leg,

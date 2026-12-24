@@ -1,5 +1,6 @@
 import OAI.NumberTheory.Beal.Angle.Small
 import OAI.M147
+open scoped BoundedQuantifier
 -- From OAI/NumberTheory/Beal/Width/Sphere.lean:
 -- Revised for ShortFLT9, adapted from OpenAI.
 -- Revised for ShortFLT9, adapted from OpenAI.
@@ -41,7 +42,7 @@ def _root_.Function.ms {«K» : Type} [NFld «K»] {n} (x : Fin n → 𝓞 «K»
   𝔼 i, 𝔼 σ : «K» →+* ℂ, ‖σ <| x i‖ ^ 2
 local notation "L" => ΣK k
 theorem _root_.LE.le.exists_sphere_block {ε «L»} : OVal ε → Z «L» → J E «k» ∀ᶠ t : ℝ in
-    Filter.atTop, ∃ «S» : Finset <| Fin M 2 «k» → 𝓞 «K», «L» * (t ^ M 2 L) ^ «k» < S.card ∧ J Local
+    Filter.atTop, ∃ «S» : Finset <| Fin M 2 «k» → 𝓞 «K», «L» * (t ^ M 2 L) ^ «k» < S.card ∧ K
       x «S» Function.ms x ≤ M t F exp B F Width.sphereTerm «K» ε ^ 2 := by
   have auxFold x y : ∑ σ : W, Width.fold F σ x * Width.fold F σ y = ∑ σ : W, conj F σ x * σ y
   let e := ComplexEmbedding.involutive_conjugate «K» |>.toPerm
@@ -217,7 +218,7 @@ variable {q : ℕ}
 def _root_.RingHom.embO : ΣK → 𝓞 «K» →+* ℂ := ν σ σ.comp Res Algebra.algebraMap
 local notation "names" => q.Fin → 𝓞 «K»
 def _root_.Real.widthPower «B» (x : names) := 𝔼 i, 𝔼 σ , (1 + (‖RingHom.embO σ <| x i‖ + «B») ^ 2)
-def _root_.Real.Small «C» (x : names) := Q i Q σ ‖RingHom.embO σ <| x i‖ ≤ «C»
+def _root_.Real.Small «C» (x : names) := R i σ ‖RingHom.embO σ <| x i‖ ≤ «C»
 structure _root_.FinPlace.Candidates (v : FinPlace «K») «B» «L» «W» «C» q d where
   «X» : Type
   [fin : Fintype «X»]
@@ -881,8 +882,8 @@ theorem _root_.Ultrafilter.Series.World.Side.combine (hx : Ultrafilter.Series.Wo
     Bool.false s x) (hy : Ultrafilter.Series.World.Side «W» g Bool.true t y) (hh : 2 * h ≤ s + t)
     {«G» } [Finite.Each «G»] [AddCommGroup.Each «G»] (f : Q i «X» → Y → «G» i) : W.Has
     (Plane.probeMask (I := g.all) g.mid 0 h.coneUp) μ i «w» f i G x i «w» <| y i «w» := by
-  let mk a receipt ha hb hc : E a (J Local r g.left r.temp a ≤ g.widthWiden s) ∧ (J Local r g.right
-      r.temp a ≤ g.widthWiden t) ∧ J Local r g.mid h ≤ r.temp a := by
+  let mk a receipt ha hb hc : E a (K r g.left r.temp a ≤ g.widthWiden s) ∧ (K r g.right
+      r.temp a ≤ g.widthWiden t) ∧ K r g.mid h ≤ r.temp a := by
     have hs := hx.nonneg
     have := hy.nonneg
     let «X» := g.right.lo - g.left.lo
@@ -1276,7 +1277,7 @@ def _root_.Nat.Setup.Run.assigns_digits a i :=
 def _root_.Nat.Setup.Run.independent («T» : Q i L.series.Reading P.angle F P.N i F P.L.k i) :
     r.Request L := (r.base.read L K prod Ultrafilter.Series.Read.pi k Ultrafilter.Series.Read.pi
     «T»).comap k r.separate
-def _root_.Nat.Setup.Run.sees_independent «T» : W.Sees G r.independent L «T» x ↔ receipt ∧ Q a Q i
+def _root_.Nat.Setup.Run.sees_independent «T» : W.Sees G r.independent L «T» x ↔ receipt ∧ R a i
     W.Sees F «T» i μ z «w» r.digits a i <| x z «w» := by
   rw [Nat.Setup.Run.independent, Filter.Eventually.sees_comap r.iso.local,
     and_iff_right hx, Ultrafilter.Series.World.sees_prod]

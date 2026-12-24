@@ -12,7 +12,7 @@ structure _root_.Nat.Primes.Trial «p» (Ω I «J» : Type) [Fintype «J»] [Dec
   d : Plane
   h : «J» → Plane
   s : I → «J» → ℝ
-  hs : Q i Q j OVal s i j
+  hs : R i j OVal s i j
   a : I → «J» → ℝ
   ex : Q i «u».Exposed L b F «S» i d h F s i F a i
 abbrev _root_.Nat.Primes.Trial.Sample (Ω : Type) := (Ω × Nat.Primes.LocalModel.ι «B») × ℝ
