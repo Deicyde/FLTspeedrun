@@ -1049,8 +1049,8 @@ theorem _root_.Calibration.Tree.calibration_of_selection: s.Selection «C» → 
     let A := s.Xi σ
     have hI : A⁻¹.map conj = (A.map conj)⁻¹
     change A⁻¹ᴴᵀ = Aᴴᵀ⁻¹
-    rw [Matrix.conjTranspose_nonsing_inv, Matrix.transpose_nonsing_inv,
-        Spectral.Input.gSH, this, Spectral.Input.gSH, Matrix.map_mul, hI]
+    rw [Matrix.conjTranspose_nonsing_inv, Matrix.transpose_nonsing_inv]
+    rw [Spectral.Input.gSH, this, Spectral.Input.gSH, Matrix.map_mul, hI]
     simp only [A,Spectral.Input.Xi]
     rw [Matrix.map_add _ F map_add conj, Matrix.map_one _ Res map_zero Res map_one,
       Matrix.map_mul, Matrix.conjTranspose_map conj k rfl]

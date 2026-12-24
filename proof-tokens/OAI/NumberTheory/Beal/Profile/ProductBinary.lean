@@ -218,8 +218,8 @@ lemma _root_.Real.Radial.raster_shift t : (L).shift t.coneUp = K B a t (f · + t
   rwa [← le_rfl.shift_q, ← hs.le.shift_q, ← Cone.Sector.Probe.shift_sup,
       Cone.Sector.Probe.shift_le_shift_iff]
   constructor
-  rw [← xa, Cone.up_add, Cone.Sector.Probe.shift_sup, Cone.Sector.Probe.shift_tap,
-      Cone.up_add, ← Cone.Sector.Probe.shift_pull]
+  rw [← xa, Cone.up_add, Cone.Sector.Probe.shift_sup, Cone.Sector.Probe.shift_tap]
+  rw [Cone.up_add, ← Cone.Sector.Probe.shift_pull]
   apply V xp.shift t congr
   grind [Real.bend]
   simp_all [Function.gCost, Cone.Sector.Probe.Close]
@@ -447,8 +447,8 @@ def _root_.LT.lt.unary_law (g : «S».Unary m n «T») : Cone.Sector.Law («L» 
     have pow (i : ℕ) : «L».Score J G c i <| i * (_ / n)
     constructor
     exact L.O.pow_mem hc.mem _
-    rw [map_pow, hc.av, ← Real.exp_nat_mul, mul_neg,
-        div_div_eq_mul_div, mul_comm, mul_div_assoc]
+    rw [map_pow, hc.av, ← Real.exp_nat_mul, mul_neg]
+    rw [div_div_eq_mul_div, mul_comm, mul_div_assoc]
     refine ⟨c ^ n, _, J, pow m, J⟩
     simpa [this.ne'.mul_div_cancel₀] using pow n
     filter_upwards [L.eventually_mem_S hc.mem] with i hi x

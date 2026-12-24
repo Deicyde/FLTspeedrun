@@ -1192,8 +1192,8 @@ lemma _root_.Nat.Primes.Fontaine.factor s : ∃ e : Nat.Primes.Branch .. → F.R
   refine ⟨x - C x 1*this^n, by simp [hx,this,Nat.Primes.Fontaine.ev_test,hn.ne'], J, J⟩
   simp_all
   intro υ hu
-  rw [map_sub, LT.lt.norm_sub_of_lt, hxm _ hu,
-      hxm _ hu]
+  rw [map_sub, LT.lt.norm_sub_of_lt, hxm _ hu]
+  rw [hxm _ hu]
   apply V P F.norm_ev_le_of_dvd Res dvd_mul_left trans_lt
   simpa using hp' υ hu
   obtain ⟨x,hx,hxt,hxm⟩ := sep Finset.univ

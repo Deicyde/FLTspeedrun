@@ -377,8 +377,8 @@ variable {Y} [FiniteNE Y] {«E» : Cone.Env Y} {f} (hf : E.Local A f)
 theorem _root_.Cone.Env.Test.read_pull (t : Cone.Env.Test ..) : (t.pull hf).read L = V t.read L
     comap f := by
   induction t using Cone.Env.Test.induct
-  rw [map_zero, Cone.Env.Test.read_zero, Cone.Env.Test.read_zero, Filter.Eventually.comap_bot hf,
-      Cone.Env.Test.pull_run, Cone.Env.Test.read_run, Cone.Env.Test.read_run]
+  rw [map_zero, Cone.Env.Test.read_zero, Cone.Env.Test.read_zero, Filter.Eventually.comap_bot hf]
+  rw [Cone.Env.Test.pull_run, Cone.Env.Test.read_run, Cone.Env.Test.read_run]
   rename_i c h
   cases c
   rename_i t

@@ -1568,8 +1568,8 @@ lemma _root_.FinPlace.ScaledModel.win_res : «J» ≤ I → (Z.win I «S» a f).
     simpa [ L.bose.res_query le_rfl h, L.bose.res_query hs.le h, P
         Cone.Sector.Probe.res_sup h] using h.res_mono xu
     constructor
-    rw [← xa, P Cone.Sector.Probe.res_sup h, h.res_tap _,
-        ← P Cone.Sector.Probe.res_pull _ h]
+    rw [← xa, P Cone.Sector.Probe.res_sup h, h.res_tap _]
+    rw [← P Cone.Sector.Probe.res_pull _ h]
     let receipt _ he he' := xp
     refine receipt _ J he'
     clear * - he h «L»
