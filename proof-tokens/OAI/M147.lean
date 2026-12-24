@@ -888,7 +888,7 @@ def _root_.Cone.Env.Signals.flagTaps «F» := S j S i Real.testTap W Y.flagArg �
   + if i = 0 then F.w / 2 else -J C F.w 2)
 end
 variable {«K»} [NFld «K»]
-def _root_.Spectral.Input.Supply (s : Spectral.Input «K») {«X» «J»} [Finite «X»] [Nonempty «X»]
+def _root_.Spectral.Input.Supply (s : Spectral.Input «K») {«X» «J»} [FiniteNE «X»]
     [Fintype «J»] {A : Cone.Env «X»} (Y : A.Signals «K» «J») «T» {κ : ℝ} (hk : OVal κ) δ v := J OVal
     a a ≤ 1 → ∀ (L : FinPlace.ScaledModel v κ) «W» x, W.Sees («T» + Y.taps 0 |>.scale a |>.read L) x
     → R j τ L.Feeds «W» Y.cut ⟨τ, s.band.scale κ hk⟩ M a B F Y.t j δ μ i «w» S «k» s.L F s.slot τ
@@ -1079,7 +1079,7 @@ theorem _root_.Angle.tops (h : OVal H) (i : q.Fin) :
 def _root_.Real.quad (H «M» z : ℝ) := z * C H z / 2 + Max.max C «M» z 0 ^ 2
 end
 section
-variable {ι «u» L} {«X» : ι → Type} [Finite.Each «X»] [Nonempty.Each «X»] {A : Cone.Env.Each «X»}
+variable {ι «u» L} {«X» : ι → Type} [FiniteNE.Each «X»] {A : Cone.Env.Each «X»}
   {«J»} {«R» : «J» → Ultrafilter.Series.Read L A} {e : «J» → ℝ} {«T»}
 theorem _root_.Spectral.Input.Taper.collect' {s : Finset «J»} (h : J Local j s V «R» j UB «T» w
     «u».asymptoticConst e j) :
@@ -1690,7 +1690,7 @@ section
 -- Revised for ShortFLT9, adapted from OpenAI.
 section
 variable {ι «u»} {L : Ultrafilter.Series «u»}
-  {«X» : ι → Type} [Finite.Each «X»] [Nonempty.Each «X»] {A : Cone.Env.Each «X»}
+  {«X» : ι → Type} [FiniteNE.Each «X»] {A : Cone.Env.Each «X»}
 def _root_.Ultrafilter.Series.Read.Afford («R» «B» : L.Read A) d := R.UB «B» F «u».asymptoticConst d
 section
 variable {«R» R' «B» B' : L.Read A} {d d'}

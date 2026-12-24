@@ -251,8 +251,8 @@ variable (n)
 def _root_.FinPlace.ScaledModel.segreFresh : FnR ℝ → Z.series.Read G g.envs n Z.R :=
     ν f g.segreInputs n k Z.win _ .id 0 f
 def _root_.Segre.Mesh.trial := «Z».segreFresh g n M.G ⊔ g.outputs n (Z.win g.all .id 0 M.F)
-lemma _root_.FinPlace.ScaledModel.realizes_roof [Z.WindowLaws] {I} {«X»} [Finite.Each «X»]
-    [Nonempty.Each «X»] {A} [Bose] {s} (hs : Q j OVal s j) (x : J Q z «X» Z.B) (y : J Q z «X» Z.R z)
+lemma _root_.FinPlace.ScaledModel.realizes_roof [Z.WindowLaws] {I} {«X»} [FiniteNE.Each «X»]
+     {A} [Bose] {s} (hs : Q j OVal s j) (x : J Q z «X» Z.B) (y : J Q z «X» Z.R z)
     (hx : Q z A z |>.Typed I <| x z) (hy : R z «w» x z «w» ∈ V Z.lab z.1 «S» z.2 ∧ Z.red z G x z
     «w» = y z «w») : (Z.win I .id 0 F M.h.roof s |>.read y : Z.series.Read A) |>.Realizes ν z S j
     (Cone.PriceModel.legPower _ <| V Z.series.lab z scl (s j / Z.b z.1) • x z).atSite w Real.coneUp

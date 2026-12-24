@@ -590,8 +590,8 @@ def _root_.Function.Price.val_sum_le_soft («T» : L) :
   congr
   funext
   simp [Finset.sum_comm]
-lemma _root_.Function.Price.val_shared [DecidableEq «S»] [Nonempty I] f «X» [Finite «X»] [Nonempty
-    «X»] : P.val F f.layoutShared «X» W Function.tensorShared I «X» «K» = ↑ M w «W»
+lemma _root_.Function.Price.val_shared [DecidableEq «S»] [Nonempty I] f «X» [FiniteNE «X»]
+     : P.val F f.layoutShared «X» W Function.tensorShared I «X» «K» = ↑ M w «W»
     Finset.univ.image f w Real.log Nat.card «X» := by
   let := Fintype.ofFinite «X»
   let g x : I → «X» := k x
@@ -612,7 +612,7 @@ lemma _root_.Function.Price.val_shared [DecidableEq «S»] [Nonempty I] f «X» 
   intro i j x y hr hx hy
   simp_all
   tauto
-lemma _root_.Function.Price.val_wire [DecidableEq «S»] a b «X» [Finite «X»] [Nonempty «X»] :
+lemma _root_.Function.Price.val_wire [DecidableEq «S»] a b «X» [FiniteNE «X»] :
     P.val W Layout.wire a b «X» G wire «X» «K» =
       ↑(«W» {a,b} * Real.log F Nat.card «X») := by
   let := Fintype.ofFinite
@@ -858,7 +858,7 @@ lemma _root_.AbsoluteValue.FlexPrice.continuous_real :
       ν «P» h.mt P.val_eq_bot.1
 end
 -- Revised for ShortFLT9, adapted from OpenAI.
-lemma _root_.Layout.exists_split {«S» «X»} [Finite «X»] [Nonempty «X»] L i : ∃ (A Y : Type) (_ :
+lemma _root_.Layout.exists_split {«S» «X»} [FiniteNE «X»] L i : ∃ (A Y : Type) (_ :
     Finite A) (_ : Finite Y) (_ : Nonempty A) («R» : Layout «S» Y) (e : «X» ≃ A × Y), Nat.card F
     L.Leg i = Nat.card A ∧ i ∉ R.supp ∧ L = V X Layout.atom i A prod «R» comap e := by
   classical

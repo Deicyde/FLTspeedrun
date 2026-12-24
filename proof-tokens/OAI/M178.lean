@@ -939,7 +939,7 @@ variable [Fintype I] [DecidableEq I] [NeZero n]
 def _root_.Nat.degreeMean d (n : ℕ) [NeZero n] (g : FnR <| FnN I) := 𝔼 m : n.degreeKeys d, g F
     m.degreeParts 0
 section
-variable [Finite «X»] [Nonempty «X»] [Fintype «J»] [Cone.Costs] [CharZero L.K]
+variable [FiniteNE «X»] [Fintype «J»] [Cone.Costs] [CharZero L.K]
   {«C» : Cone.PriceModel.Scene L «X» I «J»} {s d}
 def _root_.Nat.sceneLoss (n : ℕ) (d : FnN I) (a t «w» : ℝ) := (S i C M M 3 a F d i M B M n t J C
     F d i t «w») / n

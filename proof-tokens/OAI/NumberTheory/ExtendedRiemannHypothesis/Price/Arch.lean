@@ -2529,7 +2529,7 @@ lemma _root_.Set.EqOn.objMap_congr {f g : «S» → S'} : x.supp.EqOn f g → f.
 variable («K») (a b : «S»)
 abbrev _root_.TensorPrice.Raw.edge «X» [Finite «X»] := Layout.rawOf W .wire a b «X» <| wire «X» «K»
 @[simp]
-lemma _root_.TensorPrice.Raw.edge_ne «X» [Finite «X»] [Nonempty «X»] : (TensorPrice.Raw.edge «K» a b
+lemma _root_.TensorPrice.Raw.edge_ne «X» [FiniteNE «X»] : (TensorPrice.Raw.edge «K» a b
     «X»).obj ≠ 0 := by
   rw [TensorPrice.Raw.obj_ne]
   intro h
@@ -2539,7 +2539,7 @@ section
 variable [Finite I] (f : I → «S»)
 abbrev _root_.Function.rawLabel «X» [Finite «X»] := Layout.rawOf F f.layoutShared «X» W
     Function.tensorShared I «X» «K»
-@[simp] lemma _root_.TensorPrice.Raw.label_ne «X» [Finite «X»] [Nonempty «X»] : X f.rawLabel «K» «X»
+@[simp] lemma _root_.TensorPrice.Raw.label_ne «X» [FiniteNE «X»] : X f.rawLabel «K» «X»
     obj ≠ 0 := by
   rw [TensorPrice.Raw.obj_ne]
   intro h

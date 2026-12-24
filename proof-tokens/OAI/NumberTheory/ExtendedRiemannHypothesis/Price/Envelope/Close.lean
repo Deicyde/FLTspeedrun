@@ -51,7 +51,7 @@ lemma _root_.Nat.codeVec.codeDiag (h «u» v g : Nat.codeVec «k» m) : h.left �
       grind [Nat.codeVec.codeEntry]
   intro mk h1 h2
   simp [funext h1, funext h2]
-lemma _root_.LT.lt.efficient I [Finite I] [Nonempty I] {«w» ε} : Z «w» → OVal ε → ∃ n «k» m , OVal
+lemma _root_.LT.lt.efficient I [FiniteNE I] {«w» ε} : Z «w» → OVal ε → ∃ n «k» m , OVal
     n ∧ OVal m ∧ Nonempty ((Fin n → I) ≃ «k».codeVec m) ∧ «w» * bits G Nat.Terms «k» m ≤ B M «w» F
     bits I ε * n := by
   intro hw he
@@ -97,7 +97,7 @@ def _root_.Function.Pays I (q : Finset Plane → ℝ) := ∀ ⦃s t a b c⦄, s.
   Plane.Mask a b c (Fin n → I) r → (q t + Dist.dist a b * bits I) * n ≤ q s * n + r
 variable {s : Finset Plane}
 set_option maxHeartbeats 400000 in
-lemma _root_.Function.Pays.insert_le {I} [Finite I] [Nonempty I] {q} (h : Function.Pays I q) {z} :
+lemma _root_.Function.Pays.insert_le {I} [FiniteNE I] {q} (h : Function.Pays I q) {z} :
     s.Nonempty → (J Local v s ‖v‖ ≤ ‖z‖) → q G Insert.insert z s - Finset.flatWidth G Insert.insert
     z s * bits I ≤ q s - s.flatWidth * bits I := by
   intro hs hm

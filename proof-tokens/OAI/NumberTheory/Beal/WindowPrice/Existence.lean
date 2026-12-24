@@ -8,7 +8,7 @@ def _root_.Mean.testPriceMean : WindowPrice.TestPrice «K» where
   cost t := «p» ν i b i |>.cost t
 variable [pr : Profiles] [NumberField «K»] {v κ} {b}
   (h : Q i V b i At v κ)
-def _root_.Cone.Env.Test.cost_bdd {«X»} [Finite «X»] [Nonempty «X»] {A : Cone.Env «X»} (t : A.Test
+def _root_.Cone.Env.Test.cost_bdd {«X»} [FiniteNE «X»] {A : Cone.Env «X»} (t : A.Test
     «K») : Function.Bdd ν i b i |>.cost t := by
   obtain ⟨⟩ := t.exists_ub ..
   apply Function.Bdd.of_interval ν i h i |>.cost_nonneg t
@@ -50,12 +50,12 @@ def _root_.RingHom.System.Zoom.poolFrame : WindowPrice.Frame «K» := by
         Mean.mean_transfer _ k FinPlace.ScaledModel.testPrice_at _
   intro v «k» hk
   exact dite_eq_left hk ▸ WindowPrice.TestPrice.mean_at _ k tail
-variable {«X»} [Finite «X»] [Nonempty «X»] {A : Cone.Env «X»} (t : A.Test «K»)
+variable {«X»} [FiniteNE «X»] {A : Cone.Env «X»} (t : A.Test «K»)
 def _root_.RingHom.System.Zoom.poolGap s (hk : OVal κ) g := ∑ v ∈ s, v.place.weight *
   ((«Z».poolFrozen v₀ g).testPrice.cost t - («Z».poolThermal v hk g).cost t) - C w («Z».poolFrozen
   v₀ g).testPrice.cost t.discount κ F («Z».poolFrozen v₀ g).testPrice.cost t
 end
-variable {«X»} [Finite «X»] [Nonempty «X»] {A : Cone.Env «X»} {D} [Fintype D] («P» : A.Mux «K» Unit
+variable {«X»} [FiniteNE «X»] {A : Cone.Env «X»} {D} [Fintype D] («P» : A.Mux «K» Unit
   D 1) [Cone.Costs] [Bose] [Profiles] (hs : S.Valid)
 local notation "L" => «P».covary e _ S.arena rfl ν «k» S.generic_lab _
 lemma _root_.WindowPrice.Pool.stretch g δ : V P.stretch g cost F Z.coldLab v₀ δ = g.val * P.cost G

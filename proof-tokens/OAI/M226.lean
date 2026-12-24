@@ -1129,7 +1129,7 @@ lemma _root_.Set.AsymptoticOrder.pow (n : ℕ) : Set.AsymptoticOrder J G U n <| 
   intro _ _ _ f m
   rw [Set.image_pow,Set.image_pow,← pow_mul,← pow_mul]
   tauto
-lemma _root_.Set.AsymptoticOrder.buy [Finite «S»] [Nonempty «S»] : x ∈ U → x.AsymptoticSpan
+lemma _root_.Set.AsymptoticOrder.buy [FiniteNE «S»] : x ∈ U → x.AsymptoticSpan
     «V» := by
   intro
   specialize h «S» id 1 x _ 1

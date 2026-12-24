@@ -732,8 +732,8 @@ theorem _root_.Schanuel.Cube.Geodesic.proper : IsProperMap (TensorPrice.Price.d 
   exact ⟨mk v TensorPrice.Price.closed.mem_of_tendsto this p Filter.Eventually.of_forall by grind,
   tendsto_subtype_rng.mpr this⟩
 section
-variable [Finite «S»] [Nonempty «S»]
-theorem _root_.TensorPrice.Price.geodesicStretch [Finite «T»] [Nonempty «T»] «p» i (f g : «T» → «S»)
+variable [FiniteNE «S»]
+theorem _root_.TensorPrice.Price.geodesicStretch [FiniteNE «T»] «p» i (f g : «T» → «S»)
     (hf : f.LeftInverse i) (hg : g.LeftInverse i) {t} : t ∈ Set.Icc 0 1 → ∃ q : TensorPrice.Price
     «K» «T», q.pull i = «p» ∧ (Q x q x ≤ C 1 t * «p» F f.objMap x + t * «p» F g.objMap x) ∧ Q z
     q.d.wireGeometryBetween w i f z w i g z z t := by

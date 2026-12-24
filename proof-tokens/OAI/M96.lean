@@ -495,8 +495,8 @@ end
 section
 section
 variable {ι «u»} {L : Ultrafilter.Series «u»} {«W» : L.World} {«X» Y «Z» : ι → Type}
-    {A : Cone.Env.Each «X»} {«B» : Cone.Env.Each Y} {I} {a b c} {D : ι → Type} [Finite.Each D]
-    [Nonempty.Each D] {Γ : L.Ctx D}
+    {A : Cone.Env.Each «X»} {«B» : Cone.Env.Each Y} {I} {a b c} {D : ι → Type} [FiniteNE.Each D]
+     {Γ : L.Ctx D}
 section
 theorem _root_.Ultrafilter.Series.Ctx.request_more (Γ : Ultrafilter.Series.Ctx ..) «p» (x : Q i D i
     → «X» i) (b : Q i Cone.PriceModel.Body F L.lab i _) : V Γ.more b request «p» x = X Γ.request «p»
@@ -517,7 +517,7 @@ theorem _root_.Ultrafilter.Series.Ctx.Free.charge «p» (x : Q i D i → «X» i
   rw [Ultrafilter.Series.Ctx.request_more, V h.ext Res Γ.request_ext price, h.price]
 end
 section
-variable [Finite.Each «X»] [Nonempty.Each «X»]
+variable [FiniteNE.Each «X»]
     {«R» «S» : L.Read A} {b c : Q i Cone.PriceModel.Body F L.lab i F «X» i}
 def _root_.Ultrafilter.Series.Read.Realizes («R» : L.Read A) (b : Q i Cone.PriceModel.Body F L.lab i
     <| «X» i) := ∀ ⦃D⦄ [Finite.Each D] [Nonempty.Each D] ⦃Γ : L.Ctx D⦄ ⦃x⦄, Γ.Assigns A x → Γ.eval
@@ -554,7 +554,7 @@ theorem _root_.Ultrafilter.Series.Read.Realizes.cost : R.Realizes b → R.cost =
       Ultrafilter.Series.Ctx.price_base]
   simp
   rfl
-theorem _root_.Ultrafilter.Series.Read.Realizes.comap [Finite.Each Y] [Nonempty.Each Y]
+theorem _root_.Ultrafilter.Series.Read.Realizes.comap [FiniteNE.Each Y]
     (h : R.Realizes b) {f} (hf : tail i «u» V «B» i «Local» F A i <| f i) :
     (R.comap f : Ultrafilter.Series.Read L «B»).Realizes ν i b i |>.comap <| f i := by
   intro D _ _ Γ x hx
@@ -605,7 +605,7 @@ section
 variable [Finite.Each Y] [AddCommGroup.Each Y] {b : Q i Cone.PriceModel.Body F L.lab i F Y i}
 abbrev _root_.Ultrafilter.Series.probeCalculusValid.probeRequestOfBody : L.probeCalculusValid b → (Q
     i «X» i → Y i) → L.ProbeRequest «X» := ν h .«mk» _ h.rawOfBody
-theorem _root_.Ultrafilter.Series.Read.realizes_mk_ofBody [Finite.Each «X»] [Nonempty.Each «X»] (h :
+theorem _root_.Ultrafilter.Series.Read.realizes_mk_ofBody [FiniteNE.Each «X»] (h :
     L.probeCalculusValid b) f : X Ultrafilter.Series.ProbeRequest.readMk A F h.probeRequestOfBody f
     Realizes ν i b i |>.comap <| f i := by
   intro D _ _ Γ x hx
@@ -664,7 +664,7 @@ theorem _root_.Ultrafilter.Series.Read.cost_tap_atom a : (Plane.readTap a k id :
     ← Cone.PriceModel.Body.taps_union, Finset.singleton_union, P Cone.Costs.cost_atom _ Res
         Finset.insert_nonempty]
   simp [Cone.Sector.w,Cone.Sector.width]
-variable [Finite.Each Y] [Nonempty.Each Y] {f : Q i Y i → «X» i} (hf : tail i «u» V «B» i «Local» F
+variable [FiniteNE.Each Y] {f : Q i Y i → «X» i} (hf : tail i «u» V «B» i «Local» F
   A i F f i)
 include hf
 end
@@ -763,14 +763,14 @@ theorem _root_.Filter.Eventually.tap_bound a b {f} (hf : tail i «u» V A i Type
   simp
 end
 variable {ι} {«u» : Ultrafilter ι} {L : «u».Series} {«X» Y : ι → Type} {A : Cone.Env.Each «X»} {a b
-  c D} [Finite.Each D] [Nonempty.Each D] {Γ : L.Ctx D}
+  c D} [FiniteNE.Each D] {Γ : L.Ctx D}
 abbrev _root_.Ultrafilter.Series.ProbeRequest.rebody («p» : L.ProbeRequest «X») {b : Q i
     Cone.PriceModel.Body _ <| p.Y i × p.P.Y i} (h : L.probeCalculusValid b) : L.ProbeRequest «X» :=
     .«mk» _ {p.P with b , valid := h} p.f
 theorem _root_.ProbeCalculus.mix_eq (t : ℝ) (x : «u».Asymptotic) :
     C 1 t • x + t • x = x := by rw [← add_smul, sub_add_cancel, one_smul]
 section
-variable [Finite.Each «X»] [Nonempty.Each «X»] {R₀ R₁ Rm S₀ S₁ Sm : L.Read A} {t}
+variable [FiniteNE.Each «X»] {R₀ R₁ Rm S₀ S₁ Sm : L.Read A} {t}
 structure _root_.Ultrafilter.Series.Read.Blend t R₀ R₁ Rm where
   «p» : Ultrafilter.Series.ProbeRequest ..
   (b₁ bm : Q i Cone.PriceModel.Body _ <| p.Y i × p.P.Y i)
@@ -1723,7 +1723,7 @@ variable {ι} {«u» : Ultrafilter ι} {L : «u».Series} {«W» : L.World} {«X
   Cone.Env.Each «X»} {«B» : Cone.Env.Each Y} {I «J» «K» a b c}
 local notation "L" => I.Probe «L» Y
 section
-variable [Finite.Each «X»] [Nonempty.Each «X»] [Finite.Each Y] [AddCommGroup.Each Y]
+variable [FiniteNE.Each «X»] [Finite.Each Y] [AddCommGroup.Each Y]
 def _root_.Cone.Sector.Probe.read («P» : Cone.Sector.Probe «L» I Y) f :=
   Ultrafilter.Series.ProbeRequest.readMk A receipt _ P.rep f
 section
@@ -1746,7 +1746,7 @@ theorem _root_.Cone.Sector.Probe.cost_read_id («P» : L) : (P.read k id : Ultra
   rw [Ultrafilter.Series.Read.cost, Cone.Sector.Probe.read, Ultrafilter.Series.Ctx.Assigns.eval_mk
       Res Ultrafilter.Series.assigns_base]
   simpa using! X I.defect_mk_tap P.rep 0 symm
-variable [Finite.Each «X»] [Nonempty.Each «X»] {f : Q i «X» i → Y i} (hf : tail i «u» V A i Typed I
+variable [FiniteNE.Each «X»] {f : Q i «X» i → Y i} (hf : tail i «u» V A i Typed I
   F f i)
 include hf
 variable («P» «Q» : I.Probe «L» Y)
@@ -1781,7 +1781,7 @@ theorem _root_.Filter.Eventually.probeRead_ub_bot : (P.read f : L.Read A) |>.UB 
   simpa [hf.probeRead_tap] using hf.probeRead_ub «P» F Plane.probeTap 0
 end
 section
-variable [Finite.Each «X»] [Nonempty.Each «X»] {t : ℝ}
+variable [FiniteNE.Each «X»] {t : ℝ}
 theorem _root_.Filter.Eventually.interp_read_shift [Finite.Each Y] [AddCommGroup.Each Y]
   {f} (hf : tail i «u» V A i Typed I <| f i)
   («P» : L) : c = C 1 t • a + t • b → Ultrafilter.Series.Read.Interp t (P.shift a |>.read
@@ -1794,7 +1794,7 @@ theorem _root_.Filter.Eventually.interp_read_shift [Finite.Each Y] [AddCommGroup
   simp [Ultrafilter.Series.Raw.seed_shift, Ultrafilter.Series.Ctx.price_shift, h,
       Cone.Costs.drift_mix, Ultrafilter.Asymptotic.mk_add, Ultrafilter.Asymptotic.mk_const_mul]
   grind [ProbeCalculus.mix_eq]
-variable [Finite.Each Y] [Nonempty.Each Y] {f : Q i Y i → «X» i} (hf : tail i «u» V «B» i «Local» F
+variable [FiniteNE.Each Y] {f : Q i Y i → «X» i} (hf : tail i «u» V «B» i «Local» F
   A i F f i)
 include hf
 theorem _root_.Ultrafilter.Series.Read.comap_read [Finite.Each «Z»] [AddCommGroup.Each «Z»]

@@ -593,7 +593,7 @@ theorem _root_.LE.le.boseImplRes_query {«J»} : Z s → «J» ≤ I → (L.quer
   rw [Nat.Primes.LocalModel.query_def, ← hs.valid_query.mk_ofBody, ← hji.mk_res ,
       Ultrafilter.Series.probeCalculusValid.mk_ofBody]
   rfl
-variable {«X» : Nat.Primes.LocalModel.ι «B» → Type} [Finite.Each «X»] [Nonempty.Each «X»]
+variable {«X» : Nat.Primes.LocalModel.ι «B» → Type} [FiniteNE.Each «X»]
   {A : Cone.Env.Each «X»} {f}
 theorem _root_.LE.le.realizes_query_body : Z s → (tail i F Nat.Primes.LocalModel.U «B» V A i Typed I
     <| f i) → (L.query I «S» a c s |>.read f : Ultrafilter.Series.Read L.series A).Realizes ν i
@@ -977,7 +977,7 @@ end
 section
 -- Revised for ShortFLT9, adapted from OpenAI.
 variable {ι «u»} {«L» : Ultrafilter.Series «u»} {«W» : L.World} {«X» Y : ι → Type} {A :
-    Cone.Env.Each «X»} {«B» : Cone.Env.Each Y} [Finite.Each «X»] [Nonempty.Each «X»] [Finite.Each
+    Cone.Env.Each «X»} {«B» : Cone.Env.Each Y} [FiniteNE.Each «X»] [Finite.Each
     Y] [Nonempty.Each Y] {z} {«R» : L.Read A}
 theorem _root_.Ultrafilter.Series.World.sees_left : W.Sees F R.left «B» z ↔ W.Assigns (ν i A i K
     prod «B» i) z ∧ W.Sees «R» μ i «w» z i «w» |>.1 := Filter.Eventually.sees_comap <| .of_forall k
@@ -1028,7 +1028,7 @@ theorem _root_.Ultrafilter.Series.Read.cost_tap_id_pi a :
   simp [Ultrafilter.Series.World.sees_pi, Ultrafilter.Series.World.sees_tap, hx,
       Ultrafilter.Series.World.assigns_pi.mp , Ultrafilter.Series.World.known_pi]
   rw [← this, Ultrafilter.Series.Read.pi_cost]
-theorem _root_.LE.le.cost_tap_id_atom_up {I «X»} [Finite «X»] [Nonempty «X»] {h} : Z h →
+theorem _root_.LE.le.cost_tap_id_atom_up {I «X»} [FiniteNE «X»] {h} : Z h →
     (h.coneUp.readTap k id : Ultrafilter.Series.Read «L» k Cone.Sector.atom I «X»).cost =
     «u».asymptoticConst M M I.mass h w Real.log Nat.card «X» := by
   intro hh

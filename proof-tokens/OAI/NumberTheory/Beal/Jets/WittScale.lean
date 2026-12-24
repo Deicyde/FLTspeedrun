@@ -725,7 +725,7 @@ instance (i) : NeZero F «u».sectorTapSeq i := by
   unfold Ultrafilter.sectorTapSeq
   grind
 section
-variable [NumberField «K»] {«X»} [Finite «X»] [Nonempty «X»] {A : Cone.Env «X»}
+variable [NumberField «K»] {«X»} [FiniteNE «X»] {A : Cone.Env «X»}
 def _root_.Beal.Cut.tapMod : Beal.Cut → ℝ → ℕ → («X» → 𝓞 «K») → L.Read k A :=
     fun c d m x => if h : m
     = 0 then
@@ -865,7 +865,7 @@ theorem _root_.Ultrafilter.Series.World.Has.change_focus {«G»} [Finite.Each «
   apply Ultrafilter.Series.World.has_sup.mpr ⟨hx, Ultrafilter.Series.World.has_tap.mpr mk hx.typed
       hb⟩ |>.mono
   simp [h.focus_le_iff , P Cone.Sector.Probe.res_sup h, h.res_focus]
-variable [NumberField «K»] {«X»} [Finite «X»] [Nonempty «X»] {A z} {f : «X» → 𝓞 «K»}
+variable [NumberField «K»] {«X»} [FiniteNE «X»] {A z} {f : «X» → 𝓞 «K»}
 local notation "L" => μ i «w» f <| z i «w»
 theorem _root_.Cone.Env.Typed.sees_tapMod_ne_zero [NeZero m] (hf : A.Typed c.I f) : W.Sees
     (Beal.Cut.tapMod (A := A) c d m f) z ↔ W.Assigns A z ∧ W.HasTapMod c d m L := by
@@ -1222,7 +1222,7 @@ end
 variable {ι} {«u» : Ultrafilter ι} {L : «u».Series} {I}
 section
 variable {«X» Y «Z» : ι → Type} [Finite.Each «X»] [AddCommGroup.Each «X»] [Finite.Each Y]
-  [AddCommGroup.Each Y] [Finite.Each «Z»] [Nonempty.Each «Z»]
+  [AddCommGroup.Each Y] [FiniteNE.Each «Z»]
 local notation "L" => L.BProbe I «X»
 def _root_.Ultrafilter.Series.BProbe.read : L → (Q i «Z» i → «X» i) → L.Read (I.atom <| «Z» ·) :=
     ν «P» P.raw.read
@@ -1266,7 +1266,7 @@ theorem _root_.Jets.Curved.pull (h : Jets.Curved «P») (e : Q i Y i →+ «X» 
       Ultrafilter.Series.BProbe.read Res Ultrafilter.Series.BProbe.read
   simp [Ultrafilter.Series.BProbe.read_pull]
   tauto
-theorem _root_.Jets.Curved.cost_sat {«Z» : ι → Type} [Finite.Each «Z»] [Nonempty.Each «Z»] (h:
+theorem _root_.Jets.Curved.cost_sat {«Z» : ι → Type} [FiniteNE.Each «Z»] (h:
     Jets.Curved «P») c (y: Q i «Z» i → «X» i): OVal «E» → (Q g V V «P» g read y cost ≤
     «u».bProbeScale I M c g.area) → (∀ g {D t}, p.Period D → g.Flat D t → g.Low «E» →
     «u».bProbeScale I M c g.area ≤ V V «P» g read y cost) → g.Simple → V V «P» g read y cost =
@@ -1745,7 +1745,7 @@ lemma _root_.FinPlace.ScaledModel.win_pull_scale (hf : a.Radial f) {c d} : Z.Val
   constructor <;> exact ν h h.congr p hi.mono by grind
 end
 section
-variable {D : Beal.Cut} {h «T» «V»} {«X» : Z.ι → Type} [Finite.Each «X»] [Nonempty.Each «X»] {A :
+variable {D : Beal.Cut} {h «T» «V»} {«X» : Z.ι → Type} [FiniteNE.Each «X»] {A :
   Cone.Env.Each «X»} {x}
 attribute [local instance] Profiles.bose
 variable [Profiles] {«Z»}
@@ -1910,7 +1910,7 @@ lemma _root_.FinPlace.ScaledModel.has_view_bilin_mixed {x y}: W.Has (Z.win I «S
   exact add_le_add (he x hx y hy z hz _ _ _ h₁ h₂ hr hadd hs) le_rfl
   simp
 end
-variable {«F»} [Finite «F»] [Nonempty «F»] {s q t}
+variable {«F»} [FiniteNE «F»] {s q t}
 attribute [local instance] Profiles.bose
 variable [Profiles] (hs : s.IsBand) (hq : ∃ n : ℕ, OVal n ∧ q = v.resPrime.val ^ n) (hc :
   Real.Covers q s) (l : Z.I → «F» → Z.B)
@@ -2153,7 +2153,7 @@ section
 open NumberField
 -- Revised for ShortFLT9, adapted from OpenAI.
 variable {ι} {«u» : Ultrafilter ι} {«L» : «u».Series} {«K»} [NFld «K»] {c «Z»}
-    [Finite «Z»] [Nonempty «Z»] {A} {g : «Z» → 𝓞 «K»} {a b «M» m}
+    [FiniteNE «Z»] {A} {g : «Z» → 𝓞 «K»} {a b «M» m}
 lemma _root_.Cone.Sector.cap_modO I «M» [NeZero «M»] a b :
     (b.coneUp.probeTap : Cone.Sector.Probe L I k Nat.ModO «K» «M»).«cap» a.coneUp =
       «u».asymptoticConst M M I.mass C b a (Module.finrank ℚ «K» * Real.log «M») := by
@@ -2212,7 +2212,7 @@ section
 open NumberField
 -- Revised for ShortFLT9, adapted from OpenAI.
 variable {ι} {«u» : Ultrafilter ι} {«L» : «u».Series} {t}
-theorem _root_.LE.le.interp_read_mask {«X» Y } [Finite.Each «X»] [Nonempty.Each «X»] {A }
+theorem _root_.LE.le.interp_read_mask {«X» Y } [FiniteNE.Each «X»] {A }
     [Finite.Each Y] [AddCommGroup.Each Y] {I «J»} {f : Q i «X» i → Y i} (hf :
     tail i «u» V A i Typed I F f i) (hle : «J» ≤ I) {a b c} (h : c = C 1 t • a + t • b) :
     Ultrafilter.Series.Read.Interp t (Plane.probeMask (I := I) «J» 0 a |>.read f : L.Read A) F
@@ -2235,7 +2235,7 @@ theorem _root_.LE.le.interp_read_mask {«X» Y } [Finite.Each «X»] [Nonempty.E
   rw [aux] at this
   all_goals
     simp_all [«P»,Plane.probeMask, Cone.Sector.Probe.shift_tap]
-theorem _root_.Cone.Env.Typed.interp_tapMod {«K» «X»} [NFld «K»] [Finite «X»] [Nonempty «X»] {A c}
+theorem _root_.Cone.Env.Typed.interp_tapMod {«K» «X»} [NFld «K»] [FiniteNE «X»] {A c}
     {f : «X» → 𝓞 «K»} (hf : A.Typed c.I f) {d₀ d₁ d m} (h : d = C 1 t * d₀ + t * d₁) :
     Ultrafilter.Series.Read.Interp t (c.tapMod d₀ m f : L.Read k A) W c.tapMod d₁ m f <|
     Beal.Cut.tapMod c d m f := by
@@ -2252,7 +2252,7 @@ end
 section
 -- Revised for ShortFLT9, adapted from OpenAI.
 theorem _root_.LE.le.cost_tap_drift {ι «u»} {«L» : Ultrafilter.Series «u»} {«X» : ι → Type} {A :
-    Cone.Env.Each «X»} [Finite.Each «X»] [Nonempty.Each «X»] {t} [Cone.Costs] : Z t →
+    Cone.Env.Each «X»} [FiniteNE.Each «X»] {t} [Cone.Costs] : Z t →
     (t.coneUp.readTap k id : Ultrafilter.Series.Read L A).cost =
       «u».asymptoticMk ν i A i K drift Real.coneUp t := by
   intro
