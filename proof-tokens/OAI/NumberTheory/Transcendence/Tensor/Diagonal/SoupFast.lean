@@ -1610,7 +1610,7 @@ theorem _root_.Nat.Kit.Reset.ready {e} : b ≤ n → Nat.card p.sep.alphabet ≤
     obtain ⟨«V»,_,f,rfl⟩ := m.exists_tab
     let mk «G» hm := hv.exists_match rfl
     simpa using (p.sound F hv.nonempty rfl hm hv.roots.le).2.2.2, p.deck_heat, μ r d abs_le.mpr <|
-        Finset.mem_Icc.mp ((p.data r).2.2.2 d).2, by
+        Finset.mem_Icc.mp ((p.data r).2.2.2 d).2, (by
     let := u n * M 2 (u «K» * u M 2 «Z»^Nat.card D) * (B B n n 2^1000 * B n 2^e)
     have : Nat.card p.Label ≤ this
     unfold Nat.Kit.Reset.Label this
@@ -1628,7 +1628,7 @@ theorem _root_.Nat.Kit.Reset.ready {e} : b ≤ n → Nat.card p.sep.alphabet ≤
         Nat.card_fin] at this
     gcongr
     apply this.trans
-    gcongr R hc, ν this ⟨p.states this R by
+    gcongr) R hc, ν this ⟨p.states this R by
         have := p.deck_heat this
         apply Nat.pow_le_pow_right _ <| Nat.mul_le_mul (by omega) <| by omega
         decide,

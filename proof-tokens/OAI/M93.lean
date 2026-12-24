@@ -2536,7 +2536,7 @@ end
 section
 -- Revised for ShortFLT9, adapted from OpenAI.
 variable {ι «u»} {L : Ultrafilter.Series «u»} {«X» Y : ι → Type} {A : Cone.Env.Each «X»} {«B» :
-  Cone.Env.Each Y} {D} [FiniteNE.Each D] {H} [FiniteNE.Each H] {Γ :
+  Cone.Env.Each Y} {D} [Finite.Each D] [Nonempty.Each D] {H} [Finite.Each H] [Nonempty.Each H] {Γ :
   L.Ctx D} {Δ : L.Ctx H}
 abbrev _root_.ProbeCalculus.grid (x : J Q i D «X» i) (y : J Q i H Y i) i (z : D i × H i) := (x
     i z.1, y i z.2)

@@ -1313,8 +1313,8 @@ lemma _root_.TensorPrice.plane [NoCrossing] «K» [FieldZero «K»] :
         k zeroone ..,J⟩
       simpa [TensorPrice.Raw.power_obj, pow_mul] using hy.pow_mem_pow
       intro
-      rw [finsum_eq_sum_of_fintype,
-          add_zero,Nat.cast_mul,← mul_assoc]
+      rw [finsum_eq_sum_of_fintype]
+      rw [add_zero,Nat.cast_mul,← mul_assoc]
       rcases isEmpty_or_nonempty «B»
       rw [Tensor.bits_subsingleton]
       positivity
@@ -2099,8 +2099,8 @@ theorem _root_.Nat.eulerNet.D_injective : Function.Injective n.D := by
   apply n.conn .. |>.const ν v c.val fee v 0
   intro d
   by_cases hd : d ∈ n.boundary
-  rw [n.fixed_of_mem d hd,
-      ← hp , ← hp , ← n.cross c hd, h]
+  rw [n.fixed_of_mem d hd]
+  rw [← hp , ← hp , ← n.cross c hd, h]
 def _root_.Nat.eulerNet.single {α : Type} (a i : α) : ℚ := if i = a then 1 else 0
 def _root_.Nat.eulerNet.endSpike : b.Fin → n.A := by
   intro i
