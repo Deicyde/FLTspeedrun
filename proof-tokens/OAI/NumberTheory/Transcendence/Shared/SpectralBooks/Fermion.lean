@@ -270,7 +270,8 @@ theorem _root_.SpectralBooks.Fermion.coefficientIdentity_of_truncated :
   rw [Fin.sum_univ_eq_sum_range]
   unfold term
   apply Finset.sum_subset_zero_on_sdiff w range_mono Nat.succ_le_succ (by
-    dsimp [this, Nat.fermionOrder]; omega : this ≤ H)
+    dsimp [this, Nat.fermionOrder]
+    omega : this ≤ H)
   simp_all [Nat.multiplier, Nat.choose_eq_zero_of_lt]
   intro a ha
   have := mem_range_succ_iff.mp ha
@@ -439,7 +440,8 @@ theorem _root_.SpectralBooks.Fermion.wickSum_reverse (hcc : R x y «C» x * «C�
   simp [Function.fermionNormal, Function.contractions]
   rename_i f r _
   have hs («B» : «E») : L^r.length • L^r.length • «B» = «B»
-  rw [smul_smul, ← mul_pow]; simp
+  rw [smul_smul, ← mul_pow]
+  simp
   rw [SpectralBooks.Fermion.contractions_cons, Function.fermionNormal, List.length_cons, pow_succ,
       (by
     grind : Function.contractions .. = (-1 : «k») ^ r.length • (Function.fermionNormal «k» «C» A r *

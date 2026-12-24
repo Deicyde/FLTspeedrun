@@ -38,7 +38,8 @@ def _root_.TensorHeight.cost_other {«L» : Layout «S» «X»} {v} e : p.AtMost
     exact Function.res_pull_mul _ L.local_id <| L.pure_const _ : TensorPrice.Obj.Res this _) trans
         J _
       by_cases n : this = 0
-      rw [n, p.zero]; exact p.nonneg _
+      rw [n, p.zero]
+      exact p.nonneg _
       tauto
 section
 variable («K» «S» «p»)
@@ -79,7 +80,8 @@ theorem _root_.TensorHeight.fence_of_no_discount (ng : TensorPrice.Price.PriceDe
   linarith
   intro _
   use n.Fin → «X», inferInstance, lay, n.tpow v, .refl _, Fintype.card Bool, ν m
-    ⟨k IsIntegral.prod _ cap IsIntegral.prod _ cap hv _, _, by rw [tax]; gcongr, ν t J⟩
+    ⟨k IsIntegral.prod _ cap IsIntegral.prod _ cap hv _, _, by rw [tax]
+                                                               gcongr, ν t J⟩
   have eq : n.tpow v = S i «w» t i
   simp [«w»]
   let q := «p» X Layout.rawOf F L.pow n F n.tpow v obj
@@ -97,7 +99,8 @@ theorem _root_.TensorHeight.fence_of_no_discount (ng : TensorPrice.Price.PriceDe
   refine mk (J) V low t mono J
   rw [sub_eq_add_neg]
   have := TensorHeight.LocalIndex.LocalBound.pi (Y := n.Fin) k fit t
-  have := he.neg.mono (by gcongr; simp : _ ≤ n * B F a t «C»)
+  have := he.neg.mono (by gcongr
+                          simp : _ ≤ n * B F a t «C»)
   refine TensorHeight.LocalIndex.LocalBound.mono J (by grind : n * B F a t «C» + 1 ≤ _)
   simpa using TensorHeight.LocalIndex.LocalBound.sum («u» := fun i : Bool => if i then n.tpow v
       else -e
@@ -107,7 +110,8 @@ theorem _root_.TensorHeight.fence_of_no_discount (ng : TensorPrice.Price.PriceDe
   let := Bool → Fin u m
   let wt (r : this) := ∑ i, F r i * j i
   let word (f : FnB m.Fin) := tpi («w» t <| f ·)
-  refine receipt this inferInstance receipt (by rw [TensorHeight.two_charge]; simp [this]) (∑ f :
+  refine receipt this inferInstance receipt (by rw [TensorHeight.two_charge]
+                                                simp [this]) (∑ f :
       {f // f.wordType = ·}, word f.val) receipt wt (ν x J) ν r J
   simp only [Tensor.tpi_apply, eq, Finset.sum_apply]
   exact Fintype.prod_sum _ R (Fintype.sum_fiberwise ..).symm
@@ -154,7 +158,8 @@ theorem _root_.TensorHeight.fence_of_no_discount (ng : TensorPrice.Price.PriceDe
   have := Nonempty.intro i
   let «p» := P.price «k»
   let mk z hz := p.summation F lay.pow m (ν i word (i : localVal).val) f (V lay.supp_pow m trans
-      (by rw [Layout.supp_map]; exact Set.image_subset_range _ _))
+      (by rw [Layout.supp_map]
+          exact Set.image_subset_range _ _))
   have := hb.mul_le_mul_of_nonneg_left F p.width_nonneg f
   by_cases h : X Layout.rawOf F lay.pow m F word z.val obj = 0
   rw [h, p.zero] at hz
@@ -672,7 +677,9 @@ lemma _root_.TensorPrice.Menu.Finance.tx (h : ∀ {«T»} [Finite «T»] [Nonemp
   let receipt I tI receipt hi c' receipt y e g := stock n _ hw _ this rfl
   choose «R» small inA test using ν i g i |>.exit (A:=«B».Words n) (by linarith) F hc.le.mul_nonneg
       n.cast_nonneg (by
-        rw [Tensor.bits_fun, Nat.card_fin]; unfold a; linarith [Tensor.bits_nonneg <|
+        rw [Tensor.bits_fun, Nat.card_fin]
+        unfold a
+        linarith [Tensor.bits_nonneg <|
             TensorHeight.LocalIndex «K»]) (fun x j h _ hj => all W Nat.issue n x j mk h hj)
   refine ⟨Finset.univ.biUnion «R», J, J, J⟩
   refine le_trans J <| (Finset.sum_le_sum (s:=Finset.univ) Local i small i).trans J
@@ -713,7 +720,8 @@ theorem _root_.TensorPrice.Price.tensorHeightPenalty «p» base (pos : OVal p.pa
   obtain ⟨n,hn⟩ := exists_nat_gt <| p.pay base / _
   rw [div_lt_iff₀ F sub_pos.mpr lt] at hn
   let a := n * p.pay x / p.pay base
-  have : Z a := by have := p.pay_nonneg x; positivity
+  have : Z a := by have := p.pay_nonneg x
+                   positivity
   use x^n, base^ u ⌊a⌋₊
   simp [←same]
   constructor <;> linarith [pos.div_lt_iff₀.mp F Nat.lt_floor_add_one a, pos.le_div_iff₀.mp
@@ -815,12 +823,14 @@ theorem _root_.TensorHeight.HeightObstruction.of_estimates : Schanuel.Cube.Ampli
         X isOpen_lt d.pay_continuous F c.pay_continuous.add continuous_const mem_nhds hd F X
         isOpen_lt F c.pay_continuous.add continuous_const y.pay_continuous mem_nhds hy
     obtain ⟨x, z, eq, mono, big⟩ := p.tensorHeightPenalty TensorHeight.ruler (by
-        rw [TensorHeight.ruler, TensorPrice.Price.pay_single]; assumption) F X V
+        rw [TensorHeight.ruler, TensorPrice.Price.pay_single]
+        assumption) F X V
             TensorPrice.Price.compact _ of_isClosed_subset G isClosed_eq eK
                 TensorPrice.Obj.continuous_eval continuous_const (fun «p» hp a b =>
             TensorPrice.Price.d_width .. R hp.le_of_eq) diff opn (by
         intro _ h
-        simp [TensorHeight.ruler]; exact h.1) (ν h h.2 pin) w V d.pay_continuous.sub
+        simp [TensorHeight.ruler]
+        exact h.1) (ν h h.2 pin) w V d.pay_continuous.sub
             c.pay_continuous max V c.pay_continuous.add w (continuous_const (y := (w.C : ℝ))).mul
             TensorPrice.Obj.continuous_eval X id.rawLabel «K» F Fin 2 obj sub y.pay_continuous
     refine ⟨d*x*x, c*x*z, y*z*z, J, this.boundaryBoundAll μ q norm J⟩
@@ -829,7 +839,8 @@ theorem _root_.TensorHeight.HeightObstruction.of_estimates : Schanuel.Cube.Ampli
     let receipt mem low high := sub h
     simp at low high
     left
-    refine receipt 1 zero_lt_one receipt (by rwa [(by ext; simp : q.scale .. = q)]) J J
+    refine receipt 1 zero_lt_one receipt (by rwa [(by ext
+                                                      simp : q.scale .. = q)]) J J
     simp
     grind
     simp
@@ -933,7 +944,8 @@ theorem _root_.TensorHeight.HeightObstruction.of_estimates : Schanuel.Cube.Ampli
     simp only [← TensorPrice.Price.pay_pull]
     let q := q'.pull «F»
     rw [TensorPrice.Price.pay_single, show V q'.pull Sum.inl pull f = q.pull Sum.inl by
-        rw [← TensorPrice.Price.pull_comp, ← TensorPrice.Price.pull_comp]; rfl]
+        rw [← TensorPrice.Price.pull_comp, ← TensorPrice.Price.pull_comp]
+        rfl]
     change _ ≤ q F d.tensorHeightGrid sale.tile
     rcases off F q.pull Sum.inl with ⟨t, ht, mem, low, _⟩ | ⟨low, _⟩
     have := h.lower G q.scale t ht.le mem
@@ -958,7 +970,8 @@ theorem _root_.TensorHeight.HeightObstruction.of_estimates : Schanuel.Cube.Ampli
   intro n h t
   let receipt «w» hw g := h t
   use «w», hw
-  rw [(by rw [← this]; rfl : H.pull f _ = H X Layout.rawOf «L» v obj)]
+  rw [(by rw [← this]
+          rfl : H.pull f _ = H X Layout.rawOf «L» v obj)]
   intro nz
   rw [← (by simp [this] : V M.pow n map f = L.pow n)] at g
   exact g (by simpa : Function.objMap f _ ≠ 0)

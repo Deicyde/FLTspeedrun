@@ -104,7 +104,8 @@ theorem _root_.Nat.Labels.saturationBound: Nat.Labels «L» q l → (E m q = p.v
     have := MeasureTheory.tendsto_measure_iInter_atTop (by simp)
       (cap Set.Ici_subset_Ici.mpr)
       mk 1 MeasureTheory.Measure.Spectrum.tail («μ» := L) _ one_pos |>.ne
-    rw [(by ext; simp [NoMaxOrder.exists_gt] : ⋂ x , Set.Ici x = ∅)] at this
+    rw [(by ext
+            simp [NoMaxOrder.exists_gt] : ⋂ x , Set.Ici x = ∅)] at this
     simpa using!
       (ENNReal.tendsto_toReal <| by simp).comp this : Filter.Tendsto (MeasureTheory.Measure.real L
           <| Set.Ici ·)
@@ -197,7 +198,8 @@ theorem _root_.Nat.Labels.saturationBound: Nat.Labels «L» q l → (E m q = p.v
       simp at eq
       induction n
       exact receipt _ J receipt Ultrafilter.Series.World.has_pull.mp (by
-        erw [eq]; simpa : W.Has (L.raster .. |>.pull F Real.coneUp a
+        erw [eq]
+        simpa : W.Has (L.raster .. |>.pull F Real.coneUp a
           k Nat.wittW.final) x) rfl
       rename_i n ih
       obtain ⟨z, hz, rfl⟩ := ih

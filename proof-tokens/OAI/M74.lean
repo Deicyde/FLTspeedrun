@@ -26,7 +26,8 @@ def _root_.Fin.jointContract : «Q».Fin → Matrix F «Q».Level b G Nat.Level 
 lemma _root_.LE.le.nonempty_Level : b ≤ «Q» → Nonempty G Nat.Level «Q» b := by
   intro h
   apply Fintype.card_pos_iff.mp
-  rw [Function.Price.Joint.card_level]; exact Nat.choose_pos h
+  rw [Function.Price.Joint.card_level]
+  exact Nat.choose_pos h
 end
 section
 variable {A Y «R» «K» : Type} [Field «K»] [Fintype A]

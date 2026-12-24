@@ -60,7 +60,8 @@ theorem _root_.Cone.Env.Typed.mask_ub_any d ε : OVal ε → E s s.Finite ∧
   have ht : W.Typed c.J _ := ht.map k g
   have : W.At 0 _ := hf.map k g
   simpa using h.add <| this.hasTapMod_of_at F ht.mono c.le F (c.le.at_of_mask F ht.map _ w V
-      hm.sub F h.send_exact φ congr .of_forall k by ext; simp).of_factors (hi.mono k names hi
+      hm.sub F h.send_exact φ congr .of_forall k by ext
+                                                    simp).of_factors (hi.mono k names hi
       «w» v hi Res Set.mem_range_self Res Set.mem_range_self) <| by simp
 section
 omit hf
@@ -171,7 +172,8 @@ theorem _root_.Ultrafilter.Series.tap_floor_bound {ι «u»} L
         convert hs.int_rec hs using 1
         funext n
         rw [show -Real.sectorTapCharge .. = n.bin * -«E» + (-«E» + -s - Real.log 2)
-            by unfold Real.sectorTapCharge ; ring,
+            by unfold Real.sectorTapCharge
+               ring,
           Real.exp_add, Real.exp_nat_mul, Real.exp_sub, two_pos.exp_log, Real.exp_add]
         cases n <;> rfl).trans
       rw [← mul_add, add_halves, inv_mul_le_iff₀ <| sub_pos.mpr this, mul_one,
@@ -249,7 +251,7 @@ end
 variable {«K»} [Field «K»] [NumberField «K»] {v : FinPlace «K»} {κ} (L : v.ScaledModel κ)
 section
 variable {«X»} {A : Cone.Env «X»}
-variable («w» : A.Win «K»)
+  («w» : A.Win «K»)
 def _root_.Cone.Env.Win.slope (v : FinPlace «K») κ := κ * - Real.log F v.abv w.d
 @[simp] theorem _root_.Cone.Env.Win.slope_zero : w.slope v 0 = 0 := by simp [Cone.Env.Win.slope]
 @[simp] theorem _root_.Eq.slope_one {«w» : A.Win «K»} : w.d = 1 → w.slope v κ = 0 := by
@@ -358,13 +360,14 @@ theorem _root_.Cone.Env.Win.interp_read_top {t H «S»} (ht : t ∈ Set.Icc 0 1)
   simp only [P D.lid_of_mem _ hr]
   have := ht.2
   apply max_le _ <| hle r hr |>.trans ..
-  have := ht.1; positivity
+  have := ht.1
+  positivity
   have := ht.1
   gcongr <;> exact le_max_right ..
   simp [P D.lid_of_notMem _ hr]
 end
 variable (L)
-variable (t : A.Tap «K»)
+  (t : A.Tap «K»)
 theorem _root_.Cone.Env.Tap.read_bot {h} : h ≤ 0 → t.read L h = ⊥ := by
   intro hd
   refine le_bot_iff.mp names «W» x hx hx.assigns.sees_tapMod_of t.typed G hd.hasTapMod_of_nonpos F

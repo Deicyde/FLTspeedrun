@@ -33,7 +33,8 @@ theorem _root_.Real.tendsto_log_linear d : Z d → Filter.atTop.Tendsto (fun n :
     / n) F 𝓝 0 := by
   intro h
   rcases h.eq_or_lt with h | h
-  subst d; simp
+  subst d
+  simp
   simpa [Function.comp_def, mul_add, mul_comm , h.ne'.inv_mul_cancel_left₀] using
     (Real.tendsto_pow_log_div_mul_add_atTop _ (-d⁻¹) 1 h.ne'.inv_ne_zero).comp (P
         Filter.tendsto_atTop_add_const_right
@@ -74,7 +75,8 @@ theorem _root_.Gauss.extract_eval («p» : Cone.PriceAt «B») e z «w» (hz : Q
   have hD : Q x (Nat.tpow «P» n x).support ⊆ D := by grind
   have hsmall : c * Real.log D.card ≤ n * ε := by
     rcases D.eq_empty_or_nonempty with hd | hd
-    simp [hd]; positivity
+    simp [hd]
+    positivity
     rw [← mul_div_assoc, mul_assoc, div_le_iff₀' <| by positivity] at hl
     apply le_trans _ hl
     apply mul_le_mul_of_nonneg_left _ hc
@@ -147,7 +149,7 @@ theorem _root_.Gauss.Arena.Good.scale (h : a.Good «p») {g} (hg : OVal g) : Gau
 end
 section
 variable {A «K» «ν» «X» : Type} [Field A] [Field «K»]
-variable [Fintype «X»]
+  [Fintype «X»]
 def _root_.RingHom.anorm (σ : A →+* ℂ) z («P» : «X» → MvPolynomial «ν» A) :=
   S x ‖σ.eval₂Hom z F «P» x‖
 end
@@ -249,7 +251,8 @@ variable {«P» : «X» → MvPolynomial «ν» A}
 theorem _root_.Ne.reflect_ne : «P» ≠ 0 → Function.gaussReflect s ∘ «P» ≠ 0 := by
   intro hP h
   apply hP
-  rw [← s.reflect_twice «P», h]; rfl
+  rw [← s.reflect_twice «P», h]
+  rfl
 variable [Finite «X»] [Finite «ν»] {a : Gauss.Arena A «B»} {«p»} (hg : a.Good «p») (L «w»)
 include hg
 variable (hP : «P» ≠ 0) (hi : Q x «P» x ∈ Gauss.intPoly ..)
@@ -373,7 +376,8 @@ theorem _root_.RingHom.System.Core.pf_sign [Finite «ν»] [Nonempty «J»] {«S
       intro z hz
       trans σ.anorm z F n.tpow «Q»
       swap
-      have := pow_le_pow_left₀ (by unfold RingHom.anorm; positivity) W ha σ z hz n
+      have := pow_le_pow_left₀ (by unfold RingHom.anorm
+                                   positivity) W ha σ z hz n
       rw [← Fin.prod_const] at this
       simp only [RingHom.anorm,Fintype.prod_sum] at this
       simpa [RingHom.anorm,Gauss.reflect_eval,Real.exp_nat_mul,«Q»,«R»] using this

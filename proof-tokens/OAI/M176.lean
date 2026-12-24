@@ -321,7 +321,8 @@ theorem _root_.Cone.Env.Mux.Schedule.Run.padded_lower : V R.pages Bool.true cost
   let c := S.curve «T» i a
   have H := hc.radial_pay j
   rw [(funext ν r by
-      unfold Cone.Env.Mux.Schedule.Run.winMode; grind [Nat.Curve.pay, Nat.Curve.comp,
+      unfold Cone.Env.Mux.Schedule.Run.winMode
+      grind [Nat.Curve.pay, Nat.Curve.comp,
           Nat.Curve.full_nonneg] : R.winMode _ = ν r Max.max
       G c.pay j r G c.comp j r),
       ← L.view_sup H <| hc.radial_comp j, Ultrafilter.Series.World.has_sup]
@@ -420,9 +421,11 @@ theorem _root_.WindowPrice.TapList.realizes : b.read L A |>.Realizes ν «k»
     Cone.PriceModel.tapListBody _ b := by
   induction b using WindowPrice.TapList.induct
   simpa using Ultrafilter.Series.Read.realizes_bot
-  simp [WindowPrice.TapList.body_ask]; exact Plane.realizes_tap ..
+  simp [WindowPrice.TapList.body_ask]
+  exact Plane.realizes_tap ..
   rename_i ih kh
-  simp; exact ih.sup kh
+  simp
+  exact ih.sup kh
 end
 variable {«K»} [NFld «K»] {«X»} {A : Cone.Env «X»} {«J» D N} {«P» : A.Mux «K» «J» D N} {v κ L} {«S»
   : «P».Schedule v κ} {«T»} («R» : S.Run «T» L)
@@ -444,14 +447,14 @@ end
 theorem _root_.Cone.Env.Mux.Schedule.Run.codes_zero {«k»} : L.Codes «k» 0 0 :=
     mk eK ZeroMemClass.zero_mem by simp
 variable [Fintype «J»] [Fintype D]
-variable (i)
+  (i)
 def _root_.Cone.Env.Mux.Schedule.Run.sensed m := R.hardware m |>.signal R.σ F R.z m i
 def _root_.Cone.Env.Mux.Schedule.Run.lifted «k» : R.Data «k» → L.B :=
   R.hardware «k».1 |>.signal R.σ (μ j t R.phase j t «k».1) i
 end
 section
 variable [Fintype «J»] [Fintype D] [Finite «X»] [Nonempty «X»] [Profiles]
-variable [Bose]
+  [Bose]
 open NumberField in
 theorem _root_.Cone.Env.Mux.Schedule.Run.cost_full : V R.transcript R.full cost =
     L.u.asymptoticOuter _ R.raw := by
@@ -603,7 +606,7 @@ theorem _root_.Cone.Env.Mux.Schedule.Run.space_sub [Bose] : R.space R.winMode - 
   exact Local j V L F hf j sub F L F hg j
 end
 variable [Fintype «J»] [Fintype D] [Finite «X»] [Nonempty «X»]
-variable [Profiles]
+  [Profiles]
 theorem _root_.Cone.Env.Mux.Schedule.Run.cost_lower [Bose] :
     V R.pages Bool.true cost + R.noiseBase.cost + R.excess ≤ V R.transcript R.full cost := by
   have ear «u» {f} : Real.Radial 0 f → Real.Radial 0 G R.ear «u» f := Real.Radial.radial_listen F
@@ -778,7 +781,8 @@ theorem _root_.Cone.Env.Mux.near_bid {«F»} [Field «F»] [CharZero «F»] [IsA
       refine zero _ k zero _ ν i zero _ ν j J
       simp_rw [Cone.Env.Mux.Schedule.slotErr, sent]
       simpa [Nat.Trajectory.target, (by
-        unfold Cone.Env.Mux.Schedule.γ Cone.Env.Mux.Schedule.η; ring : S.γ .. - S.η .. = S.δ i +
+        unfold Cone.Env.Mux.Schedule.γ Cone.Env.Mux.Schedule.η
+        ring : S.γ .. - S.η .. = S.δ i +
             (P.win i).slope ..), Cone.Env.Mux.Schedule.target, Cone.Env.Mux.Schedule.path,
             Cone.Env.Mux.band, Cone.Env.Mux.core]
           using

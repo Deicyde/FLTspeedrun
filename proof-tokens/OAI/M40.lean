@@ -742,7 +742,8 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.cableStub_in
     finProdFinEquiv.injective <| hp «p» K root_injective congrArg Prod.fst e
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.joinCables := by
   apply Map.join «G» _ F s.cableStub_injective hp (Local «p» hp «p» |>.flip_root _) s.cableFlip
-  intro ; simp [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.cableFlip,
+  intro
+  simp [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.cableFlip,
       OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.neighbor_neighbor]
 theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.joinCables_flip_stub «p» i j :
     V s.joinCables hp flip G Dart.embedDart «p» W s.cableStub hp «p» fee i j =
@@ -847,7 +848,7 @@ abbrev _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.loom : s.
 abbrev _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.Deal x := Σ c , Q «p»
     B.kit.Cfg <| s.query x c «p»
 variable {x}
-variable (t : B.Deal x)
+  (t : B.Deal x)
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.records : Multiset B.Record :=
     S «p» (t.2 «p»).rows.map F Prod.mk W s.header x t.1 «p»
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.cost := S «p» B.kit.cost V t.2
@@ -1442,7 +1443,8 @@ theorem _root_.CompressionImpliesPhaseA.assemblyStep [SparseGenus] [HasMeso] :
         self.self.fst mono (by simp) (if · then 1
         else 0) <| by decide).sumElim w (Codec.Emits.dense (ν d h.charge d |>.comp
         self.self.fst |>.mono (by simp)) (μ r d h.charge_small ..) <| by
-         rw [← Nat.card_eq_fintype_card]; diag_bound s
+         rw [← Nat.card_eq_fintype_card]
+         diag_bound s
           [h.dim]).sumElim le_rfl.emits_socketCharge (ν i V self.self.prod F Codec.idx.const i
               prod F
               self.nbr i K mono by decide) mono
@@ -1551,8 +1553,11 @@ open Classical
 variable {Key Row Job : Type*}
 def _root_.Function.jobsFiber (tag : Row → Key) : Multiset Row →+ Key → Multiset Row where
   toFun s «k» := s.filter (tag · = «k»)
-  map_zero' := by ext; simp
-  map_add' := by intros; ext; simp
+  map_zero' := by ext
+                  simp
+  map_add' := by intros
+                 ext
+                 simp
 section
 variable {A}
 def _root_.Function.jobsTotal [AddCommMonoid A] (f : Row → A) : Multiset Row →+ A where
@@ -1639,7 +1644,8 @@ theorem _root_.Jobs.Faithful.tally [Finite Job] [Finite.Each State] {«R»} [Add
     obtain ⟨i,rfl⟩ := hk
     exact h.read this .. R hc i
     simp [h.grouped, not_exists.mp hk]
-    symm; by_contra hm'
+    symm
+    by_contra hm'
     obtain ⟨j,rfl,hj'⟩ := G localize m hm «k» hm'
     apply hk
     use mk j by simp [«p»,hj']
@@ -1662,7 +1668,8 @@ abbrev _root_.Finset.capsuleVolume («p» : Finset <| Nat.Capsule Key Packet b) 
 instance [Finite Key] [Finite Packet] : Finite <| Nat.Capsule Key Packet b := by
   apply Finite.of_injective (β := Key × Σ i , Fin u i.val → Packet) ν «C» fee C.key G .«mk» C.index
       C.packets
-  rintro ⟨⟩ ⟨⟩ ; simp_all
+  rintro ⟨⟩ ⟨⟩
+  simp_all
 variable {I α : Type*} [Fintype I] {A}
 local notation "L" => I → Option α
 theorem _root_.Recut.total_contents [AddCommMonoid A] (f : α → A) (v : L) :
@@ -1784,7 +1791,8 @@ theorem _root_.LE.le.emits_extra {σ «w» «k» D} {f : FnZ σ} «u»: u.natAbs
   rintro a (_|_|_) <;> apply le_trans _ <| Nat.pow_le_pow_right (by
       decide) <| Nat.le_add_right .. R Nat.le_mul_of_pos_right _ <| by omega
   assumption
-  rw [Int.recutExtra, Int.natAbs_neg]; tauto
+  rw [Int.recutExtra, Int.natAbs_neg]
+  tauto
   tauto
   exact Nat.le_add_left .. R Nat.le_mul_of_pos_left _ <| by omega
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.once {«C» : Type} (v : FnZ «C») («p»
@@ -1911,7 +1919,8 @@ theorem _root_.Recut.terminals_pos : OVal n.recutTerminals := Nat.mul_pos eK Nat
 abbrev _root_.Fin.Terminals := n.recutTerminals.Fin
 def _root_.Fin.recutTerminal : n.recutSlots × s.recutTape.Fin ≃ n.Terminals := by
   apply Fintype.equivOfCardEq
-  rw [Fintype.card_prod, Fintype.card_fin, Fintype.card_fin, Fintype.card_fin]; rfl
+  rw [Fintype.card_prod, Fintype.card_fin, Fintype.card_fin, Fintype.card_fin]
+  rfl
 theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.sum_terminals {x «p»} :
     A.Allowed x «p» → ∑ j : «p», j.val.index.recutTerminals ≤ s.recutVolume := by
   intro h

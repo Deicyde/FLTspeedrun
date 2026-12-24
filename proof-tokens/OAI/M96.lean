@@ -181,8 +181,11 @@ end
 def _root_.Ultrafilter.Series.World.send («W» : L.World) (f : Q i «X» i →+ Y i) : W.Val «X» →+
     W.Val Y where
   toFun x i «w» := f i <| x i «w»
-  map_zero' := by ext; simp
-  map_add' _ _ := by ext; simp
+  map_zero' := by ext
+                  simp
+  map_add' _ _ := by
+    ext
+    simp
 section
 section
 variable {«P» : L.Raw «X»} {«Q» : L.Raw Y} {f} (h : I ≤ «J»)
@@ -292,7 +295,8 @@ theorem _root_.Ultrafilter.Series.Raw.supplies_port I : P.port I |>.Supplies «P
   Ultrafilter.Series.Ctx.Occurs.supplies receipt _ (.of_forall k Cone.Env.local_snd)
       P.valid.free_valid F .of_forall k by
   use 0
-  simp; exact Cone.PriceModel.Body.comap_id _ |>.symm
+  simp
+  exact Cone.PriceModel.Body.comap_id _ |>.symm
 end
 section
 def _root_.Ultrafilter.Series.Ctx.portSwap {A «G» U «V» : Type} [AddCommGroup «G»] (x : A → «G») :
@@ -618,7 +622,8 @@ theorem _root_.ProbeCalculus.tapCode_eq {f : «X» → Y} {x x'} : f.tapCode x =
   constructor
   intro h
   simpa [Function.tapCode] using h.congrFun x'
-  exact by unfold Function.tapCode; simp_all
+  exact by unfold Function.tapCode
+           simp_all
 end
 variable [Finite.Each «X»]
 abbrev _root_.Ultrafilter.Series.ProbeRequest.tap (s : ι → Plane) (f : Q i «X» i → Y i) :
@@ -1072,7 +1077,7 @@ variable {ι «u»} {L : Ultrafilter.Series «u»} {«W» : L.World} {«X» Y : 
 local notation "L" => «J» ≤ I
 section
 variable {«P» «Q» : Cone.Sector.Probe «L» I «X»}
-variable (f : Q i «X» i →+ Y i) («F» «G» : I.Probe «L» Y)
+  (f : Q i «X» i →+ Y i) («F» «G» : I.Probe «L» Y)
 theorem _root_.Plane.tap_le_pull a : a.probeTap ≤ F.pull a f
     := names _ _ h Ultrafilter.Series.World.has_pull.mp h
 theorem _root_.Plane.pull_tap a :

@@ -155,7 +155,7 @@ structure _root_.Nat.Curve N where
   (level slope : Fin u N → ℝ)
 section
 variable {N} (c : Nat.Curve N)
-variable (r)
+  (r)
 def _root_.Nat.Curve.full := Max.max 0 <| c.H - c.Q / r
 def _root_.Nat.Curve.line j r := c.level j + c.slope j / r
 def _root_.Nat.Curve.lid := Finset.univ.inf' Finset.univ_nonempty J F c.line r
@@ -207,7 +207,8 @@ theorem _root_.Nat.Curve.le_lid {r y} (h : Q j y ≤ c.line j r) : y ≤ c.lid r
 theorem _root_.Nat.Curve.pivot_aux r : E n c.lid r = c.line G Fin.ofNat _ n r := by
   let receipt j _ hj := Finset.exists_mem_eq_inf' Finset.univ_nonempty J F c.line r
   use j.val
-  simp; assumption
+  simp
+  assumption
 def _root_.Nat.Curve.pivot r := Fin.ofNat u N w Nat.find c.pivot_aux r
 theorem _root_.Nat.Curve.lid_eq r : c.lid r = c.line F c.pivot r r := Nat.find_spec <| c.pivot_aux r
 theorem _root_.Nat.Curve.measurable_pivot : Measurable c.pivot := measurable_of_countable _ K comp
@@ -251,13 +252,16 @@ structure _root_.Nat.Port.Valid where
   level j : Z p.level j
   slope j : Z p.slope j
 variable (lower j) {r}
-variable {c}
+  {c}
 section
 variable (hc : c.Valid)
 include hc
 theorem _root_.Nat.Port.channel_le : OVal r → p.channel c lower j r ≤ c.cap r := by
   intro hr
-  unfold Nat.Port.channel; split; rfl; exact hc.radial_cap.le hr
+  unfold Nat.Port.channel
+  split
+  rfl
+  exact hc.radial_cap.le hr
 theorem _root_.Nat.Port.radial_channel : L <| p.channel c lower j := by
   apply hc.radial_cap.radial_split
   simp_rw [Set.ofPred_forall]
@@ -303,7 +307,7 @@ structure _root_.Cone.Env.Mux «K» [Field «K»] {«X»} (A : Cone.Env «X») (
   page_off : R i j off G page i j = start i - j.val
   top : D → N.Fin → ℝ
 variable {«K»} [Field «K»] {«X»} {A : Cone.Env «X»} {«J» D N} («P» : A.Mux «K» «J» D N)
-variable (i)
+  (i)
 def _root_.Cone.Env.Mux.band (j : N.Fin) := j.val.bandAt F P.base i
 def _root_.Cone.Env.Mux.weight := V P.win i cut.I.mass / V P.base i lo
 @[implicit_reducible]
@@ -327,7 +331,7 @@ section
 open Topology
 section
 variable («B» : Band)
-variable (n)
+  (n)
 def _root_.Band.sensorRate := X Nat.bandAt «B» n lo / C 1 «B».ratio
 def _root_.Band.lead r := «B».sensorRate n / r - n
 theorem _root_.Band.rate_pos : OVal «B».sensorRate n := div_pos (Nat.bandAt ..).pos w sub_pos.mpr
@@ -335,7 +339,8 @@ theorem _root_.Band.rate_pos : OVal «B».sensorRate n := div_pos (Nat.bandAt ..
 theorem _root_.Sensor.lo_succ : X Nat.bandAt «B» u n lo = V n.bandAt «B» hi := by
   rw [Sensor.bandAt_lo, show V n.bandAt «B» hi = B.hi / «B».ratio^n by simp [Nat.bandAt,
       div_eq_inv_mul], pow_succ, div_mul_eq_div_div_swap, show B.lo / «B».ratio = B.hi by
-    unfold Band.ratio; field_simp [B.pos.ne']]
+    unfold Band.ratio
+    field_simp [B.pos.ne']]
 def _root_.Band.lo_mono := monotone_nat_of_le_succ ν n n.bandAt «B»
     |>.lt.le.trans_eq (Sensor.lo_succ ..).symm
 theorem _root_.Sensor.lo_base : B.lo ≤ X Nat.bandAt «B» n lo := by

@@ -221,7 +221,8 @@ def _root_.AbsoluteValue.PlanePrice.priceScale («P» : v.PlanePrice) {g : ℝ} 
     AbsoluteValue.PlanePrice G P.ultra.powAbs v F inv_pos.mpr hg where
   val L «T» := Real.scaleBot g⁻¹ <| P.val (L.map (g • ·)) «T»
   ultra := P Beal.powAbs_ultra _
-  val_eq_bot := by intros; rw [ExtendedRiemannHypothesis.scaleBot_eq_bot, P.val_eq_bot]
+  val_eq_bot := by intros
+                   rw [ExtendedRiemannHypothesis.scaleBot_eq_bot, P.val_eq_bot]
   val_tmul L «M» «T» U := by
       rw [Layout.map_prod, P.val_tmul, ExtendedRiemannHypothesis.scaleBot_add]
   val_smul L c  := by
@@ -892,7 +893,9 @@ lemma _root_.Function.Price.move_leg_left L («T» : «X» × Y → «K») a b :
   rw [← p.val_tmul]
   exact p.val_le_of_pull_contract _ (ν q fee fee q.2 q.1.2 fee q.2 q.1.1) 1 (k cap ν h receipt
       ⟨h.2, h.1.2⟩ h.2 h.1.1) Res Layout.pure_const (by simp) k by simp [wire]
-  exact abs_sub_le_iff.mpr ⟨by rw [Finset.pair_comm]; tauto, h ..⟩
+  exact abs_sub_le_iff.mpr ⟨by
+    rw [Finset.pair_comm]
+    tauto, h ..⟩
 lemma _root_.Function.Price.move_on («L» : Layout ..) («T» : «X» → «K») f g (s : Finset I)
     (h : J Local i L.supp i ∉ s → f i = g i) :
     |p.real F L.map f «T» - p.real F L.map g «T»| ≤

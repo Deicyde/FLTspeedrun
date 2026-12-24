@@ -15,7 +15,7 @@ instance [Finite «J»] [Finite «S»] (r : FnR «J») : Finite F r.Box «S» :=
   unfold Function.Box ProbeCalculus.SectorTap.interval
   infer_instance
 variable [Field «K»] [Finite «S»] {r : «J» → ℝ}
-variable (b : Module.Basis «S» ℤ <| 𝓞 «K»)
+  (b : Module.Basis «S» ℤ <| 𝓞 «K»)
 def _root_.Function.Box.val (x : r.Box «S») j := b.equivFun.symm ν i x fee j i
 theorem _root_.Function.Box.val_bound (x : r.Box «S») j i :
     |T G b.equivFun G x.val b j i ℝ| ≤ Real.exp F r j := by
@@ -189,7 +189,8 @@ theorem _root_.Ultrafilter.Series.exists_one b
   let := Fintype.ofFinite «S»
   have : y = ∑ «k» : localVal, Real.log u (2 * ⌊Real.exp <| r «k».1 + ℓ⌋)
   have hh (a : ℝ) := ProbeCalculus.SectorTap.card_Icc <| show -⌊ a.exp⌋ ≤ ⌊ a.exp⌋ by
-      simp; positivity
+      simp
+      positivity
   simp only [y, Y, Function.Box, Nat.card_pi, Nat.cast_prod, ProbeCalculus.SectorTap.interval, hh,
       Int.cast_neg, sub_neg_eq_add, ← two_mul]
   apply Real.log_prod

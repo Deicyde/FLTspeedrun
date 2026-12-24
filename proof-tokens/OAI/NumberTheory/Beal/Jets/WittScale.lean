@@ -116,7 +116,9 @@ theorem _root_.Local.p_mem_maximalIdeal : T «p» L ∈ IsLocalRing.maximalIdeal
     «Local».mem_maximalIdeal_iff_norm.mpr Res Nat.norm_p_lt_one
 instance [CompleteSpace «K»] : IsAdicComplete F Ideal.span {T «p» L} L := by
   have := (show («Local».integers «K» : Set «K») = Metric.closedBall 0 1 by
-      ext; rw [Metric.mem_closedBall, dist_zero_right]; rfl ▸ Metric.isClosed_closedBall :
+      ext
+      rw [Metric.mem_closedBall, dist_zero_right]
+      rfl ▸ Metric.isClosed_closedBall :
         ).completeSpace_coe
   let := Ideal.span {T «p» L}
   have ball n : (↑(this ^ n) : Set  L) = Metric.closedBall 0 (‖ T «p» «K»‖ ^ n)
@@ -135,7 +137,8 @@ instance [CompleteSpace «K»] : IsAdicComplete F Ideal.span {T «p» L} L := by
     let receipt r hr hs := Metric.nhds_basis_closedBall.mem_iff.mp hs
     let mk n hn := exists_pow_lt_of_lt_one hr F p.norm_p_lt_one «K»
     use n
-    rw [ball]; exact Metric.closedBall_subset_closedBall hn.le R hs : IsAdic
+    rw [ball]
+    exact Metric.closedBall_subset_closedBall hn.le R hs : IsAdic
       this) |>.isAdicComplete_iff.mpr mk inferInstance inferInstance
 end
 section
@@ -283,7 +286,8 @@ def _root_.Nat.modOEquiv n : Nat.ModO «K» n ≃+ (ι → n.ZMod) :=
     obtain ⟨x, rfl⟩ := x.modO_surjective
     have hd i : T n ℤ ∣ b.equivFun x i
     apply ZMod.intCast_zmod_eq_zero_iff_dvd .. |>.mp
-    rw [← Nat.ModO.coords_modO, h]; rfl
+    rw [← Nat.ModO.coords_modO, h]
+    rfl
     choose y hy using hd
     rw [Beal.modO_eq_zero]
     use b.equivFun.symm y, b.equivFun.injective J
@@ -495,7 +499,8 @@ def _root_.Nat.Primes.Budget.stripClip (b : p.Budget) φ (hφ : Function.Window 
     measurable_id' measurable_const μ r hr by
       exact ite_eq_left hr ▸ le_min F hφ.le hr G div_nonneg b.pos.le hr.le
     (by simp_all)
-  low hr := by rw [ite_eq_left hr, ← hr.le_div_iff₀']; simp
+  low hr := by rw [ite_eq_left hr, ← hr.le_div_iff₀']
+               simp
   off hr := hr.not_gt.ite_eq_right
 def _root_.Nat.Primes.Budget.stripRect (b : p.Budget) (D : Band) t := b.stripClip
     G D.up 0 t Res D.window_up
@@ -503,7 +508,8 @@ theorem _root_.LE.le.le_rect (ht : Z t) : g ≤ b.stripRect D t ↔ g.On D ∧ g
   constructor
   intro h
   have le r (hr : OVal r) := h r R by
-        simp [Nat.Primes.Budget.stripRect, Nat.Primes.Budget.stripClip, hr]; exact
+        simp [Nat.Primes.Budget.stripRect, Nat.Primes.Budget.stripClip, hr]
+        exact
             min_le_left ..
   constructor
   refine Nat.Primes.Budget.Strip.on_of_pos names r hr hd (le r hr R P D.up_of_notMem hd).antisymm F
@@ -574,8 +580,10 @@ def _root_.Nat.Primes.Budget.Strip.cut := by
     (hr.not_gt <| D.mem_pos ·) _
   intro r _
   by_cases hd : r ∈ D
-  rw [hd.indicator_of_mem]; use g.nonneg _
-  rw [hd.indicator_of_notMem]; use le_rfl, g.nonneg _
+  rw [hd.indicator_of_mem]
+  use g.nonneg _
+  rw [hd.indicator_of_notMem]
+  use le_rfl, g.nonneg _
 theorem _root_.Nat.Primes.Budget.Strip.cut_on : g.cut D |>.On D := μ _ hd hd.indicator_of_notMem _
 def _root_.Nat.Primes.Budget.Strip.Simple := E D p.Period D ∧ g.On D
 variable («p»)
@@ -584,7 +592,8 @@ def _root_.Nat.Primes.period (l : ℝ) : OVal l → Band :=
 end
 theorem _root_.Nat.Primes.Budget.Strip.On.simple : g.On D → D.hi ≤ p.val * D.lo → g.Simple :=
   μ h hD receipt G p.period _ D.pos rfl
-      by have : D ≤ p.period _ D.pos := Band.le_iff.mpr mk le_rfl hD; tauto
+      by have : D ≤ p.period _ D.pos := Band.le_iff.mpr mk le_rfl hD
+         tauto
 theorem _root_.Nat.Primes.Budget.Strip.integral (g : b.Strip) : Profile.logHaar.Integrable g := by
   simpa using g.win.logIntegrable
 theorem _root_.Nat.Primes.Budget.Strip.Flat.area : g.Flat D t → g.area = D.len * t := by
@@ -1318,7 +1327,7 @@ theorem _root_.Jets.Curved.cost_sat {«Z» : ι → Type} [Finite.Each «Z»] [N
       grind
 end
 variable {«K»} [Field «K»] [NumberField «K»] {«P» : p.Prism «K»} («T» : L.Frame «P» b)
-variable (I)
+  (I)
 def _root_.Ultrafilter.Series.Frame.stable_F g := T.stable I g
 local notation "L" => T.F I
 @[simp] theorem _root_.Ultrafilter.Series.Frame.F_bot : L ⊥ = ⊥ := by
@@ -1414,8 +1423,10 @@ lemma _root_.Eq.slot_p_pow (hp : T «p» «R» = 0) i j :
   have := CharP.charP_iff_prime_eq_zero Fact.out |>.mpr hp
   rw [← map_natCast Nat.wittW.ofFull, ← map_pow]
   split
-  subst i; exact WittVector.coeff_p_pow ..
-  rename_i h; exact P WittVector.coeff_p_pow_eq_zero h
+  subst i
+  exact WittVector.coeff_p_pow ..
+  rename_i h
+  exact P WittVector.coeff_p_pow_eq_zero h
 variable (h : n ≤ u m)
 lemma _root_.LE.le.ker_late : RingHom.ker F V Nat.wittW.map p.redMk comp h.wTrunc ≤ RingHom.ker
     ((Nat.redMk <| «p»^n).comp <| Nat.wittW.ghost («p» := «p») («R» := «R»)) := by
@@ -1451,7 +1462,7 @@ abbrev _root_.FinPlace.ScaledModel.WindowLaws {«K»} [Field «K»] [NumberField
 section
 open scoped Topology
 variable {«K»} [NFld «K»] {v : FinPlace «K»} {κ} («Z» : v.ScaledModel κ) {I «J» «S» a b f g}
-variable (i)
+  (i)
 abbrev _root_.FinPlace.ScaledModel.phys (f : ℝ → ℝ) r := f <| Z.b i * r
 def _root_.FinPlace.ScaledModel.zoomingRadial (hf : Real.Radial a f) i := hf.dilate <| Z.b_pos i
 abbrev _root_.FinPlace.ScaledModel.zoomingFrame I «S» a f := V Z.lab i raster I «S» a G «Z».phys i f
@@ -1473,7 +1484,8 @@ variable [Profiles]
 lemma _root_.FinPlace.ScaledModel.Zooming.map i : MeasureTheory.Measure.map (Z.b i * ·) W V Z.lab i
     μShape I «S» 1 = «Z».zooming_ν i I «S» := by
   rw [Nat.Primes.LocalModel.μShape, MeasureTheory.Measure.map_sum <| by fun_prop]
-  congr ; ext1
+  congr
+  ext1
   rw [←Z.lab i |>.bose.μ_mul _ _ <| Z.b_pos i, div_mul_eq_mul_div, one_mul]
 lemma _root_.FinPlace.ScaledModel.tendsto_ν I «S» (hf : Profile.logHaar.Integrable f) :
     Filter.Tendsto (∫ r, f r ∂FinPlace.ScaledModel.zooming_ν «Z» · I «S») Z.u
@@ -1652,7 +1664,8 @@ lemma _root_.FinPlace.ScaledModel.win_pull_bilin_le (hf : a.Radial f) (g : Profi
   let f' := «Z».phys i f
   have hf : a.Radial f' := «Z».zoomingRadial hf i
   suffices I.Law («L» := this) 1 _ by
-    simpa [show Real.hRe 1 f' = f' by funext ; simp [Real.hRe]] using this.le hf
+    simpa [show Real.hRe 1 f' = f' by funext
+                                      simp [Real.hRe]] using this.le hf
   constructor
   simp
   intro a b s hs
@@ -1805,7 +1818,10 @@ lemma _root_.FinPlace.ScaledModel.interp_view {c m t}: Real.Radial a f → Real.
       obtain ⟨d, hd⟩ := Rat.denseRange_cast.exists_mem_open (isOpen_lt continuous_const <| by
           fun_prop :
         IsOpen {d | this < j' d r})
-        ⟨g' r - f' r, by have := hle r hr; unfold j' j; grind⟩
+        ⟨g' r - f' r, by
+          have := hle r hr
+          unfold j' j
+          grind⟩
       use d, le_of_lt hd
       ) hε.half_pos
   let receipt _ _ receipt _ bk receipt k₀ k₁ km := hp _ hε.half_pos
@@ -1817,7 +1833,7 @@ lemma _root_.FinPlace.ScaledModel.interp_view {c m t}: Real.Radial a f → Real.
   rwa [P Cone.Sector.Probe.defect_focus _ c.le, hh.raster_defect hj,
       Ultrafilter.Asymptotic.const_le]
 variable («Z»)
-variable {«W» : Z.series.World}
+  {«W» : Z.series.World}
 variable {«u» v'} (hf : «u».Radial f) (hg : v'.Radial g) (hh : Real.Radial a h) (hu : a ≤ «u») (hv :
     a ≤ v') (hI : I ≤ D.I) (hJ : «J» ≤ D.I) (he : I.EnergyLe «J» D.J f g h) (β : «S».Bilin «T» «V»)
 include hf hg hh hu hv hI hJ he

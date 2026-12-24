@@ -165,7 +165,7 @@ def _root_.Nat.SumScheme.blockTest (e : Env <| «M».Fin × «M».Fin × Nat.Sum
 def _root_.Nat.SumScheme.Valid («G» : Map «V») (n «p» : «V» → «M».Fin) (c : «V» →
     Nat.SumScheme.Label ..) := Q v «S».blockTest «R» G G.env (ν «u» (n «u», «p» «u», c «u»)) v
 variable {«S» «R» c}
-variable [Fintype «V»]
+  [Fintype «V»]
 theorem _root_.Nat.SumScheme.Valid.solution : «S».Valid «R» «G» n «p» c → n.Injective → «G».Led n
     «p» → (E h «G».Solution «R» «p» h) → E h «G».Solution «R» «p» h ∧ J T c = h ∘ «p» := by
   intro hc hn hp exists_sol

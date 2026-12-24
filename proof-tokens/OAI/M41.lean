@@ -15,7 +15,7 @@ structure _root_.Patch.Network «V» where
 abbrev _root_.Patch.Signal := ℕ × ℕ
 section
 variable {«V» «W»}
-variable (A : Patch.Network «V»)
+  (A : Patch.Network «V»)
 abbrev _root_.Patch.Network.States := Q v A.rule v |>.state
 abbrev _root_.Patch.Network.msg : A.States → Dart «V» → Patch.Signal := A.rule.messages
 def _root_.Patch.Network.weight (s : A.States) := ∏ᶠ v, V A.rule v wt F s v
@@ -307,7 +307,8 @@ theorem _root_.Function.Thin.expand (h : τ.Thin d F List.ofFn id) e n (hb : Q x
     intro i b hb
     obtain rfl := List.mem_singleton.mp hb
     apply Patch.fits_diag _ |>.mono
-    omega) sa (by simp ; omega : Nat.card _ ≤ 3*s)
+    omega) sa (by simp
+                  omega : Nat.card _ ≤ 3*s)
   refine receipt «u» hu mk (mk su J) ν x J
   intro x hx
   rw [he]
@@ -481,9 +482,11 @@ theorem _root_.LT.lt.thin_noncrossing {τ : Nat.Bdy «w» s → ℤ} {d N} : cho
   apply fork h₁ (by grind) _ span
   intro
   grind [Patch.mem_interval]
-  rwa [show s.patchInterval m b = [] by simp [Nat.patchInterval]; omega, List.append_nil]
+  rwa [show s.patchInterval m b = [] by simp [Nat.patchInterval]
+                                        omega, List.append_nil]
   let mk «k» hk := List.length_eq_one_iff.mp (by
-    simp [Nat.patchInterval]; omega : (Nat.patchInterval s a
+    simp [Nat.patchInterval]
+    omega : (Nat.patchInterval s a
       b).length = 1)
   rw [hk] at span ⊢
   let mk rep h := span
@@ -505,7 +508,8 @@ theorem _root_.LT.lt.thin_noncrossing {τ : Nat.Bdy «w» s → ℤ} {d N} : cho
   omega
   apply Patch.fits_send _ |>.mono
   omega
-  intro a d hd; exact List.mem_singleton.mp hd ▸ Patch.fits_send _
+  intro a d hd
+  exact List.mem_singleton.mp hd ▸ Patch.fits_send _
   apply P Patch.Node.eval (by decide : 2 ≤ 4) J k rfl _ fee F x «k» i
   simp [Function.Injective, f, Patch.diag_inj.eq_iff, Patch.send_inj.eq_iff]
   refine Eq.trans (J) G he F x «k» z
@@ -551,7 +555,8 @@ lemma _root_.Nat.patchLocal.pair {g : X.el → β} : i.patchLocal f → i.patchL
   grind
 lemma _root_.Nat.patchLocal.separable {g : FnZ X.el} : Nat.patchLocal i g → g.Separable := by
   intro h «S» x y
-  rw [h,h]; grind
+  rw [h,h]
+  grind
 lemma _root_.Function.Separable.mul {g t : FnZ X.el} : g.Separable → t.Separable →
     Function.Separable ν x g x * t x := by
   intro h «k» «S» x y
@@ -693,7 +698,7 @@ structure _root_.Nat.Polygon.Spot («P» : N.Polygon «w» s) «k» where
   cost f : P.web.cost f = core.cost f + «k» * q.cross f
 section
 variable (spt : P.Spot «k»)
-variable (z)
+  (z)
 open Classical in
 def _root_.Nat.Polygon.Spot.kernel := if spt.core.Ok z then P.g z else 0
 def _root_.Nat.Polygon.Spot.test : ℤ := if spt.a z = spt.c z ∧ spt.b z = spt.d z then 1 else 0
@@ -1060,7 +1065,8 @@ theorem _root_.CrossingRule.straighten N «C» : E «B» Q A tail «w» Filter.a
   simp [Nat.Polygon.Spot.kernel, Nat.Polygon.Spot.test, ← ite_and]
   exact rfl.if_congr F V S.ok _ trans and_comm rfl
   simp_rw [ev]
-  refine have h := test (Nat.Bdy .. × P.Ω.el) S.a S.b S.c S.d (ν z f z.1 * S.kernel z) J; J
+  refine have h := test (Nat.Bdy .. × P.Ω.el) S.a S.b S.c S.d (ν z f z.1 * S.kernel z) J
+  J
   swap
   simp only [Fintype.sum_prod_type, mul_assoc, ← Finset.mul_sum] at h
   apply h
@@ -1126,7 +1132,9 @@ theorem _root_.Nat.Polygon.Spans.digits {«K» «M» «L» H «w» s «B»} {«P
   rw [(by
     let := 2 * ↑π * Complex.I
     rw [show Complex.I * (2 * π * C x F round x :) =
-        x * this - round x * this by push_cast; ring,
+        x * this - round x * this by
+          push_cast
+          ring,
       Complex.exp_sub,Complex.exp_int_mul_two_pi_mul_I,div_one]
     rfl : Real.patchPhase x = Complex.exp M Complex.I _),
       Complex.norm_exp_I_mul_ofReal_sub_one, Real.norm_eq_abs, abs_mul]

@@ -108,7 +108,8 @@ lemma _root_.FinPlace.boxTriangle (hd: B.UnitDet v) {«E»}: «E»
   let := a 0 0 * a 1 1 - a 0 1 * a 1 0
   have hD : Real.exp C B.vol M 2 «E» ≤ v.abv this
   rw [show this = «u» 0 * «u» 1 * B.det by
-          simp [this, a, NeutralSubstitution.Box.det]; ring, map_mul, map_mul, hd, mul_one,
+          simp [this, a, NeutralSubstitution.Box.det]
+          ring, map_mul, map_mul, hd, mul_one,
               NeutralSubstitution.Box.vol, Fin.sum_univ_two]
   convert mul_le_mul F hl 0 F hl 1 V Real.exp_pos _ le <| v.abv.nonneg _
   rw [← Real.exp_add]
@@ -638,7 +639,8 @@ theorem _root_.Spectral.Input.neutralSubstitutionAuxiliary :
   exact mul_le_of_le_one_right F v.abv.nonneg _ hx R ha v
   let := b*this - z v*M a x
   change v.abv this ≤ _
-  rw [show this = b*C M C c J C M F z v a b x y by field_simp; ring, map_mul]
+  rw [show this = b*C M C c J C M F z v a b x y by field_simp
+                                                   ring, map_mul]
   refine mul_le_of_le_one_right F v.abv.nonneg _ (J) R hb v
   rw [sub_eq_add_neg]
   refine v.isNonarchimedean .. R max_le J J
@@ -1001,7 +1003,7 @@ def _root_.Cone.Env.Signals.star hd (hκ : OVal κ) :=
   S i S «k» S j S σ Real.testWin (Y.auxWin a hd i «k» j σ) G V a.D i scale κ hκ F Y.t j
 end
 variable («S»)
-variable {ι : Type} (n : ι → ℝ)
+  {ι : Type} (n : ι → ℝ)
 def _root_.Function.neutralSubstitutionCharge «S» H «C» := 2 + ∑ v ∈ «S», n v + ∑ v ∈ H, n v + «C»
 variable (hn : Q v Z n v)
 include hn
@@ -1255,7 +1257,8 @@ theorem _root_.Angle.leaf_width_sub : V a.leaf D width - 2 * D.width ∈ Set.Icc
   linarith [a.small]
   rw [show V a.leaf D width - 2 * D.width =
       2/C 1 a.η * a.η / D.lo + 2/B 1 a.η * a.η / D.hi by
-        rw [Band.width, Band.width, Angle.leaf_lo, Angle.leaf_hi]; grind]
+        rw [Band.width, Band.width, Angle.leaf_lo, Angle.leaf_hi]
+        grind]
   constructor
   positivity
   calc

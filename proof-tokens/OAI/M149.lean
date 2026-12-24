@@ -431,7 +431,9 @@ theorem _root_.PrimeEstimate.Result.neutralSubstitutionRule [IsGalois ℚ «K»]
   have : -∑ v ∈ this, g v ≤ «C» * ε
   refine le_trans J <| (mul_le_mul_of_nonneg_right (r.cost this R hm.mul_le_mul_of_nonneg_right
       hc.le) (show Z J C ε F Real.log p.val
-      by positivity)).trans p le_of_eq by unfold «C»; field_simp
+      by positivity)).trans p le_of_eq by
+        unfold «C»
+        field_simp
   rw [← Finset.sum_neg_distrib, Finset.sum_mul]
   gcongr with v hv
   have := hout v (by grind) <| by grind

@@ -291,7 +291,8 @@ theorem _root_.SparseGenus.assemblyStep : SparseGenus where
         rw [Fintype.sum_prod_type]
         congr with i
         rw [sum_boole, show univ.filter _ = V l i toFinset by
-            ext j; simp_all,
+            ext j
+            simp_all,
           List.toFinset_card_of_nodup <| nod i, Nat.cast_id]
     rw [← s.subset_univ.sum_subset <| by simp_all]
     apply Nat.le_of_mul_le_mul_left _ <| Fintype.card_pos (α := I → Fin 3)
@@ -384,7 +385,8 @@ theorem _root_.SparseGenus.assemblyStep : SparseGenus where
         intro i
         by_cases hi : i ∈ s
         exact h.congrFun mk i hi
-        rw [off i hi]; rfl
+        rw [off i hi]
+        rfl
         simp at ht
         have := P htest μ i j by simp [«X»,«w»] μ i j by simp [Y,«w»]
           G bal _ ht.1.1 G bal _ ht.1.2 ht.2
