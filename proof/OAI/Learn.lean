@@ -442,10 +442,24 @@ inductive Link where
   | closed (f : Nat)
   | equal (f : Nat)
 
+/-- In the last round also consider calls with different closed arguments.
+The earlier search stops at the first closed prefix. -/
+def Graph.patternSpine (g : Graph) (e : Nat) (wide : Bool) : Nat × List Nat := Id.run do
+  let (h, args) := g.spine e
+  if !wide then return (h, args)
+  let mut h := h
+  let mut args := args
+  for _ in [0:16] do
+    let k := g.view h
+    if kind k != 3 then break
+    args := snd k :: args
+    h := fst k
+  return (h, args)
+
 /-- The most specific pattern for the places `occ`, all of which are applications of `h` to
 `n` arguments, where the one with number `i` is as given by the link. -/
-def findPattern (g : Graph) (types : Types) (h n i : Nat) (link : Link) (occ : Array Nat) :
-    MetaM (Option Pattern) := do
+def findPattern (g : Graph) (types : Types) (h n i : Nat) (link : Link) (occ : Array Nat)
+    (wide : Bool) : MetaM (Option Pattern) := do
   let some (xs, _) ← unknowns (← typeOfHead g types h) n | return none
   let x := xs[i]!
   let mut ys := #[]
@@ -461,7 +475,7 @@ def findPattern (g : Graph) (types : Types) (h n i : Nat) (link : Link) (occ : A
   let mut cols := Array.replicate (n + m) (Array.mkEmpty occ.size)
   for e in occ do
     let mut j := 0
-    for a in (g.spine e).2 do
+    for a in (g.patternSpine e wide).2 do
       if j == i then
         if m != 0 then
           let mut l := n
@@ -549,12 +563,12 @@ def findPattern (g : Graph) (types : Types) (h n i : Nat) (link : Link) (occ : A
   return some { fn, args, guarded }
 
 /-- `findPattern`, limited in effort and without effects. -/
-def findPattern? (g : Graph) (types : Types) (h n i : Nat) (link : Link) (occ : Array Nat) :
-    MetaM (Option Pattern) := do
+def findPattern? (g : Graph) (types : Types) (h n i : Nat) (link : Link) (occ : Array Nat)
+    (wide : Bool) : MetaM (Option Pattern) := do
   let mctx ← getMCtx
   let r ← try
       withTheReader Core.Context (fun c => { c with maxHeartbeats := 4000000 }) <|
-        Core.withCurrHeartbeats <| tryCatchRuntimeEx (findPattern g types h n i link occ)
+        Core.withCurrHeartbeats <| tryCatchRuntimeEx (findPattern g types h n i link occ wide)
           fun _ => return none
     catch _ => pure none
   setMCtx mctx
@@ -620,13 +634,15 @@ def gain (g : Graph) (m : Nat) (occ : Array Nat) (args : Array (Array Nat)) : In
     saved := s
   return (saved : Int) - (c + 9 * new.size : Nat)
 
-/-- The nodes of an abbreviation that are not closed terms. -/
-partial def inner (g : Graph) (st : Array Nat) (seen : Std.HashSet Nat) : Std.HashSet Nat :=
+/-- Protect all nodes that a later replacement might touch. The ordinary search
+cannot change closed terms, so it need only visit the open part of the body. -/
+partial def inner (g : Graph) (st : Array Nat) (seen : Std.HashSet Nat)
+    (wide : Bool) : Std.HashSet Nat :=
   if st.size == 0 then seen else
   let e := st.back!
   let st := st.pop
-  if g.range[e]! == 0 || seen.contains e then g.inner st seen else
-  g.inner (pushKids st g.key[e]!) (seen.insert e)
+  if (!wide && g.range[e]! == 0) || seen.contains e then g.inner st seen wide else
+  g.inner (pushKids st g.key[e]!) (seen.insert e) wide
 
 /-- Below the first `n` binders. -/
 def bodyOf (g : Graph) : Nat → Nat → Nat
@@ -648,8 +664,8 @@ In the final search we also consider partial applications. A call can pay for it
 abbreviation by freeing either its prefix or its last argument. The latter also
 covers compositions `f (g x)` with a shared prefix `f`. The mask `fixed` protects
 types and definitions. -/
-def pairs (g : Graph) (roots : Array Nat) (least : Nat) (fixed : Option (Array Bool)) :
-    Array (Nat × Array Nat) := Id.run do
+def pairs (g : Graph) (roots : Array Nat) (least : Nat) (fixed : Option (Array Bool))
+    (wide : Bool) : Array (Nat × Array Nat) := Id.run do
   let size := g.key.size
   let mut inArg := Array.replicate size false
   if let some keep := fixed then
@@ -657,7 +673,8 @@ def pairs (g : Graph) (roots : Array Nat) (least : Nat) (fixed : Option (Array B
       let k := g.key[e]!
       if kind k == 3 && !keep[e]! && !g.delicate[e]! then
         let a := snd k
-        if g.rc[fst k]! == 1 || (g.rc[a]! == 1 && kind g.key[a]! == 3 && g.range[a]! != 0) then
+        if wide || g.rc[fst k]! == 1 ||
+            (g.rc[a]! == 1 && kind g.key[a]! == 3 && g.range[a]! != 0) then
           inArg := inArg.set! e true
   else
     for e in roots do inArg := inArg.set! e true
@@ -672,8 +689,8 @@ def pairs (g : Graph) (roots : Array Nat) (least : Nat) (fixed : Option (Array B
   let mut codes : Array Nat := #[]
   let mut count : Std.HashMap Nat Nat := {}
   for e in [1:size] do
-    if inArg[e]! && g.rc[e]! != 0 && g.range[e]! != 0 && kind (g.view e) == 3 then
-      let (h, as) := g.spine e
+    if inArg[e]! && g.rc[e]! != 0 && (wide || g.range[e]! != 0) && kind (g.view e) == 3 then
+      let (h, as) := g.patternSpine e wide
       if g.isHead h then
         let n := as.length
         if fixed.isSome && (n < 1 || n > 16) then continue
@@ -708,31 +725,51 @@ def pairs (g : Graph) (roots : Array Nat) (least : Nat) (fixed : Option (Array B
         | none => some #[places[j]!]
   return groups.toArray
 
+/-- Remove the nodes just loaded for a rejected pattern. None has acquired a reference.
+Keep the table of leaves, which is shared with all later patterns. (By Deicyde.) -/
+def Graph.discardPattern (g : Graph) (start : Nat) : Graph := Id.run do
+  if start == g.key.size then return g
+  let mut tab := g.tab
+  let mut ids := g.ids
+  let g := { g with tab := {}, ids := {} }
+  for i in [start:g.key.size] do
+    tab := tab.erase g.key[i]!
+    ids := ids.erase (addr g.expr[i]!)
+  return { g with
+    tab, ids, key := g.key.shrink start, range := g.range.shrink start
+    expr := g.expr.shrink start, size := g.size.shrink start, delicate := g.delicate.shrink start
+    rc := g.rc.shrink start, rep := g.rep.shrink start }
+
 /-- One round of the search. An abbreviation must save at least `profit` bytes. -/
 def round (types : Types) (roots : Array Nat) (least profit : Nat) (s : State)
-    (fixed : Option (Array Bool) := none) : MetaM State := do
+    (fixed : Option (Array Bool) := none) (wide := false) : MetaM State := do
   let mut { g, frozen, failed } := s
-  let ps := (pairs g roots least fixed).qsort fun a b =>
+  let ps := (pairs g roots least fixed wide).qsort fun a b =>
     a.2.size > b.2.size || a.2.size == b.2.size && a.1 < b.1
   let mut good : Array (Int × Nat × Nat × Array Nat × Array (Array Nat)) := #[]
+  let mark ← IO.mkRef 0
   for (code, places) in ps do
     if let some (k, v) := failed[code]? then
       if places.size ≤ k && v < profit then continue
     let i := places[0]! / 64 % 64
     let occ := places.map (· / 4096)
-    let (h, as) := g.spine occ[0]!
+    let (h, as) := g.patternSpine occ[0]! wide
     let link := match places[0]! % 64 with
       | 63 => Link.closed as[i]!
       | 62 => let (f, m) := g.headArity as[i]! 0; Link.head f m
       | j => Link.equal j
-    let r ← findPattern? g types h as.length i link occ
+    let r ← findPattern? g types h as.length i link occ wide
     let some p := r | failed := failed.insert code (places.size, 0); continue
+    if wide then mark.set g.key.size
     let (ids, g') := g.load #[p.fn]
     g := g'
     let fn := ids[0]!
     let k := p.args.size
     let body := g.bodyOf k fn
-    if p.guarded && g.delicate[fn]! then failed := failed.insert code (places.size, 0); continue
+    if p.guarded && g.delicate[fn]! then
+      if wide then g := g.discardPattern (← mark.get)
+      failed := failed.insert code (places.size, 0)
+      continue
     -- Keep the places where the pattern gives the very same term.
     let mut occ' := #[]
     let mut args := Array.replicate k #[]
@@ -745,7 +782,9 @@ def round (types : Types) (roots : Array Nat) (least profit : Nat) (s : State)
         for l in [0:k] do args := args.modify l (·.push as[l]!)
     let v := g.gain fn occ' args
     if v ≥ profit then good := good.push (v, fn, k, occ', args)
-    else failed := failed.insert code (places.size, v)
+    else
+      if wide then g := g.discardPattern (← mark.get)
+      failed := failed.insert code (places.size, v)
   for (_, fn, k, occ, args) in good.qsort fun a b => a.1 > b.1 || a.1 == b.1 && a.2.1 < b.2.1 do
     let body := g.bodyOf k fn
     let mut occ' := #[]
@@ -757,7 +796,9 @@ def round (types : Types) (roots : Array Nat) (least profit : Nat) (s : State)
         occ' := occ'.push e
         for l in [0:k] do args' := args'.modify l (·.push as[l]!)
     if g.gain fn occ' args' < profit then continue
-    frozen := g.inner #[fn, body] frozen
+    let held := g.inner #[fn, body] frozen wide
+    if wide && occ'.any held.contains then continue
+    frozen := held
     for j in [0:occ'.size] do
       let mut s := fn
       for c in args' do
@@ -905,6 +946,107 @@ def finishBinders (g : Graph) (skip : Std.HashSet Nat) : Graph := Id.run do
     if g.cost ≥ before then g := g.replace e 0
   return g
 
+/-- Try individual calls of a shared abbreviation, even when inlining all
+its calls together did not pay. Limit the number of parameters and the open
+part of the body, and reclaim every unsuccessful trial. -/
+def trimCalls (g : Graph) (keep : Array Bool) (limit argc : Nat) : IO Graph := do
+  let mut g := g
+  let mark ← IO.mkRef 0
+  for e in [1:g.key.size] do
+    let k := g.key[e]!
+    let t := kind k
+    if t != 6 && t != 3 then continue
+    if g.rc[e]! == 0 || g.rep[e]! != 0 || g.delicate[e]! || keep[e]! then continue
+    let mut h := e
+    let mut args := #[]
+    if t == 6 then args := #[g.expr[fst g.key[snd k]!]!] else
+      while kind g.key[h]! == 3 && args.size < argc do
+        args := args.push g.expr[snd g.key[h]!]!
+        h := fst g.key[h]!
+      if kind g.key[h]! != 4 then continue
+    let mut b := if t == 6 then snd g.key[snd k]! else h
+    if t == 3 then
+      let mut i := 0
+      while i < args.size && kind g.key[b]! == 4 do
+        b := snd g.key[b]!
+        i := i + 1
+      if i != args.size then continue
+    if g.size[b]! > limit then continue
+    -- A let can keep the order of the largest declarations stable. Retain unused
+    -- binders and only substitute arguments that occur in the body.
+    if (List.range args.size).any (fun i => !g.expr[b]!.hasLooseBVar i) then continue
+    mark.set g.key.size
+    let (ids, g1) := g.load #[g.expr[b]!.instantiate args]
+    g := g1
+    let s := ids[0]!
+    if s != e then
+      let before := g.cost
+      g := g.replace e s
+      if g.cost < before then continue
+      g := g.replace e 0
+    g := g.discardPattern (← mark.get)
+  return g
+
+/-- Bind an argument to a lambda, moving it under any leading lets.
+Lift its free variables past those lets and keep their values and types intact. -/
+partial def bindBelow (g : Graph) (f a d : Nat) : Nat × Graph := Id.run do
+  let k := g.view f
+  if kind k == 4 then
+    let mut g := g
+    let mut v := a
+    if d != 0 && g.range[a]! != 0 then
+      if g.size[a]! > 96 then return (0, g)
+      let (ids, h) := g.load #[g.expr[a]!.liftLooseBVars 0 d]
+      g := h
+      v := ids[0]!
+    let (p, h) := g.node (pack 9 v (snd k))
+    return h.node (pack 6 (fst k) p)
+  if kind k != 6 || d ≥ 8 then return (0, g)
+  let pair := g.key[snd k]!
+  let (b, h) := bindBelow g (snd pair) a (d + 1)
+  if b == 0 then return (0, h)
+  let (p, h) := h.node (pack 9 (fst pair) b)
+  return h.node (pack 6 (fst k) p)
+
+/-- Two applications can also be cheaper together: two lets cost 26 bytes
+while a lambda with two applications costs 27. -/
+def bindTwice (g : Graph) (keep : Array Bool) : Graph := Id.run do
+  let mut first : Std.HashMap Nat Nat := {}
+  let mut g := g
+  for e in [1:g.key.size] do
+    let k := g.key[e]!
+    if kind k != 3 || g.rc[e]! == 0 || g.rep[e]! != 0 || keep[e]! || g.delicate[e]! then
+      continue
+    let f := fst k
+    if g.rc[f]! != 2 || kind g.key[f]! != 4 then continue
+    let some a := first[f]? | first := first.insert f e; continue
+    if g.rc[a]! == 0 || g.rep[a]! != 0 then continue
+    let before := g.cost
+    for i in #[a, e] do
+      let (s, h) := bindBelow g f (snd g.key[i]!) 0
+      g := h.replace i s
+    if g.cost ≥ before then g := (g.replace e 0).replace a 0
+  return g
+
+/-- As in #41, one let costs less than a lambda and an application.
+Also try calls with local definitions between the application and the lambda. -/
+def bindOnce (g : Graph) (keep : Array Bool) : Graph := Id.run do
+  let mut g := bindTwice g keep
+  let limit := keep.size
+  for e in [1:limit] do
+    let k := g.key[e]!
+    if kind k != 3 || g.rc[e]! == 0 || g.rep[e]! != 0 || keep[e]! || g.delicate[e]! ||
+        g.rc[fst k]! != 1 then continue
+    let t := kind (g.view (fst k))
+    if t != 4 && t != 6 then continue
+    let (s, h) := bindBelow g (fst k) (snd k) 0
+    g := h
+    if s == 0 || g.size[s]! > g.size[e]! || g.size[s]! == maxSize then continue
+    let before := g.cost
+    g := g.replace e s
+    if g.cost ≥ before then g := g.replace e 0
+  return g
+
 /-- Run a bounded search on the replayed proof. Keep the less expensive alternative
 after rebuilding, including any newly shared terms in the comparison. -/
 def finishProof (src dest : Name) : MetaM Unit := do
@@ -925,7 +1067,21 @@ def finishProof (src dest : Name) : MetaM Unit := do
       roots := rs
       g := h
       sizes := sizes.push (g.cost + p.base)
-  writeProgram { p with roots } g src dest
+  -- Try sharing even the variable-free parts of applications in the final round.
+  let keep := nodesOf g (fixedRoots p roots)
+  let frozen := outlines p g roots
+  let s ← round (← IO.mkRef {}) roots 3 5 { g, frozen } (some keep) true
+  let (rs, h) := s.g.rebuild roots
+  if h.cost < g.cost then
+    roots := rs
+    g := h
+    sizes := sizes.push (g.cost + p.base)
+  let keep := nodesOf g (fixedRoots p roots)
+  let short ← trimCalls g keep 96 5
+  let (rs, compact) := short.rebuild roots
+  let final := bindOnce compact (nodesOf compact (fixedRoots p rs))
+  sizes := (sizes.push (compact.cost + p.base)).push (final.cost + p.base)
+  writeProgram { p with roots := rs } final src dest
   logInfo m!"{p.names.size} declarations, bytes {sizes}"
 
 open Lean.Elab.Command in
