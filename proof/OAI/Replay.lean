@@ -109,7 +109,7 @@ partial def Graph.load (st : Array Expr) (done : Std.HashMap Nat Nat) (g : Graph
 @[inline] def pushKids (st : Array Nat) (k : Nat) : Array Nat :=
   match kind k with
   | 3 | 4 | 5 | 6 | 9 => (st.push (fst k)).push (snd k)
-  | 7 => st.push (snd k)
+  | 7 | 10 => st.push (snd k)
   | _ => st
 
 /-- Number the nodes below `st`, the right part of a term before the left one. A checksum of
@@ -174,6 +174,9 @@ partial def term (g : Graph) (e : Nat) (memo : Array (Option Expr)) :
     let k := g.key[e]!
     let done (x : Expr) (memo : Array (Option Expr)) := (x, memo.set! e (some x))
     match kind k with
+    | 10 =>
+      let (x, memo) := term g (snd k) memo
+      done x memo
     | 0 => done (.bvar (fst k)) memo
     | 3 =>
       let (a, memo) := term g (fst k) memo
@@ -199,6 +202,61 @@ partial def term (g : Graph) (e : Nat) (memo : Array (Option Expr)) :
       | .proj s i _ => done (.proj s i x) memo
       | y => done y memo
     | _ => done g.leaves[fst k]! memo
+
+/-- Add or remove references, charging a node only once. The leaves other than
+variables are free here, since eta reduction can only remove them. -/
+partial def refs (g : Graph) (add : Bool) (st rc : Array Nat) (cost : Nat) : Array Nat × Nat :=
+  if st.isEmpty then (rc, cost) else
+  let i := st.back!
+  let n := rc[i]!
+  let rc := rc.set! i (if add then n + 1 else n - 1)
+  if n != (if add then 0 else 1) then refs g add st.pop rc cost else
+  let k := g.key[i]!
+  let p := match kind k with | 0 => 5 | 3 | 4 | 5 => 9 | 6 | 7 => 13 | _ => 0
+  refs g add (pushKids st.pop k) rc (if add then cost + p else cost - p)
+
+/-- After replay, try whole telescopes of eta reductions. A node of kind 10
+points to its shorter replacement. Keep every node of every statement fixed. -/
+def shorten (xs : Array Expr) (proofs : Std.HashSet Nat) : Array Expr := Id.run do
+  let (ids, g) := Graph.load xs {} {}
+  let roots := xs.map fun x => ids[addr x]!
+  let mut fixed := Array.replicate g.key.size none
+  for i in [0:roots.size] do
+    unless proofs.contains i do fixed := (term g roots[i]! fixed).2
+  let mut memo := fixed
+  let mut candidates := #[]
+  for e in [1:g.key.size] do
+    if kind g.key[e]! != 4 || fixed[e]!.isSome then continue
+    let (v, m) := term g e memo
+    memo := m
+    let w := ShortFLT.Proofs.etaReduce v
+    unless v == w do candidates := candidates.push (e, w)
+  if candidates.isEmpty then return xs
+  let (idx, g) := Graph.load (candidates.map Prod.snd) {} g
+  let (rc, cost) := refs g true roots (Array.replicate g.key.size 0) 0
+  let mut g := g
+  let mut rc := rc
+  let mut cost := cost
+  for (e, w) in candidates do
+    if rc[e]! == 0 then continue
+    let target := idx[addr w]!
+    let kids := pushKids #[] g.key[e]!
+    let (r, c) := refs g true #[target] rc cost
+    let (r, c) := refs g false kids r (c - 9)
+    rc := r
+    if c < cost then
+      g := { g with key := g.key.set! e (pack 10 0 target) }
+      cost := c
+    else
+      let (r, c) := refs g true kids rc (c + 9)
+      rc := (refs g false #[target] r c).1
+  fixed := fixed ++ Array.replicate (g.key.size - fixed.size) none
+  let mut out := xs
+  for i in proofs do
+    let (x, m) := term g roots[i]! fixed
+    fixed := m
+    out := out.set! i x
+  return out
 
 /-- What the decoder looks things up in. -/
 structure Tables where
@@ -322,6 +380,123 @@ where
     | .param n => .param (levelName (ps.idxOf n))
     | l => l
 
+/-- Substitute one argument only if the result is already in the graph. The depth
+records the binders below the application. Stop at closed subterms and cap the work. -/
+partial def existing (g : Graph) (ranges : Array Nat) (e v d fuel : Nat) : Nat × Nat :=
+  if ranges[e]! ≤ d then (e, fuel) else
+  if fuel == 0 then (0, 0) else
+  let k := g.key[e]!
+  let t := kind k
+  let lookup (key : Nat) := g.number.getD key 0
+  if t == 0 then
+    if fst k > d then (lookup (pack 0 (fst k - 1) 0), fuel - 1)
+    else if d == 0 || ranges[v]! == 0 then (v, fuel - 1)
+    else if kind g.key[v]! == 0 then (lookup (pack 0 (fst g.key[v]! + d) 0), fuel - 1)
+    else (0, 0)
+  else
+    let (a, left) := if t == 7 then (fst k, fuel - 1)
+      else existing g ranges (fst k) v d (fuel - 1)
+    if t != 7 && a == 0 then (0, 0) else
+    let d := if t == 4 || t == 5 || t == 9 then d + 1 else d
+    let (b, left) := existing g ranges (snd k) v d left
+    if b == 0 then (0, 0) else (lookup (pack t a b), left)
+
+/-- Find beta and zeta contractions whose results are already present. Moving to a
+shallower term, with the node number breaking ties, rules out cycles. -/
+def shortcuts (g : Graph) (keep : Array Bool) : Array (Nat × Nat) := Id.run do
+  let mut ranges := #[0]
+  let mut depth := #[0]
+  let mut found := #[]
+  for e in [1:g.key.size] do
+    let k := g.key[e]!
+    let t := kind k
+    let r := match t with
+      | 0 => fst k + 1
+      | 3 | 6 => max ranges[fst k]! ranges[snd k]!
+      | 4 | 5 | 9 => max ranges[fst k]! (ranges[snd k]! - 1)
+      | 7 => ranges[snd k]!
+      | _ => 0
+    ranges := ranges.push r
+    let h := match t with
+      | 3 | 4 | 5 | 6 | 9 => max depth[fst k]! depth[snd k]!
+      | 7 => depth[snd k]!
+      | _ => 0
+    depth := depth.push (h + 1)
+    if keep[e]! || (t != 6 && (t != 3 || kind g.key[fst k]! != 4)) then continue
+    let p := g.key[if t == 6 then snd k else fst k]!
+    let (i, _) := existing g ranges (snd p) (if t == 6 then fst p else snd k) 0 40
+    if i != 0 && i != e then found := found.push (e, i)
+  let earlier (i j : Nat) := depth[i]! < depth[j]! || depth[i]! == depth[j]! && i < j
+  return (found.filter fun (e, i) => earlier i e).qsort fun x y => earlier x.1 y.1
+
+/-- Choose between a let and an application of a lambda. A let costs 13 bytes,
+an application 9, and a lambda 9 once for all its callers. Only change proof bodies.
+When abstracting a local definition, its body must not depend on the value. -/
+def shareBindings (terms : Array Expr) (proof : Array Bool) : Array Expr := Id.run do
+  let (done, g) := Graph.load terms.reverse {} {}
+  let roots := terms.map fun e => done.getD (addr e) 0
+  let n := g.key.size
+  -- Mark everything that is also used by a statement or a definition.
+  let mut keep := Array.replicate n false
+  let mut uses := Array.replicate n 0
+  for e in roots, ok in proof do
+    if !ok then keep := keep.set! e true
+    uses := uses.set! e 3
+  let mut lets : Std.HashMap Nat Nat := {}
+  for i in [1:n] do
+    let e := n - i
+    let k := g.key[e]!
+    if keep[e]! then
+      for a in pushKids #[] k do keep := keep.set! a true
+    -- Three means that the function cannot be eliminated profitably.
+    if kind k == 3 && !keep[e]! then
+      uses := (uses.modify (fst k) (· + 1)).set! (snd k) 3
+    else
+      for a in pushKids #[] k do uses := uses.set! a 3
+    if kind k == 6 && !keep[e]! then
+      let l := pack 4 (fst k) (snd g.key[snd k]!)
+      lets := lets.insert l (lets.getD l 0 + 1)
+  -- For each body, decide whether to share one abstraction between all the calls.
+  let mut memo := Array.replicate n none
+  let mut share : Std.HashSet Nat := {}
+  for (l, m) in lets do
+    let f := g.number.getD l 0
+    if f == 0 && m < 3 then continue
+    if f != 0 && 4 * (m + uses[f]!) < 9 then continue
+    let (b, memo') := term g (snd l) memo
+    memo := memo'
+    if !b.hasLooseBVar 0 then
+      share := share.insert l
+    else if f != 0 then
+      -- A closed lambda already in the proof is well typed independently of this let.
+      let (fn, memo') := term g f memo
+      memo := memo'
+      if !fn.hasLooseBVars then share := share.insert l
+  let smaller := shortcuts g keep
+  let mut g := g
+  for e in [1:n] do
+    if keep[e]! then continue
+    let k := g.key[e]!
+    if kind k == 3 && uses[fst k]! < 3 then
+      let l := g.key[fst k]!
+      if kind l != 4 || share.contains l then continue
+      let (p, g') := g.node (pack 9 (snd k) (snd l))
+      g := { g' with key := g'.key.set! e (pack 6 (fst l) p) }
+    else if kind k == 6 then
+      let p := g.key[snd k]!
+      let l := pack 4 (fst k) (snd p)
+      if !share.contains l then continue
+      let (f, g') := g.node l
+      g := { g' with key := g'.key.set! e (pack 3 f (fst p)) }
+  for (e, i) in smaller do g := { g with key := g.key.set! e g.key[i]! }
+  let mut out := #[]
+  let mut cache := Array.replicate g.key.size none
+  for e in roots do
+    let (x, cache') := term g e cache
+    cache := cache'
+    out := out.push x
+  return out
+
 /-- State the declarations of the proof `src` again under the name `dest`, with their terms in
 the recorded form. -/
 def replay (src dest : Name) (text : ByteArray) (table : String) (header : List Nat) :
@@ -354,6 +529,9 @@ def replay (src dest : Name) (text : ByteArray) (table : String) (header : List 
   let mut dropped : Std.HashSet Nat := {}
   let mut order := #[]
   let mut new : Std.HashMap Nat New := {}
+  -- The additional declarations and references in the table use the original root.
+  -- Give them the same prefix as the other declarations when replaying under a new name.
+  let parseName := fun s => (parseName s).replacePrefix `fermatLastTheorem dest
   for l in (table.replace "\n" "").splitOn ";" do
     let ws := l.splitOn ","
     match ws with
@@ -385,6 +563,16 @@ def replay (src dest : Name) (text : ByteArray) (table : String) (header : List 
       size := size + (termsOf store n).size
   unless size == terms.size && order.size == left.size do
     throwError "{terms.size} terms for {left.size} declarations"
+  let mut proofs : Std.HashSet Nat := {}
+  for (d, i) in left do
+    let proof := match d with
+      | .inl n => (store[n]! matches .thmInfo _)
+      | .inr a => a.kind == "thm"
+    if proof then proofs := proofs.insert (i + 1)
+  let terms := shorten terms proofs
+  let mut proof := Array.replicate size false
+  for i in proofs do proof := proof.set! i true
+  let terms := shareBindings terms proof
   for i in order do
     let some (d, at_) := left[i]? | throwError "unexpected number"
     if let Sum.inr d := d then
