@@ -676,7 +676,7 @@ def pairs (g : Graph) (roots : Array Nat) (least : Nat) (fixed : Option (Array B
       let (h, as) := g.spine e
       if g.isHead h then
         let n := as.length
-        if fixed.isSome && (n < 1 || n > 8) then continue
+        if fixed.isSome && (n < 1 || n > 16) then continue
         let mut i := 0
         let mut later := as
         for a in as do
@@ -912,10 +912,12 @@ def finishProof (src dest : Name) : MetaM Unit := do
   let mut g := g
   let mut roots := p.roots
   let mut sizes := #[g.cost + p.base]
-  for least in [3, 2] do
+  -- Start with the most common calls. Rebuild before looking for pairs again,
+  -- since replacing a shared call may expose another common partial application.
+  for least in [3, 2, 2] do
     let keep := nodesOf g (fixedRoots p roots)
     let frozen := outlines p g roots
-    let s ← round (← IO.mkRef {}) roots least 9 { g, frozen } (some keep)
+    let s ← round (← IO.mkRef {}) roots least 5 { g, frozen } (some keep)
     let (rs, compact) := s.g.rebuild roots
     let done := finishBinders compact (outlines p compact rs)
     let (rs, h) := done.rebuild rs

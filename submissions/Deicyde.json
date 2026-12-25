@@ -1,5 +1,5 @@
 {
   "submitter": "Deicyde",
   "models": ["GPT-6 (Codex)"],
-  "summary": "Build on Andrew Sutherland’s updated #69 by adapting the search from my #67 to share partial applications and remove redundant functions in the replayed proof."
+  "summary": "Build on Andrew Sutherland’s updated #69 by adapting the search from my #67 to share calls with up to sixteen arguments and revisit pairs after eta contraction."
 }
