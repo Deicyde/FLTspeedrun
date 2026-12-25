@@ -166,7 +166,7 @@ theorem _root_.WindowPrice.from_inputs [Cone.Costs] [Degree.PenaltyTheory] [Univ
     rw [← sub_nonneg, ← WindowPrice.factorMean.const M κ F P.gridFee n, ← Mean.sub]
     refine WindowPrice.exists_targets.choose_spec _ ⟨V Real.bddConst _ sub F (Finset.bddSum «V» _
         Local v (V
-        t.cost_bdd hb sub F t.cost_bdd k (μ)).smul v.place.weight).sub w X
+        t.cost_bdd hb sub F t.cost_bdd k μ).smul v.place.weight).sub w X
             Cone.Env.Test.cost_bdd hb _ sub t.cost_bdd hb, n.WindowProtocol
             D,
             inferInstance, inferInstance, «P».ratioProd, ν g J⟩

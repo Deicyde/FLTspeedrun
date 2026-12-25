@@ -653,9 +653,9 @@ theorem _root_.Ultrafilter.Series.Ctx.Ext.shift (h : Γ.Ext Δ f) s : Γ.shift s
   obtain ⟨⟩ := hi
   simp_all
 local notation "E" => μ i d x i <| f i d
-theorem _root_.Ultrafilter.Series.Ctx.Typed.ext : Γ.Typed I x → Γ.Ext Δ f → Δ.Typed I (E) := μ h e
+theorem _root_.Ultrafilter.Series.Ctx.Typed.ext : Γ.Typed I x → Γ.Ext Δ f → Δ.Typed I E := μ h e
     h.and e.local' K mono by tauto
-theorem _root_.Ultrafilter.Series.Ctx.Local.ext : Γ.Local A x → Γ.Ext Δ f → Δ.Local A (E) := μ h e
+theorem _root_.Ultrafilter.Series.Ctx.Local.ext : Γ.Local A x → Γ.Ext Δ f → Δ.Local A E := μ h e
     h.and e.local' K mono by tauto
 theorem _root_.Ultrafilter.Series.Ctx.local_const (Γ : «L».Ctx «C») A (x : Q i «X» i) :
     Γ.Local A Local i x i := Filter.Eventually.of_forall k cap cap Cone.Env.rel_refl
@@ -706,11 +706,11 @@ theorem _root_.Ultrafilter.Series.Ctx.Free.price : Γ.Free b → V Γ.more b pri
 theorem _root_.Ultrafilter.Series.Ctx.free_zero (Γ : «L».Ctx «C») : Γ.Free k 0 := fun D _ _ Δ f e =>
     Eq.price_congr rfl <|
   By.simp
-theorem _root_.Ultrafilter.Series.Ctx.At.ext : Γ.At s x → Γ.Ext Δ f → Δ.At s (E) := by
+theorem _root_.Ultrafilter.Series.Ctx.At.ext : Γ.At s x → Γ.Ext Δ f → Δ.At s E := by
   intro h «k»
   unfold Ultrafilter.Series.Ctx.At at *
   simpa [Function.comp_def] using h.ext «k»
-theorem _root_.Ultrafilter.Series.Ctx.Assigns.ext : Γ.Assigns A x → Γ.Ext Δ f → Δ.Assigns A (E) :=
+theorem _root_.Ultrafilter.Series.Ctx.Assigns.ext : Γ.Assigns A x → Γ.Ext Δ f → Δ.Assigns A E :=
   μ h «k» mk F h.1.ext «k» h.2.ext «k»
 theorem _root_.Eq.price_mono {Δ : Ultrafilter.Series.Ctx ..} : Γ.A = Δ.A → (tail i «u» Γ.b i ≤ Δ.b
     i) → Γ.price ≤ Δ.price := μ e h Ultrafilter.Asymptotic.mk_mono L V V h.and Γ.sep and Δ.sep mono
@@ -1371,7 +1371,7 @@ variable {ι} {«u» : Ultrafilter ι} {«L» : «u».Series}
 local notation "tail" => ι → Type
 section
 variable {Tag : Type 1}
-inductive _root_.Function.Address (Args : Tag → (tail))
+inductive _root_.Function.Address (Args : Tag → tail)
   | root
   | fresh (r : ℕ) tag n (f : Q i R n.Fin ℕ → Args tag i) (children : Fin n → Address Args)
 abbrev _root_.Function.saturationSample (Args : Tag → TyOn ι) := FnN Args.Address
@@ -1383,7 +1383,7 @@ def _root_.Function.Address.request : Args.Address → Option (Σ tag, Q i Args.
     Args tag i)
   | .root => Option.none
   | .fresh _ tag _ f children => Option.some mk tag μ i ω f i <| ω ∘ children
-structure _root_.Function.Projection (Args : Tag → (tail)) («C» : (tail)) where
+structure _root_.Function.Projection (Args : Tag → tail) («C» : tail) where
   map : Q i Args.saturationSample → «C» i
   surj : Q i Function.Surjective <| map i
   supp : Finset Args.Address
@@ -2580,7 +2580,7 @@ theorem _root_.Ultrafilter.Series.Read.UB.comap : R.UB «S» d → (R.comap f : 
   simpa [hx.eval_comap] using! h mk (hx.1.and hf K mono by tauto) hx.2.map f
 end
 theorem _root_.Filter.Eventually.cost_comap {f: Q i Y i ≃ «X» i} (hf: tail i «u» V «B» i IsIso F A i
-    <| f i) («R»: (G)) : (R.comap (f ·) : Ultrafilter.Series.Read «L» «B»).cost = R.cost := by
+    <| f i) («R»: G) : (R.comap (f ·) : Ultrafilter.Series.Read «L» «B»).cost = R.cost := by
   rw [Ultrafilter.Series.Read.cost, Ultrafilter.Series.Ctx.Assigns.eval_comap Res
       Ultrafilter.Series.assigns_base]
   exact (by

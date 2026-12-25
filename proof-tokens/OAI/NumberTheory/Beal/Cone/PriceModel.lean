@@ -423,7 +423,7 @@ structure _root_.Nat.Primes.LocalModel extends Cone.PriceAt «B» where
   mem_O_of_alg : ∀ {x}, av x ≤ 1 → IsAlgebraic ℚ x → x ∈ O
   «S» : Nat.Primes.LocalModel.ι «B» → Subring «B»
   S_le_O : Q i «S» i ≤ O
-  eventually_mem_S_seq : ∀ (x : (k)), (Q n x n ∈ O) →
+  eventually_mem_S_seq : ∀ (x : k), (Q n x n ∈ O) →
     tail i F Nat.Primes.LocalModel.U «B» x i.prec ∈ «S» i
   «R» : Nat.Primes.LocalModel.ι «B» → Type
   [commRing : CommRing.Each «R»] [finite : Finite.Each «R»]
@@ -579,7 +579,7 @@ variable {«S» «K» «X» Y I : Type} [Field «K»] {«W» : Finset «S» → 
     [Finite «X»] [Finite Y] [Fintype I] («P» : «W».Price v) {«L» : Layout «S» «X»} {s : Finset «S»}
 variable (hs : s.Nonempty) (hL : «L».supp ⊆ s)
 local notation "E" => I → «X» → «K»
-def _root_.Function.Price.val_sum_le_soft («T» : (E)) :
+def _root_.Function.Price.val_sum_le_soft («T» : E) :
     P.val «L» S i «T» i ≤ Real.soft F «W» s (P.val «L» <| «T» ·) := by
   let f i : s → I := k i
   let := Layout.pi fun a : s => Layout.atom a.val I

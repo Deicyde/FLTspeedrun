@@ -314,23 +314,23 @@ theorem _root_.Nat.Makes.pull {D} (h : «w».Makes «S» «k» D) (f : Q) :
   tauto
 def _root_.Nat.Bit.pull {b} (h : Nat.Bit «w» «S» «k» b) (f : Q) := Nat.Makes.pull h f |>.bit
     receipt b rfl rfl
-theorem _root_.Codec.Easy.pull {c : Codec α} {x} (h : c.Easy «w» «S» «k» x) (f : (Q)) :
+theorem _root_.Codec.Easy.pull {c : Codec α} {x} (h : c.Easy «w» «S» «k» x) (f : Q) :
     c.Easy «w» F S.pull f «k» J w x f := ν i h i |>.pull f
 section
 variable {c : Codec τ} {y}
 local notation "E" => c.Easy «w» «S» l y
 local notation "J" "K" => B M c.len l «k»
-theorem _root_.Nat.Bit.comp {b} : «w».Bit c.src «k» b → (E) → «w».Bit «S» J K J w b y := by
+theorem _root_.Nat.Bit.comp {b} : «w».Bit c.src «k» b → E → «w».Bit «S» J K J w b y := by
   intro h g
   have := h.pull y
   rw [c.pull_src] at this
   exact V Nat.Makes.range g trans this
-theorem _root_.Nat.Test.comp {«P»} : «w».Test c.src «k» «P» → (E) → «w».Test «S» J K J w «P» y := μ
+theorem _root_.Nat.Test.comp {«P»} : «w».Test c.src «k» «P» → E → «w».Test «S» J K J w «P» y := μ
     h
     g Nat.Bit.comp h g
-theorem _root_.Signals.Digits.comp {z} : c.src.Digits «w» «k» z → (E) → «S».Digits
+theorem _root_.Signals.Digits.comp {z} : c.src.Digits «w» «k» z → E → «S».Digits
     «w» J K J w z y := names h g i V h i comp g
-theorem _root_.Codec.Easy.comp {d : Codec α} {x} : d.Easy «w» c.src «k» x → (E) → d.Easy «w» «S» J K
+theorem _root_.Codec.Easy.comp {d : Codec α} {x} : d.Easy «w» c.src «k» x → E → d.Easy «w» «S» J K
     J w x y := names h g i V h i comp g
 end
 section
@@ -1822,8 +1822,8 @@ theorem _root_.Map.join_preconn_iff [Nonempty.Each «V»] (conn : Q i «G» i |>
         intro i d hd
         exact (show (G).flip F d.embedDart i = Dart.embedDart i F V «G» i flip d from
             hd.dite_eq_right)
-            ▸ .refl : Q d Map.WiringReach φ d.1.1 ((G) |>.flip d).1.1) fee v «p»
-    have inner i x y : (G) |>.Reach _ mk i y
+            ▸ .refl : Q d Map.WiringReach φ d.1.1 (G |>.flip d).1.1) fee v «p»
+    have inner i x y : G |>.Reach _ mk i y
     apply conn i x y |>.map
     intro d
     by_cases hd : d ∈ Set.range F stub i
@@ -2778,7 +2778,7 @@ structure _root_.Map.Step «G» («p» : w) «Q» (f : W I) where
   heavy : Q i f i ≠ i → «G».separatorLoad «p» «Q» i < 1024 * «Q» * Map.separatorWt «G» «p» i F f i
   light : R i j f i = i → f j =
       j → 1024 * «Q» * «G».separatorWt «p» i j ≤ «G».separatorLoad «p» «Q» i
-theorem _root_.Map.hist «G» («p» : (w)) i «P»
+theorem _root_.Map.hist «G» («p» : w) i «P»
     [DecidablePred «P»] : S j μ F «P» j F W Map.separatorWt «G» «p» i j =
       S v W F «p» v i S t μ (i ≠ «p» w G.flip fee v t ∧ «P» F «p» w G.flip fee v t) 1 := by
   simp only [Map.separatorWt, Fintype.sum_prod_type]

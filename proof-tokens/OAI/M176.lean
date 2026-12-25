@@ -8,7 +8,7 @@ variable {«K»} [NFld «K»] {«X»} {A : Cone.Env «X»} {«J» D N} {«P» : 
 abbrev _root_.Cone.Env.Mux.Schedule.Run.Random («k» : «L».ι) := P.Noise → Real.Seed F R.b «k».1
 abbrev _root_.Cone.Env.Mux.Schedule.Run.Data «k» := R «J» «X» × R.Random «k»
 local notation "μ" => S.Run «T» «L»
-abbrev _root_.Cone.Env.Mux.Schedule.Run.onPage (_R : (μ)) (_ : «L».ι) := A
+abbrev _root_.Cone.Env.Mux.Schedule.Run.onPage (_R : μ) (_ : «L».ι) := A
 abbrev _root_.Cone.Env.Mux.Schedule.Run.atom («u» : P.Noise) («k» : «L».ι) : Cone.Env w Real.Seed
     R.b
     «k».1 := «u».2.2.val.atom _
@@ -57,7 +57,7 @@ def _root_.Cone.Env.Mux.Schedule.Run.pageBase : «L».series.Read R.pageEnv :=
     Ultrafilter.Series.Read.pi ν s R.bare s K raise S.raiseBy «T» s
 def _root_.Cone.Env.Mux.Schedule.Run.pages : Bool → «L».series.Read R.pageEnv :=
     ν lower Ultrafilter.Series.Read.pi ν s R.pageRead G S.depth «T» lower s K raise S.raiseBy «T» s
-def _root_.Cone.Env.Mux.Schedule.Run.ear (_R : (μ)) «u» f :=
+def _root_.Cone.Env.Mux.Schedule.Run.ear (_R : μ) «u» f :=
   Function.sensorListen W P.level S.h «T» «u» (S.curve «T» «u».1 «u».2.2 |>.slope «u».2.1) f
 def _root_.Cone.Env.Mux.Schedule.Run.noiseRead «u» : FnR ℝ → «L».series.Read F R.atom «u» :=
     ν f «L».win «u».2.2.val .id 0 G R.ear «u» f |>.read R.noise
@@ -73,13 +73,13 @@ def _root_.Cone.Env.Mux.Schedule.Run.send i (f : P.Piece i → FnR ℝ) : «L».
   Finset.univ.sup ν a «L».view G «P».runFocus i a .id 0 F f a |>.read F R.mix i
 def _root_.Cone.Env.Mux.Schedule.Run.transcript (f : J Q i P.Piece FnR ℝ) :=
   R.base ⊔ Finset.univ.sup names i F R.send i f
-def _root_.Cone.Env.Mux.Schedule.Run.full (_R : (μ)) i := ν a S.curve «T» i a |>.full
-def _root_.Cone.Env.Mux.Schedule.Run.cap (_R : (μ)) i := ν a S.curve «T» i a |>.«cap»
+def _root_.Cone.Env.Mux.Schedule.Run.full (_R : μ) i := ν a S.curve «T» i a |>.full
+def _root_.Cone.Env.Mux.Schedule.Run.cap (_R : μ) i := ν a S.curve «T» i a |>.«cap»
 def _root_.Cone.Env.Mux.Schedule.Run.padded := R.transcript R.full ⊔ V R.noises R.extraMode right
     R.pageEnv
 def _root_.Cone.Env.Mux.Schedule.Run.side : «L».series.Read R.pageEnv := Finset.univ.sup ν i
   Finset.univ.sup ν a «L».view G «P».runFocus i a .id 0 G R.full i a |>.read F R.sigMix i
-def _root_.Cone.Env.Mux.Schedule.Run.gap (_R : (μ)) i t := P.score S.h «T» S.δ S.β i t -
+def _root_.Cone.Env.Mux.Schedule.Run.gap (_R : μ) i t := P.score S.h «T» S.δ S.β i t -
     P.floorScore S.h «T» i
 end
 section

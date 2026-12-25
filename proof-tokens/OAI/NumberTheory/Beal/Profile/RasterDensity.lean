@@ -28,7 +28,7 @@ def _root_.Nat.wittW.mathRingEquiv : (μ) ≃+* p.TruncatedWittVector s «R» wh
   toEquiv := Nat.wittW.mathEquiv
   map_add' := Nat.wittW.setup.property.1
   map_mul' := Nat.wittW.setup.property.2
-def _root_.Nat.wittW.ofFull: p.WittVector «R» →+* (μ):= Nat.wittW.mathRingEquiv.symm.toRingHom.comp
+def _root_.Nat.wittW.ofFull: p.WittVector «R» →+* μ:= Nat.wittW.mathRingEquiv.symm.toRingHom.comp
     <|
     WittVector.truncate s
 @[simp] theorem _root_.Nat.wittW.slot_ofFull (x: p.WittVector «R») (j : s.Fin) : V Nat.wittW.ofFull
@@ -37,7 +37,7 @@ theorem _root_.Nat.wittW.ofFull_surjective : Function.Surjective <| Nat.wittW.of
     («R» := «R») (s := s) := Nat.wittW.mathRingEquiv.symm.surjective.comp P eK
         WittVector.truncate_surjective
 def _root_.RingHom.ofDesc (f : μ → «S») (g : p.WittVector «R» →+* «S»)
-    (h : Q x f F Nat.wittW.ofFull x = g x) : (μ) →+* «S» where
+    (h : Q x f F Nat.wittW.ofFull x = g x) : μ →+* «S» where
   toFun := f
   map_one' := by rw [← map_one Nat.wittW.ofFull, h, map_one]
   map_zero' := by rw [← map_zero Nat.wittW.ofFull, h, map_zero]
@@ -49,18 +49,18 @@ def _root_.RingHom.ofDesc (f : μ → «S») (g : p.WittVector «R» →+* «S»
     obtain ⟨x,rfl⟩ := a.ofFull_surjective
     obtain ⟨y,rfl⟩ := b.ofFull_surjective
     simp [← map_mul,h]
-def _root_.Nat.wittW.map {«F»} [FunLike «F» ..] [RingHomClass «F» «R» «S»] : «F» → (μ)
+def _root_.Nat.wittW.map {«F»} [FunLike «F» ..] [RingHomClass «F» «R» «S»] : «F» → μ
     →+* p.wittW s «S» := by
   intro f
   apply RingHom.ofDesc J Z x Nat.wittW.mk J w f x.slot w Nat.wittW.ofFull.comp WittVector.map f
   tauto
-def _root_.Nat.wittW.base [NeZero s] : (μ) →+* «R» := by
+def _root_.Nat.wittW.base [NeZero s] : μ →+* «R» := by
   apply WittVector.constantCoeff.ofDesc (·.slot 0)
   simp
-def _root_.Nat.wittW.teich : «R» →*₀ (μ) := {
+def _root_.Nat.wittW.teich : «R» →*₀ μ := {
   Nat.wittW.ofFull.toMonoidHom.comp p.teichmuller with
   map_zero' := By.simp}
-def _root_.LE.le.wTrunc {t} : t ≤ s → (μ) →+* p.wittW t «R» :=
+def _root_.LE.le.wTrunc {t} : t ≤ s → μ →+* p.wittW t «R» :=
     ν h Nat.wittW.ofFull.ofDesc J Z x Nat.wittW.mk (x.slot <| Fin.castLE h ·) k rfl
 @[simp] theorem _root_.Nat.wittW.slot_zero j : K (0 : Nat.wittW «p» s «R»).slot j := by
   rw [← map_zero Nat.wittW.ofFull]
@@ -1279,7 +1279,7 @@ lemma _root_.Nat.Primes.LocalModel.G.cost_of_le (h : J OVal r f r ≤ g r) : K E
 def _root_.MeasureTheory.Measure.integral_le (hf : «μ».Integrable f) (hg : «μ».Integrable g)
     (h : J OVal r f r ≤ g r) :=
   MeasureTheory.integral_mono_ae hf hg <| MeasureTheory.Measure.Spectrum.positive.mono h
-lemma _root_.MeasureTheory.Measure.cost_of_ge (h : J OVal r g r ≤ f r) : (E) = ∫ r, f r - g r
+lemma _root_.MeasureTheory.Measure.cost_of_ge (h : J OVal r g r ≤ f r) : E = ∫ r, f r - g r
     ∂«μ» := by
   refine MeasureTheory.integral_congr_ae F MeasureTheory.Measure.Spectrum.positive.mono J
   grind
@@ -1495,7 +1495,7 @@ lemma _root_.Real.Span.cap : P.cap a.coneUp = w Ultrafilter.asymptoticConst Nat.
   let mk b hb := NoMinOrder.exists_lt a
   rw [(by
     apply Nat.Primes.LocalModel.G.cost_congr
-    grind [Real.gClip] : Function.gCost .. = Function.gCost ((G)) G Real.gClip b f a), ←
+    grind [Real.gClip] : Function.gCost .. = Function.gCost (G) G Real.gClip b f a), ←
         LE.le.defect_tap_right <| by
       induction hf
       rename_i hs
@@ -1508,7 +1508,7 @@ lemma _root_.Real.Span.cap : P.cap a.coneUp = w Ultrafilter.asymptoticConst Nat.
   apply tendsto_nhdsWithin_of_tendsto_nhds
   simpa using @Filter.tendsto_id ℝ mk 𝓝 |>.const_sub a
   have := hl.eventually hb.le_mem_nhds
-  have ht : Filter.Tendsto (ν δ Function.gCost ((G)) G Real.gClip b f k a - δ) .. :=
+  have ht : Filter.Tendsto (ν δ Function.gCost (G) G Real.gClip b f k a - δ) .. :=
       hf.radial.gTendsto_cost _ (this.mono μ δ hd mk
       measurable_const k hd) cap hl.const_sub _ |>.max tendsto_const_nhds
   apply Ultrafilter.Asymptotic.le_of_forall_le_add_const

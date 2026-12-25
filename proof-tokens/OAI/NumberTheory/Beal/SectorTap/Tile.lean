@@ -112,7 +112,7 @@ variable {«K» «J» «S»} [Field «K»] [Finite «J»] [Finite «S»] {A : Co
 local notation "μ" => «R» + ν ℓ
 theorem _root_.Ultrafilter.Series.exists_one b
     {I «T»}: I ≤ c.I→ «T» ≤ I→ c.J ≤ «T»→ T.lo=I.lo ∨ T.hi=I.hi→ I.hi-I.lo
-        ≤ D→ Z H→ Z «R»→ Z ℓ→ A.Typed I f→(Q j Z r j)→(Q j r j+ℓ ≤ (μ)) →
+        ≤ D→ Z H→ Z «R»→ Z ℓ→ A.Typed I f→(Q j Z r j)→(Q j r j+ℓ ≤ μ) →
         (∀ x j i, |b.equivFun G f x j i| ≤ Real.exp F r j) → ∃ e : Ultrafilter.Series.Read «L» k
             A.prod
         <| Cone.Sector.atom «T» <| Function.Box «S» (r · + ℓ),

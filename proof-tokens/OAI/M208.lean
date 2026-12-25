@@ -570,7 +570,7 @@ theorem _root_.Nat.Primes.LocalModel.pot_convex h «k»: k → t ∈ Set.Icc 0 1
   have eq x : («L».ask .. |>.read _).cost = Ultrafilter.asymptoticConst _ W «L».pot I x s :=
       hs.le.tap_le_ask.cost_test R P Nat.Primes.LocalModel.BoseImpl.len_radial _ hs
   simpa only [eq, ← Ultrafilter.Asymptotic.const_mul, ← map_add, Ultrafilter.Asymptotic.const_le]
-theorem _root_.Nat.Primes.LocalModel.angular_pot h : (k) → Function.Angular («L».pot · h s) := by
+theorem _root_.Nat.Primes.LocalModel.angular_pot h : k → Function.Angular («L».pot · h s) := by
   intro hs I «J» «K» hI
   have := «L».boseImplRadial I h s |>.len_split hI
   apply Ultrafilter.Asymptotic.const_inj.mp

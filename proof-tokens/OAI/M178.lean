@@ -141,7 +141,7 @@ section
 variable (hv : IsNonarchimedean v)
 include hv
 theorem _root_.IsNonarchimedean.iso_rank_one x y : (Q i v F x i ≤ 1) → (Q i v F y i ≤ 1) → v (1 + y
-    ⬝ᵥ x) = 1 → ∃ U : (μ), v.Iso U ∧ U.val = 1 + vecMulVec x y := by
+    ⬝ᵥ x) = 1 → ∃ U : μ, v.Iso U ∧ U.val = 1 + vecMulVec x y := by
   intro hx hy hd
   have : v (1 + vecMulVec x y).det = 1
   rw [vecMulVec_eq Unit, det_one_add_replicateCol_mul_replicateRow, hd]

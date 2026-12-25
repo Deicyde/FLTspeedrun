@@ -421,7 +421,7 @@ lemma _root_.AbsoluteValue.FlexPrice.capWires.pays : Function.Pays I F p.capPric
   intro g
   simp only [Layout.sum_shared_mul]
   have := add_le_add_left F p.push_le drop _ R this.trans F le_rfl.add_le_add le
-  have label s : p.val F s.sh (n.Fin → I) (μ) = ↑(p.capPrice I s * n * Real.log 2)
+  have label s : p.val F s.sh (n.Fin → I) μ = ↑(p.capPrice I s * n * Real.log 2)
   rw [(by
     refine p.val_equiv eK Equiv.piComm (cap W h names i j t h j t i) ?_
     intro
@@ -554,7 +554,7 @@ lemma _root_.ExtendedRiemannHypothesis.Envelope.hull_sum_le {I} s (x : I → A) 
       ExtendedRiemannHypothesis.Envelope.hull_zero hf le cap J
   apply (names |>.add names).2
   rintro _ ⟨_, ⟨I, _, z, rfl, rfl⟩, _, ⟨«J», _, «u», rfl, rfl⟩, rfl⟩
-  exact (names) |>.1 receipt _ inferInstance mk (Sum.elim z «u») by
+  exact names |>.1 receipt _ inferInstance mk (Sum.elim z «u») by
       simp
       rfl
 lemma _root_.AddMonoidHom.hull_map_le_mul (hg : Q y Z g y) (e : A →+ «B») {r}

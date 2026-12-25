@@ -237,7 +237,7 @@ def _root_.Gauss.Trial.leg : p.lab.Leg «X» := by
   let mk «k» hk := T.unit s
   apply Submodule.subset_span
   use «k», funext ν x by simp_all
-theorem _root_.Gauss.Trial.gen_leg : T.leg a «p» «w» s |>.Gen (μ) := rfl
+theorem _root_.Gauss.Trial.gen_leg : T.leg a «p» «w» s |>.Gen μ := rfl
 end
 section
 -- Revised for ShortFLT9, adapted from OpenAI.
@@ -1085,11 +1085,11 @@ theorem _root_.Finset.Nonempty.width_tail_sub I : S.Nonempty → T.Nonempty → 
   by_cases hmem : s ∈ «W»
   rw [hmem.indicator_of_mem]
   have := Filter.tendsto_id.atTop_mul_const_of_neg <| «k».1 hmem
-  filter_upwards [(Q), this.eventually_le_atBot _, this.eventually_le_atBot _] with r this h₁ h₂
+  filter_upwards [Q, this.eventually_le_atBot _, this.eventually_le_atBot _] with r this h₁ h₂
   erw [this.top_smul hb,h₁.max_eq_left,h₂.max_eq_left]
   rw [hmem.indicator_of_notMem]
   have := Filter.tendsto_id.atTop_mul_const <| «k».2 hmem
-  filter_upwards [(Q), this.eventually_ge_atTop _, this.eventually_ge_atTop _] with r this h₁ h₂
+  filter_upwards [Q, this.eventually_ge_atTop _, this.eventually_ge_atTop _] with r this h₁ h₂
   erw [this.top_smul hb,h₁.max_eq_right,h₂.max_eq_right,sub_self]
   have := top_limit hs ht I.rear_ne I.measurableSet (by
     have «k» «u» : ∀ᵐ s ∂Cone.slopeVol, s ≠ «u»
@@ -1745,7 +1745,7 @@ variable [Nonempty «X»]
 theorem _root_.Cone.Costs.concentration {b : Cone.PriceModel.Body «L» «X»} «R» (hb : b.Sep) ε : OVal
     ε → tail r Filter.atTop ∃ (n : ℕ) (s : Finset <| n.Fin → «X»), OVal n ∧ s.Nonempty ∧ n * C X
     b.backed «R» r ord ε ≤ V X b.backed «R» r batch s ord ∧ J Local «w» s ∀ f : FnR «X», (Q x Z f x)
-    → S i f F «w» i ≤ n * B 1 ε * J C (S x f x) (S) := by
+    → S i f F «w» i ≤ n * B 1 ε * J C (S x f x) S := by
   let mk «u» h := Cone.PriceModel.Body.Sep.exists_frame F Plane.sep_tap 0 b
   let mk v «k» := hb.exists_frame G «L».bodyTap 0 id
   intro hε
@@ -1759,7 +1759,7 @@ theorem _root_.Cone.Costs.concentration {b : Cone.PriceModel.Body «L» «X»} �
   have hδ : OVal δ
   apply div_pos _ hN
   simpa [mul_comm] using Real.self_sub_one_lt_mul_log (x := 1+ε) By.positivity By.linarith
-  filter_upwards [(Q), Filter.eventually_gt_atTop <| B B «u» v ε / δ] with
+  filter_upwards [Q, Filter.eventually_gt_atTop <| B B «u» v ε / δ] with
       r hr hlarge
   let Bd := b.backed «R» r
   have hb : Bd.Sep := Cone.PriceModel.Body.sep_backed ..
@@ -2038,7 +2038,7 @@ open Pointwise
 def _root_.Real.ShortEntry (c : ℝ) x :=
   NumberField «K» → IsIntegral ℤ x ∧ ∀ σ : «K» →+* ℂ, ‖σ x‖ ≤ Q c
 local notation "fee" => TensorPrice.Obj «K» «S»
-def _root_.Set.Tests (A : Set  (fee)) (c b : ℝ) [Fintype «X»] «L» (t : «X» → «K») := ∃ «W» : Finset
+def _root_.Set.Tests (A : Set  fee) (c b : ℝ) [Fintype «X»] «L» (t : «X» → «K») := ∃ «W» : Finset
     _,
     T W.card ℝ ≤ Q b ∧ (J Local «w» «W» X Layout.rawOf «L» «w» obj ∈ A) ∧ ∀ f : «X» → «K», X x
     c.ShortEntry f → (J Local «w» «W» K S x f x * «w» x) → K S x f x * t x

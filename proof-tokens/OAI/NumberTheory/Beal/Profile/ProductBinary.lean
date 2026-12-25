@@ -158,7 +158,7 @@ section
 variable (hf : a.Radial f)
 include hf
 local notation "Q" => (k) a f
-lemma _root_.Real.Radial.raster_defect : a.Radial g → ((Q)).defect G (k) a
+lemma _root_.Real.Radial.raster_defect : a.Radial g → (Q).defect G (k) a
     g = Ultrafilter.asymptoticConst _ W Function.gCost ΣK ν f g := ν hg hf.raster_completion.defect
     hg.raster_completion
 lemma _root_.LE.le.raster_pull : a ≤ b → «L».Score c «k» → (Q).pull b.coneUp G «L».sc «S» c = (k)
@@ -200,7 +200,7 @@ lemma _root_.LE.le.raster_pull : a ≤ b → «L».Score c «k» → (Q).pull b.
     apply Real.Radial.cost_int <;> exact Real.Radial.radial_bend By.tauto hh hc.nonneg
     exact Real.Radial.cost_int _ By.tauto By.tauto
     grind [Real.bend]
-lemma _root_.Real.Radial.raster_shift t : ((Q)).shift t.coneUp = (k) B a t (f · + t) := by
+lemma _root_.Real.Radial.raster_shift t : (Q).shift t.coneUp = (k) B a t (f · + t) := by
   refine Real.Completion.uniq ?_ w Real.Radial.raster_completion hf.shift t
   have : a.Completion f Q := hf.raster_completion
   use this.radial.shift _
@@ -249,7 +249,7 @@ lemma _root_.Real.Radial.tap_le_raster : a.coneUp.probeTap ≤ Q :=
   Nat.Primes.LocalModel.raster_const.ge.trans <| Real.Radial.raster_mono eK Real.radialConst hf
     μ _ hr hf.le hr
 lemma _root_.Real.Radial.raster_cap' :
-    ((Q)).«cap» a.coneUp = Ultrafilter.asymptoticConst _ G f.gCost ΣK ν a := by
+    (Q).«cap» a.coneUp = Ultrafilter.asymptoticConst _ G f.gCost ΣK ν a := by
   rw [← hf.tap_le_raster.defect_tap_right, ← Nat.Primes.LocalModel.raster_const,
       hf.raster_defect eK Real.radialConst]
 lemma _root_.Real.Radial.raster_sup : a.Radial g → Q ⊔ (k) a g = (k) a (f ⊔ g) := by
@@ -879,7 +879,7 @@ lemma _root_.Function.roof_choice r : (F) r = 0 ∨ E j (F) r = h j - s j / r :=
   unfold Function.roof
   obtain := Finset.univ_nonempty.exists_mem_eq_sup' ν j Max.max 0 <| h j - s j / r
   grind
-lemma _root_.Segre.roof_as_sup : (F) = Finset.univ.sup' Finset.univ_nonempty μ j r Max.max 0 <| h j
+lemma _root_.Segre.roof_as_sup : F = Finset.univ.sup' Finset.univ_nonempty μ j r Max.max 0 <| h j
     -
     s j / r := funext k
       Eq.symm Res Finset.sup'_apply

@@ -251,7 +251,7 @@ theorem _root_.WindowPrice.TestPrice.At.cost_interp {t₀ t₁ t : names} {s} : 
           «L».const_testPrice]
   exact h «L» |>.cost hs
 end
-inductive _root_.Cone.Env.Test.Mix a b : (names) → (names) → (names) → Prop
+inductive _root_.Cone.Env.Test.Mix a b : names → names → names → Prop
   | zero : Mix a b 0 0 0
   | run {c h h' H} (hle : H ≤ a*h + b*h') :
       Mix a b F c.testRun h F c.testRun h' G Cone.Env.Cmd.testRun c H
