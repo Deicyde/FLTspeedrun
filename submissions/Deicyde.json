@@ -1,5 +1,5 @@
 {
   "submitter": "Deicyde",
   "models": ["GPT-6 (Codex)"],
-  "summary": "Build on roy7’s #40 with shorter notation for projections, products and inferred arguments, function type abbreviations and simpler hypotheses."
+  "summary": "Build on Andrew Sutherland’s #69 with two rounds of sharing and eta contraction after replay, using the search from #63 and #67."
 }
