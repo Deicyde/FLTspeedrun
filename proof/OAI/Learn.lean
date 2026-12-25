@@ -905,6 +905,62 @@ def finishBinders (g : Graph) (skip : Std.HashSet Nat) : Graph := Id.run do
     if g.cost ≥ before then g := g.replace e 0
   return g
 
+/-- Remove the nodes just loaded for a rejected pattern. None has acquired a reference.
+Keep the table of leaves, which is shared with all later patterns. -/
+def Graph.rewind (g : Graph) (start : Nat) : Graph := Id.run do
+  if start == g.key.size then return g
+  let mut tab := g.tab
+  let mut ids := g.ids
+  let g := { g with tab := {}, ids := {} }
+  for i in [start:g.key.size] do
+    tab := tab.erase g.key[i]!
+    ids := ids.erase (addr g.expr[i]!)
+  return { g with
+    tab, ids, key := g.key.shrink start, range := g.range.shrink start
+    expr := g.expr.shrink start, size := g.size.shrink start, delicate := g.delicate.shrink start
+    rc := g.rc.shrink start, rep := g.rep.shrink start }
+
+/-- Try individual calls of a shared abbreviation, even when inlining all
+its calls together did not pay. Limit the number of parameters and the open
+part of the body, and reclaim every unsuccessful trial. -/
+def trimCalls (g : Graph) (keep : Array Bool) (limit argc : Nat) : IO Graph := do
+  let mut g := g
+  let mark ← IO.mkRef 0
+  for e in [1:g.key.size] do
+    let k := g.key[e]!
+    let t := kind k
+    if t != 6 && t != 3 then continue
+    if g.rc[e]! == 0 || g.rep[e]! != 0 || g.delicate[e]! || keep[e]! then continue
+    let mut h := e
+    let mut args := #[]
+    if t == 6 then args := #[g.expr[fst g.key[snd k]!]!] else
+      while kind g.key[h]! == 3 && args.size < argc do
+        args := args.push g.expr[snd g.key[h]!]!
+        h := fst g.key[h]!
+      if kind g.key[h]! != 4 then continue
+    let mut b := if t == 6 then snd g.key[snd k]! else h
+    if t == 3 then
+      let mut i := 0
+      while i < args.size && kind g.key[b]! == 4 do
+        b := snd g.key[b]!
+        i := i + 1
+      if i != args.size then continue
+    if g.size[b]! > limit then continue
+    -- A let can keep the order of the largest declarations stable. Retain unused
+    -- binders and only substitute arguments that occur in the body.
+    if (List.range args.size).any (fun i => !g.expr[b]!.hasLooseBVar i) then continue
+    mark.set g.key.size
+    let (ids, g1) := g.load #[g.expr[b]!.instantiate args]
+    g := g1
+    let s := ids[0]!
+    if s != e then
+      let before := g.cost
+      g := g.replace e s
+      if g.cost < before then continue
+      g := g.replace e 0
+    g := g.rewind (← mark.get)
+  return g
+
 /-- Run a bounded search on the replayed proof. Keep the less expensive alternative
 after rebuilding, including any newly shared terms in the comparison. -/
 def finishProof (src dest : Name) : MetaM Unit := do
@@ -925,7 +981,11 @@ def finishProof (src dest : Name) : MetaM Unit := do
       roots := rs
       g := h
       sizes := sizes.push (g.cost + p.base)
-  writeProgram { p with roots } g src dest
+  let keep := nodesOf g (fixedRoots p roots)
+  let short ← trimCalls g keep 96 5
+  let (rs, final) := short.rebuild roots
+  sizes := sizes.push (final.cost + p.base)
+  writeProgram { p with roots := rs } final src dest
   logInfo m!"{p.names.size} declarations, bytes {sizes}"
 
 open Lean.Elab.Command in
