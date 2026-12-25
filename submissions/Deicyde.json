@@ -1,5 +1,5 @@
 {
   "submitter": "Deicyde",
   "models": ["GPT-6 (Codex)"],
-  "summary": "Build on Andrew Sutherland’s #69 with two rounds of sharing and eta contraction after replay, using the search from #63 and #67."
+  "summary": "Build on Andrew Sutherland’s #69 and #67 by contracting redundant functions, reusing local bindings and sharing common calls in two rounds after replay."
 }
