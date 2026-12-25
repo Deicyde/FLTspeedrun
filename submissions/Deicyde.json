@@ -1,5 +1,5 @@
 {
   "submitter": "Deicyde",
   "models": ["GPT-6 (Codex)"],
-  "summary": "Build on roy7’s #40 with shorter notation for projections, products and inferred arguments, function type abbreviations and simpler hypotheses."
+  "summary": "Adapt the search from #70 to Andrew Sutherland’s #72 by sharing pairs of calls after introducing local names and contracting redundant functions."
 }
