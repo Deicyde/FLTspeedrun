@@ -1,0 +1,54 @@
+name: Measure FLT proof
+on:
+  push:
+    branches: [measure-next-joint71]
+permissions:
+  contents: read
+jobs:
+  measure:
+    if: github.repository == 'Deicyde/FLTspeedrun'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 280
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check input
+        run: |
+          python3 -I judge/check_source.py --repo . --metadata submissions/Deicyde.json --proof-dir proof-tokens
+          python3 -I judge/flttokens.py check --dir proof-tokens
+          python3 -I judge/flttokens.py count --dir proof-tokens | grep '^tokens: 590266 '
+      - name: Install pinned build toolchain
+        run: |
+          .github/scripts/prepare_host.sh --free-disk 24 --sandbox --toolchain "$(python3 -I judge/cfg.py build.toolchain)"
+          python3 -I judge/sandbox.py --self-test
+      - name: Prepare Mathlib and lean4export
+        run: |
+          .github/scripts/retry.sh 3 judge/setup_base.sh "$RUNNER_TEMP/base"
+          .github/scripts/retry.sh 3 judge/build_lean4export.sh
+          .github/scripts/retry.sh 3 judge/fetch_base_table.sh "$RUNNER_TEMP/base.table"
+      - name: Build and export
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          judge/build_export.sh --board tokens --proof proof-tokens --base "$RUNNER_TEMP/base" --out "$RUNNER_TEMP/out" || {
+            grep -A10 -m 125 -E '^error|failed to build|timeout|Killed' "$RUNNER_TEMP/out/build.log" || true
+            tail -n 100 "$RUNNER_TEMP/out/build.log" "$RUNNER_TEMP/out/export.log"
+            exit 1
+          }
+          grep -E 'proofs, bytes|declarations, bytes|Checked [0-9]+ theorems|Closure [0-9]+' "$RUNNER_TEMP/out/build.log" | tail -10 || true
+      - name: Score the export
+        run: |
+          python3 -I judge/fltscore.py score "$RUNNER_TEMP/out/export.ndjson" --base-table "$RUNNER_TEMP/base.table" --json "$RUNNER_TEMP/score.json"
+          jq '{result,total}' "$RUNNER_TEMP/score.json" >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice title=Score::$(jq -c '[.result.score, .total.score]' "$RUNNER_TEMP/score.json")"
+          jq -e '.accepted' "$RUNNER_TEMP/score.json"
+      - name: Install pinned judging toolchain
+        run: .github/scripts/prepare_host.sh --free-disk 8 --toolchain "$(python3 -I judge/cfg.py judging.toolchain)"
+      - name: Replay with the Lean kernel and con-ron
+        run: |
+          judge/run_kernels.sh --export "$RUNNER_TEMP/out/export.ndjson" --out "$RUNNER_TEMP/verification" --keep-going || {
+            cat "$RUNNER_TEMP/verification/kernels.json"
+            exit 1
+          }
+          cat "$RUNNER_TEMP/verification/kernels.json"
+          jq -e --slurpfile score "$RUNNER_TEMP/score.json" '.all_pass and .export.sha256 == $score[0].export.sha256' "$RUNNER_TEMP/verification/kernels.json"
