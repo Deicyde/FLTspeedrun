@@ -1724,7 +1724,7 @@ lemma _root_.Schanuel.Cube.Challenge.wins [Nonempty ι] (c : Schanuel.Cube.Chall
         simpa [e] using! h.pairs i j).frame_aux (b := b) Res Schanuel.Cube.core_le Res
             Schanuel.Cube.core_twice Res Schanuel.Cube.L_pow
       By.tauto (by rw [Schanuel.Cube.core_L]
-                     omega) (by
+                   omega) (by
           rw [Schanuel.Cube.L_div_N]
           exact r.sq_le)
       (Schanuel.Cube.L_div_N ..).le c.allowance_nonneg (f := f) (by
