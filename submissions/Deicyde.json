@@ -1,5 +1,5 @@
 {
   "submitter": "Deicyde",
   "models": ["GPT-6 (Codex)"],
-  "summary": "Build on roy7’s #40 with shorter notation for projections, products and inferred arguments, function type abbreviations and simpler hypotheses."
+  "summary": "Build on #77 by omitting names and types for small shared definitions and reducing the exposed applications when the resulting proof is smaller."
 }
