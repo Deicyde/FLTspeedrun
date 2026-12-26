@@ -1,5 +1,5 @@
 {
   "submitter": "Deicyde",
   "models": ["GPT-6 (Codex)"],
-  "summary": "Extend Bortlesboat’s #82 with ordinary dependent functions for applying lemmas with inferred arguments, common binder lists, local variables and existing function-type aliases."
+  "summary": "Build on Bortlesboat’s #82 using ordinary dependent functions for lemma arguments inferred at the call site, together with shorter binder lists and existing function-type aliases."
 }

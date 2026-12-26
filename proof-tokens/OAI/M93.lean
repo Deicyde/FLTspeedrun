@@ -195,7 +195,7 @@ theorem _root_.Ultrafilter.Asymptotic.const_eq_zero : «u».asymptoticConst a = 
 def _root_.Ultrafilter.Asymptotic.rep x := Ultrafilter.Asymptotic.mk_surjective «u» x |>.choose
 @[simp]
 theorem _root_.Ultrafilter.Asymptotic.mk_rep x : «u».asymptoticMk x.rep = x :=
-    Ultrafilter.Asymptotic.mk_surjective.infer1 |>.choose_spec
+    Ultrafilter.Asymptotic.mk_surjective .. |>.choose_spec
 def _root_.Ultrafilter.Pre («u» : Ultrafilter ι) (f g : FnR ι) := J OVal ε tail i «u» f i ≤ g i + ε
 theorem _root_.Eq.pre_eq : «u».asymptoticMk b = «u».asymptoticMk g → «u».Pre b g := names h _ hε V
     V Ultrafilter.Asymptotic.mk_eq.mp h eventually hε.ge_mem_nhds mono k sub_le_iff_le_add'.mp
@@ -1652,8 +1652,8 @@ theorem _root_.LE.le.transition : c₁ ≤ d₁ → Nonempty F c₁.Transition d
     rcases h with h | f
     refine L _ h.map h.ctx.ext (cap ⟨E «k», ν «k» k.ext h.ctx.ext⟩)
     simpa using k.ext h.ctx.symm.ext
-    refine ⟨k Prod.fst, cap rfl, Ultrafilter.Series.Ctx.att_ext.infer3, cap J⟩
-    refine mk J ν «k» k.ext Ultrafilter.Series.Ctx.att_ext.infer3
+    refine ⟨k Prod.fst, cap rfl, Ultrafilter.Series.Ctx.att_ext .., cap J⟩
+    refine mk J ν «k» k.ext Res Ultrafilter.Series.Ctx.att_ext
     intro «k» D _ _ Δ f' he
     have := «k» (by
       use he.local'.mono (W hi cap W e mk F hi e.1 e.2)
@@ -1813,8 +1813,8 @@ theorem _root_.Ultrafilter.Series.World.supplies_prod : W.Supplies F P.prod «Q�
     constructor <;> intro D _ _ Δ f e <;> have := h e <;> rw [Ultrafilter.Series.Ctx.inc_prod ]
         at this
     swap
-    erw [P Ultrafilter.Series.Ctx.inc_swap.infer2 μ i d c.eval y i G f i d] at this
-    all_goals exact add_eq_zero_iff_of_nonneg eK Ultrafilter.Series.Ctx.inc_nonneg.infer2 eK P
+    erw [P P Ultrafilter.Series.Ctx.inc_swap μ i d c.eval y i G f i d] at this
+    all_goals exact add_eq_zero_iff_of_nonneg eK P Ultrafilter.Series.Ctx.inc_nonneg eK P
         Ultrafilter.Series.Ctx.inc_nonneg this |>.1
   intro h D _ _ Δ f e
   erw [Ultrafilter.Series.Ctx.inc_prod ,
@@ -2336,7 +2336,7 @@ end
 variable {«p» q}
 theorem _root_.Ultrafilter.Series.Ctx.request_ext («p» :
     «L».ProbeRequest «X») (x : J Q i D «X» i) :
-    Γ.Ext G Γ.request «p» x k Prod.fst := Ultrafilter.Series.Ctx.att_ext.infer3
+    Γ.Ext G Γ.request «p» x k Prod.fst := Ultrafilter.Series.Ctx.att_ext ..
 variable [Finite.Each «X»] [Nonempty.Each «X»] {«R» «S» : «L».Read A} {R' S' «Γ»} {d e :
     «u».Asymptotic} {x} (hx : «Γ».Assigns A x) (L₁ : «u».Series) (A₁ : Cone.Env.Each «X»)
 local notation "G" => «L».Read A
@@ -2359,8 +2359,8 @@ def _root_.Ultrafilter.Series.Ctx.Assigns.charge_le_add : Γ.Assigns A x → (�
     «p» x ≤ Γ.charge q x + d := by
   intro hx h
   apply le_trans _ w le_rfl.add_le_add w P eK h hx.ext Res Γ.request_ext (Γ.occurs_att ..).supplies
-  rw [P Ultrafilter.Series.Ctx.inc_swap.infer2 μ i z p.f ..]
-  exact le_add_of_nonneg_right eK Ultrafilter.Series.Ctx.inc_nonneg.infer2
+  rw [P P Ultrafilter.Series.Ctx.inc_swap μ i z p.f ..]
+  exact le_add_of_nonneg_right eK P Ultrafilter.Series.Ctx.inc_nonneg
 def _root_.Ultrafilter.Series.Ctx.Assigns.charge_mono (h : p.readMk A ≤ q.readMk A) : Γ.charge «p» x
     ≤ Γ.charge q x := by
   rw [← add_zero <| Γ.charge q x]
@@ -2374,7 +2374,7 @@ def _root_.LE.le.eval_mono (h : «R» ≤ «S») : Γ.eval «R» x ≤ Γ.eval �
   simpa
 def _root_.Ultrafilter.Series.Ctx.Assigns.eval_bot : K Γ.eval T ⊥ G <| x := by
   rw [Ultrafilter.Series.Read.mk_empty.symm, hx.eval_mk]
-  exact Ultrafilter.Series.Ctx.supplies_const.infer3 |>.inc
+  exact Ultrafilter.Series.Ctx.supplies_const .. |>.inc
 def _root_.Ultrafilter.Series.Ctx.Assigns.eval_mk_sup «p» «S» : Γ.eval (p.readMk A ⊔ «S») x =
     Γ.charge «p» x + X Γ.request «p» x eval «S» μ i z x i z.1 := by
   cases «S»
@@ -2388,7 +2388,7 @@ theorem _root_.Ultrafilter.Series.Read.le_of_eval (h : ∀ D [Finite.Each D] [No
     «L».Ctx D) x, Γ.Assigns A x → Γ.eval «S» x = 0 → Γ.eval «R» x ≤ 0) : «R» ≤ «S» := by
   rw [← «R».mk_rep, ← «S».mk_rep, Ultrafilter.Series.Read.mk_le_iff]
   intro D _ _ Γ x hx «k» D' _ _ Δ f e
-  exact le_antisymm W P h _ F hx.ext e V k.ext e inc eK Ultrafilter.Series.Ctx.inc_nonneg.infer2
+  exact le_antisymm W P h _ F hx.ext e V k.ext e inc eK P Ultrafilter.Series.Ctx.inc_nonneg
 theorem _root_.Ultrafilter.Series.Ctx.Iso.eval (h : Γ.Iso Δ «p») («R» : G) x :
     Δ.eval «R» (μ i z x i <| «p» i z) = Γ.eval «R» x := h.inc R.rep.P μ i z R.rep.f ..
 @[simps] def _root_.Ultrafilter.Series.ctxBase («L» : «u».Series) (A :

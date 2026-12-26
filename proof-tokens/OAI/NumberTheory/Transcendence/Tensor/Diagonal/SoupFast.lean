@@ -1638,7 +1638,7 @@ theorem _root_.Grammar.Init.canonical r {m} : m ≠ 0 → Multiset.Bal F Nat.Sla
   have := μ «u» v by
     have inj {x i} y j (e : Nat.Slab.initSocket .. = Nat.Slab.initSocket «S» ..) : y = x ∧ j = i :=
       Prod.mk.inj <| congrArg Prod.fst e
-    exact X S.panel.preconn «u» v const m.count ν d hm.count_eq inj inj Nat.Slab.socket_match.infer1
+    exact X S.panel.preconn «u» v const m.count ν d hm.count_eq inj inj Res Nat.Slab.socket_match
   let mk «w» hw := Multiset.exists_mem_of_ne_zero hne
   let receipt v hv _ := S.panel.each r
   ext
@@ -1694,7 +1694,7 @@ theorem _root_.Grammar.Init.value x :
     Nat.Slab.initGood .. ↔ (Nat.Slab.initKit ..).Valid x w Function.multisetTab «S».initTile a
   constructor
   rintro ⟨hm,hx⟩
-  refine receipt (bal_tab.mpr mk S.G (Socket.pair_swap.mpr ⟨Nat.Slab.socket_match.infer1,hm ·⟩)) J
+  refine receipt (bal_tab.mpr mk S.G (Socket.pair_swap.mpr ⟨Nat.Slab.socket_match ..,hm ·⟩)) J
       Nat.Knit.exposes_tab.mpr hx
   exact S.panel.roots_eq_of_panel
   intro hv
