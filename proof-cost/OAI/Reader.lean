@@ -1,4 +1,5 @@
 import Lean
+import OAI.Data.Reductions
 
 /-!
 # The reader
@@ -479,11 +480,39 @@ def bytes (size : Nat) (parts : List String) : ByteArray := Id.run do
         odd := true
   return out
 
+/-- Reduce projections, reflexive transports and eta expansions.
+Mode 1 also reduces beta redexes. Modes 2 and 3 additionally substitute
+local definitions, with two different size limits on the values. -/
+def shrink (env : Kernel.Environment) (v : Expr) (mode : Nat) : CoreM Expr :=
+  Core.transform v (post := fun t => do
+    let mut t := t
+    if mode > 1 && t.isLet && t.approxDepth ≤ 180 &&
+        t.letValue!.approxDepth ≤ (if mode == 2 then 4 else 48) then
+      t := t.letBody!.instantiate1 t.letValue!
+    if mode > 0 && t.isHeadBetaTarget && t.approxDepth ≤ 128 then t := t.headBeta
+    if let .proj s i x := t then
+      if let .const n _ := x.getAppFn then
+        if let some (.ctorInfo a) := env.find? n then
+          if a.induct == s && i < a.numFields && x.getAppNumArgs == a.numParams + a.numFields then
+            t := x.getAppArgs[a.numParams + i]!
+    if t.isAppOfArity ``Eq.rec 6 then
+      let #[_, x, _, h, y, _] := t.getAppArgs | unreachable!
+      if x == y then t := h
+    return .done (Meta.Sym.etaReduce t))
+
 /-- Add the declarations of the program. The kernels that check the export check them. -/
 def declare (names : String) (size : Nat) (parts : List String) : CoreM Unit := do
   -- a line that ends with `_` goes on in the next line
   let names := (names.drop 1).toString.replace "_\n" ""
-  for d in ← program names (bytes size parts) do
+  let ds ← program names (bytes size parts)
+  for d in ds, choice in OAI.Data.reductions ds.size do
+    let d ← match d with
+      | .thmDecl t => do
+        if choice == 0 then pure d
+        else
+          let v ← shrink (← getEnv).toKernelEnv t.value (choice - 1)
+          pure (.thmDecl { t with value := v })
+      | _ => pure d
     withOptions (debug.skipKernelTC.set · true) (addDecl d)
 
 end OAI.Reader
