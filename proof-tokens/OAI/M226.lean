@@ -531,7 +531,7 @@ end
 -- Revised for ShortFLT9, adapted from OpenAI.
 class _root_.Tensor.Tropical.SupDistrib A [CommMonoid A] [SemilatticeSup A] where
   mul_sup (a b c : A) : a * (b ⊔ c) = a * b ⊔ a * c
-variable {A : Type*} [CommMonoid A] [SemilatticeSup A] (R₁ : A → FnP A) (v : FnR A)
+variable {A : Type*} [CommMonoid A] [SemilatticeSup A] (R₁ : A → A → Prop) (v : A → ℝ)
 structure _root_.Function.Compatible where
   of_le {x y} : x ≤ y → R₁ x y
   trans {x y z} : R₁ x y → R₁ y z → R₁ x z
@@ -696,7 +696,7 @@ lemma _root_.Function.TotalOrder.normalize (hn : ¬ R₁ «u» 1) : E v R₁.IsP
   apply le_antisymm <;> grind [hR.sup_le, hR.of_le, le_sup_left, le_sup_right]
   grind [hR.refl, hv «u» 1 Nat.one_pos 1]
 end
-variable (L₁ U₁ : A → FnP ℝ)
+variable (L₁ U₁ : A → ℝ → Prop)
 structure _root_.Function.Constraints where
   one : L₁ 1 0
   upper {x : A} {«p»} : L₁ x «p» → U₁ x «p»

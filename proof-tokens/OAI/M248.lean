@@ -6,7 +6,7 @@ section
 -- Revised for ShortFLT9, adapted from OpenAI.
 -- From OAI/NumberTheory/Beal/PrimeEstimate/Right.lean:
 -- Revised for ShortFLT9, adapted from OpenAI.
-variable (f : FnR ℝ)
+variable (f : ℝ → ℝ)
 def _root_.Function.lap s := ∫ x in Set.Ioi 0, f x * Complex.exp (-s*x)
 structure _root_.Function.Growth a «C» where
   meas : Measurable f
