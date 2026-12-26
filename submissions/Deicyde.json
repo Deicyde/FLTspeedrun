@@ -1,5 +1,5 @@
 {
   "submitter": "Deicyde",
   "models": ["GPT-6 (Codex)"],
-  "summary": "Build on Andrew Sutherland’s #83 by merging duplicate declarations and choosing local reductions for each theorem based on both kernel work and the number of distinct expressions in the proof."
+  "summary": "Build on Andrew Sutherland’s #83 by merging duplicates, inlining lemmas and definitions used by one declaration, and choosing local proof reductions by measured kernel work and expression count."
 }

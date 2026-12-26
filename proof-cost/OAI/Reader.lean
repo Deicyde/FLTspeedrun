@@ -576,6 +576,51 @@ def mergeNames (ds : Array Declaration) : Array Declaration := Id.run do
     | _ => kept := kept.push d
   return kept
 
+/-- Inline a closed proof or definition when it has a single user. -/
+def inlineUnique (ds : Array Declaration) : Array Declaration := Id.run do
+  let mut seen : NameSet := {}
+  let mut keep : NameSet := {}
+  for d in ds do
+    let deps := match d with
+      | .thmDecl a => a.type.getUsedConstantsAsSet ++ a.value.getUsedConstantsAsSet
+      | .defnDecl a => a.type.getUsedConstantsAsSet ++ a.value.getUsedConstantsAsSet
+      | .opaqueDecl a => a.type.getUsedConstantsAsSet ++ a.value.getUsedConstantsAsSet
+      | _ => {}
+    if let .inductDecl _ _ ts _ := d then
+      for t in ts do
+        keep := keep ++ t.type.getUsedConstantsAsSet
+        for c in t.ctors do keep := keep ++ c.type.getUsedConstantsAsSet
+    for n in deps do
+      if seen.contains n then keep := keep.insert n
+      else seen := seen.insert n
+  -- Keep these lemmas separate to avoid costly conversions at their call sites.
+  keep := keep.insert (.num `x 28272)
+  keep := keep.insert (.num `x 28280)
+  let mut proofs : Std.HashMap Name Expr := {}
+  let mut out := #[]
+  for d in ds do
+    let f := fun (e : Expr) => e.replace fun
+      | .const n [] => proofs[n]?
+      | _ => none
+    match d with
+    | .thmDecl a =>
+      let value := f a.value
+      if seen.contains a.name && !keep.contains a.name && value.approxDepth ≤ 180 then
+        proofs := proofs.insert a.name value
+      else
+        out := out.push (.thmDecl {a with type := f a.type, value})
+    | .defnDecl a =>
+      let value := f a.value
+      if seen.contains a.name && !keep.contains a.name && value.approxDepth ≤ 180 &&
+         a.name != .num `x 0 then
+        proofs := proofs.insert a.name value
+      else
+        out := out.push (.defnDecl {a with type := f a.type, value})
+    | .opaqueDecl a =>
+      out := out.push (.opaqueDecl {a with type := f a.type, value := f a.value})
+    | _ => out := out.push d
+  return out
+
 /-- Add the declarations of the program. The kernels that check the export check them. -/
 def declare (names : String) (size : Nat) (parts : List String) : CoreM Unit := do
   -- a line that ends with `_` goes on in the next line
@@ -586,7 +631,7 @@ def declare (names : String) (size : Nat) (parts : List String) : CoreM Unit := 
   for d in ds, choice in OAI.Data.reductions ds.size do
     if choice != 0 then
       if let .thmDecl a := d then plan := plan.insert a.name choice
-  for d in mergeNames ds do
+  for d in inlineUnique (mergeNames ds) do
     let d ← match d with
       | .thmDecl t => do
         let choice := plan.getD t.name 0
