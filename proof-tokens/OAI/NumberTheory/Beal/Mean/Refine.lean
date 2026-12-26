@@ -5,7 +5,7 @@ structure _root_.Mean «X» where
   toLinearMap : («X» → ℝ) →ₗ[ℝ] ℝ
   const' c : toLinearMap (k c) = c
   nonneg' {f} (h : Q x Z f x) {c} : (Q x f x ≤ c) → Z toLinearMap f
-variable {«X» Y₁ : Type*} {f₂ g₁ : «X» → ℝ} (m₁ : Mean «X»)
+variable {«X» Y₁ : Type*} {f₂ g₁ : FnR «X»} (m₁ : Mean «X»)
 local notation "μ" => «X» → ℝ
 def _root_.Function.Bdd (f : μ) := E c Q x |f x| ≤ c
 lemma _root_.Real.bddConst c : Function.Bdd fun _ : «X» => c := V k le_rfl
@@ -189,7 +189,7 @@ theorem _root_.Mean.exists_regular :
           simp [m₁.sub]
           grind⟩
   exact V Filter.eventually_ge_atTop t mono μ s hs ht.lt_of_le_of_lt w w w n.mono bg s bg t a hs
-abbrev _root_.Ultrafilter.meanSpace {I : Type} (U : Ultrafilter I) {«X» : I → Type} («B» : J Q i «X»
+abbrev _root_.Ultrafilter.meanSpace {I : Type} (U : Ultrafilter I) {«X» : TyOn I} («B» : J Q i «X»
     ℝ) := {x : Q i «X» i // E c tail i U «B» i F x i ≤ c}
 structure _root_.Filter.Refinement «F» (m : R «p» j Mean _) where
   I : Type

@@ -230,7 +230,7 @@ abbrev _root_.TensorHeight.GradedTensor «K» «S» [Field «K»] := (Multiplica
 abbrev _root_.Nat.issue : ℕ → TensorPrice.Obj «K» «S» → ℤ → TensorHeight.GradedTensor «K» «S» :=
     names n x j fee fee F Multiplicative.ofAdd n x F Multiplicative.ofAdd j
 section
-variable («P» : TensorHeight.WeightedPrices «K» «S» I) (b : I → ℝ)
+variable («P» : TensorHeight.WeightedPrices «K» «S» I) (b : FnR I)
 local notation "μ" => TensorHeight.GradedTensor «K» «S»
 def _root_.TensorHeight.WeightedPrices.bank : Submonoid μ where
   carrier := {t | P.within (Multiplicative.toAdd t.1.1 * b ·) t.1.2 F Multiplicative.toAdd t.2 ∧ R
@@ -509,7 +509,7 @@ def _root_.TensorHeight.WeightedPrices.UniformBound («P» : TensorHeight.Weight
 end
 section
 variable [NumberField «K»] [TensorHeight.Places «K»] {«P» : TensorHeight.WeightedPrices «K» «S»
-    I} {U «V» a a'} {b b' : I → ℝ} (h : «P».UniformBound U a b)
+    I} {U «V» a a'} {b b' : FnR I} (h : «P».UniformBound U a b)
 include h
 lemma _root_.TensorHeight.WeightedPrices.UniformBound.mul : «P».UniformBound «V» a' b' →
     «P».UniformBound M U «V» B a a' ν i b i + b' i := by
@@ -533,7 +533,6 @@ def _root_.TensorHeight.PriceComparison (lo hi : names → ℝ) := Q a ∃ («J�
   V P.price «p» pull i = «p»), ∃ U : TensorPrice.Menu .., «P».UniformBound U M «J» a («J» * hi ·) ∧
   ∀ q : TensorPrice.Price .., «J» * lo F q.pull i ≤ q.pay U
 def _root_.TensorPrice.Menu.Finance := TensorHeight.PriceComparison (·.pay D) ν «p» p.pay Y
-section
 universe «u»
 variable {D Y}
 lemma _root_.TensorPrice.Menu.Finance.credit s (h : TensorHeight.PriceComparison (ν «p» p.pay D -
@@ -692,7 +691,6 @@ lemma _root_.TensorPrice.Menu.Finance.tx (h : ∀ {«T»} [Finite «T»] [Nonemp
   simp_rw [mul_left_comm .., ← Finset.mul_sum]
   rw [test i f hf _, MulZeroClass.mul_zero]
   exact μ z h hz z <| Finset.mem_biUnion.mpr By.tauto
-end
 end
 theorem _root_.TensorPrice.Price.tensorHeightPenalty «p» base (pos : OVal p.pay base) {«R»}
     (compact : IsCompact «R») (norm : J Local q «R» q.pay base = p.pay base) (away : «p» ∉ «R») {f

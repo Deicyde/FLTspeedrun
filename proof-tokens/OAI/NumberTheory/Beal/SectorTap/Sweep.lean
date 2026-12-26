@@ -113,7 +113,7 @@ section
 open NumberField BigOperators Matrix RealInnerProductSpace
 -- Revised for ShortFLT9, adapted from OpenAI.
 structure _root_.Matrix.Residual {«K» : Type} [NFld «K»] {A : Type} [Fintype A]
-    («B» : Matrix A A <| 𝓞 «K») (h «w» : A → ℝ) (len : («K» →+* ℂ) → A → ℝ) where
+    («B» : Matrix A A <| 𝓞 «K») (h «w» : FnR A) (len : («K» →+* ℂ) → A → ℝ) where
   rank : A → ℕ
   lo : («K» →+* ℂ) → Matrix A A ℂ
   diag : R σ a lo σ a a = 1
