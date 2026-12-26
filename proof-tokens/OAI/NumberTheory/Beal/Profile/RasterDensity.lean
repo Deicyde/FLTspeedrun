@@ -1017,7 +1017,7 @@ theorem _root_.Ultrafilter.Series.World.sees_prod :
       h.2.assigns
 variable («R» «S»)
 theorem _root_.Ultrafilter.Series.Read.prod_cost : V R.prod «S» cost = R.cost + S.cost :=
-  Ultrafilter.Series.Read.cost_prod.infer2
+  Ultrafilter.Series.Read.cost_prod ..
 variable {κ} [Fintype κ] {«X» : κ → TyOn ι} [R j i Finite G «X» j i] [R j i Nonempty G «X» j
     i] {A : R j i Cone.Env G «X» j i} («R» : Q j «L».Read F A j)
 def _root_.Ultrafilter.Series.Read.pi : «L».Read ν i Function.Each.envPi J F A i :=

@@ -582,7 +582,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Loom.CutPara
   let receipt c hc huniq := P₂.sep.valid «G» _ hn
   let r v : P₂.Row := receipt F (G.env J tail «u» f c «u») v F h.woven v hc v
   have hr : G.Match F P₂.sock.onPorts r := Map.match_env.mpr k rfl
-  have hb : r.multisetTab.map P₂.base = f.multisetTab := Multiset.map_tab.infer2
+  have hb : r.multisetTab.map P₂.base = f.multisetTab := Multiset.map_tab ..
   refine receipt r hb receipt J hr mk (P₂.sep.cut «G» _ hn c hc) J
   rw [P₂.soup_valid_iff]
   grind [bal_tab]
