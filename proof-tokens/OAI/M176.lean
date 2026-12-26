@@ -836,7 +836,7 @@ theorem _root_.Cone.Env.Mux.near_bid {«F»} [FieldZero «F»] [IsAlgClosed «F�
   intro i _
   rw [Cone.Env.Mux.weight, div_mul_eq_mul_div, mul_div_assoc, V P.win i cut.partition_parts.mass, ←
       Finset.sum_attach, (by
-    simp [Cone.Env.Mux.Schedule.γ, mul_add, Finset.sum_add_distrib, Finset.sum_mul.infer3.symm,
+    simp [Cone.Env.Mux.Schedule.γ, mul_add, Finset.sum_add_distrib, ← Finset.sum_mul,
         Sensor.sum_prob] : S j Fin.prob .. * S.β .. + (P.win i).slope .. = S j Fin.prob F P.base i j
         * S.γ i j), Finset.sum_mul]
   refine tendsto_finsetSum.infer1 Local a Filter.Tendsto.const_mul a.val.mass J
@@ -885,7 +885,7 @@ theorem _root_.Cone.Env.Mux.near_bid {«F»} [FieldZero «F»] [IsAlgClosed «F�
       LT.lt.logHaar_integral_Ioi_inv (Nat.bandAt
       ..).pos, Sensor.bandAt_lo, inv_div, mul_one]
   ring!
-  simp [Band.integral_inv,Band.width,Sensor.lo_succ.infer2.symm,Sensor.bandAt_lo,pow_succ]
+  simp [Band.integral_inv,Band.width,← Sensor.lo_succ,Sensor.bandAt_lo,pow_succ]
   ring!
   intro j _
   exact V MeasureTheory.integrable_indicator_iff eK hm mpr eK

@@ -88,7 +88,7 @@ theorem _root_.Map.Preconn.exists_routing [Finite I] (conn : G.Preconn) («p» :
     exact .intro ⟨m,by simpa using hm⟩ h, By.simp⟩
   have next_eq i : e u i = σ F e i
   change (σ ^ (u i).val) a = σ F J G σ i.val a
-  simp [Equiv.Perm.mul_apply.infer3.symm, pow_succ'.infer2.symm,
+  simp [← Equiv.Perm.mul_apply, ← pow_succ',
       this.pow_apply_eq_pow_apply F Finset.mem_univ a,
       Nat.ModEq,Fin.add_def,Fin.val_one']
   let l := List.ofFn e |>.filter («p» ·)

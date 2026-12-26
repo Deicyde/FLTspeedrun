@@ -453,7 +453,7 @@ lemma _root_.FinPlace.ScaledModel.meshCompare [Z.WindowLaws] {«M» : Segre.Mesh
         simp [y,Function.segreCoeff, Finset.smul_sum, smul_smul, sq], smul_smul]
       apply «L».shrink _ G (auxLemma' (fun i : Fin C (μ) 1 => «Z».convLift n z i) μ i x V Z.lab z.1
           av_le_one_of_mem (hs ..).1) eK M.sopos j
-      simp [r, «L».av_scl, Real.exp_nat_mul.infer2.symm, Real.exp_add.infer2.symm, Segre.Mesh.so,
+      simp [r, «L».av_scl, ← Real.exp_nat_mul, ← Real.exp_add, Segre.Mesh.so,
           sub_div,
           mul_div_assoc,
           s, e]
@@ -573,8 +573,8 @@ lemma _root_.FinPlace.ScaledModel.meshCompare [Z.WindowLaws] {«M» : Segre.Mesh
   simp [I]
   rfl
   have hb := smul_le_smul_of_nonneg_left F hLocal'.trans hu zero_le_two (α := ℝ)
-  norm_num [Nat.mainTerm, smul_smul, map_smul.infer3.symm, smul_eq_mul,
-      mul_assoc.infer3.symm] at hb ⊢
+  norm_num [Nat.mainTerm, smul_smul, ← map_smul, smul_eq_mul,
+      ← mul_assoc] at hb ⊢
   convert hb using 2
   ring
 local instance {«R»} [CommRing «R»] [Finite «R»] : Finite <| Nat.Primes.Modp t «R» :=

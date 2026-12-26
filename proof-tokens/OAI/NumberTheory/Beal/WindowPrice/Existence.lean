@@ -132,7 +132,7 @@ theorem _root_.WindowPrice.from_inputs [Cone.Costs] [Degree.PenaltyTheory] [Univ
     simp [RingHom.System.Zoom.poolFrame, Mean.testPriceMean, hsame]
     exact hsame g
     intro a ha
-    simp [RingHom.System.Zoom.poolFrame, Mean.testPriceMean, Mean.mul.infer3.symm]
+    simp [RingHom.System.Zoom.poolFrame, Mean.testPriceMean, ← Mean.mul]
     congr with g
     apply g.property.ne'.mul_left_cancel₀
     rw [← m.scaled, ← m.cost₀, mul_left_comm.infer3, ← WindowPrice.Pool.stretch .., ←

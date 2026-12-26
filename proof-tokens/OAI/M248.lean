@@ -18,7 +18,7 @@ lemma _root_.Function.Growth.bound_mul s x : Z x → ‖f x * Complex.exp M J M 
     M C a s.re x :=
   by
   intro hx
-  simp [Complex.norm_exp,sub_eq_add_neg,add_mul,Real.exp_add,mul_assoc.infer3.symm]
+  simp [Complex.norm_exp,sub_eq_add_neg,add_mul,Real.exp_add,← mul_assoc]
   apply mul_le_mul_of_nonneg_right <| h.bound x hx
   positivity
 lemma _root_.Function.Growth.integrable : a < s.re → MeasureTheory.Integrable (ν x f x *

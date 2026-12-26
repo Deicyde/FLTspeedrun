@@ -658,7 +658,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Loom.CutPara
           simpa [money] using Multiset.le_sum_of_subadditive _ Diagonal.load_zero.le load_add_le p V
               g «k» map «L».money ∘ P₁.base).trans
   simp [g, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.group,
-      Diagonal.sum_filter_post, Multiset.sum_map_sum.symm]
+      Diagonal.sum_filter_post, ← Multiset.sum_map_sum]
   apply le_trans _ G Nat.add_le_add act G Nat.add_le_add mon this
   rw [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.sparsity, finsum_eq_sum_of_fintype,
       Finset.sum_add_distrib.symm, Finset.sum_add_distrib.symm]

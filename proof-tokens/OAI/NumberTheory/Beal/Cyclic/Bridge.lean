@@ -170,11 +170,11 @@ theorem _root_.Cyclic.LocalBridge.global_of_spectral : Spectral.SpectralInequali
         ext r t
         have this j : σ.bridgeOuter w Function.bridgeLift «u» j r t = ‖σ a‖^2 * σ.bridgeOuter G
             j.bridgeRows «w» z r t
-        simp [Complex.conj_mul'.infer1.symm, RingHom.bridgeOuter, Function.bridgeLift, hu]
+        simp [← Complex.conj_mul', RingHom.bridgeOuter, Function.bridgeLift, hu]
         ring
-        simp [RingHom.bridgeGram, this, Finset.mul_sum.infer3.symm, Matrix.smul_apply,
+        simp [RingHom.bridgeGram, this, ← Finset.mul_sum, Matrix.smul_apply,
             RingHom.bridgeSize,
-            RingHom.map_row, Cyclic.Shape.Q_row <| hw.map σ, Complex.conj_mul'.infer1.symm,
+            RingHom.map_row, Cyclic.Shape.Q_row <| hw.map σ, ← Complex.conj_mul',
                 Fintype.sum_prod_type]
         have hw2 : σ «w» ^ 2 = -1 := hw.map σ
         fin_cases r <;> fin_cases t <;> simp [RingHom.bridgeOuter, Cyclic.Bridge.J.bridgeRows,
@@ -189,7 +189,7 @@ theorem _root_.Cyclic.LocalBridge.global_of_spectral : Spectral.SpectralInequali
               by rw [h]
                  rfl, «F», (hu ▸ ν v by
               simpa [Spectral.Flag.Fits, Spectral.Flag.slope, Spectral.Flag.cross_smul,
-                  Spectral.Flag.pivot, mul_assoc, mul_sub.infer3.symm, ha,
+                  Spectral.Flag.pivot, mul_assoc, ← mul_sub, ha,
                   P mul_div_mul_left (v.embedding.injective.ne ha |>.trans_eq (map_zero _))] using
                   h.fits v : Q v V «F» v Fits v w Function.bridgeLift «u» Cyclic.Bridge.base),
                       hstable, Filter.eventually_cofinite.mp h.finite, Fintype.card
@@ -258,7 +258,7 @@ theorem _root_.Cyclic.LocalBridge.global_of_spectral : Spectral.SpectralInequali
             fin_cases i <;> simp at hi <;> simp [hi]
             rw [← P mul_max_of_nonneg <| v.abv.nonneg _, Real.log_mul F v.abv.pos ha this.ne']
             ring).eq]
-        simp [he, Finset.expect_add_distrib, Finset.mul_expect.infer3.symm]
+        simp [he, Finset.expect_add_distrib, ← Finset.mul_expect]
         ring
         unfold y at ht
         simp [Spectral.Input.S, hXi, b,hu,«fee»,ht] at hp
@@ -322,7 +322,7 @@ theorem _root_.Cyclic.LocalBridge.global_of_spectral : Spectral.SpectralInequali
       have ht : ∀ᶠ v : FinPlace «K» in Filter.cofinite, v.resPrime.val ≠ 2 := by
         simpa using Nat.finite_resPrime «K» 2
       filter_upwards [ht, auxLemma (z^2 - 1) F sub_ne_zero.mpr h₁.1, auxLemma u J G z 2 (by
-         simpa [sub_neg_eq_add.infer2.symm, ne_eq, sub_eq_zero] using h₁.2)] with v hv ha hb
+         simpa [← sub_neg_eq_add, ne_eq, sub_eq_zero] using h₁.2)] with v hv ha hb
       exact he v hv (by simpa using ha) <| by simpa using hb
     have hF : Real.Admissible q hq G Fin.shapeRow «w» z «F» ν v d v * v.bridgeLp - 2 * v.bridgeCorr
         «w» z := by

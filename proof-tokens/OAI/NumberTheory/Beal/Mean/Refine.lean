@@ -60,7 +60,7 @@ lemma _root_.Mean.mul a f : m₁ (a * f ·) = a * m₁ f := map_smul m₁ ..
 variable {I₁} (s) (f₁ : I₁ → FnR «X»)
 lemma _root_.Mean.sum :
     m₁ (L i s G f₁ i ·) = L i s w m₁ f₁ i := by
-  simp [Finset.sum_fn.infer2.symm]
+  simp [← Finset.sum_fn]
 lemma _root_.Finset.bddSum (hf : J Local i s Function.Bdd <| f₁ i) :
     Function.Bdd (L i s G f₁ i ·) :=
   Finset.sum_fn s f₁ ▸ P Finset.sum_induction (cap .add) F Real.bddConst 0 hf

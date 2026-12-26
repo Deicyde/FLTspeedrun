@@ -295,8 +295,8 @@ theorem _root_.SpectralBooks.Fermion.contractions_cons f r : «C».contractions 
     • J K r - «C» f * «C».contractions A κ x r + (-1 : «k») ^ r.length • («C».contractions A κ x r *
     A f) := by
   simp [Function.contractions, Fin.sum_univ_succ, Function.fermionNormal, Finset.mul_sum,
-    Finset.sum_mul, Finset.smul_sum, Finset.sum_neg_distrib.infer1.symm, sub_eq_add_neg, add_assoc,
-    Finset.sum_add_distrib.symm]
+    Finset.sum_mul, Finset.smul_sum, ← Finset.sum_neg_distrib, sub_eq_add_neg, add_assoc,
+    ← Finset.sum_add_distrib]
   congr 1
   congr with j
   have := List.length_eraseIdx_add_one j.2
@@ -452,7 +452,7 @@ theorem _root_.SpectralBooks.Fermion.creation_mul_creation (j : N.Fin) :
 theorem _root_.Fin.annihilation_mul_creation s :
     r₁.annihilation «k» * s.creation «k» + s.creation «k» * r₁.annihilation «k» = W r₁ s 1 := by
   have auxLemma i s : s.wedgeSign i * Finset.wedgeSign i s = 1
-  simp [Finset.wedgeSign, mul_pow.infer3.symm]
+  simp [Finset.wedgeSign, ← mul_pow]
   have ha α β : (r₁.annihilation «k» α β = if r₁.val ∈ α.val then 0 else W F α.insert r₁ β T F
       α.val.wedgeSign r₁ «k»)
   swap

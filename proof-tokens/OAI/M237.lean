@@ -151,7 +151,7 @@ theorem _root_.TensorHeight.fence_of_no_discount (ng : TensorPrice.Price.PriceDe
     intro hn
     exact (P.price
         «k»).prod_le .. R Finset.sum_le_sum μ i hi aux _ <| Finset.prod_ne_zero_iff.mp hn i hi
-    simpa [-TensorPrice.Raw.pi_obj, b, Finset.sum_sub_distrib, Finset.mul_sum.infer3.symm, wt_eq f,
+    simpa [-TensorPrice.Raw.pi_obj, b, Finset.sum_sub_distrib, ← Finset.mul_sum, wt_eq f,
         nsmul_eq_mul] using hp
   simp only [ne_eq, TensorPrice.Raw.obj_zero,Layout.rawOf] at hn
   let mk i hi := Finset.exists_ne_zero_of_sum_ne_zero hn
@@ -471,7 +471,7 @@ theorem _root_.Set.Finite.tensorHeightStock {b : FnR I} {δ} [Finite «S»] {A :
       exact Real.rpow_le_rpow_left_iff By.norm_num |>.mp <| TensorHeight.two_charge .. |>.le.trans
           hn).exists
   have := g m
-  simp [← mul_assoc.infer1, Nat.cast_mul.infer2.symm] at this
+  simp [← mul_assoc.infer1, ← Nat.cast_mul] at this
   let receipt «u» fu «k» := cash G Nat.mul_pos hm hn this (c:=0) <| by
     rw [Nat.cast_mul]
     dsimp [ε] at hr cn

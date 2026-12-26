@@ -676,14 +676,14 @@ def _root_.Eq.orbitConeStep x : ∃ q ∈ p.orbitConeSlice, (Q y q M x y = q x *
   simp [«T», mul_comm z, mul_right_comm x z, this] at hz
   refine receipt (ν t r M t z / r z) mk J by simp [this.ne'] mk J J
   intro I _ c d «u» v h
-  simp [mul_div_assoc.infer3.symm, Finset.sum_div.infer3.symm]
+  simp [← mul_div_assoc, ← Finset.sum_div]
   gcongr
   exact ho.shift z c d «u» v h
   intro
-  simp [mul_div_assoc.infer3.symm, mul_assoc]
+  simp [← mul_div_assoc, mul_assoc]
   grw [g,ha]
   exact ho.nonneg hn _
-  simp [Finset.sum_div.infer3.symm, mul_div_assoc.infer3.symm]
+  simp [← Finset.sum_div, ← mul_div_assoc]
   gcongr
   simpa [«T», mul_comm z, mul_right_comm x z] using hz.le_of_not_ge
   choose! r hr hle hge using approx
@@ -1052,7 +1052,7 @@ theorem _root_.ExtendedRiemannHypothesis.Envelope.Setting.win {f} : f ∈ C.scor
     val_eq_bot := by
       intro I _ _ _
       let := Fintype.ofFinite I
-      simp [C.H.val_eq_bot, AbsoluteValue.logSup, Finset.sup_univ_eq_ciSup.infer1.symm, funext_iff]
+      simp [C.H.val_eq_bot, AbsoluteValue.logSup, ← Finset.sup_univ_eq_ciSup, funext_iff]
     val_tmul «L» «M» «T» U := by
       rw [C.H.val_tmul, add_add_add_comm]
       congr
@@ -1551,7 +1551,7 @@ lemma _root_.Schanuel.Cube.Challenge.Ready.frame {A r b} (ok : c.Ready A r) {«X
   have := p.geodesicJoint F D.g x D.F F D.y x By.simp (k e ▸ Set.Elem.between ..) «W»
   rw [show K p.pull _ «W» from TensorPrice.Price.colocate.infer3] at this
   apply V this.mul_le_mul_of_nonneg_left By.positivity trans
-  simpa [mul_assoc.infer3.symm, Function.Frame.n_mul_time, hF,
+  simpa [← mul_assoc, Function.Frame.n_mul_time, hF,
       TensorPrice.Price.pull_comp] using near.remote
       _ hW
   have d i j : q.d i j = Schanuel.Cube.Batch.cubeN .. * Dist.dist i j

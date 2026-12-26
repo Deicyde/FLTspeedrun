@@ -324,7 +324,7 @@ lemma _root_.Nat.Primes.LocalModel.Score.eventual_transfer : «L».Score c «k»
   apply Nat.Primes.LocalModel.raster_congr F this.raise ha W hd.of_le w hd.measurable.min
       measurable_const.max hm (μ _ hp le_min F hd.le hp le_max_left.infer2) cap min_le_left.infer2
   intro r hp
-  simp [Real.gLine, Real.bend, max_add_add_right.infer3.symm, sup_inf_left, max_assoc.infer3.symm,
+  simp [Real.gLine, Real.bend, ← max_add_add_right, sup_inf_left, ← max_assoc,
       ha.max_eq_left]
   rcases lt_or_ge r l with hlt | hrl
   have : Max.max .. = a := he r hp hlt
@@ -435,7 +435,7 @@ def _root_.LT.lt.unary_law (g : S₁.Unary m n «S») : Cone.Sector.Law («L» :
   pull hs := by
     have : T 0 ℝ < n
     positivity
-    simpa [this.ne'.mul_div_cancel₀ , div_div_eq_mul_div, mul_div_assoc.infer3.symm,
+    simpa [this.ne'.mul_div_cancel₀ , div_div_eq_mul_div, ← mul_div_assoc,
         mul_comm.infer1 T m ℝ] using
         «L».bose.pull_query_unary_le g V hs.div_pos this le
   homogeneous hk := by
@@ -552,7 +552,7 @@ lemma _root_.Cone.Sector.EnergyLe.dilate (e : Cone.Sector.EnergyLe I «J» «K»
   by
   intro ht x hx y hy z hz r₁ r₂ r h₁ h₂ hr hadd hs
   apply ht.le_of_mul_le_mul_left 
-  simp  [mul_add, mul_assoc.infer3.symm]
+  simp  [mul_add, ← mul_assoc]
   apply e x hx y hy z hz _ _ _ F ht.le.mul_nonneg h₁ F ht.le.mul_nonneg h₂ F ht.mul_pos hr
   grind
   grind
@@ -916,7 +916,7 @@ lemma _root_.Function.roof_lip j t «u» {r} : OVal r → |h₅.roof B s₂ G Pi
   intro hr
   simp [Function.roof_single, max_comm W h₅.segreRest s₂ j r]
   apply abs_max_sub_max_le_abs.infer3 |>.trans
-  simp [sub_div.infer3.symm, abs_div, hr.abs_of_pos, abs_sub_comm]
+  simp [← sub_div, abs_div, hr.abs_of_pos, abs_sub_comm]
 lemma _root_.Function.segreExposure (hh : h₅.Injective) j : OVal h₅ j → OVal s₂ j →
     Profile.logHaar.Integrable G h₅.segreLoad s₂ j ∧ HasDerivAt (ν t ∫ r, h₅.roof B s₂ G Pi.single
         j t r

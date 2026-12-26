@@ -299,7 +299,7 @@ theorem _root_.Ultrafilter.Asymptotic.mk_const_mul a f :
     «u».asymptoticMk (a * f ·) = a • «u».asymptoticMk f := rfl
 theorem _root_.Ultrafilter.Asymptotic.mk_sum s (f : b → FnR ι) :
     «u».asymptoticMk (L j s G f j ·) = L j s w «u».asymptoticMk f j := by
-  simp [Finset.sum_apply.infer3.symm]
+  simp [← Finset.sum_apply]
 end
 section
 -- Revised for ShortFLT9, adapted from OpenAI.
@@ -353,14 +353,14 @@ theorem _root_.Ultrafilter.Asymptotic.outerFn_mk f : «u».outerFn v F «u».asy
     ik.1 := by
   simp_rw [Ultrafilter.outerFn, Ultrafilter.Asymptotic.mk_const.infer2.symm, Ultrafilter.pack_mk,
       le_antisymm_iff, Ultrafilter.Asymptotic.mk_le, Beal.eventually_tensor]
-  simp [Ultrafilter.Asymptotic.mk_le.symm]
+  simp [← Ultrafilter.Asymptotic.mk_le]
 def _root_.Ultrafilter.asymptoticOuter : «u».Asymptotic →ₗ[ℝ] Ultrafilter.Asymptotic <|
     Ultrafilter.bealTensor «u» v where
   toFun := «u».outerFn v
   map_add' z t := by
     obtain ⟨f,rfl⟩ := z.mk_surjective
     obtain ⟨g,rfl⟩ := t.mk_surjective
-    simp [map_add.infer3.symm, Ultrafilter.Asymptotic.outerFn_mk]
+    simp [← map_add, Ultrafilter.Asymptotic.outerFn_mk]
     rfl
   map_smul' c z := by
     obtain ⟨f,rfl⟩ := z.mk_surjective
@@ -384,7 +384,7 @@ theorem _root_.Ultrafilter.Asymptotic.outer_le : «u».asymptoticOuter v x ≤ �
   change Ultrafilter.outerFn .. ≤ Ultrafilter.outerFn .. ↔ _
   simp_rw [Ultrafilter.outerFn, Ultrafilter.Asymptotic.mk_const.infer2.symm, Ultrafilter.pack_mk,
       Ultrafilter.Asymptotic.mk_le, Beal.eventually_tensor]
-  simp [Ultrafilter.Asymptotic.mk_le.symm]
+  simp [← Ultrafilter.Asymptotic.mk_le]
 end
 -- Revised for ShortFLT9, adapted from OpenAI.
 theorem _root_.Cone.costs : Cone.Costs := .«mk» Cone.Proof.slide_ord
@@ -1174,7 +1174,7 @@ theorem _root_.LE.le.ray_bound {«F» : FnR ι → «u».Asymptotic} (rep : ∃ 
   let mk c hc := bd
   obtain ⟨c,rfl⟩ := c.mk_surjective _
   let mk s hs := Filter.eventually_atTop.1 hc
-  simp [hf, Ultrafilter.Asymptotic.mk_add.infer2.symm, Ultrafilter.Asymptotic.mk_le] at mid hs ⊢
+  simp [hf, ← Ultrafilter.Asymptotic.mk_add, Ultrafilter.Asymptotic.mk_le] at mid hs ⊢
   intro ε hε
   filter_upwards [
     auxLemma 0 (μ i t C G f i t ≤ f .. + f i C t + ε) μ t ht mid t ht ε hε,
@@ -1202,7 +1202,7 @@ theorem _root_.Ultrafilter.Series.Ctx.price_mid (Γ₁ Γm : «L».Ctx «C») : 
     (tail i «u» Cone.PriceModel.Body.Slide J C 1 2 F Γ₀.b i F Γ₁.b i F Γm.b i) → C Γm.price ≤
         Γ₀.price + Γ₁.price := by
   intro e₀ e₁ h
-  simp [Ultrafilter.Series.Ctx.price,e₀,e₁,Ultrafilter.Asymptotic.mk_add.infer2.symm]
+  simp [Ultrafilter.Series.Ctx.price,e₀,e₁,← Ultrafilter.Asymptotic.mk_add]
   apply Ultrafilter.Asymptotic.mk_mono
   filter_upwards [Γ₀.sep, Γ₁.sep, Γm.sep, h] with i h₀ h₁ hm hi
   linarith [Cone.Costs.cost_slide F Γm.A i hi By.norm_num h₀ h₁ hm]
@@ -1211,7 +1211,7 @@ theorem _root_.ProbeCalculus.slide_mid_shift (b : Cone.PriceModel.Body κ ι) s 
   simpa [← two_smul ℝ] using Cone.PriceModel.Body.Slide.refl (t := names 1) b |>.shift 0 C s
 theorem _root_.Ultrafilter.Series.Ctx.price_shift_double s : C V
     Γ₀.shift s price = Γ₀.price + (Γ₀.shift C s).price := by
-  simp [Ultrafilter.Series.Ctx.shift_shift.infer3.symm, Ultrafilter.Series.Ctx.price_shift]
+  simp [← Ultrafilter.Series.Ctx.shift_shift, Ultrafilter.Series.Ctx.price_shift]
   abel
 theorem _root_.Ultrafilter.Series.Raw.exists_high_var «P» (I : ι → Cone.Sector) : ∃ t : FnR ι,
     ∀ ⦃«C»⦄ [Finite.Each «C»] [Nonempty.Each «C»] ⦃Γ : «L».Ctx «C»⦄ ⦃x : J Q i «C» «X» i⦄, (tail i
@@ -1245,7 +1245,7 @@ theorem _root_.Ultrafilter.Series.Ctx.inc_prod_shift_le Δ («P» :
   intro ht
   let «G» (s : FnR ι) := Γ₀.prod <| Δ.shift J w Real.coneUp s
   have : «G» 0 = Γ₀.prod Δ
-  simp [«G», Pi.zero_def.symm]
+  simp [«G», ← Pi.zero_def]
   rw [← this]
   apply P ht.ray_bound <| by
     let mk I hI := ProbeCalculus.env_i_exists V Γ₀.prod Δ A
@@ -1275,7 +1275,7 @@ theorem _root_.Ultrafilter.Series.Ctx.inc_prod_shift_le Δ («P» :
   use μ i r cost G V «G» r att «P» z i - cost F «G» r i - cost P.seed i
   tauto
   intro s _
-  simp [Pi.zero_def.symm, Cone.up_add]
+  simp [← Pi.zero_def, Cone.up_add]
   simp only [Ultrafilter.Series.Ctx.inc, Ultrafilter.Series.Ctx.price_prod, sub_add_sub_comm]
   apply sub_le_sub _ le_rfl
   apply sub_le_sub
@@ -1770,7 +1770,7 @@ theorem _root_.Ultrafilter.Series.World.shift_at : V W.shift b At a x ↔ W.At C
 theorem _root_.Ultrafilter.Series.World.assigns_shift : V W.shiftSeq s Assigns A x ↔ W.Local A x ∧
     W.AtSeq J M s x := by
   simp [Ultrafilter.Series.World.assigns_iff,
-      Ultrafilter.Series.World.shiftSeq_atSeq, Pi.zero_def.symm]
+      Ultrafilter.Series.World.shiftSeq_atSeq, ← Pi.zero_def]
   tauto
 theorem _root_.Ultrafilter.Series.World.free_comap {f : J Q i Y «X» i} : W.Free (ν i I i K comap f
     i) y ↔ W.Adm y ∧ W.Free I μ i «w» f i <| y i «w» := by
@@ -2095,7 +2095,7 @@ theorem _root_.LT.lt.wire_power [Cone.Costs] {v : «X» → I} (hv : R x y v x =
   intro x y e
   simp [hv x y e]
   intro i x
-  simp [mul_neg.infer2.symm,Real.exp_nat_mul]
+  simp [← mul_neg,Real.exp_nat_mul]
   gcongr
   tauto
   simp only [Fin.sum_univ_eq_sum_range ν i Real.exp <| -M i s / Dist.dist a «p»]

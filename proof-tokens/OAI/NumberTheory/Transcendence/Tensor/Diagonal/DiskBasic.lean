@@ -292,7 +292,7 @@ theorem _root_.Signals.available_pull «S» (f : Q) :
     Signals.diagonalAvailable F S.pull f = V Signals.diagonalAvailable «S» pull f := by
         simp [Signals.pull, Signals.diagonalAvailable]
 theorem _root_.Codec.pull_src (c : Codec σ) (f : Q) : c.src.pull f = c.ofFn f :=
-    by simp [Signals.pull, Codec.src, Codec.ofFn, Set.range_comp.infer2.symm]
+    by simp [Signals.pull, Codec.src, Codec.ofFn, ← Set.range_comp]
        rfl
 theorem _root_.Nat.Makes.pull (h : «w».Makes «S» «k» m) (f : Q) :
     Nat.Makes «w» F S.pull f «k» <| m.pull f := by
@@ -358,7 +358,7 @@ theorem _root_.Nat.Bit.extend {b: FnB β}: «w».Bit F S.pull m «k» b → E a 
   use a, hE.bit ha, he.congrFun
 variable {c : Codec α} {d : Codec β} {x y «P»} [DecidablePred «P»] (c₁)
 theorem _root_.Codec.coords_pull_val : V coords c₁.idx pull c₁.val = c₁.src := by
-    simp [Signals.pull, coords, Set.range_comp.infer2.symm]
+    simp [Signals.pull, coords, ← Set.range_comp]
     rfl
 theorem _root_.Nat.Bit.extend_src : «w».Bit c.src «k» m → E a Nat.Bit «w» F coords c.idx «k» a ∧
     Q x a F c.val x = m x := by
@@ -587,7 +587,7 @@ lemma _root_.TensorPrice.Price.stretch_finite {«K» «S» S' I : Type} [Field �
       TensorPrice.coin_ne T ⟨receipt 1 map_one.infer1 p.pay_one, by
         rintro _ _ ⟨A,rfl,rfl⟩ _ ⟨x,hx,rfl⟩
         simpa [r,Function.objMap_map, ν j V hf j id,TensorPrice.Obj.map_id,
-            Finset.sum_mul.infer3.symm,hone]
+            ← Finset.sum_mul,hone]
             using p.le_pay hx, by
         rintro _ _ _ _ ⟨A,rfl,rfl⟩ ⟨«B»,rfl,rfl⟩
         exact G By.simp Res p.pay_mul, by
@@ -603,7 +603,7 @@ lemma _root_.TensorPrice.Price.stretch_finite {«K» «S» S' I : Type} [Field �
     have auxLemma (c : FnR I) : E j c j ≤ S l t l * c l
     let mk j hj := Finite.exists_min c
     use j
-    simpa [Finset.sum_mul.infer3.symm,hone] using Finset.sum_le_sum (s := Finset.univ) Local l
+    simpa [← Finset.sum_mul,hone] using Finset.sum_le_sum (s := Finset.univ) Local l
         mul_le_mul_of_nonneg_left F hj l F ht l
     intro hb h
     unfold U r at hb
@@ -1066,7 +1066,7 @@ lemma _root_.Schanuel.Cube.J_pos : OVal Schanuel.Cube.Batch.cubeJ ι₁ r b := p
 variable {ι₁}
 lemma _root_.Schanuel.Cube.tiles [Nonempty ι₁] : Fintype.card G r.cubeTile ι₁ b = r.cubeN b *
     Schanuel.Cube.Batch.cubeJ ι₁ r b := by
-  simp [Nat.cubeGrid, Schanuel.Cube.Batch.cubeJ, pow_succ'.infer2.symm,
+  simp [Nat.cubeGrid, Schanuel.Cube.Batch.cubeJ, ← pow_succ',
       Fintype.card_pos.sub_add_cancel]
 end
 abbrev _root_.Schanuel.Cube.Batch.cubeSlots r b :=
@@ -1421,7 +1421,7 @@ lemma _root_.TensorPrice.plane [NoCrossing] «K» [FieldZero «K»] :
     intro «w» hw
     rw [show «w» = ν x T Res Prod.squareRel «K» from funext <| eq mk «w» hw]
     let mk j hj := this.surjective mk «w» hw
-    simp [← hj, Int.cast_mul.infer2.symm, Int.cast_sum.infer2.symm, Int.cast_eq_zero, g,
+    simp [← hj, ← Int.cast_mul, ← Int.cast_sum, Int.cast_eq_zero, g,
         Finset.sum_mul,
         Finset.sum_comm]
     tauto : ∃ «p» : TensorPrice.Price .., Function.NonTree p.d)
@@ -1720,7 +1720,7 @@ theorem _root_.Map.area_append : List.mapArea (a ++ b) = a.mapArea + b.mapArea +
   induction a
   simp
   rename_i ih
-  simp [Map.area_cons, ih, List.sum_neg.infer1.symm]
+  simp [Map.area_cons, ih, ← List.sum_neg]
 @[simp] theorem _root_.Map.area_replicate_zero : K List.mapArea G List.replicate x 0 := by
   induction x with
   | zero
@@ -2476,7 +2476,7 @@ theorem _root_.Nat.NameScheme.fill_sound c (hc : Q v Nat.NameScheme.Fill N «S»
     simp only [f, hy.neg d hd, Function.netDeriv, h, n.cross c hd]
     ring
     have hs := n.nodup.sum_boundary_eq n.fixed_of_mem hn
-    simp [Fintype.sum_prod_type.infer1.symm, Nat.eulerNet.boundary, List.sum_ofFn] at hs
+    simp [← Fintype.sum_prod_type, Nat.eulerNet.boundary, List.sum_ofFn] at hs
     tauto
     rw [disk]
     have eq : Module.finrank ℚ n.C + Nat.card «σ» = Module.finrank ℚ n.A + 1 ↔ Function.Surjective

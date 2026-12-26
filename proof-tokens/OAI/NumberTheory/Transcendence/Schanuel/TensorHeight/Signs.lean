@@ -198,7 +198,7 @@ theorem _root_.Nat.tintMask [DecidableEq «X»] (f : Y → «X» → ℂ) n (s :
   by_contra! bad
   have «p» := By.tauto
   have := bad _ <| Or.inr rfl
-  simp [sub_eq_add_neg.infer2.symm] at «p» this
+  simp [← sub_eq_add_neg] at «p» this
   have := rfl.sum_congr (s₁ := Finset.univ) Local i parallelogram_law_with_norm ℂ F z i <| f i x
   rw [Finset.sum_add_distrib, Finset.mul_sum.infer3.symm, Finset.sum_add_distrib] at this
   linarith
@@ -229,7 +229,7 @@ theorem _root_.Nat.tintMask [DecidableEq «X»] (f : Y → «X» → ℂ) n (s :
   constructor
   intro
   rw [Fin.sum_univ_succ]
-  simpa [mul_assoc, Finset.mul_sum.infer3.symm, hc] using ht' _
+  simpa [mul_assoc, ← Finset.mul_sum, hc] using ht' _
   intro j
   refine j.cases J ν j by tauto
   simpa [d₀] using
@@ -251,7 +251,7 @@ theorem _root_.Layout.SignExpansion.prod : «L».SignExpansion a → «M».SignE
   have row m n : «C» fee m n * D fee m n fee x y = c m * d .. * («u» .. * v ..)
   unfold  D Function.tensorTmul
   ring
-  simpa  [row, Finset.mul_sum.infer3.symm, hu] using hc y
+  simpa  [row, ← Finset.mul_sum, hu] using hc y
   rintro j
   obtain ⟨⟨m⟩, rfl⟩ := this.surjective j
   simp
@@ -638,7 +638,7 @@ theorem _root_.TensorHeight.two_charge d n : names ^ Nat.tensorHeightCharge d n 
 def _root_.Function.tensorHeightAct (d : «X» × «S» → ℤ) (v : «X» → «K») y := S x v x * d fee x y
 theorem _root_.TensorHeight.fits_scaled {v : «X» → «K»} a g : TensorHeight.LocalIndex.LocalBound F
     .inr σ v B g a ↔ S x μ ‖↑J G T 2 ℝ L a * σ.embedding F v x‖ ≤ μ Q g := by
-  simp [TensorHeight.LocalIndex.LocalBound.arch_iff, mul_pow, Finset.mul_sum.infer3.symm]
+  simp [TensorHeight.LocalIndex.LocalBound.arch_iff, mul_pow, ← Finset.mul_sum]
   rw [Real.rpow_neg By.norm_num, inv_pow, inv_mul_le_iff₀ By.positivity, TensorHeight.two_add,
     mul_pow, mul_comm]
 universe «u»
@@ -807,7 +807,7 @@ lemma _root_.Ne.Q_pos : tail y → OVal Function.shapeQ y := by
   fin_cases i <;> positivity
 lemma _root_.Cyclic.Shape.Q_row (hw : Cyclic.Shape.Root y) z : Function.shapeQ G
     Fin.shapeRow y z = ν B 1 μ S z := by
-  simp [Function.shapeQ, Fin.shapeRow, mul_one_add.infer2.symm, mul_pow, (by
+  simp [Function.shapeQ, Fin.shapeRow, ← mul_one_add, mul_pow, (by
       rw [norm_pow.infer2.symm, hw, norm_neg, NormOneClass.norm_one] : ‖y‖^2 = 1), ←
     Complex.normSq_eq_norm_sq, Complex.normSq_sub, Complex.normSq_add]
   ring

@@ -44,11 +44,11 @@ def _root_.RingHom.ofDesc (f : μ → «S») (g : p.WittVector «R» →+* «S»
   map_add' a b := by
     obtain ⟨x,rfl⟩ := a.ofFull_surjective
     obtain ⟨y,rfl⟩ := b.ofFull_surjective
-    simp [map_add.infer3.symm,h]
+    simp [← map_add,h]
   map_mul' a b := by
     obtain ⟨x,rfl⟩ := a.ofFull_surjective
     obtain ⟨y,rfl⟩ := b.ofFull_surjective
-    simp [map_mul.infer3.symm,h]
+    simp [← map_mul,h]
 def _root_.Nat.wittW.map {«F»} [FunLike «F» ..] [RingHomClass «F» «R» «S»] : «F» → μ
     →+* p.wittW s «S» := by
   intro f
@@ -96,7 +96,7 @@ theorem _root_.Nat.wittW.slot_teich_mul r (x : μ) j :
     rw [mul_pow, pow_mul.infer3.symm, pow_add.infer3.symm]
     grind) «R» F p.teichmuller r x
   change (Nat.wittW.ofFull F p.teichmuller r * _).slot _ = _
-  simp [map_mul.infer3.symm, this]
+  simp [← map_mul, this]
 end
 section
 -- Revised for ShortFLT9, adapted from OpenAI.
@@ -776,7 +776,7 @@ theorem _root_.Eq.boseSliceSpike (hM : M.Closed) «w» [Fintype D] (hu : «L».a
     «w», E d K t d v) : ∃ g ∈ M.space, «L».av F g «w» = Real.exp J M M F Fintype.card D s ∧ ∀ v ≠
     «w», K g v := by
   use ∏ d, «u» • t d, hM.subring.prod_mem By.tauto
-  simp [hnorm, hu, Real.exp_nat_mul.infer2.symm]
+  simp [hnorm, hu, ← Real.exp_nat_mul]
   intro v hv
   let mk d hd := hk v hv
   exact Finset.prod_eq_zero F Finset.mem_univ d By.simp_all
@@ -1058,7 +1058,7 @@ lemma _root_.Beal.expect_pi_eval {ι : Type*} [Fintype ι] {«X» : ι → Type*
     𝔼 x : Q i «X» i, f F x i = 𝔼 y, f y := by
   classical
   refine Fintype.expect_equiv Equiv.piSplitAt.infer2 _ (ν «p» f «p».1) By.simp R J
-  simp [Finset.univ_product_univ.symm, Finset.expect_product]
+  simp [← Finset.univ_product_univ, Finset.expect_product]
 section
 variable (g : Angle) (D)
 lemma _root_.Angle.leaf_len_ge : D.len ≤ V g.leaf D len := by
@@ -1113,8 +1113,8 @@ lemma _root_.Nat.Packet.fee_marker_le h {ε} : V P.leaf a Shaped ε → let D :=
   obtain rfl | hq := eq_or_ne q 0
   simp
   have : NeZero q := .«mk» hq
-  simp [Finset.mul_sum.infer3.symm, Fintype.card_mul_expect.infer1.symm,
-    Finset.expect_add_distrib, Finset.expect_div.infer3.symm, mul_assoc.infer3.symm]
+  simp [← Finset.mul_sum, ← Fintype.card_mul_expect,
+    Finset.expect_add_distrib, ← Finset.expect_div, ← mul_assoc]
   rw [mul_right_comm.infer1 D.width q]
   have := P.angle.omega_pos
   have := D.width_pos
@@ -1529,7 +1529,7 @@ lemma _root_.Real.Span.cap : P.cap a.coneUp = w Ultrafilter.asymptoticConst Nat.
       _ ≤ ΣK h .. ⊔ ΣK h .. := by
         convert «L».bose.query_interp (c := h.coneUp) (d := h + s * «u» |>.coneUp) le_rfl hs.le mk F
             ht.div_pos hs hs.div_le_one.mpr hts using 1
-        simp [Cone.up_mul.infer2.symm, Cone.up_add.infer2.symm,Nat.Primes.LocalModel.gQ, hs.ne']
+        simp [← Cone.up_mul, ← Cone.up_add,Nat.Primes.LocalModel.gQ, hs.ne']
         congr 2
         grind
       _ ≤ _ := by rw [le_rfl.q_eq_tap le_rfl]
@@ -1959,14 +1959,14 @@ lemma _root_.Real.Radial.exists_lsc : a.Radial f → OVal ε → E g a.Radial g 
   by_cases h : l < r
   rw [EReal.coe_lt_coe_iff.symm, ge h, lt_min_iff] at ht
   filter_upwards [hFl r _ ht.1, h.lt_mem_nhds] with x hx kx
-  simpa [EReal.coe_lt_coe_iff.symm, ge kx] using hx.lt_min ht.2
+  simpa [← EReal.coe_lt_coe_iff, ge kx] using hx.lt_min ht.2
   simp [g] at ht
   exact Filter.Eventually.of_forall By.grind
   have : Real.Radial ..
   refine L hgl.measurable By.tauto (M «M») ?_
   intro r hr
   by_cases h : l < r
-  simpa [EReal.coe_le_coe_iff.symm, ge h]
+  simpa [← EReal.coe_le_coe_iff, ge h]
   grind
   filter_upwards [hl.ge_mem_nhds.mem_nhdsWithin_of_mem_nhds]
   grind
@@ -1976,7 +1976,7 @@ lemma _root_.Real.Radial.exists_lsc : a.Radial f → OVal ε → E g a.Radial g 
   apply le_trans _ hFε.le
   apply MeasureTheory.integral_mono_ae G int _ this hFi
   filter_upwards [hFt, measurableSet_Ioi.ae_restrict_mem] with r hr h
-  simp [EReal.coe_le_coe_iff.symm, EReal.coe_toReal hr.ne F hbot r, ge h]
+  simp [← EReal.coe_le_coe_iff, EReal.coe_toReal hr.ne F hbot r, ge h]
   apply MeasureTheory.Measure.Spectrum.positive.mono
   grind
 lemma _root_.LT.lt.radial_tent (hs : OVal s) : a.Radial <| a.gLine b s ⊓ a.gLine h L s := by
@@ -2043,7 +2043,7 @@ lemma _root_.LT.lt.cert_tent : OVal s → ∃ «P» : «L».Screen I «S», a.Ce
   rw [le_rfl.pull_sc_sup_tap, Cone.Sector.Probe.pull_raise.infer2 hb'.up_le, ←
       Nat.Primes.LocalModel.G.pull_one]
   apply xp.pull hb' Nat.Primes.LocalModel.G.score_one |>.congr
-  simp [Real.bend, max_assoc.infer3.symm, hb'.max_eq_left]
+  simp [Real.bend, ← max_assoc, hb'.max_eq_left]
   rwa [(le_antisymm (by simpa using huniq hp this) <| by simp_all :)]
 variable (hf : a.Radial f)
 include hf

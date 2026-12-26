@@ -333,7 +333,7 @@ theorem _root_.RingHom.System.Core.pf_sign [Finite «ν»] [Nonempty «J»] {«S
         simp [Finsupp.gaussMon, Finsupp.prod, hg]
         apply le_of_mul_le_mul_left _ two_pos
         convert ih _ he.erase_ssubset By.grind _ b J using 1
-        norm_num [b, two_mul.infer1.symm,this,Finset.mul_sum.infer3.symm]
+        norm_num [b, ← two_mul,this,← Finset.mul_sum]
         ring
         intro z hz
         rw [two_mul]

@@ -380,7 +380,7 @@ lemma _root_.Function.Frame.bill_avg : 𝔼 x ∈ D.m.cubeGrid ι, D.bill x ≤ 
   rw [sum_range_sub' _]
   have hx' «k» (hk : «k» ≤ D.m) := (reach j (x := Function.update x i «k») <| by
       grind [Schanuel.Cube.mem_box, Schanuel.Cube.mem_grid]).2
-  simp [mul_div_assoc.infer3.symm, abs_div, abs_mul,
+  simp [← mul_div_assoc, abs_div, abs_mul,
       div_le_iff₀ T F Nat.cast_pos.mpr D.m_pos OVal T D.m ℝ]
   calc
     _ ≤ ν D.m * C G v.frameErr j t := by
@@ -430,7 +430,7 @@ lemma _root_.Function.Frame.bill_avg : 𝔼 x ∈ D.m.cubeGrid ι, D.bill x ≤ 
   have h := CAT.cross_le F a i F a j F D.F i F D.F j
   unfold CAT.cross at h
   have hb : (Q) * Dist.dist F a i F a j ≤ D.loss x i + D.pair x i j + D.loss x j
-  simp [Function.Frame.loss,Function.Frame.pair,mul_add.infer3.symm]
+  simp [Function.Frame.loss,Function.Frame.pair,← mul_add]
   apply mul_le_mul_of_nonneg_left <| dist_triangle_right .. R add_le_add_left dist_triangle.infer3 _
   positivity
   unfold Function.Frame.skew Function.Frame.progress Function.Frame.pot
@@ -542,7 +542,7 @@ lemma _root_.Function.Net.frame_aux {m l} (hm : m ≤ r.cubeN b) (hm2 : r.cubeN 
   refine receipt F g.cubeMid (g B · this) J J
   intro i x hx
   have bound j : B B x G Nat.cubeStep i F h i this j ≤ m + B h this j
-  simp_all [add_assoc.infer3.symm]
+  simp_all [← add_assoc]
   unfold Schanuel.Cube.Mesh.cubeMid
   by_cases hik : i = «k»
   subst i
@@ -565,7 +565,7 @@ lemma _root_.Function.Net.frame_aux {m l} (hm : m ≤ r.cubeN b) (hm2 : r.cubeN 
   linear_combination hg x (ν j Nat.le_add_right .. R bound j)/2 + this bound /2
   intro y hy «Q» base move
   have := H _ F hy.add_le_add le_rfl «Q» base move
-  simp [add_assoc.infer3.symm] at this
+  simp [← add_assoc] at this
   exact P move G W H y (hy.trans T Nat.le_add_right) «Q» base move this
   let mk a ha := hl
   rw [ha] at base

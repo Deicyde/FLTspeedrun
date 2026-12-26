@@ -426,7 +426,7 @@ theorem _root_.Nat.Primes.LocalModel.queryLaws : «L».QueryLaws := by
     apply Profile.Shape.closed_weighted.infer3 |>.sum_le
     intro d _
     let receipt j hw hj := hg d
-    simpa [Profile.Shape.obs, pow_mul.infer3.symm, hj,
+    simpa [Profile.Shape.obs, ← pow_mul, hj,
         hw] using «T».component_le J G F «L».lab.scl s n J Z e
         g.f _ j
   · intro I a c s «S» _ hs
@@ -731,9 +731,9 @@ theorem _root_.Nat.Primes.LocalModel.testPrice_lower : OVal m → OVal h → OVa
     _ ≤ S _ Real.exp M n X t d := by
       apply Finset.sum_le_sum
       intro D _
-      simp [Real.exp_sum.infer2.symm, Finset.sum_div.infer3.symm, Finset.sum_neg_distrib,
-          Finset.sum_mul.infer3.symm, ←
-          Nat.cast_sum, val, Nat.card_eq_fintype_card.symm]
+      simp [← Real.exp_sum, ← Finset.sum_div, Finset.sum_neg_distrib,
+          ← Finset.sum_mul, ←
+          Nat.cast_sum, val, ← Nat.card_eq_fintype_card]
       rcases isEmpty_or_nonempty G m.boseSliceSlice n D
       simp
       positivity
@@ -899,7 +899,7 @@ theorem _root_.Nat.Primes.LocalModel.slot_bound : OVal h → OVal s → «L».po
   have := «L».boseImplFee_bound I Nat.Primes.seedOne_lt_q.infer2 hh.le |>.sup_left _ |>.mono this
       le_rfl
       ⊥
-  simp [Q <| hs, map_add.infer3.symm, Ultrafilter.Asymptotic.const_le] at this
+  simp [Q <| hs, ← map_add, Ultrafilter.Asymptotic.const_le] at this
   rw [add_comm Res Real.boseCost, add_assoc.infer3.symm, sub_le_iff_le_add.symm]
   apply le_trans _ this
   let := -Real.log <| «L».av p.val
@@ -1402,10 +1402,10 @@ theorem _root_.Nat.Primes.LocalModel.boseImplRatio_bound {t} : OVal h₃ → OVa
         let mk ζ hζ := HasEnoughRootsOfUnity.exists_primitiveRoot F AlgebraicClosure ℚ m
         let x (i : m.Fin) := emb <| ζ ^ i.val
         have hx i : x i ^ m = 1
-        simp [x, map_pow.infer3.symm, pow_right_comm ζ _ m, hζ.pow_eq_one]
+        simp [x, ← map_pow, pow_right_comm ζ _ m, hζ.pow_eq_one]
         have hx' i : «L».av F x i = 1
         apply X hm.ne'.pow_left_inj₀ eK «L».av.nonneg zero_le_one mp
-        simp [map_pow.infer3.symm, hx]
+        simp [← map_pow, hx]
         have : «L».Good (Polynomial.X ^ m - Polynomial.C 1) x
         constructor
         exact Polynomial.monic_X_pow_sub_C _ hm.ne'
@@ -1686,7 +1686,7 @@ theorem _root_.Nat.Primes.LocalModel.BoseImpl.boseLaws : «L».BoseLaws where
     simp [Nat.Primes.LocalModel.BoseImpl.μ_eq, Function.boseDistZoom, mul_pos_iff_of_pos_right ht]
     split
     rw [MeasureTheory.Measure.map_map By.fun_prop By.fun_prop]
-    simp [Function.comp_def, mul_div_assoc.infer3.symm, mul_comm.infer2]
+    simp [Function.comp_def, ← mul_div_assoc, mul_comm.infer2]
     simp
   μ_split {I «J» «K»} e b := by
     have h := «L».regular I

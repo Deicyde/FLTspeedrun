@@ -49,7 +49,7 @@ lemma _root_.Nat.Primes.Prism.w_nonneg : Z P.w i x :=
   positivity
 @[simp] lemma _root_.Nat.Primes.Prism.w_pow (n : ℕ) :
     P.w i J G x n = n * P.w i x := by
-  simp [Nat.Primes.Prism.w,  mul_div_assoc.infer3.symm]
+  simp [Nat.Primes.Prism.w,  ← mul_div_assoc]
 lemma _root_.Nat.Primes.Prism.teich_w {x} (hx : P.isTeich x) i j : P.w i x = P.w j x := by
   let mk s σ := i
   let mk n τ := j
@@ -71,7 +71,7 @@ lemma _root_.Nat.Primes.Prism.common_teich {ι} s (f : ι → Nat.Primes.jetsSlo
   apply P.teich_ne <| tt i
   grind
   obtain ⟨b, hb⟩ : c ∣ (∏ i ∈ s, t i) ^ n - (∏ i ∈ s, C F t i c) ^ n
-  simp [Ideal.Quotient.eq_zero_iff_dvd.infer2.symm]
+  simp [← Ideal.Quotient.eq_zero_iff_dvd]
   refine ⟨(∏ i ∈ s, t i) ^ n, b, pow_mem F prod_mem By.tauto _, J, J, J⟩
   let : p.jetsSlot «E» := fee 0 Classical.ofNonempty
   refine ne_zero_of_map (f := P.ev this) J
@@ -821,7 +821,7 @@ theorem _root_.Ultrafilter.Series.World.HasTapMod.of_mul [NumberField «K»] {a 
     intro i z hz
     obtain ⟨t, rfl⟩ := mul_dvd_mul_iff_left ha w Ideal.mem_span_singleton.mp
         Ideal.Quotient.eq_zero_iff_mem.mp hz
-    simp [nsmul_eq_mul.infer2.symm]
+    simp [← nsmul_eq_mul]
 section
 variable [NumberField «K»] [NeZero m]
 local notation "E" => W.Has (Plane.probeMask (I := c.I) c.J 0 d.coneUp) μ i «w» m.modO G x i «w»

@@ -140,7 +140,7 @@ theorem _root_.Sensor.sum_prob N : ∑ j : Fin u N, j.prob n = 1 := by
   induction N
   simp [Fin.prob]
   rename_i ih
-  simp [Fin.sum_univ_succ, Sensor.prob_zero, Sensor.prob_succ, Finset.mul_sum.infer3.symm, ih]
+  simp [Fin.sum_univ_succ, Sensor.prob_zero, Sensor.prob_succ, ← Finset.mul_sum, ih]
 structure _root_.Nat.Curve N where
   H : ℝ
   «Q» : ℝ

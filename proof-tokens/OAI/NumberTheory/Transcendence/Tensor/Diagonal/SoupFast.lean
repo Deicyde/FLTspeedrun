@@ -437,7 +437,7 @@ theorem _root_.Multiset.Bal.existsUnique_valid : m.Bal «L».sock
   obtain ⟨«V»,_,f,rfl⟩ := m.exists_tab
   let mk «G» hm := bal_tab.mp hb
   let V hp:= «L».sound w Fintype.card_pos_iff.mp Nat.pos_of_ne_zero (by
-     simpa [Multiset.card_eq_zero.symm] using hne) «G» f hm hroot
+     simpa [← Multiset.card_eq_zero] using hne) «G» f hm hroot
   refine .intro («L».bit p f hp.root ·) ⟨hb, hp.roots_eq_of_panel, J⟩ J
   rw [Nat.Knit.exposes_tab]
   intro v i hv
@@ -1541,7 +1541,7 @@ def _root_.Nat.Kit.Reset.refines : p.deck.full.Refines U where
     let mk e _ := p.proj.equiv_fiber «u» hf hm
     have hv := hf.symm ▸ u.valid
     have := p.well.size mk _ hv
-    simp [Nat.card_eq_fintype_card.symm] at this
+    simp [← Nat.card_eq_fintype_card] at this
     let receipt t J L ha ht hu := (by
       have hp := hv.sound rfl hm |>.2
       let a := p.profile ∘ f
@@ -1655,7 +1655,7 @@ theorem _root_.Nat.Slab.canonical_of [Finite «V»] (hne : Nonempty «V») r {«
   intro hm hr
   simp
   apply Grammar.Init.canonical
-  simpa [Multiset.card_eq_zero.symm] using Nat.card_pos.ne'
+  simpa [← Multiset.card_eq_zero] using Nat.card_pos.ne'
   exact bal_tab.mpr mk «G» ν d Socket.pair_swap.mp F hm d
   simpa using hr
 def _root_.Nat.Slab.initKit : b.Kit Unit where
@@ -2175,8 +2175,8 @@ theorem _root_.LT.lt.stepBounds («u» : Grammar.Step.Fiber A c) (ha : p.gate «
   rw [Grammar.Params.B] at this hi
   have := Grammar.Step.arity «P» R hv
   have := Finset.sum_le_sum (s := Finset.univ) Local s X V h s.1 alt _ F z s shrink
-  simp [Grammar.Params.B, neg_mul.infer2.symm, Grammar.Params.allowance, Grammar.Params.low,
-      Grammar.Params.high, Finset.sum_add_distrib, Finset.mul_sum.infer3.symm, (by
+  simp [Grammar.Params.B, ← neg_mul, Grammar.Params.allowance, Grammar.Params.low,
+      Grammar.Params.high, Finset.sum_add_distrib, ← Finset.mul_sum, (by
     rw [Fintype.sum_sigma]
     exact rfl.sum_congr Local i «P» i |>.terms : S s X Grammar.Step.Parts.desc «P» s terms = S i b₁
         i), Grammar.Step.sum_mass

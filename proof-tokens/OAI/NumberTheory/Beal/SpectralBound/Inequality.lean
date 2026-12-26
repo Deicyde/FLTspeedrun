@@ -65,7 +65,7 @@ theorem _root_.Degree.segreTheory [Cone.Costs] : Degree.SegreTheory where
     · let «μ» i := d i/n/b
       let y i («w» : n.WeakComposition F d i) := w.val 0/b
       have hy i : 𝔼 «w», y i «w» = «μ» i
-      simp [y, «μ», Finset.expect_div.infer3.symm, Nat.WeakComposition.expect_val]
+      simp [y, «μ», ← Finset.expect_div, Nat.WeakComposition.expect_val]
       calc
         _ ≤ 𝔼 m : Nat.degreeKeys .., e j / 2 * (S i y i F m i - |S i Nat.segreInputs.segreSign i * y
             i F m i| - ν K.segreLoss * Local b) := by
@@ -84,14 +84,14 @@ theorem _root_.Degree.segreTheory [Cone.Costs] : Degree.SegreTheory where
               i|) 1
           simp at this
           apply this.trans
-          simp [sub_le_iff_le_add'.symm, sq, Finset.sum_mul_sum, Finset.expect_sum_comm,
-              Finset.sum_sub_distrib.infer2.symm]
+          simp [← sub_le_iff_le_add', sq, Finset.sum_mul_sum, Finset.expect_sum_comm,
+              ← Finset.sum_sub_distrib]
           apply Finset.sum_le_sum
           intro i _
           rw [Finset.sum_eq_single_of_mem i <| Finset.mem_univ i,
               Degree.Segre.marginal («X» := names i n.WeakComposition d) i ν x f i x * f i x]
           simp [← sq, mul_pow, Nat.segreInputs.segreSign, f, y, div_pow, «T», b,
-            Finset.expect_div.infer3.symm]
+            ← Finset.expect_div]
           have := NeZero.pos n
           have auxLemma (d : ℕ) (i : n.Fin) :
             (𝔼 «k» : n.WeakComposition d, μ T F k.val i ℝ = d / n + ν d * fee d / M n u n)
@@ -367,14 +367,14 @@ theorem _root_.WindowPrice.System.spectralBoundRecord [Nonempty ι] «P» (hz :
            (z.covers.flag v h).1) hd, ν v div_le_div_of_nonneg_right W P.dom v S.κ_pos
                S.archive_pure hpos.le, by
     intro v
-    simp [Spectral.Input.State.cost, sub_div.infer3.symm, mul_div_assoc.infer3.symm]
+    simp [Spectral.Input.State.cost, ← sub_div, ← mul_div_assoc]
     apply div_le_div_of_nonneg_right _ hpos.le
     simpa  [Spectral.Input.State.archivePlus, Spectral.Input.State.archive, S.taps_taps _ |>.«fee»,
         P S.reserve_taps _ |>.«fee»]
         using
       P.pf_pure S.κ_pos {v} <| S.archivePlus_pure m H, by
     intro v «T» ht l h0 hl
-    simp  [Spectral.Input.State.cost, mul_div_assoc.infer3.symm, add_div.infer3.symm,
+    simp  [Spectral.Input.State.cost, ← mul_div_assoc, ← add_div,
         add_comm S.marks]
     apply div_le_div_of_nonneg_right _ hpos.le
     let a := l / S.top

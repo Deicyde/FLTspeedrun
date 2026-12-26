@@ -180,7 +180,7 @@ theorem _root_.Ultrafilter.Series.tap_floor_bound {«u»} «L» {«X»} [Fintype
         le_sub_iff_add_le, mul_add_one.infer2.symm]
       apply V «E».add_one_le_exp.mul_le_mul_of_nonneg_left hq trans_eq
       simp [q,
-          Real.exp_add.infer2.symm] : ∑ n ∈ t, Real.exp (-Real.sectorTapCharge s n) ≤ 1)).weaken
+          ← Real.exp_add] : ∑ n ∈ t, Real.exp (-Real.sectorTapCharge s n) ≤ 1)).weaken
   simp [max_eq_left <| sub_nonneg.mpr hab, 
   Ultrafilter.Asymptotic.mk_const]
   apply mul_le_mul_of_nonneg_left _ w J.mass_pos.le.mul_nonneg sub_nonneg.mpr hab

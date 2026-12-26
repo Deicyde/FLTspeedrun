@@ -413,7 +413,7 @@ theorem _root_.Spectral.Input.neutralSubstitutionAuxiliary :
       <| div_nonneg V s.flag v w_nonneg zero_le_two
   simp only [f,mul_add, mul_div_cancel₀ _ V Place.weight_pos _ ne',
       mul_left_comm.infer1 L D.lo] at this
-  simp [Finset.sum_add_distrib, Finset.mul_sum.infer3.symm, nsmul_eq_mul] at this
+  simp [Finset.sum_add_distrib, ← Finset.mul_sum, nsmul_eq_mul] at this
   linarith [mul_le_mul_of_nonneg_left (by
     apply hr' x hx.ne |>.trans
     refine finsum_eq_sum_of_support_subset _ J |>.le
@@ -715,7 +715,7 @@ theorem _root_.Spectral.Input.neutralSubstitutionAuxiliary :
       swap
       apply V hx n.succ restrict hd₀.le
       all_goals
-        simp [Band.le_iff, t', Real.exp_add.infer2.symm, g, f]
+        simp [Band.le_iff, t', ← Real.exp_add, g, f]
         constructor <;> linarith
     apply X mul_lt_mul_of_pos_left hN F Real.exp_pos t not_ge
     have h := V hx 0 rowHeight_upper hd₀.le J receipt ht₁ 0
@@ -934,7 +934,7 @@ lemma _root_.PrimeEstimate.Result.cooling_plan (hpnt : PrimeEstimate.Result)
   rintro (v | v)
   rfl
   grind [Finset.finitePart, Finset.primePart, LT.lt.cooling_pos]
-  simp_all [Band.cooling, Finset.mul_sum.infer3.symm]
+  simp_all [Band.cooling, ← Finset.mul_sum]
   let mk A hA := I.denominators_eventually hG
   let mk pmin hpmin := Filter.eventually_atTop.mp
     <| Real.isLittleO_log_id_atTop.tendsto_div_nhds_zero.const_mul _ K eventually_le_const show 2 /

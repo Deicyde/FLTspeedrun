@@ -602,7 +602,7 @@ def _root_.Nat.VExact.inv : Nat.VExact «p» x⁻¹ L a := by
   rw [Nat.VExact, norm_inv, hx, ← Real.rpow_neg V NumberTheory.prime_pos _ le]
 theorem _root_.Nat.VExact.cancel_left : p.VExact x a → p.VBound M x y B a b → p.VBound y b := by
   intro hx h
-  simpa [div_eq_mul_inv.infer2.symm, hx.ne.mul_div_cancel_left₀] using h.mul hx.inv.bound
+  simpa [← div_eq_mul_inv, hx.ne.mul_div_cancel_left₀] using h.mul hx.inv.bound
 def _root_.Nat.VExact.pow (n : ℕ) : p.VExact J G x n M n a := by
   induction n
   simp
@@ -1962,7 +1962,7 @@ lemma _root_.Function.Price.archEu_tmul [Finite Y] («T» : «X» → «K») (U 
   let := Fintype.ofFinite «X»
   let := Fintype.ofFinite Y
   simp [NumberField.InfinitePlace.archEu, finsum_eq_sum_of_fintype, Fintype.sum_prod_type,
-   mul_pow, Finset.mul_sum.infer3.symm]
+   mul_pow, ← Finset.mul_sum]
   rw [Finset.sum_mul.infer3.symm, Real.sqrt_mul By.positivity]
 lemma _root_.Function.Price.archEu_tpi [Fintype Y] {A : TyOn Y} [Finite.Each A] («T» : J Q i A «K»)
     : v.archEu F tpi «T» = ∏ i, NumberField.InfinitePlace.archEu v F «T» i := by
@@ -2230,7 +2230,7 @@ lemma _root_.RingHom.expect_comp {«E» «F» A} [Field «E»] [Field «F»] [Fi
         k rfl, k rfl⟩ : _ ≃ («F» →ₐ[«E»] A)), Nat.card_eq_fintype_card, AlgHom.card]: _
  )
   apply mul_left_cancel₀ <| show (Fintype.card <| «F» →+* A : ℝ) ≠ 0 by positivity
-  simp [ Fintype.sum_fiberwise'.infer2.symm, fibers]
+  simp [ ← Fintype.sum_fiberwise', fibers]
   rw [Finset.mul_sum.infer3.symm, Fintype.card_mul_expect.infer1.symm, NumberField.Embeddings.card,
     NumberField.Embeddings.card, ← Module.finrank_mul_finrank ℚ «E» «F», Nat.cast_mul, ← mul_assoc,
     mul_comm T Res Module.finrank ℝ]
@@ -2393,7 +2393,7 @@ instance : NoZeroDivisors V where
     exact hi.mul_ne_zero hj F this.congrFun fee i j
 @[simp] lemma _root_.TensorPrice.Obj.map_eq_zero : f.objMap x = 0 ↔ K x := by
   induction x using TensorPrice.Obj.induct
-  simp [TensorPrice.Raw.map_obj.infer2.symm,TensorPrice.Raw.obj_zero]
+  simp [← TensorPrice.Raw.map_obj,TensorPrice.Raw.obj_zero]
 lemma _root_.Eq.res_zero (r : TensorPrice.Raw ..) : s.val = 0 → r.lay.Res r.val s.lay s.val := by
   intro z
   rw [z]

@@ -539,7 +539,7 @@ def _root_.Ultrafilter.Series.Read.Realizes («R» : «L».Read A) (b : X i w Co
 theorem _root_.Ultrafilter.Series.Read.Realizes.eval_sup (h : R.Realizes b) (hx : Γ.Assigns A x) «S»
     : Γ.eval («R» ⊔ «S») x = Γ.eval «R» x + (Γ.more names i V b i comap x).eval «S» x := by
   rw [sup_comm, hx.ctxEval_sup, h hx, w h hx.ext Res Γ.request_ext]
-  simp [Function.comp_def.infer2.symm, Cone.PriceModel.Body.comap_comap.infer3.symm, ←
+  simp [← Function.comp_def, ← Cone.PriceModel.Body.comap_comap, ←
       Ultrafilter.Series.Ctx.request_more]
   unfold Ultrafilter.Series.Ctx.eval Ultrafilter.Series.Ctx.charge Ultrafilter.Series.Ctx.inc
   abel
@@ -779,7 +779,7 @@ theorem _root_.Filter.Eventually.tap_bound a b {f } (hf : tail i «u» V A i Typ
   ext i
   let := Fintype.ofFinite F «X» i
   let := Fintype.ofFinite F «T».rep.P.Y i
-  simp [Fintype.sum_prod_type, Finset.mul_sum.infer3.symm]
+  simp [Fintype.sum_prod_type, ← Finset.mul_sum]
   field_simp
   simp
 end
@@ -1006,7 +1006,7 @@ theorem _root_.Cone.Sector.Probe.shiftSeq_tapSeq a b : (Cone.Sector.Probe.tapSeq
     V P₁.shiftSeq a defect F «P».shiftSeq a = P₁.defect «P» := by
   obtain ⟨P₁,rfl⟩ := P₁.mk_surjective
   obtain ⟨«P»,rfl⟩ := «P».mk_surjective
-  simp [Cone.Sector.Probe.mk_shift.infer2.symm, Cone.Sector.Probe.defect_mk]
+  simp [← Cone.Sector.Probe.mk_shift, Cone.Sector.Probe.defect_mk]
   exact «P».port I |>.inc_shift ..
 variable {«P»}
 @[simp] theorem _root_.Cone.Sector.Probe.shiftSeq_le_shiftSeq_iff : P.shiftSeq s ≤ Q.shiftSeq s ↔
@@ -1048,8 +1048,8 @@ theorem _root_.Cone.Sector.Probe.displacement_le s :
   let v (t : FnR ι) := ν i t i • s i
   let «F» t := V P₁.shiftSeq F v t defect P₁ - V «P».shiftSeq F v t defect «P»
   have : «F» 0 = 0
-  simp [«F», v, Pi.zero_def.symm]
-  suffices «F» 1 ≤ «F» 0 by simpa [«F», v, Pi.zero_def.symm]
+  simp [«F», v, ← Pi.zero_def]
+  suffices «F» 1 ≤ «F» 0 by simpa [«F», v, ← Pi.zero_def]
   apply P zero_le_one.ray_bound _
   unfold «F»
   obtain ⟨P₁,rfl⟩ := P₁.mk_surjective
@@ -1229,7 +1229,7 @@ theorem _root_.Cone.Sector.Probe.res_shiftSeq s : S → V P.shiftSeq s res «J»
     shiftSeq s := by
   intro h
   obtain ⟨«P»,rfl⟩ := «P».mk_surjective
-  simp [Cone.Sector.Probe.mk_shift.infer2.symm, ← h.mk_res]
+  simp [← Cone.Sector.Probe.mk_shift, ← h.mk_res]
 theorem _root_.Cone.Sector.Probe.res_ask f : S → X P.ask «F» f res «J» = V
     P.res «J» ask F «F».res «J» f := by
   intro h
@@ -1344,7 +1344,7 @@ theorem _root_.Cone.Sector.Probe.defect_partition («P» «Q» : cap) {«p»} : 
   rfl
 theorem _root_.Cone.Sector.Partition.le_partition (h : I.Partition «p») :
     «P» ≤ «Q» ↔ J Local «J» «p» P.res «J» ≤ Q.res «J» := by
-  simp  [Cone.Sector.Probe.defect_eq_zero.symm]
+  simp  [← Cone.Sector.Probe.defect_eq_zero]
   rw [P Cone.Sector.Probe.defect_partition h]
   exact Finset.sum_eq_zero_iff_of_nonneg cap Cone.Sector.Probe.defect_nonneg.infer2
 section
@@ -1574,7 +1574,7 @@ theorem _root_.Ultrafilter.Series.Ctx.Slices.price : Γ.price = (fee) (Δ · |>.
 theorem _root_.Ultrafilter.Series.Ctx.Slices.charge «p» (x : J Q z D X₁ ..) : Γ.charge F
     v.probeRequestPack «p» x = F v.asymptoticPack v₂ ν i V Δ i charge F «p» i receipt j x := by
   have : v.probeRequestPack «p» |>.P.seed.Slices («p» · |>.P.seed) := .of_forall By.tauto
-  simp [Ultrafilter.Series.Ctx.inc, Pi.sub_def.infer2.symm]
+  simp [Ultrafilter.Series.Ctx.inc, ← Pi.sub_def]
   exact congrArg₂ _ W congrArg₂ _ (by
     apply h.mono
     simp_all : Γ.request Res Ultrafilter.probeRequestPack x |>.Slices _).price h.price this.price
@@ -1607,7 +1607,7 @@ theorem _root_.Ultrafilter.Series.Read.ub_mk_pack {d }
         Ultrafilter.Series.ProbeRequest.readMk v.probeRequestPack q G v.asymptoticPack v₂ d := by
   intro D _ _ Γ x hx
   let receipt b Δ receipt hb hs hΔ := hx.slices_exists
-  simp  [hx.eval_mk, ← hb.charge , hs.charge, map_add.infer3.symm]
+  simp  [hx.eval_mk, ← hb.charge , hs.charge, ← map_add]
   apply Filter.EventuallyLE.asymptoticPack_mono
   filter_upwards [h, hΔ] with i hi hΔ
   simpa  [hΔ.eval_mk] using hi hΔ
@@ -1620,7 +1620,7 @@ theorem _root_.Ultrafilter.Series.Read.pack_eq_mk «R»
     v.readPack «R» = Ultrafilter.Series.ProbeRequest.readMk.infer1 F v.probeRequestPack «p»:= by
   apply le_antisymm <;> rw [Ultrafilter.Series.Read.le_iff_ub_zero, ← map_zero Res
       Ultrafilter.asymptoticPack] <;> exact Ultrafilter.Series.Read.ub_mk_pack <| h.mono <| by
-          simp_all [Ultrafilter.Series.Read.le_iff_ub_zero.symm]
+          simp_all [← Ultrafilter.Series.Read.le_iff_ub_zero]
 variable (v «R» «S»)
 theorem _root_.Ultrafilter.Series.Read.cost_pack : V v.readPack «R» cost = (fee) («R» · |>.cost)
     := by
@@ -1689,7 +1689,7 @@ theorem _root_.Cone.Sector.Probe.mk_pack I («P» : Q i Ultrafilter.Series.Raw F
     I.probeMk G Ultrafilter.Series.Raw.pack v «P» = v.probePack (Cone.Sector.probeMk I <| «P»
         ·) := by
   unfold Ultrafilter.probePack
-  apply le_antisymm <;> simp [Cone.Sector.Probe.defect_eq_zero.symm,
+  apply le_antisymm <;> simp [← Cone.Sector.Probe.defect_eq_zero,
       Cone.Sector.Probe.defect_pack_raw] <;> exact map_zero.infer1
 theorem _root_.Cone.Sector.Probe.defect_pack : V v.probePack «P» defect F v.probePack «Q» =
     v.asymptoticPack v₂ names i V «P» i defect «Q» := by
@@ -1702,7 +1702,7 @@ theorem _root_.Cone.Sector.Probe.len_pack : V v.probePack «P» len = (fee) («P
     · |>.len) := by
   rw [Ultrafilter.probePack, Cone.Sector.Probe.len_mk]
   have he i : V «P» i len = V «P» i rep.len I₁ := Cone.Sector.Probe.len_def.infer1
-  simp [he, Ultrafilter.Series.Raw.len, Ultrafilter.Series.Ctx.price, Pi.sub_def.infer2.symm,
+  simp [he, Ultrafilter.Series.Raw.len, Ultrafilter.Series.Ctx.price, ← Pi.sub_def,
       Ultrafilter.pack_mk]
 theorem _root_.Cone.Sector.Probe.pack_shift a : v.probePack ν i «P» i |>.shift a = V
     v.probePack «P» shift a := by

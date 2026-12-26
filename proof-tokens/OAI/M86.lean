@@ -21,7 +21,7 @@ lemma _root_.Fin.expect_step («F» «G» : FnR ℕ) (h : ∀ «k» : ℕ, u «k
     + (𝔼 «k» : n.WeakComposition d, «G» F k.val i) / B d n := by
   have : NeZero n := .«mk» i.pos.ne'
   have val («k» : n.WeakComposition d) : S j u T F k.val j ℝ = d+n
-  simp [Finset.sum_add_distrib, Nat.cast_sum.infer2.symm, k.property]
+  simp [Finset.sum_add_distrib, ← Nat.cast_sum, k.property]
   have more («F» : Nat.WeakComposition .. → ℝ) :
       ∑ «k» : n.WeakComposition d, S j u F k.val j * «F» F j.weakCompositionMore «k»
       = u d * S «k» «F» «k» := by
@@ -41,7 +41,7 @@ lemma _root_.Fin.expect_step («F» «G» : FnR ℕ) (h : ∀ «k» : ℕ, u «k
     intro «k» hk
     simp [not_ne_iff.mp J w hk P auxLemma]
     simp [Fin.weakCompositionMore]
-    simp [h, Finset.sum_comm, Finset.sum_mul.infer3.symm, Nat.cast_sum.infer2.symm, Finset.mul_sum]
+    simp [h, Finset.sum_comm, ← Finset.sum_mul, ← Nat.cast_sum, Finset.mul_sum]
     congr with «k»
     simp [k.property]
   have auxLemma («F» : Nat.WeakComposition .. → ℝ) :
@@ -59,7 +59,7 @@ lemma _root_.Fin.expect_step («F» «G» : FnR ℕ) (h : ∀ «k» : ℕ, u «k
   congr with «k»
   rw [← val «k», Finset.sum_mul, sub_eq_iff_eq_add'.symm, Finset.sum_sub_distrib.infer2.symm,
     Finset.sum_eq_single_of_mem i <| Finset.mem_univ i]
-  simp [Fin.weakCompositionMore, mul_sub.infer3.symm, h]
+  simp [Fin.weakCompositionMore, ← mul_sub, h]
   intro j _ hji
   simp [Fin.weakCompositionMore, hji]
 lemma _root_.Fin.expect_zero («F» : FnR ℕ) : 𝔼 «k» : n.WeakComposition 0, «F» F k.val i = «F»
@@ -1097,7 +1097,7 @@ theorem _root_.Cone.Proof.slide_ord [Finite κ] : b₀.Slide r b₁ bm → r ∈
     let diag (a : Plane) := fee a a
     refine ⟨_,inferInstance,b.out.lay.map diag,b.out.coeff, 1,1,J,J,J, Layout.pure_const
         ..,Layout.pure_const.infer2,By.simp,By.simp,By.simp⟩
-    all_goals simpa [Layout.map_comp.infer3.symm, Function.comp_def, diag, add_smul.infer3.symm,show
+    all_goals simpa [← Layout.map_comp, Function.comp_def, diag, ← add_smul,show
         (fun x : Plane => x) = id from rfl] using b.out_gen
   | add _ _ ih₁ ih₂ =>
     let receipt I _ receipt D um receipt d₀ d₁ receipt g₀ g₁ receipt gm h₀ mk h₁ receipt n₀ n₁ h :=
@@ -1121,10 +1121,10 @@ theorem _root_.Cone.Proof.slide_ord [Finite κ] : b₀.Slide r b₁ bm → r ∈
     let receipt I _ receipt D um receipt d₀ d₁ receipt g₀ g₁ receipt gm h₀ mk h₁ h := ih
     let f (x : Plane × Plane) := fee B x.1 a B x.2 «p»
     refine ⟨I,inferInstance,_,um,d₀,d₁,J,J,J,h₀.map f,h₁.map f,h⟩
-    simpa [Cone.PriceModel.Body.shift, Cone.Fam.map, Layout.map_comp.infer3.symm,
+    simpa [Cone.PriceModel.Body.shift, Cone.Fam.map, ← Layout.map_comp,
         Function.comp_def] using
         g₀.map _
-    simpa [Cone.PriceModel.Body.shift, Cone.Fam.map, Layout.map_comp.infer3.symm,
+    simpa [Cone.PriceModel.Body.shift, Cone.Fam.map, ← Layout.map_comp,
         Function.comp_def] using
         g₁.map _
     simpa [Cone.PriceModel.Body.shift,Cone.Fam.map,←
@@ -1549,7 +1549,7 @@ theorem _root_.Cone.Costs.cost_atom «L» κ [FiniteNE κ] I {«S»}: S.Nonempty
     (Cone.PriceModel.bodyTaps «L» «S» id).cost G Cone.Sector.atom I κ = I.w «S» * Real.log F
     Nat.card κ := by
   intro hs
-  simp [Cone.Rows.env_atom.symm,«L».cost_taps _ hs, Cone.Rows.atom]
+  simp [← Cone.Rows.env_atom,«L».cost_taps _ hs, Cone.Rows.atom]
 theorem _root_.Cone.PriceModel.cost_tap «L» («R» : Cone.Rows κ) a :
     (Cone.PriceModel.bodyTap «L» a id).cost R.env = R.drift a := by
   simpa [Cone.Rows.drift] using «L».cost_taps «R» F Finset.singleton_nonempty a
@@ -1708,7 +1708,7 @@ theorem _root_.Function.Injective.kraft [FiniteNE κ] {e : κ → Fin n →
   apply le_of_eq
   simpa using (Fintype.prod_sum μ (_ : n.Fin) x Real.exp <| -c x).symm
   intro z
-  simpa [Real.exp_sum.infer2.symm] using h z
+  simpa [← Real.exp_sum] using h z
 
 variable [Nonempty S'] {b}
 theorem _root_.Cone.Costs.concentration «R» (hb : b.Sep) ε : OVal
@@ -1831,7 +1831,7 @@ theorem _root_.Cone.Costs.concentration «R» (hb : b.Sep) ε : OVal
           grind) _
     have := Cone.PriceModel.Body.ord.price_add_sum _ h
     rw [«L».ord_taps s hs] at this
-    simp [sub_mul,Finset.mul_sum.infer3.symm,← (by
+    simp [sub_mul,← Finset.mul_sum,← (by
       rw [Nat.card_congr R.equiv, Nat.card_pi,Nat.cast_prod]
       exact Real.log_prod cap Nat.cast_pos.mpr Nat.card_pos |>.ne' : Real.log F Nat.card (Fin n →
           S') = S i Real.log w Nat.card R.α i)] at this

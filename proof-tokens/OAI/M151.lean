@@ -242,7 +242,7 @@ theorem _root_.Spectral.Input.State.packet_taps_eq : S.P.taps (S.B ⊗ₖ a.mat)
 theorem _root_.Spectral.Input.State.resp_pure : S.resp G s.actPure a h j x = Sum.elim G Sum.elim
     F s.cipherVal G S.X j x (S.X j x <| .inr ·) G S.Z j x := by
   simp [Spectral.Input.actPure, Spectral.Input.State.resp, Matrix.xOnly,
-      Spectral.Input.calibrationCipher, fromBlocks_mulVec, neg_mulVec, sub_eq_add_neg.infer2.symm]
+      Spectral.Input.calibrationCipher, fromBlocks_mulVec, neg_mulVec, ← sub_eq_add_neg]
   rfl
 theorem _root_.Spectral.Input.State.sum_j_denom (f : FnR A) : ∑ j : A × q.Fin, S.P.angle.ω * f j.1
     = S.denom * 𝔼 x, f x := by

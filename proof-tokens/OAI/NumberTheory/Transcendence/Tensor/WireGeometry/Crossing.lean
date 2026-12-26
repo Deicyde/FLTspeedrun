@@ -35,7 +35,7 @@ theorem _root_.Function.Price.price_laws («P» : Ω.Price F ExtendedRiemannHypo
   triangle := by
     intro a b c
     have := abs_sub_le_iff.mp <| P.move_leg_left G .atom c Bool G WireGeometry.W K₁ Bool a b
-    simp [AbsoluteValue.FlexPrice.real,P.val_wire, Flat.bits_log.infer1.symm,
+    simp [AbsoluteValue.FlexPrice.real,P.val_wire, ← Flat.bits_log,
         Tensor.bits_bool] at this
     apply Flat.log_two.le_of_mul_le_mul_right _
     grind
@@ -366,7 +366,7 @@ theorem _root_.Function.Price.price_laws («P» : Ω.Price F ExtendedRiemannHypo
                   rw [show «k» = 1+«L» by omega] at hf this
                   filter_upwards [auxLemma W clear 1 «L» hf s, auxLemma W clear 1 «L» this
                       s] with N h₁ h₂
-                  split_ifs <;> simp_all [Finset.mixedNormal, mul_sub.infer3.symm]
+                  split_ifs <;> simp_all [Finset.mixedNormal, ← mul_sub]
                   have : OVal p.residual.wordWeight
                   cases he : p.residual
                   tauto
@@ -409,7 +409,7 @@ theorem _root_.Function.Price.price_laws («P» : Ω.Price F ExtendedRiemannHypo
                 unfold Nat.fieldMatrix Bool.fieldWord
                 rw [← this, SpectralBooks.Fermion.normal_mul_normal.infer2 _ hac (μ f g
                     by simp [Nat.annihilationField, SpectralBooks.Fermion.weighted_anticommutator,
-                        Fin.annihilation, ← Matrix.transpose_mul, Matrix.transpose_add.infer2.symm,
+                        Fin.annihilation, ← Matrix.transpose_mul, ← Matrix.transpose_add,
                             SpectralBooks.Fermion.creation_mul_creation]) .., ← auxLemma i j
                                 hij.symm]
                 simp only [Function.wickSum, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul,

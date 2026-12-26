@@ -219,7 +219,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stag
           E.position_sum h s.recutFirst Local i W «k» F eK
               OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.addressEmb i p
                   z.vote A.bits j F Fin.recutTerminal.infer1 fee i b).trans
-  simp [Jobs.total_apply, Multiset.sum_map_sub.symm]
+  simp [Jobs.total_apply, ← Multiset.sum_map_sub]
   simp only [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.token,
       OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.ballot,
       OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.decorate,
@@ -378,7 +378,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stag
       OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.aggregate,
       Finset.jobsAggregate]
   simp [Jobs.total_apply, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.emit,
-      Finset.sum_apply.infer3.symm]
+      ← Finset.sum_apply]
   rfl
   have ae «p» v : E.output.exponent G E.aggregate «p» v = E.exponent «p» v
   apply blend .. |>.trans
@@ -522,7 +522,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stag
   diag_bound s
   let := Fintype.ofFinite E.C.D
   have sc : Fintype.card E.Small ≤ s.B 2
-  simp [Nat.card_eq_fintype_card.symm]
+  simp [← Nat.card_eq_fintype_card]
   diag_bound s [E.C.dim]
   have hh {«X»} [Finite «X»] : Nat.card «X» ≤ 2 ^ s.B 20000 → V Codec.tiny «X» Fast s.stageW F s.B
     21000
@@ -886,7 +886,7 @@ theorem _root_.Recut.assemblyStep : Diagonal.CompressionImpliesPhaseB := by
         simp [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.summary,
             Function.sparseSummary, Finset.sum_apply, Diagonal.postAt_apply,
             OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.job,
-            Finset.sum_neg_distrib.infer1.symm]
+            ← Finset.sum_neg_distrib]
         congr with i
         grind
         apply V hLocal.and w hLocal'''.and hLocal'.and (((hLocal''.add hn).mono
@@ -898,7 +898,7 @@ theorem _root_.Recut.assemblyStep : Diagonal.CompressionImpliesPhaseB := by
       intro i _ g
       cases g.2 i with
       | none
-      | some r => simpa [Int.ofNat_le.symm] using B'.weight_bound r
+      | some r => simpa [← Int.ofNat_le] using B'.weight_bound r
       simp
       diag_bound s) <| B'.wt_bound n
   obtain ⟨«C»⟩ := hT s hs «S» Recut.terminals_pos (ν n V sm n mono (by diag_bound s [n.isLt]) <|

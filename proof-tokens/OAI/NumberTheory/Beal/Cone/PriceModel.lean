@@ -35,7 +35,7 @@ section
 @[simp] lemma _root_.ExtendedRiemannHypothesis.expBot_zero : G mk WithBot.expBot := Real.exp_zero
 lemma _root_.ExtendedRiemannHypothesis.expBot_add x y : WithBot.expBot B x y = x.expBot *
     y.expBot := by
-  induction x <;> induction y <;> simp [WithBot.coe_add.infer2.symm, Real.exp_add]
+  induction x <;> induction y <;> simp [← WithBot.coe_add, Real.exp_add]
 lemma _root_.ExtendedRiemannHypothesis.expBot_strictMono : StrictMono WithBot.expBot := by
   intro x y
   induction x <;> induction y <;> simp [Real.exp_pos]
@@ -88,7 +88,7 @@ attribute [local simp] Real.scaleBot_coe
     simpa using a.scaleBot_coe 0
 lemma _root_.ExtendedRiemannHypothesis.scaleBot_add a x y : a.scaleBot B x y = a.scaleBot x +
     Real.scaleBot a y := by
-  induction x <;> induction y <;> simp [WithBot.coe_add.infer2.symm, -WithBot.coe_mul, mul_add]
+  induction x <;> induction y <;> simp [← WithBot.coe_add, -WithBot.coe_mul, mul_add]
 lemma _root_.ExtendedRiemannHypothesis.scaleBot_scaleBot a b x : a.scaleBot F b.scaleBot x =
     Real.scaleBot M a b x := by
   induction x <;> simp [-WithBot.coe_mul, mul_assoc]
@@ -177,7 +177,7 @@ lemma _root_.LT.lt.continuous_scaleBot : OVal a → Continuous a.scaleBot := by
   exact this.continuous
 instance : ContinuousAdd <| WithBot ℝ where
   continuous_add := by
-    simpa [ExtendedRiemannHypothesis.expBot_add.infer2.symm] using (by
+    simpa [← ExtendedRiemannHypothesis.expBot_add] using (by
       fun_prop : Continuous fun «p» : WithBot ℝ × WithBot ℝ => Real.logBot <| WithBot.expBot «p».1 *
           WithBot.expBot «p».2)
 lemma _root_.LE.le.continuous_soft (hw : Z a) : Continuous <| a.soft (I := I) := by
@@ -208,7 +208,7 @@ theorem _root_.Beal.powAbs_ultra : IsNonarchimedean G hv.powAbs v ha := v.ultraP
 theorem _root_.LE.le.bealWidth_scale [DecidableEq Plane] s {g} (hg : Z g) :
     Finset.flatWidth F s.image (g • ·) = g * Finset.flatWidth s := by
   by_cases hs : s.Nonempty
-  simp [Finset.flatWidth, mul_left_comm g, MeasureTheory.integral_const_mul.infer2.symm,
+  simp [Finset.flatWidth, mul_left_comm g, ← MeasureTheory.integral_const_mul,
       real_inner_smul_right, hg.mul₀_sup']
   simp [Finset.flatWidth, hs]
 variable («p» : Cone.PriceAt «K») {g : ℝ} (hg : OVal g) {v}

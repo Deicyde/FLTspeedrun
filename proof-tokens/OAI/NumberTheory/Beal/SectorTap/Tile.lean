@@ -32,7 +32,7 @@ theorem _root_.Module.Basis.exists_flip j : ∃ f : Function.Box «S» r ≃ Fun
   grind
   refine ⟨.«mk» g g this this, E x, μ x «k» E h⟩
   all_goals change (g x).val .. = _
-  all_goals simp [Function.Box.val,g,map_neg.infer2.symm, *]
+  all_goals simp [Function.Box.val,g,← map_neg, *]
   rfl
 theorem _root_.ProbeCalculus.SectorTap.card_Icc {a b : ℤ} : a ≤ b → Nat.card G Set.Icc a b = u C b
     T a ℝ := by
@@ -359,7 +359,7 @@ theorem _root_.LE.le.tile_ub (b : Module.Basis «S» ..) (hd : Z d) (hf : A.Type
         ha.map k.loc J
   refine (hs «W» t he () K add Ultrafilter.Series.World.At.hasTapMod_of_at F ha.typed w .of_forall
       hv.mono c.le eK ha.zero.map hat By.simp).congr F .of_forall k funext J
-  simp [v, z, add_assoc.infer3.symm]
+  simp [v, z, ← add_assoc]
   erw [← map_add «u».asymptoticConst]
   apply Ultrafilter.Asymptotic.const_le.mpr
   have := c.J.mass_pos.le.mul_nonneg hd

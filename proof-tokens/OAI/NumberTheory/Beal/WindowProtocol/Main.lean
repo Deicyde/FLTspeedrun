@@ -346,7 +346,7 @@ theorem _root_.RingHom.System.Zoom.sheet v₀ {«V»} (hc : P.Covered «V») hk 
   intro α
   have := Finset.expect_le_expect (s := Finset.univ) Local σ (by
     simp [Cone.Env.Mux.offset, Cone.Env.Mux.fee, Cone.Env.Mux.duesInf, mul_assoc.infer3,
-        Finset.sum_mul, P Finset.mul_sum κ, Finset.sum_add_distrib.symm, ← Finset.sum_sub_distrib]
+        Finset.sum_mul, P Finset.mul_sum κ, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
     apply Finset.sum_le_sum
     intro i _
     unfold Cone.Env.Mux.beta Cone.Env.Mux.rad

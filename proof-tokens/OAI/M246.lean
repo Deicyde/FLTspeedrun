@@ -181,7 +181,7 @@ theorem _root_.Gauss.extending : Gauss.Arena.Extending T Gauss.arena G Gauss.Are
   intro v h «u» hx
   filter_upwards [hx.dom P.support (P.coeff ·.val) ⟨d, MvPolynomial.mem_support_iff.mpr hd⟩ _ G
       mul_lt_mul_of_pos_left F X inv_lt_comm₀ this F v.pos hd mpr (by
-    simpa [map_inv₀.infer2.symm] using by grind) Real.exp_pos.infer1]
+    simpa [← map_inv₀] using by grind) Real.exp_pos.infer1]
     with i hi
   change _ < v F P MvPolynomial.eval₂Hom «P»
   rwa [LE.le.gaussExpand   k id]

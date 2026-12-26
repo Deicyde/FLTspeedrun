@@ -80,7 +80,7 @@ theorem _root_.FinPlace.ScaledModel.SweepPack.tags_valid [L₁.WindowLaws] (hs :
       cases hk
       grind : (b : Set <| Slot «K»).Pairwise _) hs.base_nonneg hs.base.2
     simp only [b, Finset.sup_map, Finset.sum_map, Angle.cut_J, Angle.mass_mid, mul_assoc] at this
-    simp [Finset.sum_mul.infer3.symm, Finset.mul_sum.infer3.symm, mul_assoc]
+    simp [← Finset.sum_mul, ← Finset.mul_sum, mul_assoc]
     assumption
   ceil j _ hd := r.ceil _ F hs.slot_le j F hs.base_nonneg.trans hd.1 hd.2
   stable j _ hd a := r.stable _ a F hs.slot_le j F hs.base_nonneg.trans hd.1 hd.2
@@ -229,7 +229,7 @@ theorem _root_.Calibration.sweepUpper [IsGalois ℚ «K»] [Profiles] [JetAPI «
               simp [y,hg,hg']
               intros
               simp_all
-      simp [map_sum.infer3.symm] at this
+      simp [← map_sum] at this
       refine (k.bound F (V (this.mono (show Finset.univ.sup (ν a Plane.readTap
           w Real.coneUp h a μ _ x «B» *ᵥ y x <| a) ≤ _ from μ «W» x J) <| show _ ≤
           t.coneUp.readTap k y from J).sup_right e mono μ «W» z J) μ «W» z J).weaken ?_
@@ -461,7 +461,7 @@ theorem _root_.Calibration.sweepUpper [IsGalois ℚ «K»] [Profiles] [JetAPI «
   have hd := hl a j ha
   have := (by
     rw [← hs.rebate j |>.factor]
-    simp [Matrix.mulVec_mulVec.infer3.symm]
+    simp [← Matrix.mulVec_mulVec]
     apply Ultrafilter.Series.World.hasTapMod_pointwise_sum
     intro b _
     by_cases h : (s.reb j).F a b = 0

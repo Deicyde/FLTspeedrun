@@ -25,7 +25,7 @@ lemma _root_.Ultrafilter.Series.World.RealizesRow.of_linearCombination {ι : Typ
   refine Finset.univ.linearCombination (this * a ·) By.tauto J (Local i hf i |>.toRadial)
       (D.window_lid ..).toRadial J
   push_cast
-  simp [NeutralSubstitution.Cleared.eqn, mul_assoc, Finset.mul_sum.infer3.symm, hy, this]
+  simp [NeutralSubstitution.Cleared.eqn, mul_assoc, ← Finset.mul_sum, hy, this]
   intro i _ hai r hr h
   let mk hd ha := mul_ne_zero_iff.mp hai
   by_cases hD : r ∈ D
@@ -191,7 +191,7 @@ theorem _root_.PrimeEstimate.Result.neutralSubstitutionRule [IsGalois ℚ «K»]
     rw [Finset.sum_comm]
     have e l : S i a i * b i l = (Pi.single «k» 1 : NeutralSubstitution.Row «K») l
     simpa using b.sum_repr _ l
-    simp [Finset.sum_mul.infer3.symm, e, Pi.single_apply]
+    simp [← Finset.sum_mul, e, Pi.single_apply]
     congr with i
     push_cast
     simp only [NeutralSubstitution.Cleared.eqn, mul_assoc, Finset.mul_sum.infer3.symm]
@@ -201,7 +201,7 @@ theorem _root_.PrimeEstimate.Result.neutralSubstitutionRule [IsGalois ℚ «K»]
     have : «L».RealizesProfile «W» c _ (μ j ω σ • (x j
         ω).2.neutralSubstitutionPlay) := V X FinPlace.ScaledModel.RealizesProfile.up_of_exact F
         σ.tapped_conj hs _ add hw.neg congr F .of_forall ν j funext ν ω by
-            simp [f,y,Cone.Env.Signals.neutralSubstitutionSignal, sub_eq_add_neg.infer2.symm]
+            simp [f,y,Cone.Env.Signals.neutralSubstitutionSignal, ← sub_eq_add_neg]
     use ht1, this.floor
     erw [FinPlace.ScaledModel.view_full, ← «L».view_res]
     exact c.le.has_res.mpr mk eK ht1.map this.has
@@ -228,7 +228,7 @@ theorem _root_.PrimeEstimate.Result.neutralSubstitutionRule [IsGalois ℚ «K»]
   let C₂ := (3 + C₁^2) / 2
   let «M» := Y.cut.I.mass * |z.windowPricePsi + C₂|
   let receipt B₁ hB₁ hB₁' := (Filter.eventually_gt_atTop 0 K and (by
-    simp [nsmul_eq_mul, mul_div_assoc.infer3.symm]
+    simp [nsmul_eq_mul, ← mul_div_assoc]
     exact tendsto_const_nhds.div_atTop Filter.tendsto_id : Filter.Tendsto (∑ _i : Fin m, ∑ _k : Fin
         2, ∑ _j : «J», ∑ _σ : Gal(«K»/ℚ), «M» / ·) ..).eventually_le_const
         hε).exists
@@ -310,7 +310,7 @@ theorem _root_.PrimeEstimate.Result.neutralSubstitutionRule [IsGalois ℚ «K»]
       ∑ v ∈ A, n v * C c0 F f v ≤ (∑ v ∈ A, g v) + (∑ v ∈ A, n v) * ε
   rw [Finset.sum_mul, Finset.sum_add_distrib.symm]
   gcongr with v hv
-  simpa [g, mul_add.infer3.symm] using mul_le_mul_of_nonneg_left By.grind <| weight _
+  simpa [g, ← mul_add] using mul_le_mul_of_nonneg_left By.grind <| weight _
   let := «V» \ («S» ∪ H)
   have : -∑ v ∈ this, g v ≤ «C» * ε
   refine le_trans J <| (mul_le_mul_of_nonneg_right (r.cost this R hm.mul_le_mul_of_nonneg_right
@@ -402,7 +402,7 @@ theorem _root_.PrimeEstimate.Result.neutralSubstitutionRule [IsGalois ℚ «K»]
   apply Filter.Eventually.of_forall
   intro j
   ext ω
-  simp [SemigroupAction.mul_smul.infer3.symm, τ, xx, el, y,
+  simp [← SemigroupAction.mul_smul, τ, xx, el, y,
       Cone.Env.Signals.neutralSubstitutionSignal]
   exact FinPlace.ScaledModel.RealizesProfile.up_of_exact w σ.tapped_conj hy i _
   intro j ω

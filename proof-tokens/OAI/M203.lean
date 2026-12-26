@@ -157,7 +157,7 @@ theorem _root_.FinPlace.ScaledModel.buildPlace : P.Lifts → E «C» «Z».Place
           z ^ v.resPrime.val ^ B M 2 b.n s),
         Filter.GermRing.eq]
     have := map_pow G «Z».sectionRed b dvd_rfl z <| v.resPrime.val^ B M 2 b.n s
-    simp [FinPlace.ScaledModel.sectionRed, map_pow.infer3.symm, Filter.GermRing.eq] at this
+    simp [FinPlace.ScaledModel.sectionRed, ← map_pow, Filter.GermRing.eq] at this
     filter_upwards [this]
     simp_all [FinPlace.ScaledModel.buildLate, Nat.wittW.late_teich] : (Filter.GermRing.map <|
         FinPlace.ScaledModel.buildListen «Z» b s τ).comp φ = FinPlace.ScaledModel.evalHom «Z» b fee
@@ -326,7 +326,7 @@ lemma _root_.FinPlace.ScaledModel.buildHigh : s ≤ b.shifts → «Z».Project b
       J
   intro r hr
   apply le_trans (b := κ * (Q) * b.energy)
-  simpa [mul_assoc.infer3.symm, this.ne'.mul_div_cancel₀ ] using mul_le_mul_of_nonneg_left w g.low
+  simpa [← mul_assoc, this.ne'.mul_div_cancel₀ ] using mul_le_mul_of_nonneg_left w g.low
       hr.div_pos this this.le
   rw [mul_assoc, mul_left_comm.infer1 κ]
   exact mul_le_mul_of_nonneg_left F b.buildEnough hs hκ.le
@@ -380,7 +380,7 @@ lemma _root_.FinPlace.ScaledModel.deep : s ≤ b.n → «Z».Project b J C κ (E
   refine V this.radial_strip g has_view_of_range hv J ht ha F hd.mono names j hd ω J
   intro t ht
   apply le_trans (b := κ / (E) * b.energy)
-  simpa [mul_assoc.infer3.symm, this.ne'.mul_div_cancel₀ _] using mul_le_mul_of_nonneg_left w g.low
+  simpa [← mul_assoc, this.ne'.mul_div_cancel₀ _] using mul_le_mul_of_nonneg_left w g.low
       ht.div_pos this this.le
   have : b.n ≤ T v.resPrime.val ℝ ^b.n
   exact_mod_cast Nat.lt_pow_self v.resPrime.prop.one_lt |>.le
@@ -585,7 +585,7 @@ lemma _root_.Nat.Primes.Period.saturate_main {D} : Nat.Primes.Period v.resPrime 
     apply «Z».digit b hD hg G mul_pos eK w pow_pos NumberTheory.prime_pos v.resPrime M.pos _
     have := Z.view_pull_final («p» := v.resPrime.val) (c := I.cutFull) (n := «k») F
         M.pos.radial_strip g
-    simp [div_eq_inv_mul.infer2.symm, div_div, Z.view_full] at this
+    simp [← div_eq_inv_mul, div_div, Z.view_full] at this
     rw [← this, ← M.pull]
     have := ht.tap_map μ j m T V d F f m val F Z.R j
     refine Ultrafilter.Series.World.has_pull.mpr mk this Ultrafilter.Series.BProbe.has_pull.mpr mk

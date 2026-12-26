@@ -263,7 +263,7 @@ theorem _root_.Function.Thin.expand (h : τ.Thin d F List.ofFn id) e n (hb : Q x
   rw [abs_le]
   omega
   rw [Fin.sum_univ_succ]
-  simp [pow_succ', mul_assoc, Finset.mul_sum.infer3.symm]
+  simp [pow_succ', mul_assoc, ← Finset.mul_sum]
   omega
   choose g hg eg using ν i dig w τ a i eK hb
   have fin («k» : Fin u n) : ∃ t : s.Piece, t.e = e + k.val ∧ t.small «w» μ ∧
@@ -382,7 +382,7 @@ theorem _root_.LT.lt.thin_noncrossing {τ : Nat.Bdy N₁ w₁ → ℤ} {N} : cho
   refine ⟨_, inferInstance, this.graft, Dart.left w Dart.left Port.nodePort 0, t.map Dart.right ++
       r'.map Dart.left, by exact this.good, Sum.rec G Sum.rec (by
     apply P P Patch.Node.small k hg ..
-    simp [pow_add.infer3.symm]
+    simp [← pow_add]
     apply Nat.pow_le_pow_right
     decide
     omega
@@ -485,7 +485,7 @@ theorem _root_.LT.lt.thin_noncrossing {τ : Nat.Bdy N₁ w₁ → ℤ} {N} : cho
     (J) k hg .., ν a by
     use a () |>.2
     rfl, J, rfl, By.simp, μ x i J⟩
-  simp [pow_add.infer3.symm]
+  simp [← pow_add]
   apply Nat.pow_le_pow_right
   decide
   omega
@@ -734,7 +734,7 @@ theorem _root_.Nat.Polygon.Spot.child {«C»} : k₁ ≤ w₁ → P.Small «C» 
   change Fintype.card (P.Ω.el × t.Tuple) ≤ _
   rw [Fintype.card_prod]
   grw [hP.card]
-  simp [Nat.Term.Tuple, Nat.Term.spotColor, Nat.crossingLabel, pow_add.infer3.symm]
+  simp [Nat.Term.Tuple, Nat.Term.spotColor, Nat.crossingLabel, ← pow_add]
   gcongr
   linarith [t.width]
   intro z
@@ -758,7 +758,7 @@ theorem _root_.Nat.Polygon.Spot.child {«C»} : k₁ ≤ w₁ → P.Small «C» 
   have := spt.q.bound
   have : spt.q.vert Nat.Edge.potential < spt.q.cross Nat.Edge.potential ∧
       spt.q.horiz Nat.Edge.potential < spt.q.cross Nat.Edge.potential
-  simp [Int.ofNat_lt.symm, Nat.Quad.vert, Nat.Quad.horiz, Nat.Quad.cross, auxLemma, Nat.Quad.e23,
+  simp [← Int.ofNat_lt, Nat.Quad.vert, Nat.Quad.horiz, Nat.Quad.cross, auxLemma, Nat.Quad.e23,
       Nat.Quad.e14, Nat.Quad.e13, Nat.Quad.e24, Nat.Quad.e12, Nat.Quad.e34]
   constructor <;> nlinarith [spt.q.ab, spt.q.cd, mul_pos (sub_pos.2 <| Int.ofNat_lt.2 spt.q.bc) <|
       show OVal N₁ - C spt.q.d T spt.q.a ℤ by omega]
@@ -988,7 +988,7 @@ theorem _root_.CrossingRule.straighten N «C» : E «B» Q A tail «w» Filter.a
   change «k» ≤ s.d at hk
   let : Nat.crossingLabel s.d ≃ Nat.crossingLabel C s.d «k» × Nat.crossingLabel «k»
   apply Fintype.equivOfCardEq
-  simp [pow_add.infer3.symm, hk]
+  simp [← pow_add, hk]
   let receipt «V» he rest := W.change_strand (e := e) <| .«mk» _ _ _ (s.la.post J T this) <|
       s.lb.post J T this
   refine ⟨_, _, «V», s.la.post J X this, s.lb.post J X this, μ «p» hp congrArg Patch.Space.Strand.d
@@ -1047,7 +1047,7 @@ theorem _root_.CrossingRule.straighten N «C» : E «B» Q A tail «w» Filter.a
   rw [Finset.sum_const,Finset.card_univ,Fintype.card_prod,Patch.card_bdy,nsmul_eq_mul]
   norm_cast
   apply le_trans (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ hP.card))
-  simp [pow_add.infer3.symm,this]
+  simp [← pow_add,this]
   apply Nat.pow_le_pow_right By.decide
   have := Nat.mul_le_mul_left localVal G lo _ ge
   dsimp [«R»,localVal] at *
@@ -1264,7 +1264,7 @@ theorem _root_.CrossingImpliesPatch.assemblyStep : CrossingImpliesPatch := by
     let := S x f x * P.eval x
     have expand c : S x f x * «L» c x = r * this/«Q» + S i F c i * (- T F a i ℝ / N)
     simp [«L»,a,this,Finset.sum_div,mul_sum,
-      neg_div,Finset.sum_neg_distrib.infer1.symm,mul_sub,sum_sub_distrib, mul_div_assoc]
+      neg_div,← Finset.sum_neg_distrib,mul_sub,sum_sub_distrib, mul_div_assoc]
     rw [Finset.sum_comm ..]
     simp
     grind
@@ -1307,8 +1307,8 @@ theorem _root_.CrossingImpliesPatch.assemblyStep : CrossingImpliesPatch := by
     have auxLemma «T» t «u» : «T».patchKer t * «u».patchPhase.re =
       ∑ i ∈ «T».range, ∑ j ∈ range «T», V Real.patchPhase B «u» M C i j t re
     have auxLemma x : Real.patchPhase J M x = conj x.patchPhase
-    simp [Real.patchPhase, Complex.exp_conj.infer1.symm,map_ofNat]
-    simp [Nat.patchKer, Complex.sq_norm, Complex.re_sum.infer2.symm, sub_mul]
+    simp [Real.patchPhase, ← Complex.exp_conj,map_ofNat]
+    simp [Nat.patchKer, Complex.sq_norm, ← Complex.re_sum, sub_mul]
     simp only [sub_eq_add_neg, pa, auxLemma, pn, Finset.mul_sum.infer3.symm,
         Finset.sum_mul.infer3.symm, ←
       map_sum, Complex.mul_conj]

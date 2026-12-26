@@ -48,7 +48,7 @@ theorem _root_.Nat.Labels.saturationBound: Nat.Labels «L» q₁ l₁ → (E m q
     OVal A → Nat.Cover q₁ s A → T(t).UB ΣK S F ΣK C M ΣK fee G Max.max 0 t := by
   intro hl hq hs hA h
   rcases le_or_gt t 0 with ht | ht
-  simp [max_eq_left ht, Ultrafilter.Series.Read.le_iff_ub_zero.symm]
+  simp [max_eq_left ht, ← Ultrafilter.Series.Read.le_iff_ub_zero]
   exact names «W» x hx Ultrafilter.Series.World.sees_tap.mpr mk hx.assigns hx.assigns.zero.cool <|
       By.simpa
   rw [max_eq_right ht.le]
@@ -106,7 +106,7 @@ theorem _root_.Nat.Labels.saturationBound: Nat.Labels «L» q₁ l₁ → (E m q
     simpa [e] using this n e.le
   intro m
   induction m
-  simp [Ultrafilter.Series.Read.le_iff_ub_zero.symm]
+  simp [← Ultrafilter.Series.Read.le_iff_ub_zero]
   rename_i m ih
   intro hb
   let a := m * z

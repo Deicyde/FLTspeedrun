@@ -230,7 +230,7 @@ lemma _root_.Cone.Sector.w_pair_sub : I.w {a,b} - I.dot b = I.w {a-b, 0} := by
   simp [Cone.Sector.w,Cone.Sector.width]
   erw [← names MeasureTheory.integral_sub G ContinuousOn.integrableOn_compact
       CompactIccSpace.isCompact_Icc By.fun_prop]
-  simp [max_sub_sub_right.infer3.symm]
+  simp [← max_sub_sub_right]
   rfl
 end
 -- From OAI/NumberTheory/Beal/Cone/Family.lean:
@@ -557,7 +557,7 @@ def _root_.Cone.PriceModel.Body.shift a := b.map (· + a)
 @[simp] theorem _root_.Cone.PriceModel.Body.shift_shift a' :
     V b.shift a shift a' = b.shift B a a' := by
   apply b.out_gen.map _ |>.map _ |>.unique
-  simpa [Cone.Fam.map, Layout.map_comp.infer3.symm] using by rfl
+  simpa [Cone.Fam.map, ← Layout.map_comp] using by rfl
 variable {I c} (s) (b₂ : I → «L».Body «X»)
 @[simp] theorem _root_.Cone.PriceModel.Body.comap_sum (f : E) : (L i s F b₂ i).comap f = L i s F V
     b₂

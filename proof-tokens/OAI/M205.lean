@@ -77,7 +77,7 @@ lemma _root_.Nat.Primes.wittBuildB.θ_t x : p.wittBuild_θ G WittVector.teichmul
     x.untilt := congrArg Subtype.val <| WittVector.fontaineTheta_teichmuller x
 lemma _root_.Nat.Primes.wittBuildW.wittBuildDiff x : ‖p.wittBuild_θ x - V WittVector.constantCoeff x
     untilt‖ ≤ S T p.val μ := «Local».dvd_iff_norm_le.mp (by
-    simp [Ideal.Quotient.eq_zero_iff_dvd.infer2.symm,
+    simp [← Ideal.Quotient.eq_zero_iff_dvd,
         WittVector.mk_fontaineTheta] : T p.val F Nat.Primes.OC «p»
         ∣
         WittVector.fontaineTheta _ «p» x - V WittVector.constantCoeff x untilt)
@@ -302,7 +302,7 @@ lemma _root_.Nat.Primes.Fontaine.scale_mem {x} : F.Fraction x → ‖x.fst‖ �
   obtain ⟨c,rfl⟩ := F.T_dvd hb ha <| by
     simp [← F.fst_dual a, ← he]
     exact mul_le_of_le_one_left norm_nonneg.infer1 <| by
-        simpa [div_eq_inv_mul.infer2.symm] using div_le_one_of_le₀ h
+        simpa [← div_eq_inv_mul] using div_le_one_of_le₀ h
   use c, (by
       rwa [TrivSqZeroExt.isUnit_iff_isUnit_fst, F.fst_dual, isUnit_iff_ne_zero] : IsUnit
           _).mul_left_cancel
@@ -311,7 +311,7 @@ lemma _root_.Nat.Primes.Fontaine.scale_bound {x z} : tail z → TrivSqZeroExt.fs
     x ∈ F.dual.range → S x.snd ≤ S z := by
   intro hz h0 hr
   have := F.range_bound hr
-  simpa [h0,div_eq_inv_mul.infer2.symm,div_le_one <| norm_pos_iff.mpr hz]
+  simpa [h0,← div_eq_inv_mul,div_le_one <| norm_pos_iff.mpr hz]
 lemma _root_.Nat.Primes.Fontaine.D_add y : ‖F.D B x₁ y - F.D x₁ - F.D y‖ ≤ Max.max ‖x₁‖ S y := by
   by_cases x₁ = 0
   simp_all
@@ -626,7 +626,7 @@ theorem _root_.Spectral.Input.exists_clearing s v («P» : v.resPrime.Prism «K�
   rw [P P.ev_teich _ hxy]
   tauto
   intro τ
-  simpa [sq z, mul_assoc, mul_comm a, mul_sub.infer3.symm] using dvd_mul_of_dvd_right F dv τ _
+  simpa [sq z, mul_assoc, mul_comm a, ← mul_sub] using dvd_mul_of_dvd_right F dv τ _
   intro τ
   let t := t₀ + P.xi 0 * t₁
   have := P.clear G v.jetsBranch 0 τ G s.jetsHot v τ G s.jetsCold v τ x y hx' hy' hxy <| by
@@ -695,7 +695,7 @@ theorem _root_.Ultrafilter.Series.Frame.cap_mark [IsGalois ℚ «K»] {j g t x h
           <| P P T.joint_le _,«cap»,a.flat.area,Band.len_scale,
     Band.width_scale]
   rw [Finset.sum_sub_distrib, Finset.mul_sum.infer3.symm, Finset.sum_mul.infer3.symm, (by
-    simpa [Spectral.Input.markerGroup, Nat.card_eq_fintype_card.symm, IsGalois.card_aut_eq_finrank]
+    simpa [Spectral.Input.markerGroup, ← Nat.card_eq_fintype_card, IsGalois.card_aut_eq_finrank]
         using Finset.univ.sum_fiberwise s.slot k T 1 ℝ : S i T X Spectral.Input.markerGroup s i card
         ℝ = Module.finrank ..),
     Finset.mul_sum.infer3.symm, Finset.mul_sum.infer3.symm, Spectral.Input.markerLoss]
@@ -1533,7 +1533,7 @@ theorem _root_.Jets.jets [Profiles] [IsGalois ℚ «K»] : JetAPI «K» := by
   simp_rw [pow_succ, mul_assoc]
   have := pow_pos pp m
   apply lo.realizesProfile_frob_iff hk hu F hw.dilate this .. |>.mpr
-  simpa [SemigroupAction.mul_smul.infer3.symm] using ih _
+  simpa [← SemigroupAction.mul_smul] using ih _
   intro r hr
   apply le_trans <| mul_le_mul_of_nonneg_right F hr.le.le_mul_of_one_le_left hp.le.one_le_pow₀ w
       hw.le this.mul_pos hr
