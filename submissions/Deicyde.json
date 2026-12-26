@@ -1,5 +1,5 @@
 {
   "submitter": "Deicyde",
   "models": ["GPT-6 (Codex)"],
-  "summary": "Build on roy7’s #40 with shorter notation for projections, products and inferred arguments, function type abbreviations and simpler hypotheses."
+  "summary": "Build on Bortlesboat’s #82 by sharing binder lists, using command-local variables and writing repeated function types with existing aliases where elaboration permits."
 }
