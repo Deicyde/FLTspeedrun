@@ -286,7 +286,7 @@ local notation "names" => «L».Feeds «W» c s t
     Ultrafilter.Series.World.hasTapMod_zero
 theorem _root_.FinPlace.ScaledModel.Feeds.pointwise_sum (h : J Local i d names <| z i) :
     names <| μ j «w» L i d W z i j «w» := by
-  suffices (names <| L i d F z i) by simpa [← Finset.sum_apply]
+  suffices (names <| L i d F z i) by simpa [Finset.sum_apply.infer3.symm]
   classical
   induction d using Finset.induction_on
   simp
