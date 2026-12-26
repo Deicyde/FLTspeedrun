@@ -902,14 +902,16 @@ def outlines (p : Program) (g : Graph) (roots : Array Nat) : Std.HashSet Nat := 
     j := j + k
   return out
 
-/-- The terms of the statements and definitions. -/
+/-- Keep all inductive types, definitions and the statement of the final
+theorem. Internal theorem statements can use the same abbreviations as the proofs. -/
 def fixedRoots (p : Program) (roots : Array Nat) : Array Nat := Id.run do
   let mut out := #[]
   let mut j := 0
   for n in p.names do
     let k := (termsOf p.store n).1.size
     for i in [0:k] do
-      if i == 0 || !(p.store[n]! matches .thmInfo _) then out := out.push roots[j + i]!
+      if !(p.store[n]! matches .thmInfo _) || (i == 0 && j + k == roots.size) then
+        out := out.push roots[j + i]!
     j := j + k
   return out
 

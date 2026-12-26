@@ -1,5 +1,5 @@
 {
   "submitter": "Deicyde",
   "models": ["GPT-6 (Codex)"],
-  "summary": "Build on roy7’s #40 with shorter notation for projections, products and inferred arguments, function type abbreviations and simpler hypotheses."
+  "summary": "Extend the search from #76 to repeated applications in the statements of intermediate theorems, keeping definitions, inductive types and the final statement fixed."
 }
