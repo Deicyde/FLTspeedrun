@@ -213,7 +213,7 @@ theorem _root_.Nat.Labels.saturationBound: Nat.Labels «L» q₁ l₁ → (E m q
           «L».μShape I G Nat.wShape «p» n 1 + «L».μShape I .id J C 1 («p» ^ n : ℕ)),
         MeasureTheory.integral_add_measure eK hf.integrable_base eK hf.integrable_base,
         Nat.cast_pow, one_div, map_add, Nat.Primes.LocalModel.μShape_id,
-            Nat.Primes.LocalModel.μShape_id, ← one_mul.infer1⁻¹,
+            Nat.Primes.LocalModel.μShape_id, ← one_mul _⁻¹,
         «L».bose.μ_mul I 1 this, one_mul, MeasureTheory.integral_map By.fun_prop]
       exact hf.measurable.sub measurable_const |>.aestronglyMeasurable
       rw [← eq, Ultrafilter.Series.World.has_push k Nat.wittW.trunc_surjective _] at hz

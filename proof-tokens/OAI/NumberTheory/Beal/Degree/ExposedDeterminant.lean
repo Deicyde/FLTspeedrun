@@ -266,8 +266,8 @@ theorem _root_.Degree.penaltyTheory [Bose] : Degree.PenaltyTheory where
           have : OVal t' ()
           simpa [t'] using neg_lt_iff_pos_add'.mp ht
           apply congrArg₂ _ G auxLemma t' this G auxLemma s hs |>.trans
-          apply map_sub.infer3.symm |>.symm.trans
-          apply Eq.trans _ Ultrafilter.Asymptotic.outer_const.infer3
+          apply map_sub .. |>.symm.trans
+          apply Eq.trans _ Res Ultrafilter.Asymptotic.outer_const
           rw [← Ultrafilter.Asymptotic.mk_eq_const.mpr <| Bose.tends_μ «L» «S» rate.1 W X
               H.radial_roof t' (by
             grind) logIntegrable_sub G H.radial_roof s By.grind _ μ _ hr by
