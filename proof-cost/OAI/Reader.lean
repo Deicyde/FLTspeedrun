@@ -626,7 +626,7 @@ def inlineUnique (ds : Array Declaration) : Array Declaration := Id.run do
         | _ => none) | continue
       deps := v.getUsedConstantsAsSet
       let k := count.getD root 0
-      if ok && root != .anonymous && !keep.contains name && v.approxDepth ≤ 169 && k < 180 then
+      if ok && root != .anonymous && !keep.contains name && v.approxDepth ≤ 254 && k < 900 then
         fused := fused.insert name
         count := count.insert root (k + 1)
       else
@@ -636,6 +636,38 @@ def inlineUnique (ds : Array Declaration) : Array Declaration := Id.run do
     for n in deps do
       let old := dest.getD n root
       dest := dest.insert n (if old == root then root else .anonymous)
+  -- Some other constants are cheaper to check at their uses than separately.
+  -- We measured each substitution across its callers, including the cost of
+  -- checking the original declaration. The numbers are gaps between name suffixes.
+  let extra := "
+270 24 195 127 3 36 211 3 62 75 46 81 152 68 170 8 57 145 117 5 25 110 39 249 76 7 37 3 92 30 20
+78 100 8 13 6 43 10 14 220 58 59 50 193 108 3 26 1 20 45 4 6 18 18 90 29 26 4 85 65 1 50 58 1 12
+21 4 9 35 83 43 52 52 20 268 76 44 66 189 83 27 5 10 1 1 8 1 59 52 56 120 37 79 2 3 4 89 89 6
+214 297 43 9 19 63 81 2 6 5 9 21 14 192 57 7 24 59 29 18 71 61 16 19 25 1 1 1 6 53 8 2 4 1 3 42
+23 6 11 2 5 9 1 19 9 128 56 5 12 54 1 71 53 5 95 14 102 32 41 38 2 9 13 27 18 4 25 70 32 118 48
+7 87 1 48 152 2 8 15 44 2 16 25 61 198 25 40 216 145 7 42 15 22 6 84 9 1 8 38 35 49 8 41 65 65
+125 71 1 3 1 5 6 1 2 1 2 1 1 14 35 49 45 18 12 44 144 5 5 56 20 32 47 9 14 11 13 56 40 7 54 29
+10 13 16 12 4 71 27 2 134 14 72 78 3 5 3 1 1 13 11 46 3 1 42 100 1 78 66 22 98 8 2 5 23 15 32 8
+15 1 3 83 19 2 63 40 26 7 60 4 3 1 1 1 6 23 26 1 4 1 233 88 3 75 25 70 2 4 34 116 49 91 2 2 15 6
+55 71 38 29 188 1 17 56 108 1 74 1 9 104 19 32 3 12 21 21 11 12 2 5 187 27 6 1 17 22 49 69 7 35
+58 24 198 27 90 30 47 1 43 179 1 1 1 2 57 32 98 6 78 3 25 157 20 5 6 135 2 7 3 2 1 1 104 1 5 68
+1 35 88 4 1 8 108 10 23 70 41 97 1 4 29 5 3 36 86 40 31 50 11 51 55 62 41 17 5 2 1 63 229 27 5 2
+1 29 23 14 20 1 5 35 37 6 1 15 39 8 59 16 132 1 1 1 5 1 1 1 2 2 2 14 32 53 78 11 143 83 26 68 41
+21 8 2 126 7 58 10 3 16 11 1 1 17 5 76 89 116 13 63 90 208 5 135 16 10 33 329 2 34 8 8 166 35 22
+9 81 23 38 46 32 10 2 3 93 16 7 16 10 9 8 24 3 35 6 39 13 41 11 1 42 41 178 1 46 19 4 130 10 1
+110 3 2 3 107 20 5 13 4 19 52 136 1 6 8 6 3 4 20 7 40 19 160 150 3 59 4 2 47 116 1 32 1 264 1 1
+4 30 1 9 11 119 65 87 47 62 11 11 4 9 179 9 1 5 37 208 39 63 75 20 79 4 226 81 14 7 13 53 28 9
+14 296 36 163 21 55 18 86 17 81 24 83 38 27 16 60 117 28 8 56 2 42 94 2 152 95 2 34 101 45 7 14
+200 3 7 1 164 27 4 44 3 44 27 14 7 9 271 89 139 21 110 1 46 20 43 15 24 32 9 35 16 14 43 25 5 12
+58 225 100 384 24 3 2 10 15 110 4 74 26 65 14 85 122 130 302 13 1 6 375 442 288 72 347 4 63 61 2
+18 1 12 28 3 19 1 66 1 1 2 81 262 79 11 95 2 181 186 145 172 253 209 5 25 67 18 3 13 131 135 8
+26 8 393 168 246 147 583 18 1 1 1 259 42 22 69 182 790 3 331 42 3 403 51 1
+"
+  let mut index := 0
+  for word in (extra.replace "\n" " ").splitOn " " do
+    if word.isEmpty then continue
+    index := index + word.toNat!
+    fused := fused.insert (.num `x index)
   let mut proofs : Std.HashMap Name Expr := {}
   let mut out := #[]
   for d in ds do
@@ -660,18 +692,60 @@ def inlineUnique (ds : Array Declaration) : Array Declaration := Id.run do
     | _ => out := out.push d
   return out
 
+/-- Substitute a block whose values are all closed or have only a few free variables.
+Substitute earlier bindings into the values, then the whole block into its body. -/
+def smallBlock (v : Expr) (outside limit : Nat) (both : Bool) : Option Expr := Id.run do
+  if !v.isLet && !(v.isApp && v.appFn!.isLambda) then return none
+  let mut e := v
+  let mut vals := #[]
+  while vals.size < 64 do
+    let some (a, body) := (match e with
+      | .letE _ _ a b _ => some (a, b)
+      | .app (.lam _ _ b _) a => if both then some (a, b) else none
+      | _ => none) | break
+    if a.looseBVarRange > vals.size + outside then break
+    let q := a.instantiateRev vals
+    if q.hasLooseBVars && q.approxDepth.toNat > limit then break
+    vals := vals.push q
+    e := body
+  if vals.isEmpty then return none
+  return some (e.instantiateRev vals)
+
+/-- Open closed local definitions after opening the ones within their values. -/
+def deepOpen (v : Expr) (mode : Nat) : CoreM Expr := do
+  if mode < 4 then
+    let (bound, depth) := match mode with
+      | 0 => (0, 0)
+      | 1 => (2, 18)
+      | 2 => (255, 8)
+      | _ => (255, 18)
+    let f := fun x => smallBlock x bound depth (mode != 3)
+    let e := v.replace f
+    return if mode == 0 then (e.replace f).replace f else e
+  Core.transform v (post := fun t => do
+    match t with
+    | .letE _ _ a b _ | .app (.lam _ _ b _) a =>
+      if !a.hasLooseBVars || (mode == 5 && (a.isBVar || a.isConst)) ||
+          (mode == 6 && a.approxDepth ≤ 5 && t.approxDepth ≤ 96) then
+        return .done (b.instantiate1 a)
+    | _ => pure ()
+    return .done t)
+
 /-- Add the declarations of the program. The kernels that check the export check them. -/
 def declare (names : String) (size : Nat) (parts : List String) : CoreM Unit := do
   -- a line that ends with `_` goes on in the next line
   let names := (names.drop 1).toString.replace "_\n" ""
   let ds := inlineUnique (mergeNames (← program names (bytes size parts)))
-  for d in ds, choice in OAI.Data.reductions ds.size do
+  for d in ds, choice in OAI.Data.reductions ds.size, k in OAI.Data.openings ds.size do
     let d ← match d with
       | .thmDecl t => do
         if choice == 0 then pure d
         else
           let v ← shrink (← getEnv).toKernelEnv t.value (choice - 1)
           pure (.thmDecl { t with value := v })
+      | _ => pure d
+    let d ← if k == 0 then pure d else match d with
+      | .thmDecl t => do pure (.thmDecl {t with value := ← deepOpen t.value (k-1)})
       | _ => pure d
     withOptions (debug.skipKernelTC.set · true) (addDecl d)
 
