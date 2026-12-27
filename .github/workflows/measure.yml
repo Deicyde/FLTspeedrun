@@ -62,3 +62,7 @@ jobs:
           }
           cat "$RUNNER_TEMP/verification/kernels.json"
           jq -e --slurpfile score "$RUNNER_TEMP/score.json" '.all_pass and .export.sha256 == $score[0].export.sha256' "$RUNNER_TEMP/verification/kernels.json"
+      - name: Compare with the published checking-cost record
+        run: |
+          jq -r '"Instructions " + (.instructions|tostring) + " (cutoff 286081656836)"' "$RUNNER_TEMP/count/kernels.json" >> "$GITHUB_STEP_SUMMARY"
+          jq -e '.instructions > 0 and .instructions <= 286081656836' "$RUNNER_TEMP/count/kernels.json"
